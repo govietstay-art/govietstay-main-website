@@ -28,6 +28,7 @@ export default async function BookingPaymentPage({ params }: Props) {
   const data = await response.json();
   const active = data.link.status === "active";
   const paid = data.link.status === "paid";
+  const piPreview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "feature/testnet-pi-deposit-20261129";
   const title = paid ? "Payment received" : active ? "Secure your booking" : "Payment link unavailable";
 
   return (
@@ -97,6 +98,7 @@ export default async function BookingPaymentPage({ params }: Props) {
             <p className="hint">Revolut transfer availability, fees, exchange rates and delivery time vary by sender and route. This is a bank transfer, not a Revolut checkout. Sending a receipt does not automatically confirm payment; GoVietStay verifies funds received before updating your booking.</p>
           </div>
           {data.payment.paypal_url && <><div className="or">OR</div><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
+          {piPreview && <><div className="or">OR</div><div className="method" style={{borderColor:"#d6c6e9",background:"#faf7ff"}}><div className="methodTop"><div><b>π Pay with Pi</b><span>Booking deposit · Testnet preview</span></div><div className="pill">TEST ONLY</div></div><a href="https://testnet.govietstay.com/bookings" style={{display:"flex",justifyContent:"center",marginTop:14,background:"#59328b",color:"white",padding:"14px 16px",borderRadius:14,fontWeight:900,textDecoration:"none"}}>Explore Pi booking on Testnet</a><p className="hint">This preview does not collect a deposit or change your real booking. Continue using the existing payment methods for real payments.</p></div></>}
           {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">I have paid &mdash; send receipt on WhatsApp</a>}
           <div className="lock"><span aria-hidden="true">&#128272;</span> GoVietStay never asks for passwords, card PINs or OTP codes.</div>
         </section>}
