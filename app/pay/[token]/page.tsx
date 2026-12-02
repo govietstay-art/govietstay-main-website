@@ -17,13 +17,13 @@ type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ metho
 const API = "https://vscffgnxaexestnayvae.supabase.co/functions/v1/booking-payment-public";
 
 
-type RubRate = { nominal: number; value: number; date: string };
+type CbrRate = { nominal: number; value: number; date: string };
 
 // CBR publishes RUB per Nominal units of foreign currency, not VND per RUB.
-function parseRubRate(xml: string): RubRate | null {
+function parseCbrRate(xml: string, code: "VND" | "USD"): CbrRate | null {
   const date = xml.match(/<ValCurs\b[^>]*\bDate=["'](\d{2}\.\d{2}\.\d{4})["']/i)?.[1];
   const entry = xml.match(/<Valute\b[^>]*>[\s\S]*?<\/Valute>/gi)?.find(
-    (block) => /<CharCode>\s*VND\s*<\/CharCode>/i.test(block)
+    (block) => new RegExp(`<CharCode>\\s*${code}\\s*</CharCode>`, "i").test(block)
   );
   if (!date || !entry) return null;
   const nominal = Number(entry.match(/<Nominal>\s*(\d+)\s*<\/Nominal>/i)?.[1]);
@@ -39,14 +39,15 @@ function parseRubRate(xml: string): RubRate | null {
   return { nominal, value, date };
 }
 
-async function getRubRate(): Promise<RubRate | null> {
+async function getCurrencyRates(): Promise<{ vnd: CbrRate | null; usd: CbrRate | null } | null> {
   try {
     const response = await fetch("https://www.cbr.ru/scripts/XML_daily.asp", {
       next: { revalidate: 3600 },
       signal: AbortSignal.timeout(3000),
     });
     if (!response.ok) return null;
-    return parseRubRate(await response.text());
+    const xml = await response.text();
+    return { vnd: parseCbrRate(xml, "VND"), usd: parseCbrRate(xml, "USD") };
   } catch {
     return null;
   }
@@ -75,7 +76,8 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   const response = await fetch(`${API}?token=${encodeURIComponent(token)}&format=json`, { cache: "no-store" });
   if (!response.ok) notFound();
   const data = await response.json();
-  const active = data.link.status === "active";
+  const quoteBlocked = data.link.usd_quote_blocked === true;
+  const active = data.link.status === "active" && !quoteBlocked;
   const paid = data.link.status === "paid";
   const requestedVnd = Number(data.link.amount_vnd);
   const { method: rawMethod } = await searchParams;
@@ -89,7 +91,21 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   const ru = selected === "rub";
   const vi = selected === "vnd";
   const t = (en: string, russian: string, vietnamese: string) => ru ? russian : vi ? vietnamese : en;
-  const rubRate = active && ru ? await getRubRate() : null;
+  const rates = active ? await getCurrencyRates() : null;
+  const rubRate = rates?.vnd ?? null;
+  const dollarRate = rates?.usd ?? null;
+  // Cross rate: RUB per VND divided by RUB per USD. Reference only; never alter checkout.
+  const usdPerVnd = rubRate && dollarRate && rubRate.date === dollarRate.date
+    ? (rubRate.value / rubRate.nominal) / (dollarRate.value / dollarRate.nominal) : null;
+  const quote = data.booking.usd_quote;
+  const locked = quote?.currency === "USD" && data.link.amount_usd != null && !quoteBlocked;
+  const formatUsd = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount) + " USD";
+  const usdEstimate = (amount: unknown) => {
+    const vnd = Number(amount);
+    if (usdPerVnd === null || !Number.isFinite(usdPerVnd) || usdPerVnd <= 0 ||
+      amount === null || amount === undefined || !Number.isFinite(vnd) || vnd < 0) return null;
+    return (vnd === 0 ? "" : "≈ ") + formatUsd(vnd * usdPerVnd);
+  };
   // Enable only after the exact merchant QR and remote Russian-bank payment route
   // have been approved and verified end to end with MB Bank.
   const rubQrEnabled = process.env.GVS_RUB_VIETQR_VERIFIED === "true" &&
@@ -105,6 +121,7 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
         .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(23,58,40,.09);overflow:hidden}.hero{padding:26px 22px 20px;background:linear-gradient(135deg,#143f2d,#176946);color:white}.safe{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.hero h1{font-size:34px;line-height:1.05;margin:8px 0 9px}.hero p{margin:0;color:#dcebe2;line-height:1.45}.status{display:inline-flex;margin-top:14px;padding:7px 10px;border-radius:999px;background:#fff0bd;color:#6a4b00;font-size:12px;font-weight:900}.status.paid{background:#d8f4e3;color:#155e38}
         .section{padding:20px 22px;border-top:1px solid var(--line)}.bookingCode{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--g)}.service{font-size:22px;font-weight:900;margin:5px 0 8px}.meta{color:var(--muted);font-size:14px;line-height:1.55}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.num{background:#f6f8f6;border-radius:14px;padding:12px}.num span,.bank span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:700}.num b{display:block;margin-top:4px;font-size:15px}.amount{margin:18px 0 2px;padding:18px;border-radius:18px;background:#fff7df;border:1px solid #f0d997;text-align:center}.amount span{display:block;font-size:12px;color:#785d11;text-transform:uppercase;font-weight:800}.amount b{display:block;font-size:32px;margin-top:4px;color:#5d4607}
         .method{border:1px solid var(--line);border-radius:18px;padding:16px}.methodTop{display:flex;justify-content:space-between;gap:10px}.methodTop b{display:block;font-size:17px}.methodTop span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.pill{background:#e5f4eb;color:#17623e;font-size:11px;font-weight:900;border-radius:999px;padding:6px 8px}.qr{display:block;width:min(100%,430px);height:auto;margin:16px auto;border-radius:14px}.bank{display:grid;gap:8px;background:#f6f8f6;border-radius:13px;padding:12px}.bank b{display:block;margin-top:2px;font-size:14px;word-break:break-word}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}.or{display:flex;align-items:center;gap:10px;color:#87938c;font-size:12px;margin:17px 0}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}.paypal,.receipt{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:900}.paypal{background:#083b78;color:white}.receipt{margin-top:12px;background:#1f9d58;color:white}.revolutSteps{margin:12px 0 13px;padding-left:21px;color:#3b5446;font-size:13px;line-height:1.65}.revolutSteps li{padding:1px 0}.revolutFields{margin-top:14px}.transferCopy{margin-top:13px}.copyTransferButton{display:block;width:100%;background:#176744;color:white;border:0;border-radius:13px;padding:13px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer}.copyTransferButton:focus-visible{outline:3px solid #399b6d;outline-offset:3px}.copyNotice{display:block;min-height:18px;margin-top:6px;color:#35634a;font-size:12px;text-align:center}.lock,.footer{text-align:center;color:#64766c;font-size:12px;line-height:1.55}.lock{margin-top:12px}.footer{padding:18px 16px 0}
+        .usdSecondary{display:block;font-size:12px;font-weight:650;color:var(--g);margin-top:5px}.usdPrimary{display:block;color:var(--g);font-size:24px;line-height:1.25;margin-top:8px}
         .methodChoice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:white}.methodChoice:hover,.methodChoice:focus-visible{border-color:var(--g);outline:2px solid #c8e4d4}.methodChoice b{display:block;font-size:15px}.methodChoice span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}.methodList{display:grid;gap:9px}.switchMethod{display:inline-block;margin:0 0 14px;color:var(--g);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.trustPanel{background:#f5f8f5;padding:18px 22px;border-top:1px solid var(--line)}.trustPanel h2{font-size:17px;margin:0 0 8px}.trustPanel p{font-size:13px;line-height:1.55;margin:5px 0;color:#3b5446}.trustLinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.trustLinks a{border:1px solid #c9ded0;border-radius:10px;padding:9px 12px;font-size:13px;color:var(--g);font-weight:750;text-decoration:none;background:white}.trustLinks a:focus-visible{outline:2px solid var(--g)}.trustPanel .hint{font-size:12px}
         @media(max-width:430px){.gvsPayWrap{padding:8px 8px 32px}.card{border-radius:18px}.hero h1{font-size:30px}.hero,.section{padding-left:17px;padding-right:17px}.numbers{grid-template-columns:1fr}.amount b{font-size:28px}}
       `}</style>
@@ -120,10 +137,20 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
           <div className="bookingCode">{data.booking.booking_code}</div><div className="service">{data.booking.service_name}</div>
           <div className="meta">{data.booking.guest_name} &bull; {dateText(data.booking.tour_date)} &bull; {data.booking.pax} guest(s){data.booking.destination ? ` \u2022 ${data.booking.destination}` : ""}</div>
           <div className="numbers">
-            <div className="num"><span>{t("Booking total","Общая стоимость","Tổng booking")}</span><b>{money(data.booking.total_vnd)}</b></div><div className="num"><span>{t("Already received","Получено","Đã nhận")}</span><b>{money(data.booking.received_vnd)}</b></div>
-            <div className="num"><span>{t("Remaining balance","Остаток","Còn lại")}</span><b>{money(data.booking.remaining_vnd)}</b></div><div className="num"><span>{t("Payment purpose","Назначение платежа","Mục đích thanh toán")}</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
+            <div className="num"><span>{t("Booking total","Общая стоимость","Tổng booking")}</span><b>{money(data.booking.total_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.total_usd))}</small> : usdEstimate(data.booking.total_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.total_vnd)}</small>)}</div><div className="num"><span>{t("Already received","Получено","Đã nhận")}</span><b>{money(data.booking.received_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.received_usd))}</small> : usdEstimate(data.booking.received_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.received_vnd)}</small>)}</div>
+            <div className="num"><span>{t("Remaining balance","Остаток","Còn lại")}</span><b>{money(data.booking.remaining_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.remaining_usd))}</small> : usdEstimate(data.booking.remaining_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.remaining_vnd)}</small>)}</div><div className="num"><span>{t("Payment purpose","Назначение платежа","Mục đích thanh toán")}</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
           </div>
-          <div className="amount"><span>{t("Amount requested now","Сумма к оплате","Số tiền cần thanh toán")}</span><b>{money(data.link.amount_vnd)}</b></div>
+          <div className="amount"><span>{t("Amount requested now","Сумма к оплате","Số tiền cần thanh toán")}</span><b>{money(data.link.amount_vnd)}</b>
+            {quoteBlocked ? <p className="hint">{t("The booking price has changed. Contact GoVietStay for an updated payment link before paying.","Стоимость бронирования изменилась. Запросите новую ссылку перед оплатой.","Giá booking đã thay đổi. Liên hệ GoVietStay để lấy link mới trước khi trả tiền.")}</p> : locked ? <>
+              <strong className="usdPrimary">{formatUsd(Number(data.link.amount_usd))}</strong>
+              <p className="hint">{t("Agreed USD price · Fixed booking exchange rate. Your bank may charge separate fees.","Согласованная цена в USD · фиксированный курс бронирования. Банк может взимать комиссию.","Giá USD đã chốt · Tỷ giá cố định theo booking. Ngân hàng có thể tính phí riêng.")}</p>
+              <p className="hint">1 USD = {new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Number(quote.rate_vnd_per_usd))} VND</p>
+            </> : usdEstimate(data.link.amount_vnd) ? <>
+              <strong className="usdPrimary">{usdEstimate(data.link.amount_vnd)}</strong>
+              <p className="hint">{t("Estimated USD equivalent only. Your original quote and payment provider's final amount remain unchanged.","Ориентировочная сумма в USD. Согласованная цена и итоговая сумма платёжной системы не меняются.","USD chỉ mang tính tham khảo. Giá đã thỏa thuận và số tiền thực tế tại cổng thanh toán không thay đổi.")}</p>
+              <p className="hint">{t("Reference cross-rate","Справочный кросс-курс","Tỷ giá chéo tham khảo")}: 1 USD ≈ {new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(1 / usdPerVnd!)} VND · <a href="https://www.cbr.ru/eng/currency_base/daily/" target="_blank" rel="noopener noreferrer">CBR</a> · {rubRate?.date}</p>
+            </> : active && <p className="hint">{t("USD estimate temporarily unavailable. The requested VND amount is unchanged.","Оценка в USD временно недоступна. Сумма в VND не изменилась.","Tỷ giá USD tạm thời không khả dụng. Số tiền VND không thay đổi.")}</p>}
+          </div>
         </section>
         {active && <section className="section">
           {selected ? <a className="switchMethod" href="?method=all">{t("Change payment method","Другие способы оплаты","Đổi phương thức thanh toán")}</a> : <>

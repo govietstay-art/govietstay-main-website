@@ -1,4 +1,6 @@
 "use client";
+
+import { makeLockedUsdQuote } from "../../lib/lockedUsdQuote";
 // GVS-LANGUAGE-MATRIX-V3
 // GVS-BOOKING-DEPOSIT-SHARE-V1
 // GVS-BOOKING-PAYMENT-HOTEL-DELETE-V3
@@ -894,8 +896,14 @@ export default function OperationsCenter({embedded=false}:{embedded?:boolean} = 
       if (mode === "custom" && !String(v.custom_tour_name || "").trim()) throw new Error("Hãy nhập tên tour thủ công.");
       const adults = Math.max(0, Number(v.adults || 0));
       const children = Math.max(0, Number(v.children || 0));
-      const revenue = numberOnly(v.revenue);
-      const deposit = numberOnly(v.deposit);
+      const isUsd = v.quote_currency === "USD";
+      const usdTotal = Number(v.quote_usd_total);
+      const usdDeposit = Number(v.quote_usd_deposit);
+      const fx = Number(v.quote_fx);
+      if (isUsd && (!Number.isFinite(fx) || fx < 15000 || fx > 50000 || !String(v.quote_usd_total || "").trim() || !String(v.quote_usd_deposit || "").trim())) throw new Error("Nhập giá USD, tiền cọc USD và tỷ giá VND/USD hợp lệ.");
+      const revenue = isUsd ? Math.round(usdTotal * fx) : numberOnly(v.revenue);
+      const deposit = isUsd ? Math.round(usdDeposit * fx) : numberOnly(v.deposit);
+      const lockedQuote = isUsd ? makeLockedUsdQuote(usdTotal, usdDeposit, revenue, deposit) : null;
       if (deposit > revenue) throw new Error("Deposit required / tiền cọc yêu cầu không thể lớn hơn giá bán.");
       const sourceBooking = duplicateBookingId ? bookings.find((b) => b.id === duplicateBookingId) : null;
       if (duplicateBookingId && !sourceBooking) throw new Error("Không tìm thấy booking gốc. Hãy làm mới và thử lại.");
@@ -910,6 +918,7 @@ export default function OperationsCenter({embedded=false}:{embedded?:boolean} = 
         adults, children,
         gross_revenue_vnd: revenue,
         discount_vnd: 0, deposit_required_vnd: deposit,
+        ...(lockedQuote || {}),
         status: v.status || "confirmed", payment_status: "unpaid",
         pickup_time: v.pickup_time || null,
         start_time: v.start_time || null,
@@ -1863,7 +1872,13 @@ function BookingModal({ tours, sourceBooking, sourceContact, saving, onClose, on
   const [mode, setMode] = useState<"catalog" | "custom">(sourceBooking?.booking_mode === "custom" ? "custom" : "catalog");
   const [revenue, setRevenue] = useState(sourceBooking ? String(sourceBooking.gross_revenue_vnd ?? 0) : "");
   const [deposit, setDeposit] = useState(sourceBooking ? String(sourceBooking.deposit_required_vnd ?? 0) : "0");
-  const balance = Math.max(0, numberOnly(revenue) - numberOnly(deposit));
+  const [quoteCurrency, setQuoteCurrency] = useState<"VND" | "USD">("VND");
+  const [usdTotal, setUsdTotal] = useState("");
+  const [usdDeposit, setUsdDeposit] = useState("0");
+  const [fx, setFx] = useState("");
+  const convertedRevenue = Math.round(Number(usdTotal) * Number(fx));
+  const convertedDeposit = Math.round(Number(usdDeposit) * Number(fx));
+  const balance = quoteCurrency === "USD" ? Math.max(0, convertedRevenue - convertedDeposit) : Math.max(0, numberOnly(revenue) - numberOnly(deposit));
   const nextTourDate = sourceBooking?.tour_date ? addDays(sourceBooking.tour_date, 1) : localISO();
   return <ModalFrame title={isDuplicate ? `Nhân bản · ${sourceBooking?.booking_code || "Booking"}` : "Tạo booking vận hành"} onClose={onClose}><form onSubmit={onSubmit} className="gvo-form-grid">
     {isDuplicate && <div className="gva-analytics-note" style={{ gridColumn: "1/-1" }}>
@@ -1898,8 +1913,17 @@ function BookingModal({ tours, sourceBooking, sourceContact, saving, onClose, on
       <label className="gvo-service-option"><input type="checkbox" name="requires_transport" defaultChecked={sourceBooking ? (sourceBooking.requires_transport ?? false) : true} /> Cần xe & tài xế</label>
     </div>
     <Field label="Ngôn ngữ HDV"><select name="guide_language" className="gva-select" defaultValue={sourceBooking?.guide_language || ""}><option value="">Không cần / chưa xác định</option>{LANGUAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
-    <Field label="Giá bán VND"><input name="revenue" inputMode="numeric" className="gva-input" placeholder="3200000" value={revenue} onChange={(e) => setRevenue(e.target.value)} required /></Field>
-    <Field label="Deposit required / Cọc yêu cầu"><input name="deposit" inputMode="numeric" className="gva-input" placeholder="0" value={deposit} onChange={(e) => setDeposit(e.target.value)} /></Field>
+    <Field label="Đồng tiền báo giá" wide><select name="quote_currency" className="gva-select" value={quoteCurrency} onChange={e=>setQuoteCurrency(e.target.value as "VND"|"USD")}><option value="VND">VND — hạch toán như hiện tại</option><option value="USD">USD — khóa giá báo khách</option></select></Field>
+    {quoteCurrency === "USD" ? <>
+      <Field label="Giá đã chốt (USD)"><input name="quote_usd_total" type="number" min="0.01" step="0.01" className="gva-input" value={usdTotal} onChange={e=>setUsdTotal(e.target.value)} required /></Field>
+      <Field label="Cọc đã chốt (USD)"><input name="quote_usd_deposit" type="number" min="0" step="0.01" className="gva-input" value={usdDeposit} onChange={e=>setUsdDeposit(e.target.value)} required /><button type="button" className="gva-btn" onClick={()=>setUsdDeposit((Math.round(Number(usdTotal)*30)/100).toFixed(2))}>Cọc 30%</button></Field>
+      <Field label="Tỷ giá chốt (VND / USD)" wide><input name="quote_fx" type="number" min="15000" max="50000" step="any" className="gva-input" value={fx} onChange={e=>setFx(e.target.value)} required placeholder="Nhập tỷ giá đã thống nhất" /></Field>
+      <Field label="Giá bán ghi sổ VND"><input className="gva-input" readOnly value={money(convertedRevenue)} /></Field>
+      <Field label="Cọc ghi sổ VND"><input className="gva-input" readOnly value={money(convertedDeposit)} /></Field>
+    </> : <>
+      <Field label="Giá bán VND"><input name="revenue" inputMode="numeric" className="gva-input" placeholder="3200000" value={revenue} onChange={(e) => setRevenue(e.target.value)} required /></Field>
+      <Field label="Deposit required / Cọc yêu cầu"><input name="deposit" inputMode="numeric" className="gva-input" placeholder="0" value={deposit} onChange={(e) => setDeposit(e.target.value)} /></Field>
+    </>}
     <Field label="Balance after deposit paid / Còn sau khi cọc" wide><input className="gva-input" value={money(balance)} readOnly /></Field>
     <Field label="Ghi chú" wide><textarea name="notes" className="gva-input" rows={3} defaultValue={sourceBooking?.notes || ""} /></Field>
     <div className="gva-field wide">
