@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {makeLockedUsdQuote,usdCentsAt,lockedPaymentUsd} from "../lib/lockedUsdQuote.ts";
+const q=makeLockedUsdQuote(299,89.70,7730000,2320000);
+assert.equal(lockedPaymentUsd(q,0,2320000),89.70);
+assert.equal(lockedPaymentUsd(q,2320000,5410000),209.30);
+assert.equal(lockedPaymentUsd(q,0,7730000),299);
+const cuts=[0,1000000,2320000,5000000,7730000];
+assert.equal(cuts.slice(1).reduce((s,v,i)=>s+Math.round(lockedPaymentUsd(q,cuts[i],v-cuts[i])*100),0),29900);
+assert.equal(usdCentsAt(makeLockedUsdQuote(299,0,7730000,0),7730000),29900);
+assert.equal(lockedPaymentUsd(makeLockedUsdQuote(299,299,7730000,7730000),0,7730000),299);
+assert.throws(()=>makeLockedUsdQuote(299,299.01,7730000,2320000));
+assert.throws(()=>makeLockedUsdQuote(299,0,7730000,2320000));
+console.log("PASS locked USD deposit, balance, full amount, cumulative rounding and validation");
