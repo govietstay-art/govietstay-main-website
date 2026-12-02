@@ -76,7 +76,8 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   const response = await fetch(`${API}?token=${encodeURIComponent(token)}&format=json`, { cache: "no-store" });
   if (!response.ok) notFound();
   const data = await response.json();
-  const active = data.link.status === "active";
+  const quoteBlocked = data.link.usd_quote_blocked === true;
+  const active = data.link.status === "active" && !quoteBlocked;
   const paid = data.link.status === "paid";
   const requestedVnd = Number(data.link.amount_vnd);
   const { method: rawMethod } = await searchParams;
@@ -96,11 +97,14 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   // Cross rate: RUB per VND divided by RUB per USD. Reference only; never alter checkout.
   const usdPerVnd = rubRate && dollarRate && rubRate.date === dollarRate.date
     ? (rubRate.value / rubRate.nominal) / (dollarRate.value / dollarRate.nominal) : null;
+  const quote = data.booking.usd_quote;
+  const locked = quote?.currency === "USD" && data.link.amount_usd != null && !quoteBlocked;
+  const formatUsd = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount) + " USD";
   const usdEstimate = (amount: unknown) => {
     const vnd = Number(amount);
     if (usdPerVnd === null || !Number.isFinite(usdPerVnd) || usdPerVnd <= 0 ||
       amount === null || amount === undefined || !Number.isFinite(vnd) || vnd < 0) return null;
-    return (vnd === 0 ? "" : "≈ ") + new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(vnd * usdPerVnd) + " USD";
+    return (vnd === 0 ? "" : "≈ ") + formatUsd(vnd * usdPerVnd);
   };
   // Enable only after the exact merchant QR and remote Russian-bank payment route
   // have been approved and verified end to end with MB Bank.
@@ -133,11 +137,15 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
           <div className="bookingCode">{data.booking.booking_code}</div><div className="service">{data.booking.service_name}</div>
           <div className="meta">{data.booking.guest_name} &bull; {dateText(data.booking.tour_date)} &bull; {data.booking.pax} guest(s){data.booking.destination ? ` \u2022 ${data.booking.destination}` : ""}</div>
           <div className="numbers">
-            <div className="num"><span>{t("Booking total","Общая стоимость","Tổng booking")}</span><b>{money(data.booking.total_vnd)}</b>{usdEstimate(data.booking.total_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.total_vnd)}</small>}</div><div className="num"><span>{t("Already received","Получено","Đã nhận")}</span><b>{money(data.booking.received_vnd)}</b>{usdEstimate(data.booking.received_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.received_vnd)}</small>}</div>
-            <div className="num"><span>{t("Remaining balance","Остаток","Còn lại")}</span><b>{money(data.booking.remaining_vnd)}</b>{usdEstimate(data.booking.remaining_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.remaining_vnd)}</small>}</div><div className="num"><span>{t("Payment purpose","Назначение платежа","Mục đích thanh toán")}</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
+            <div className="num"><span>{t("Booking total","Общая стоимость","Tổng booking")}</span><b>{money(data.booking.total_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.total_usd))}</small> : usdEstimate(data.booking.total_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.total_vnd)}</small>)}</div><div className="num"><span>{t("Already received","Получено","Đã nhận")}</span><b>{money(data.booking.received_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.received_usd))}</small> : usdEstimate(data.booking.received_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.received_vnd)}</small>)}</div>
+            <div className="num"><span>{t("Remaining balance","Остаток","Còn lại")}</span><b>{money(data.booking.remaining_vnd)}</b>{!quoteBlocked && (locked ? <small className="usdSecondary">{formatUsd(Number(quote.remaining_usd))}</small> : usdEstimate(data.booking.remaining_vnd) && <small className="usdSecondary">{usdEstimate(data.booking.remaining_vnd)}</small>)}</div><div className="num"><span>{t("Payment purpose","Назначение платежа","Mục đích thanh toán")}</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
           </div>
           <div className="amount"><span>{t("Amount requested now","Сумма к оплате","Số tiền cần thanh toán")}</span><b>{money(data.link.amount_vnd)}</b>
-            {usdEstimate(data.link.amount_vnd) ? <>
+            {quoteBlocked ? <p className="hint">{t("The booking price has changed. Contact GoVietStay for an updated payment link before paying.","Стоимость бронирования изменилась. Запросите новую ссылку перед оплатой.","Giá booking đã thay đổi. Liên hệ GoVietStay để lấy link mới trước khi trả tiền.")}</p> : locked ? <>
+              <strong className="usdPrimary">{formatUsd(Number(data.link.amount_usd))}</strong>
+              <p className="hint">{t("Agreed USD price · Fixed booking exchange rate. Your bank may charge separate fees.","Согласованная цена в USD · фиксированный курс бронирования. Банк может взимать комиссию.","Giá USD đã chốt · Tỷ giá cố định theo booking. Ngân hàng có thể tính phí riêng.")}</p>
+              <p className="hint">1 USD = {new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Number(quote.rate_vnd_per_usd))} VND</p>
+            </> : usdEstimate(data.link.amount_vnd) ? <>
               <strong className="usdPrimary">{usdEstimate(data.link.amount_vnd)}</strong>
               <p className="hint">{t("Estimated USD equivalent only. Your original quote and payment provider's final amount remain unchanged.","Ориентировочная сумма в USD. Согласованная цена и итоговая сумма платёжной системы не меняются.","USD chỉ mang tính tham khảo. Giá đã thỏa thuận và số tiền thực tế tại cổng thanh toán không thay đổi.")}</p>
               <p className="hint">{t("Reference cross-rate","Справочный кросс-курс","Tỷ giá chéo tham khảo")}: 1 USD ≈ {new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(1 / usdPerVnd!)} VND · <a href="https://www.cbr.ru/eng/currency_base/daily/" target="_blank" rel="noopener noreferrer">CBR</a> · {rubRate?.date}</p>
