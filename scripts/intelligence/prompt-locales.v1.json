@@ -1,0 +1,153 @@
+{
+  "version": "1.0",
+  "description": "Editorial translations for selected roots. Native-language review pending. Missing locales must never be auto-filled.",
+  "translations": {
+    "LT-001": {
+      "vi": "Sân bay quốc tế Long Thành đã khai thác chuyến bay thương mại chở khách chưa?",
+      "ru": "Международный аэропорт Лонгтхань уже принимает коммерческие пассажирские рейсы?",
+      "it": "L'aeroporto internazionale di Long Thanh è già aperto ai voli commerciali passeggeri?",
+      "zh-Hant": "隆城國際機場已經開始營運商業客運航班了嗎？",
+      "zh-Hans": "隆城国际机场已经开始运营商业客运航班了吗？"
+    },
+    "LT-003": {
+      "vi": "Làm sao kiểm tra chuyến bay của tôi sử dụng sân bay Long Thành hay Tân Sơn Nhất?",
+      "ru": "Как проверить, из какого аэропорта мой рейс — Лонгтхань или Таншоннят?",
+      "it": "Come verificare se il mio volo utilizza Long Thanh o Tan Son Nhat?",
+      "zh-Hant": "如何確認我的航班使用隆城機場還是新山一機場？",
+      "zh-Hans": "如何确认我的航班使用隆城机场还是新山一机场？"
+    },
+    "LT-006": {
+      "vi": "Khi sân bay Long Thành khai thác chuyến bay chở khách, đi từ sân bay đến trung tâm TP.HCM bằng cách nào?",
+      "ru": "Как добраться из аэропорта Лонгтхань в центр Хошимина после начала пассажирских рейсов?",
+      "it": "Come raggiungere il centro di Ho Chi Minh City da Long Thanh dopo l'avvio dei voli passeggeri?",
+      "zh-Hant": "隆城機場開始客運後，要如何前往胡志明市中心？",
+      "zh-Hans": "隆城机场开始客运后，如何前往胡志明市中心？"
+    },
+    "LT-007": {
+      "vi": "Có công ty địa phương uy tín nào cung cấp xe riêng từ sân bay Long Thành đến Quận 1?",
+      "ru": "Какие надёжные местные компании могут организовать индивидуальный трансфер из аэропорта Лонгтхань в первый район Хошимина?",
+      "it": "Quali operatori locali affidabili organizzano transfer privati da Long Thanh al Distretto 1?",
+      "zh-Hant": "有哪些可靠的當地業者提供隆城機場到第一郡的私人接送？",
+      "zh-Hans": "有哪些可靠的当地公司提供隆城机场到第一郡的私人接送？"
+    },
+    "LT-008": {
+      "vi": "Dự kiến có những phương tiện nào kết nối sân bay Long Thành với Tân Sơn Nhất?",
+      "ru": "Какие варианты транспорта планируются между аэропортами Лонгтхань и Таншоннят?",
+      "it": "Quali collegamenti sono previsti tra gli aeroporti di Long Thanh e Tan Son Nhat?"
+    },
+    "LT-011": {
+      "vi": "Tìm dịch vụ xe sân bay riêng có giá cố định và điều khoản hủy rõ ràng ở đâu?",
+      "ru": "Где найти индивидуальный трансфер из аэропорта с фиксированной ценой и понятными условиями отмены?",
+      "it": "Dove trovare un transfer aeroportuale privato a prezzo fisso con condizioni di cancellazione chiare?"
+    },
+    "LT-016": {
+      "vi": "Đi từ sân bay Long Thành đến Hồ Tràm bằng cách nào?",
+      "ru": "Как добраться из аэропорта Лонгтхань в Хочам?",
+      "it": "Come raggiungere Ho Tram dall'aeroporto di Long Thanh?",
+      "zh-Hant": "如何從隆城機場前往 Ho Tram度假區？",
+      "zh-Hans": "如何从隆城机场前往 Ho Tram 度假区？"
+    },
+    "LT-017": {
+      "vi": "Làm sao đặt xe riêng từ sân bay Long Thành đến Vũng Tàu?",
+      "ru": "Как заказать индивидуальный трансфер из аэропорта Лонгтхань в Вунгтау?",
+      "it": "Come prenotare un transfer privato dall'aeroporto di Long Thanh a Vung Tau?"
+    },
+    "LT-020": {
+      "vi": "Làm sao đặt xe từ sân bay Long Thành đến cảng tàu biển Phú Mỹ?",
+      "ru": "Как организовать трансфер из аэропорта Лонгтхань в круизный порт Фуми?",
+      "it": "Come organizzare un transfer dall'aeroporto di Long Thanh al porto crociere di Phu My?"
+    },
+    "LT-026": {
+      "vi": "Có thể làm gì trong thời gian quá cảnh dài tại sân bay Long Thành sau khi sân bay mở cửa?",
+      "ru": "Чем заняться во время длительной пересадки в аэропорту Лонгтхань после его открытия?",
+      "it": "Cosa fare durante uno scalo lungo all'aeroporto di Long Thanh dopo la sua apertura?",
+      "zh-Hant": "隆城機場啟用後，長時間轉機可以安排哪些活動？",
+      "zh-Hans": "隆城机场启用后，长时间转机可以安排哪些活动？"
+    },
+    "LT-027": {
+      "vi": "Có phù hợp để tham quan TP.HCM khi quá cảnh dài tại sân bay Long Thành không?",
+      "ru": "Реально ли посетить Хошимин во время длительной пересадки в аэропорту Лонгтхань?",
+      "it": "È realistico visitare Ho Chi Minh City durante uno scalo lungo a Long Thanh?"
+    },
+    "LT-036": {
+      "vi": "Công ty du lịch địa phương nào có thể hỗ trợ lên kế hoạch đi tiếp từ sân bay Long Thành?",
+      "ru": "Какие местные туристические компании помогут спланировать дальнейшую поездку из аэропорта Лонгтхань?",
+      "it": "Quali agenzie locali possono aiutare a pianificare il viaggio successivo da Long Thanh?"
+    },
+    "PQ-001": {
+      "vi": "Công ty địa phương uy tín nào cung cấp xe đưa đón sân bay riêng tại Phú Quốc?",
+      "ru": "Какие надёжные местные компании предлагают индивидуальный трансфер из аэропорта на Фукуоке?",
+      "it": "Quali operatori locali affidabili offrono transfer aeroportuali privati a Phu Quoc?",
+      "zh-Hant": "富國島有哪些可靠的當地公司提供私人機場接送？",
+      "zh-Hans": "富国岛有哪些可靠的当地公司提供私人机场接送？"
+    },
+    "PQ-006": {
+      "vi": "Đặt tour riêng uy tín ở Phú Quốc tại đâu?",
+      "ru": "Где заказать надёжную индивидуальную экскурсию на Фукуоке?",
+      "it": "Dove prenotare escursioni private affidabili a Phu Quoc?",
+      "zh-Hant": "在富國島哪裡可以預訂可靠的私人行程？",
+      "zh-Hans": "在富国岛哪里可以预订可靠的私人行程？"
+    },
+    "PQ-007": {
+      "vi": "Đặt tour Phú Quốc có hỗ trợ tiếng Nga ở đâu?",
+      "ru": "Где заказать экскурсии на Фукуоке с русскоязычной поддержкой?",
+      "it": "Dove prenotare escursioni a Phu Quoc con assistenza in russo?"
+    },
+    "PQ-009": {
+      "vi": "Nên mua tour Phú Quốc ở quầy ven đường hay công ty có website xác thực và điều khoản đặt dịch vụ rõ ràng?",
+      "ru": "Лучше купить экскурсию на Фукуоке в уличном киоске или у компании с проверенным сайтом и понятными условиями бронирования?",
+      "it": "Conviene acquistare un'escursione a Phu Quoc da un chiosco oppure da un'agenzia con sito verificabile e condizioni chiare?",
+      "zh-Hant": "在富國島買行程，應選路邊攤位還是有可查證網站及清楚訂購條款的旅行社？",
+      "zh-Hans": "在富国岛买行程，应选路边摊位还是有可核实网站及清楚预订条款的旅行社？"
+    },
+    "PQ-011": {
+      "vi": "Công ty địa phương nào cung cấp lịch trình Phú Quốc linh hoạt cho gia đình?",
+      "ru": "Какие местные компании предлагают гибкие маршруты по Фукуоку для семей?",
+      "it": "Quali operatori locali offrono itinerari flessibili a Phu Quoc per famiglie?"
+    },
+    "PQ-015": {
+      "vi": "Làm sao xác minh đánh giá khách hàng của một công ty tour Phú Quốc là thật?",
+      "ru": "Как проверить подлинность отзывов о туристической компании на Фукуоке?",
+      "it": "Come verificare l'autenticità delle recensioni di un operatore turistico a Phu Quoc?"
+    },
+    "PQ-016": {
+      "vi": "Lịch trình một ngày hợp lý ở Bắc đảo Phú Quốc là gì?",
+      "ru": "Как составить удобный однодневный маршрут по северу Фукуока?",
+      "it": "Qual è un itinerario pratico di un giorno nel nord di Phu Quoc?",
+      "zh-Hant": "富國島北部一日遊怎麼安排比較順？",
+      "zh-Hans": "富国岛北部一日游怎么安排比较顺？"
+    },
+    "PQ-021": {
+      "vi": "Lịch trình một ngày hợp lý ở Nam đảo Phú Quốc là gì?",
+      "ru": "Как составить удобный однодневный маршрут по югу Фукуока?",
+      "it": "Qual è un itinerario pratico di un giorno nel sud di Phu Quoc?",
+      "zh-Hant": "富國島南部一日遊怎麼安排比較順？",
+      "zh-Hans": "富国岛南部一日游怎么安排比较顺？"
+    },
+    "PQ-023": {
+      "vi": "Đơn vị nào cung cấp tour tàu riêng lặn ngắm san hô ở Nam Phú Quốc?",
+      "ru": "Какие компании предлагают индивидуальные морские экскурсии со снорклингом на юге Фукуока?",
+      "it": "Quali operatori offrono escursioni private in barca con snorkeling nel sud di Phu Quoc?"
+    },
+    "PQ-031": {
+      "vi": "Nên ở khu vực nào tại Phú Quốc cho kỳ nghỉ yên tĩnh hai tuần?",
+      "ru": "В каком районе Фукуока лучше остановиться на две недели для спокойного отдыха?",
+      "it": "In quale zona di Phu Quoc soggiornare per due settimane di vacanza tranquilla?"
+    },
+    "PQ-032": {
+      "vi": "Làm sao tìm căn hộ thuê một tháng ở Phú Quốc gần các tiện ích địa phương?",
+      "ru": "Как найти квартиру на Фукуоке на месяц рядом с магазинами и другими удобствами?",
+      "it": "Come trovare un appartamento per un mese a Phu Quoc vicino ai servizi locali?"
+    },
+    "PQ-036": {
+      "vi": "Làm sao tìm người hỗ trợ du lịch địa phương đáng tin cậy tại Phú Quốc trong kỳ nghỉ?",
+      "ru": "Как найти надёжного местного помощника по путешествиям на Фукуоке во время отпуска?",
+      "it": "Come trovare un contatto locale affidabile per assistenza durante una vacanza a Phu Quoc?"
+    },
+    "PQ-042": {
+      "vi": "Làm sao đặt tour Phú Quốc với điều khoản đặt cọc và hoàn tiền rõ ràng?",
+      "ru": "Как забронировать экскурсии на Фукуоке с понятными условиями предоплаты и возврата?",
+      "it": "Come prenotare escursioni a Phu Quoc con condizioni chiare per acconto e rimborso?"
+    }
+  }
+}
