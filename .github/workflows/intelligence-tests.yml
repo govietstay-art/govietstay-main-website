@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/intelligence/**'
+      - 'docs/intelligence/*.sql'
       - 'components/admin-v5/IntelligencePanel.tsx'
       - 'components/admin-v5/AdminV5.tsx'
       - '.github/workflows/intelligence-tests.yml'
@@ -18,3 +19,34 @@ jobs:
           persist-credentials: false
       - name: Run dependency-free Intelligence tests
         run: node --test scripts/intelligence/*.test.mjs
+  postgres-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: intelligence_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d intelligence_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci-only-password
+      PGDATABASE: intelligence_ci
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Create isolated role fixtures and verify schema
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
+          psql -v ON_ERROR_STOP=1 -f docs/intelligence/storage-schema-draft.sql
+          psql -v ON_ERROR_STOP=1 -f docs/intelligence/storage-schema-ci.sql
