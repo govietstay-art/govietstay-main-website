@@ -1,0 +1,20 @@
+name: Intelligence tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/intelligence/**'
+      - 'components/admin-v5/IntelligencePanel.tsx'
+      - 'components/admin-v5/AdminV5.tsx'
+      - '.github/workflows/intelligence-tests.yml'
+permissions:
+  contents: read
+jobs:
+  intelligence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run dependency-free Intelligence tests
+        run: node --test scripts/intelligence/*.test.mjs
