@@ -146,8 +146,8 @@ export default async function BookingPaymentPage({ params }: Props) {
           <div className="or">OR</div>
           <div className="method" lang="ru">
             <div className="methodTop">
-              <div><b>Оплата в рублях (RUB)</b><span>Russian bank payment</span></div>
-              <div className="pill">{rubQrEnabled ? "QR" : "Справочно"}</div>
+              <div><b>Оплата в рублях (RUB)</b><span>Международный банковский перевод во Вьетнам</span></div>
+              <div className="pill">{rubQrEnabled ? "QR" : "По согласованию"}</div>
             </div>
             <div className="amount">
               <span>Сумма к оплате</span><b>{money(data.link.amount_vnd)}</b>
@@ -158,6 +158,32 @@ export default async function BookingPaymentPage({ params }: Props) {
               </> : <p className="hint">Курс RUB временно недоступен. Сумма к оплате в VND не изменилась.</p>}
             </div>
             <p className="hint">Курс ЦБ РФ приведён для справки. Итоговая сумма в рублях и возможная комиссия определяются вашим банком. Сумма, которую должен получить GoVietStay, указана в VND.</p>
+
+            <h3 style={{fontSize:16,margin:"16px 0 4px"}}>Как оплатить бронирование из России</h3>
+            <ol className="revolutSteps">
+              <li>Откройте приложение своего банка и найдите раздел международных переводов во Вьетнам по банковским реквизитам.</li>
+              <li>Уточните в банке, доступен ли перевод на указанный ниже счёт MB Bank для оплаты туристических услуг. Перед отправкой согласуйте способ оплаты с GoVietStay.</li>
+              <li>Если перевод разрешён и подтверждён обеими сторонами, укажите сумму к зачислению <strong>{money(data.link.amount_vnd)}</strong> в VND. Проверьте курс RUB/VND, комиссию и итоговую сумму к зачислению.</li>
+              <li>Введите реквизиты получателя и номер бронирования без изменений. Указывайте фактическое назначение платежа — оплата туристических услуг. Если банк запрашивает дополнительные реквизиты, обратитесь к менеджеру, не вводите данные наугад.</li>
+              <li>После согласованного перевода отправьте квитанцию GoVietStay. Бронирование подтверждается после проверки фактического поступления средств.</li>
+            </ol>
+            <h3 style={{fontSize:16,margin:"16px 0 8px"}}>Банковские реквизиты получателя</h3>
+            <p className="hint">Реквизиты предоставлены для проверки доступности перевода. Это счёт в VND, а не российский рублёвый счёт.</p>
+            <div className="bank revolutFields">
+              <div><span>Получатель (латиницей)</span><b>{data.payment.bank_account_name}</b></div>
+              <div><span>Банк получателя</span><b>MB Bank (Military Commercial Joint Stock Bank)</b></div>
+              <div><span>Номер банковского счёта</span><b>{data.payment.bank_account_no}</b></div>
+              <div><span>SWIFT / BIC (если требуется)</span><b>MSCBVNVX</b></div>
+              <div><span>Адрес получателя (если требуется)</span><b>01 Le Thanh Nghi Street</b></div>
+              <div><span>Дополнительная строка адреса</span><b>Оставьте пустой</b></div>
+              <div><span>Почтовый индекс</span><b>50000</b></div>
+              <div><span>Город / регион / страна</span><b>Da Nang / Da Nang / Vietnam</b></div>
+              <div><span>Валюта зачисления</span><b>VND (вьетнамские донги)</b></div>
+              <div><span>Сумма к зачислению</span><b>{money(data.link.amount_vnd)}</b></div>
+              <div><span>Номер бронирования / ссылка на платёж</span><b>{data.payment.transfer_reference}</b></div>
+            </div>
+            <CopyTransferDetails locale="ru" beneficiary={data.payment.bank_account_name} accountNumber={data.payment.bank_account_no} amountVnd={data.link.amount_vnd} reference={data.payment.transfer_reference} />
+            <p className="hint">Не отправляйте рубли напрямую на этот счёт без согласования с банком. Возможность международного перевода, валюта зачисления, требования к документам и комиссии зависят от банков и действующих ограничений.</p>
             {rubQrEnabled ? <>
               <ol className="revolutSteps">
                 <li>Откройте приложение вашего банка, поддерживающего оплату по этому QR-коду.</li>
@@ -168,7 +194,8 @@ export default async function BookingPaymentPage({ params }: Props) {
               <img className="qr" src={data.payment.vietqr_url} alt="QR-код для оплаты" />
               <div className="bank"><div><span>Получатель</span><b>{data.payment.bank_account_name}</b></div><div><span>Номер бронирования / назначение платежа</span><b>{data.payment.transfer_reference}</b></div></div>
               {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">Я оплатил — отправить квитанцию в WhatsApp</a>}
-            </> : <p className="hint"><strong>Оплата из российского банка пока не подтверждена.</strong> Свяжитесь с менеджером GoVietStay перед переводом. Не используйте QR для оплаты из российского банка без подтверждения доступности.</p>}
+            </> : <p className="hint"><strong>Перевод из России на этот счёт пока не проверен.</strong> Сначала уточните доступность и условия в своём банке и у GoVietStay. QR для российских банков пока не активирован.</p>}
+            <p className="hint">Инструкции банков: <a href="https://www.sberbank.ru/ru/person/remittance_foreign/transfer_bill" target="_blank" rel="noopener noreferrer">СберБанк</a> · <a href="https://www.tbank.ru/bank/help/cross-border/directions/v/vm/" target="_blank" rel="noopener noreferrer">Т-Банк</a> · <a href="https://www.vtb.ru/personal/platezhi-i-perevody/perevody-vo-vjetnam/" target="_blank" rel="noopener noreferrer">ВТБ</a>. Наличие направления «Вьетнам» не гарантирует возможность перевода на этот счёт.</p>
             <p className="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Источник курса: Банк России</a></p>
           </div>
           {data.payment.paypal_url && <><div className="or">OR</div><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
