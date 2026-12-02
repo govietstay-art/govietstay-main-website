@@ -58,6 +58,33 @@ create table govietstay_intelligence.competitors (
   organization_name text not null check(length(organization_name) between 1 and 120),
   primary key(observation_id,organization_name)
 );
+create table govietstay_intelligence.aeo_reviews (
+  audit_id text not null,
+  prompt_id text not null,
+  prompt_version text not null,
+  language text not null check(language in ('en','vi','ru','it','zh-Hant','zh-Hans')),
+  status text not null check(status in ('covered','partial','missing')),
+  reviewer_id text not null,
+  reviewed_at timestamptz not null,
+  page_url text,
+  reason text not null check(length(reason) between 1 and 500),
+  primary key(audit_id,prompt_id,prompt_version,language),
+  check ((status='missing' and page_url is null) or (status in ('covered','partial') and page_url is not null and page_url ~* '^https://([a-z0-9-]+\.)*govietstay\.com(/[^?#[:space:]]*)? on govietstay_intelligence.planned_observations(run_id,destination);
+create index intelligence_result_time on govietstay_intelligence.results(observed_at);
+alter table govietstay_intelligence.runs enable row level security;
+alter table govietstay_intelligence.planned_observations enable row level security;
+alter table govietstay_intelligence.results enable row level security;
+alter table govietstay_intelligence.citations enable row level security;
+alter table govietstay_intelligence.competitors enable row level security;
+alter table govietstay_intelligence.aeo_reviews enable row level security;
+revoke all on all tables in schema govietstay_intelligence from public,anon,authenticated,service_role;
+-- No client grants or policies. Before deployment create a dedicated server writer and
+-- reader with least privilege, verify schema is not exposed, and test role access.
+-- Ingestion MUST validate with collect.mjs and commit result/citations/competitors atomically.
+-- Cross-table evidence consistency needs transaction-level validation in the adapter.
+commit;
+))
+);
 create index intelligence_run_destination on govietstay_intelligence.planned_observations(run_id,destination);
 create index intelligence_result_time on govietstay_intelligence.results(observed_at);
 alter table govietstay_intelligence.runs enable row level security;
