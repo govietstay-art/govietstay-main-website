@@ -114,6 +114,7 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
           <div className="safe"><span aria-hidden="true">&#128274;</span> {t("Secure booking payment","Оплата бронирования","Thanh toán đặt chỗ")}</div><h1>{title}</h1>
           <p>{paid ? t("This payment request has been marked as received.","Платёж отмечен как полученный.","Khoản thanh toán đã được ghi nhận.") : active ? t("Review your booking and choose a payment method.","Проверьте бронирование и реквизиты перед оплатой.","Kiểm tra thông tin đặt chỗ và phương thức thanh toán.") : t("Please contact GoVietStay for a new link.","Свяжитесь с GoVietStay для получения новой ссылки.","Liên hệ GoVietStay để nhận link mới.")}</p>
           <div className={`status ${paid ? "paid" : ""}`}>{String(data.link.status).toUpperCase()}</div>
+          <p style={{marginTop:12,fontSize:13}}><a href="#govietstay-contact" style={{color:"#fff",textUnderlineOffset:3}}>{t("Verify GoVietStay · Official contacts and reviews","Проверить GoVietStay · Контакты и отзывы","Xác minh GoVietStay · Liên hệ và đánh giá")}</a></p>
         </header>
         <section className="section">
           <div className="bookingCode">{data.booking.booking_code}</div><div className="service">{data.booking.service_name}</div>
@@ -216,16 +217,15 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
               </ol>
               <img className="qr" src={data.payment.vietqr_url} alt="QR-код для оплаты" />
               <div className="bank"><div><span>Получатель</span><b>{data.payment.bank_account_name}</b></div><div><span>Номер бронирования / назначение платежа</span><b>{data.payment.transfer_reference}</b></div></div>
-              {selected && data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">Я оплатил — отправить квитанцию в WhatsApp</a>}
             </> : <p className="hint"><strong>Перевод из России на этот счёт пока не проверен.</strong> Сначала уточните доступность и условия в своём банке и у GoVietStay. QR для российских банков пока не активирован.</p>}
             <p className="hint">Инструкции банков: <a href="https://www.sberbank.ru/ru/person/remittance_foreign/transfer_bill" target="_blank" rel="noopener noreferrer">СберБанк</a> · <a href="https://www.tbank.ru/bank/help/cross-border/directions/v/vm/" target="_blank" rel="noopener noreferrer">Т-Банк</a> · <a href="https://www.vtb.ru/personal/platezhi-i-perevody/perevody-vo-vjetnam/" target="_blank" rel="noopener noreferrer">ВТБ</a>. Наличие направления «Вьетнам» не гарантирует возможность перевода на этот счёт.</p>
             <p className="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Источник курса: Банк России</a></p>
           </div>}
           {selected === "paypal" && data.payment.paypal_url && <><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
-          {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">{t("I have paid — send receipt on WhatsApp","Я оплатил — отправить квитанцию в WhatsApp","Đã thanh toán — gửi biên nhận qua WhatsApp")}</a>}
+          {selected && data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">{t("I have paid — send receipt on WhatsApp","Я оплатил — отправить квитанцию в WhatsApp","Đã thanh toán — gửi biên nhận qua WhatsApp")}</a>}
           <div className="lock"><span aria-hidden="true">&#128272;</span> {t("GoVietStay never asks for passwords, card PINs or OTP codes.","GoVietStay никогда не запрашивает пароли, PIN-коды или коды из SMS.","GoVietStay không yêu cầu mật khẩu, mã PIN hoặc OTP.")}</div>
         </section>}
-        <section className="trustPanel" aria-label={t("About GoVietStay","О компании GoVietStay","Thông tin GoVietStay")}>
+        <section id="govietstay-contact" className="trustPanel" aria-label={t("About GoVietStay","О компании GoVietStay","Thông tin GoVietStay")}>
           <h2>GoVietStay — Trusted Local Support</h2>
           <p>{t("Local travel support in Vietnam. A real team is available to help you with your booking and payment questions.","Местная туристическая поддержка во Вьетнаме. Наша команда поможет с бронированием и вопросами оплаты.","Đội ngũ hỗ trợ du lịch tại Việt Nam, đồng hành cùng khách trong quá trình đặt dịch vụ và thanh toán.")}</p>
           <p>Da Nang · Hoi An · Hue · Phu Quoc, Vietnam</p>
