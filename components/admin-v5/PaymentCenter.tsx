@@ -13,6 +13,15 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
 
+type PaymentMethodView = "all" | "vnd" | "rub" | "transfer" | "paypal";
+const paymentViews: { value: PaymentMethodView; label: string }[] = [
+  {value:"all",label:"All payment methods"},
+  {value:"vnd",label:"VND / VietQR"},
+  {value:"rub",label:"RUB / Russian banks"},
+  {value:"transfer",label:"International transfer / Revolut"},
+  {value:"paypal",label:"PayPal / card (if available)"},
+];
+
 type Staff = { id: string; display_name: string; role: string };
 type Booking = {
   id: string;
@@ -111,6 +120,7 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
+  const [paymentViewsByBooking, setPaymentViewsByBooking] = useState<Record<string, PaymentMethodView>>({});
   const [bookingView, setBookingView] = useState<"active"|"archive"|"receivable"|"all">("active");
   const [data, setData] = useState<LoadData>({
     staff: null,
@@ -235,8 +245,9 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
     return data.payments.filter((x) => x.booking_id === b.id).slice(0, 5);
   }
   function paymentUrl(link: PaymentLink) {
-    if (typeof window === "undefined") return `/pay/${link.token}`;
-    return `${window.location.origin}/pay/${link.token}`;
+    const method = paymentViewsByBooking[link.booking_id] || "all";
+    const path = `/pay/${link.token}${method === "all" ? "" : `?method=${method}`}`;
+    return typeof window === "undefined" ? path : window.location.origin + path;
   }
 
   const groups = useMemo(() => {
@@ -308,7 +319,7 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
     void runAction(async () => {
       const result = await call("create_link", { booking_id: b.id, purpose });
       const link: PaymentLink = result.link;
-      const url = `${window.location.origin}/pay/${link.token}`;
+      const url = paymentUrl({...link, booking_id: b.id});
       await navigator.clipboard?.writeText(url).catch(() => {});
       setMessage(`Đã tạo và copy payment link: ${url}`);
     });
@@ -338,7 +349,7 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
       serviceName(b),
       `Amount requested: ${money(link.amount_vnd)}`,
       paymentUrl(link),
-      "You can pay by VietQR, Revolut bank transfer to MB Bank, or PayPal/card. Please send us the receipt after payment.",
+      "Review the selected payment method and contact GoVietStay if you need help. Please send us your receipt after payment.",
     ].join("\n");
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   }
@@ -462,6 +473,12 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
           {link && <div className="gpay-linkbox">
             <b>ACTIVE {link.purpose.toUpperCase()} LINK · {money(link.amount_vnd)}</b>
             <span>Expires {dateTime(link.expires_at)}</span>
+            <label style={{display:"block",fontSize:12,margin:"8px 0"}}>
+              Payment method to share
+              <select aria-label="Payment method to share" value={paymentViewsByBooking[b.id] || "all"} onChange={e => setPaymentViewsByBooking(prev => ({...prev,[b.id]:e.target.value as PaymentMethodView}))} style={{display:"block",width:"100%",maxWidth:320,padding:9,marginTop:4,border:"1px solid #b8d0c0",borderRadius:8,background:"#fff",color:"#173126"}}>
+                {paymentViews.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
             <code>{paymentUrl(link)}</code>
             <div className="gpay-actions">
               <button className="gpay-btn light" type="button" onClick={() => void copyLink(link)}>Copy link</button>

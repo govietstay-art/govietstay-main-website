@@ -1,9 +1,18 @@
 import { notFound } from "next/navigation";
 import CopyTransferDetails from "../../../components/pay/CopyTransferDetails";
+import { vietnamBusinessConfig } from "../../../lib/vietnamBusinessConfig";
+import { buildWhatsappInquiryUrl } from "../../../lib/seo/whatsappInquiry";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ token: string }> };
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
+
+type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ method?: string | string[] }> };
+
 
 const API = "https://vscffgnxaexestnayvae.supabase.co/functions/v1/booking-payment-public";
 
@@ -59,7 +68,7 @@ function dateText(value?: string | null) {
   } catch { return value; }
 }
 
-export default async function BookingPaymentPage({ params }: Props) {
+export default async function BookingPaymentPage({ params, searchParams }: Props) {
   const { token } = await params;
   if (!/^[a-f0-9]{64}$/i.test(token)) notFound();
 
@@ -69,12 +78,23 @@ export default async function BookingPaymentPage({ params }: Props) {
   const active = data.link.status === "active";
   const paid = data.link.status === "paid";
   const requestedVnd = Number(data.link.amount_vnd);
-  const rubRate = active ? await getRubRate() : null;
+  const { method: rawMethod } = await searchParams;
+  const choices = [
+    { id: "vnd", title: "VietQR / MB Bank", subtitle: "Vietnamese bank apps · VND" },
+    { id: "rub", title: "Оплата в рублях (RUB)", subtitle: "СберБанк · Т-Банк · ВТБ · по согласованию" },
+    { id: "transfer", title: "International bank transfer", subtitle: "Revolut · VND to MB Bank" },
+    ...(data.payment.paypal_url ? [{ id: "paypal", title: "PayPal / International card", subtitle: "PayPal · eligible Visa / Mastercard" }] : []),
+  ];
+  const selected = choices.find(option => option.id === rawMethod)?.id || "";
+  const ru = selected === "rub";
+  const vi = selected === "vnd";
+  const t = (en: string, russian: string, vietnamese: string) => ru ? russian : vi ? vietnamese : en;
+  const rubRate = active && ru ? await getRubRate() : null;
   // Enable only after the exact merchant QR and remote Russian-bank payment route
   // have been approved and verified end to end with MB Bank.
   const rubQrEnabled = process.env.GVS_RUB_VIETQR_VERIFIED === "true" &&
     Number.isFinite(requestedVnd) && requestedVnd > 0 && Boolean(data.payment.vietqr_url);
-  const title = paid ? "Payment received" : active ? "Secure your booking" : "Payment link unavailable";
+  const title = paid ? t("Payment received","Оплата получена","Đã nhận thanh toán") : active ? t("Secure your booking","Оплата бронирования","Thanh toán đặt chỗ") : t("Payment link unavailable","Ссылка недоступна","Link thanh toán không khả dụng");
 
   return (
     <main className="gvsPayWrap">
@@ -85,32 +105,37 @@ export default async function BookingPaymentPage({ params }: Props) {
         .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(23,58,40,.09);overflow:hidden}.hero{padding:26px 22px 20px;background:linear-gradient(135deg,#143f2d,#176946);color:white}.safe{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.hero h1{font-size:34px;line-height:1.05;margin:8px 0 9px}.hero p{margin:0;color:#dcebe2;line-height:1.45}.status{display:inline-flex;margin-top:14px;padding:7px 10px;border-radius:999px;background:#fff0bd;color:#6a4b00;font-size:12px;font-weight:900}.status.paid{background:#d8f4e3;color:#155e38}
         .section{padding:20px 22px;border-top:1px solid var(--line)}.bookingCode{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--g)}.service{font-size:22px;font-weight:900;margin:5px 0 8px}.meta{color:var(--muted);font-size:14px;line-height:1.55}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.num{background:#f6f8f6;border-radius:14px;padding:12px}.num span,.bank span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:700}.num b{display:block;margin-top:4px;font-size:15px}.amount{margin:18px 0 2px;padding:18px;border-radius:18px;background:#fff7df;border:1px solid #f0d997;text-align:center}.amount span{display:block;font-size:12px;color:#785d11;text-transform:uppercase;font-weight:800}.amount b{display:block;font-size:32px;margin-top:4px;color:#5d4607}
         .method{border:1px solid var(--line);border-radius:18px;padding:16px}.methodTop{display:flex;justify-content:space-between;gap:10px}.methodTop b{display:block;font-size:17px}.methodTop span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.pill{background:#e5f4eb;color:#17623e;font-size:11px;font-weight:900;border-radius:999px;padding:6px 8px}.qr{display:block;width:min(100%,430px);height:auto;margin:16px auto;border-radius:14px}.bank{display:grid;gap:8px;background:#f6f8f6;border-radius:13px;padding:12px}.bank b{display:block;margin-top:2px;font-size:14px;word-break:break-word}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}.or{display:flex;align-items:center;gap:10px;color:#87938c;font-size:12px;margin:17px 0}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}.paypal,.receipt{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:900}.paypal{background:#083b78;color:white}.receipt{margin-top:12px;background:#1f9d58;color:white}.revolutSteps{margin:12px 0 13px;padding-left:21px;color:#3b5446;font-size:13px;line-height:1.65}.revolutSteps li{padding:1px 0}.revolutFields{margin-top:14px}.transferCopy{margin-top:13px}.copyTransferButton{display:block;width:100%;background:#176744;color:white;border:0;border-radius:13px;padding:13px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer}.copyTransferButton:focus-visible{outline:3px solid #399b6d;outline-offset:3px}.copyNotice{display:block;min-height:18px;margin-top:6px;color:#35634a;font-size:12px;text-align:center}.lock,.footer{text-align:center;color:#64766c;font-size:12px;line-height:1.55}.lock{margin-top:12px}.footer{padding:18px 16px 0}
+        .methodChoice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:white}.methodChoice:hover,.methodChoice:focus-visible{border-color:var(--g);outline:2px solid #c8e4d4}.methodChoice b{display:block;font-size:15px}.methodChoice span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}.methodList{display:grid;gap:9px}.switchMethod{display:inline-block;margin:0 0 14px;color:var(--g);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.trustPanel{background:#f5f8f5;padding:18px 22px;border-top:1px solid var(--line)}.trustPanel h2{font-size:17px;margin:0 0 8px}.trustPanel p{font-size:13px;line-height:1.55;margin:5px 0;color:#3b5446}.trustLinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.trustLinks a{border:1px solid #c9ded0;border-radius:10px;padding:9px 12px;font-size:13px;color:var(--g);font-weight:750;text-decoration:none;background:white}.trustLinks a:focus-visible{outline:2px solid var(--g)}.trustPanel .hint{font-size:12px}
         @media(max-width:430px){.gvsPayWrap{padding:8px 8px 32px}.card{border-radius:18px}.hero h1{font-size:30px}.hero,.section{padding-left:17px;padding-right:17px}.numbers{grid-template-columns:1fr}.amount b{font-size:28px}}
       `}</style>
       <div className="brand"><img src="/logo.png" alt="GoVietStay" /><span>Trusted Local Support &bull; Vietnam</span></div>
       <article className="card">
         <header className="hero">
-          <div className="safe"><span aria-hidden="true">&#128274;</span> Secure booking payment</div><h1>{title}</h1>
-          <p>{paid ? "This payment request has been marked as received." : active ? "Choose VietQR, Revolut bank transfer, RUB payment information, or international PayPal/card payment below." : `This payment link is ${data.link.status}. Please contact GoVietStay for a new link.`}</p>
+          <div className="safe"><span aria-hidden="true">&#128274;</span> {t("Secure booking payment","Оплата бронирования","Thanh toán đặt chỗ")}</div><h1>{title}</h1>
+          <p>{paid ? t("This payment request has been marked as received.","Платёж отмечен как полученный.","Khoản thanh toán đã được ghi nhận.") : active ? t("Review your booking and choose a payment method.","Проверьте бронирование и реквизиты перед оплатой.","Kiểm tra thông tin đặt chỗ và phương thức thanh toán.") : t("Please contact GoVietStay for a new link.","Свяжитесь с GoVietStay для получения новой ссылки.","Liên hệ GoVietStay để nhận link mới.")}</p>
           <div className={`status ${paid ? "paid" : ""}`}>{String(data.link.status).toUpperCase()}</div>
+          <p style={{marginTop:12,fontSize:13}}><a href="#govietstay-contact" style={{color:"#fff",textUnderlineOffset:3}}>{t("Verify GoVietStay · Official contacts and reviews","Проверить GoVietStay · Контакты и отзывы","Xác minh GoVietStay · Liên hệ và đánh giá")}</a></p>
         </header>
         <section className="section">
           <div className="bookingCode">{data.booking.booking_code}</div><div className="service">{data.booking.service_name}</div>
           <div className="meta">{data.booking.guest_name} &bull; {dateText(data.booking.tour_date)} &bull; {data.booking.pax} guest(s){data.booking.destination ? ` \u2022 ${data.booking.destination}` : ""}</div>
           <div className="numbers">
-            <div className="num"><span>Booking total</span><b>{money(data.booking.total_vnd)}</b></div><div className="num"><span>Already received</span><b>{money(data.booking.received_vnd)}</b></div>
-            <div className="num"><span>Remaining balance</span><b>{money(data.booking.remaining_vnd)}</b></div><div className="num"><span>Payment purpose</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
+            <div className="num"><span>{t("Booking total","Общая стоимость","Tổng booking")}</span><b>{money(data.booking.total_vnd)}</b></div><div className="num"><span>{t("Already received","Получено","Đã nhận")}</span><b>{money(data.booking.received_vnd)}</b></div>
+            <div className="num"><span>{t("Remaining balance","Остаток","Còn lại")}</span><b>{money(data.booking.remaining_vnd)}</b></div><div className="num"><span>{t("Payment purpose","Назначение платежа","Mục đích thanh toán")}</span><b>{String(data.link.purpose).replace(/_/g," ").toUpperCase()}</b></div>
           </div>
-          <div className="amount"><span>Amount requested now</span><b>{money(data.link.amount_vnd)}</b></div>
+          <div className="amount"><span>{t("Amount requested now","Сумма к оплате","Số tiền cần thanh toán")}</span><b>{money(data.link.amount_vnd)}</b></div>
         </section>
         {active && <section className="section">
-          <div className="method"><div className="methodTop"><div><b>VietQR &bull; MB Bank</b><span>Fastest for Vietnam bank apps</span></div><div className="pill">Recommended</div></div>
+          {selected ? <a className="switchMethod" href="?method=all">{t("Change payment method","Другие способы оплаты","Đổi phương thức thanh toán")}</a> : <>
+            <h2 style={{fontSize:17,margin:"0 0 12px"}}>Choose your payment method</h2>
+            <div className="methodList">{choices.map(option => <a key={option.id} href={`?method=${option.id}`} className="methodChoice"><div><b>{option.title}</b><span>{option.subtitle}</span></div><span aria-hidden="true">›</span></a>)}</div>
+          </>}
+          {selected === "vnd" && <div className="method"><div className="methodTop"><div><b>VietQR &bull; MB Bank</b><span>Fastest for Vietnam bank apps</span></div><div className="pill">Recommended</div></div>
             <img className="qr" src={data.payment.vietqr_url} alt="VietQR payment QR" />
             <div className="bank"><div><span>Account</span><b>{data.payment.bank_account_name}</b></div><div><span>Account no.</span><b>{data.payment.bank_account_no}</b></div><div><span>Transfer reference</span><b>{data.payment.transfer_reference}</b></div></div>
             <p className="hint">The QR already contains the requested amount and booking reference. Please do not change the reference.</p>
-          </div>
-          <div className="or">OR</div>
-          <div className="method">
+          </div>}
+          {selected === "transfer" && <div className="method">
             <div className="methodTop">
               <div><b>Revolut &bull; International bank transfer</b><span>For European and other eligible Revolut customers</span></div>
               <div className="pill">VND to MB Bank</div>
@@ -141,12 +166,11 @@ export default async function BookingPaymentPage({ params }: Props) {
               reference={data.payment.transfer_reference}
             />
             <p className="hint">Revolut transfer availability, fees, exchange rates and delivery time vary by sender and route. This is a bank transfer, not a Revolut checkout. Sending a receipt does not automatically confirm payment; GoVietStay verifies funds received before updating your booking.</p>
-          </div>
+          </div>}
 
-          <div className="or">OR</div>
-          <div className="method" lang="ru">
+          {ru && <div className="method" lang="ru">
             <div className="methodTop">
-              <div><b>Оплата в рублях (RUB)</b><span>Международный банковский перевод во Вьетнам</span></div>
+              <div><b>Оплата в рублях (RUB)</b><span>Международный банковский перевод во Вьетнам</span><span><strong>СберБанк · Т-Банк · ВТБ</strong> — проверьте доступность перевода в вашем банке.</span></div>
               <div className="pill">{rubQrEnabled ? "QR" : "По согласованию"}</div>
             </div>
             <div className="amount">
@@ -193,15 +217,26 @@ export default async function BookingPaymentPage({ params }: Props) {
               </ol>
               <img className="qr" src={data.payment.vietqr_url} alt="QR-код для оплаты" />
               <div className="bank"><div><span>Получатель</span><b>{data.payment.bank_account_name}</b></div><div><span>Номер бронирования / назначение платежа</span><b>{data.payment.transfer_reference}</b></div></div>
-              {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">Я оплатил — отправить квитанцию в WhatsApp</a>}
             </> : <p className="hint"><strong>Перевод из России на этот счёт пока не проверен.</strong> Сначала уточните доступность и условия в своём банке и у GoVietStay. QR для российских банков пока не активирован.</p>}
             <p className="hint">Инструкции банков: <a href="https://www.sberbank.ru/ru/person/remittance_foreign/transfer_bill" target="_blank" rel="noopener noreferrer">СберБанк</a> · <a href="https://www.tbank.ru/bank/help/cross-border/directions/v/vm/" target="_blank" rel="noopener noreferrer">Т-Банк</a> · <a href="https://www.vtb.ru/personal/platezhi-i-perevody/perevody-vo-vjetnam/" target="_blank" rel="noopener noreferrer">ВТБ</a>. Наличие направления «Вьетнам» не гарантирует возможность перевода на этот счёт.</p>
             <p className="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Источник курса: Банк России</a></p>
-          </div>
-          {data.payment.paypal_url && <><div className="or">OR</div><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
-          {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">I have paid &mdash; send receipt on WhatsApp</a>}
-          <div className="lock"><span aria-hidden="true">&#128272;</span> GoVietStay never asks for passwords, card PINs or OTP codes.</div>
+          </div>}
+          {selected === "paypal" && data.payment.paypal_url && <><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
+          {selected && data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">{t("I have paid — send receipt on WhatsApp","Я оплатил — отправить квитанцию в WhatsApp","Đã thanh toán — gửi biên nhận qua WhatsApp")}</a>}
+          <div className="lock"><span aria-hidden="true">&#128272;</span> {t("GoVietStay never asks for passwords, card PINs or OTP codes.","GoVietStay никогда не запрашивает пароли, PIN-коды или коды из SMS.","GoVietStay không yêu cầu mật khẩu, mã PIN hoặc OTP.")}</div>
         </section>}
+        <section id="govietstay-contact" className="trustPanel" aria-label={t("About GoVietStay","О компании GoVietStay","Thông tin GoVietStay")}>
+          <h2>GoVietStay — Trusted Local Support</h2>
+          <p>{t("Local travel support in Vietnam. A real team is available to help you with your booking and payment questions.","Местная туристическая поддержка во Вьетнаме. Наша команда поможет с бронированием и вопросами оплаты.","Đội ngũ hỗ trợ du lịch tại Việt Nam, đồng hành cùng khách trong quá trình đặt dịch vụ và thanh toán.")}</p>
+          <p>Da Nang · Hoi An · Hue · Phu Quoc, Vietnam</p>
+          <p><strong>{t("Contact / WhatsApp","Контакт / WhatsApp","Liên hệ / WhatsApp")}:</strong> <a href={`tel:${vietnamBusinessConfig.phone}`}>{vietnamBusinessConfig.phone}</a></p>
+          <div className="trustLinks">
+            <a href="https://www.govietstay.com" target="_blank" rel="noopener noreferrer">{t("Official website","Официальный сайт","Website chính thức")}</a>
+            <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noopener noreferrer">{t("Google Maps / Reviews","Отзывы в Google Maps","Google Maps / Đánh giá")}</a>
+            <a href={buildWhatsappInquiryUrl()} target="_blank" rel="noopener noreferrer">{t("Contact our team","Связаться с нами","Nhắn WhatsApp")}</a>
+          </div>
+          <p className="hint">{t("Before paying, verify the booking code and requested amount. We confirm payments only after checking the funds received. Contact us if anything is unclear.","Перед оплатой проверьте номер бронирования и сумму. Мы подтверждаем оплату только после проверки поступления средств. Если есть вопросы, свяжитесь с нами.","Trước khi thanh toán, kiểm tra mã booking và số tiền yêu cầu. Chúng tôi xác nhận khi đã đối soát tiền thực nhận. Vui lòng liên hệ nếu cần hỗ trợ.")}</p>
+        </section>
       </article>
       <div className="footer">GoVietStay &bull; Da Nang &bull; Hoi An &bull; Hue &bull; Phu Quoc<br />Payment status is confirmed only after GoVietStay verifies receipt of funds.</div>
     </main>
