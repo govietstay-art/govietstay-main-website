@@ -5,6 +5,7 @@ import locales from "../../scripts/intelligence/prompt-locales.v1.json";
 import {buildRegistry} from "../../scripts/intelligence/registry-core.mjs";
 import {summarizePilot} from "../../scripts/intelligence/dashboard-model.mjs";
 import {summarizeAeo} from "../../scripts/intelligence/aeo.mjs";
+import {encryptArchive,decryptArchive} from "../../scripts/intelligence/archive.mjs";
 
 const registry=buildRegistry(roots,locales);
 const destinations:Record<string,string>={"long-thanh":"Long Thành","phu-quoc":"Phú Quốc"};
@@ -21,6 +22,48 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
  const [destination,setDestination]=useState("long-thanh");
  const [language,setLanguage]=useState("en");
  const [error,setError]=useState("");
+ const [backup,setBackup]=useState<{ai:unknown;aeo:unknown}>({ai:null,aeo:null});
+ const [passphrase,setPassphrase]=useState("");
+ const [busy,setBusy]=useState(false);
+ const [notice,setNotice]=useState("");
+ function checkedAi(data:any){
+   const report=summarizePilot(registry,data);
+   const keys=["provider","model","market","language","destination","surface","searchMode","samplingProtocol","runId","replicates"];
+   const options=Object.fromEntries(keys.filter(k=>data.options[k]!==undefined).map(k=>[k,data.options[k]]));
+   return {report,file:{version:"1.0",options,submissions:data.submissions}};
+ }
+ function checkedAeo(data:any){
+   if(data?.version!=="1.0")throw new Error("Sai phiên bản AEO.");
+   const report=summarizeAeo(registry,data.reviews);
+   const keys=["promptId","promptVersion","language","status","reviewer","reviewedAt","pageUrl","reason"];
+   const reviews=data.reviews.map((r:any)=>Object.fromEntries(keys.filter(k=>r[k]!==undefined).map(k=>[k,r[k]])));
+   return {report,file:{version:"1.0",reviews}};
+ }
+ async function saveArchive(){
+   setError("");setNotice("");setBusy(true);
+   try{
+     if(!backup.ai&&!backup.aeo)throw new Error("Chưa có dữ liệu để sao lưu.");
+     const encrypted=await encryptArchive({version:"1.0",...backup},passphrase);
+     const url=URL.createObjectURL(new Blob([JSON.stringify(encrypted)],{type:"application/json"}));
+     const a=document.createElement("a");a.href=url;a.download="govietstay-intelligence-encrypted.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+     setNotice("Đã tạo tệp sao lưu mã hóa. Giữ mật khẩu ở nơi an toàn; không thể khôi phục nếu quên.");
+   }catch(e){setError(e instanceof Error?e.message:"Không tạo được bản sao lưu.");}
+   finally{setBusy(false);setPassphrase("");}
+ }
+ async function restoreArchive(file:File|undefined){
+   if(!file)return;setError("");setNotice("");setBusy(true);
+   try{
+     if(file.size>4_001_000)throw new Error("Tệp sao lưu quá lớn.");
+     const data=await decryptArchive(JSON.parse(await file.text()),passphrase);
+     if(data?.version!=="1.0"||(!data.ai&&!data.aeo))throw new Error("Tệp sao lưu không hợp lệ.");
+     const ai=data.ai?checkedAi(data.ai):null;
+     const ae=data.aeo?checkedAeo(data.aeo):null;
+     setPilot(ai?.report??null);setAeo(ae?.report??summarizeAeo(registry,[]));setBackup({ai:ai?.file??null,aeo:ae?.file??null});
+     if(ai){setDestination(ai.report.cohort.destination);setLanguage(ai.report.cohort.language);}
+     setNotice("Đã mở bản sao lưu và xác thực lại dữ liệu.");
+   }catch(e){setError(e instanceof Error?e.message:"Không mở được bản sao lưu.");}
+   finally{setBusy(false);setPassphrase("");}
+ }
  const group=aeo.groups.find(g=>g.destination===destination&&g.language===language);
  const current=pilot?.cohort.destination===destination&&pilot?.cohort.language===language?pilot:null;
  async function importFile(file:File|undefined,kind:"ai"|"aeo"){
@@ -29,8 +72,8 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    try{
      if(file.size>2_000_000)throw new Error("Tệp vượt quá 2 MB.");
      const data=JSON.parse(await file.text());
-     if(kind==="ai"){const next=summarizePilot(registry,data);setPilot(next);setDestination(next.cohort.destination);setLanguage(next.cohort.language);}
-     else {if(data.version!=="1.0")throw new Error("Sai phiên bản AEO.");setAeo(summarizeAeo(registry,data.reviews));}
+     if(kind==="ai"){const next=checkedAi(data);setPilot(next.report);setDestination(next.report.cohort.destination);setLanguage(next.report.cohort.language);setBackup(old=>({...old,ai:next.file}));}
+     else {const next=checkedAeo(data);setAeo(next.report);setBackup(old=>({...old,aeo:next.file}));}
    }catch(e){setError(e instanceof Error?e.message:"Tệp không hợp lệ.");}
  }
  return <section aria-label="GoVietStay Intelligence" className="gva-card">
@@ -45,6 +88,7 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    </div>
    <div className="gva-grid2"><label>Thị trường<select className="gva-select" value={destination} onChange={e=>setDestination(e.target.value)}>{Object.entries(destinations).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label><label>Ngôn ngữ<select className="gva-select" value={language} onChange={e=>setLanguage(e.target.value)}>{Object.entries(languages).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label></div>
    <div className="gva-grid2"><label>Nhập kết quả AI (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"ai");e.target.value="";}}/></label><label>Nhập kiểm tra AEO (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"aeo");e.target.value="";}}/></label></div>
+   <div className="gva-card"><h3>Sao lưu dữ liệu AI / AEO mã hóa</h3><p className="gva-mini">Tệp riêng AES-256-GCM; không gửi lên máy chủ. Dùng mật khẩu dài ít nhất 16 ký tự, lưu riêng với tệp. Không nhập thông tin cá nhân khách hàng. Không thay thế database staging.</p><label>Mật khẩu sao lưu<input className="gva-input" type="password" autoComplete="off" value={passphrase} onChange={e=>setPassphrase(e.target.value)} disabled={busy}/></label><div className="gva-grid2"><button type="button" className="gva-btn" disabled={busy||passphrase.length<16||(!backup.ai&&!backup.aeo)} onClick={()=>void saveArchive()}>Tạo bản sao lưu mã hóa</button><label>Mở bản sao lưu (JSON)<input className="gva-input" disabled={busy||passphrase.length<16} type="file" accept=".json,application/json" onChange={e=>{void restoreArchive(e.target.files?.[0]);e.target.value="";}}/></label></div>{notice&&<p role="status">{notice}</p>}</div>
    {error&&<p role="alert" className="gva-msg err">{error}</p>}
    <div className="gva-grid2" style={{marginTop:16}}>
      <div className="gva-card"><h3>GEO / AIO · AI Visibility</h3><h2>{current?.metrics.score??"—"}</h2><p className="gva-mini">Điểm mẫu / 100, không phải thị phần AI.</p>
