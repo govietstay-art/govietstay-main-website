@@ -12,7 +12,10 @@ const languages:Record<string,string>={en:"English",vi:"Tiếng Việt",ru:"Ру
 const pct=(n:number|null)=>n===null?"—":(n*100).toFixed(1)+"%";
 type Pilot=ReturnType<typeof summarizePilot>;
 type Aeo=ReturnType<typeof summarizeAeo>;
-export default function IntelligencePanel(){
+type SearchOverview={clicks?:unknown;impressions?:unknown;ctr?:unknown;avg_position?:unknown;pages?:unknown;queries?:unknown};
+type SearchSync={status?:string;completed_at?:string;start_date?:string;end_date?:string;rows_upserted?:number};
+const metric=(v:unknown)=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toLocaleString("vi-VN",{maximumFractionDigits:2});
+export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,syncing}:{seoOverview:SearchOverview|null;seoLastSync:SearchSync|null;days:number;onSync:()=>void;syncing:boolean}){
  const [pilot,setPilot]=useState<Pilot|null>(null);
  const [aeo,setAeo]=useState<Aeo>(()=>summarizeAeo(registry,[]));
  const [destination,setDestination]=useState("long-thanh");
@@ -31,8 +34,15 @@ export default function IntelligencePanel(){
    }catch(e){setError(e instanceof Error?e.message:"Tệp không hợp lệ.");}
  }
  return <section aria-label="GoVietStay Intelligence" className="gva-card">
-   <div className="gva-section-head"><div><h2>GoVietStay Intelligence · V1</h2><p className="gva-mini">Pilot nội bộ · Nhập dữ liệu đã rà soát thủ công. Không đồng bộ máy chủ, không gọi API.</p></div></div>
+   <div className="gva-section-head"><div><h2>GoVietStay Intelligence · V1</h2><p className="gva-mini">Pilot nội bộ · Nhập dữ liệu đã rà soát thủ công. Kết nối dữ liệu SEO hiện có; AI và AEO nhập thủ công.</p></div></div>
    <div className="gva-booking-hint">100 câu hỏi gốc · {registry.length} phiên bản · 6 ngôn ngữ. Không sử dụng dữ liệu giả. Tệp chỉ tồn tại trong phiên mở màn hình, không ghi vào booking hoặc thanh toán.</div>
+   <div className="gva-card">
+     <div className="gva-section-head"><div><h3>SEO · Google Search Console</h3><p className="gva-mini">Toàn website · sc-domain:govietstay.com · Web Search · {days} ngày theo bộ lọc Admin, không theo thị trường bên dưới.</p></div><button type="button" className="gva-btn" disabled={syncing} onClick={onSync}>{syncing?"Đang đồng bộ…":"Cập nhật Google"}</button></div>
+     {seoLastSync?.status==="success"&&seoLastSync.completed_at?<p>Đồng bộ gần nhất: {new Date(seoLastSync.completed_at).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})} · {seoLastSync.start_date} → {seoLastSync.end_date} · {metric(seoLastSync.rows_upserted)} dòng.</p>:<p>Chưa xác nhận lần đồng bộ thành công gần nhất. Trạng thái: {seoLastSync?.status??"Chưa có dữ liệu"}.</p>}
+     {seoLastSync?.completed_at&&Date.now()-Date.parse(seoLastSync.completed_at)>7*86400000&&<p role="status" className="gva-msg err">Dữ liệu đồng bộ đã quá 7 ngày; cần cập nhật trước khi đánh giá hiện tại.</p>}
+     <div className="gva-grid2"><p>Clicks: <b>{seoLastSync?.status==="success"?metric(seoOverview?.clicks):"—"}</b></p><p>Impressions: <b>{seoLastSync?.status==="success"?metric(seoOverview?.impressions):"—"}</b></p><p>CTR: <b>{seoLastSync?.status==="success"?metric(seoOverview?.ctr):"—"}%</b></p><p>Vị trí trung bình: <b>{seoLastSync?.status==="success"?metric(seoOverview?.avg_position):"—"}</b></p></div>
+     <p className="gva-mini">Số liệu từ RPC SEO hiện có, có thể không bao phủ toàn bộ Google Search. Không phải chỉ số AI. Khoảng thống kê có thể nằm ngoài dữ liệu đã đồng bộ.</p>
+   </div>
    <div className="gva-grid2"><label>Thị trường<select className="gva-select" value={destination} onChange={e=>setDestination(e.target.value)}>{Object.entries(destinations).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label><label>Ngôn ngữ<select className="gva-select" value={language} onChange={e=>setLanguage(e.target.value)}>{Object.entries(languages).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label></div>
    <div className="gva-grid2"><label>Nhập kết quả AI (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"ai");e.target.value="";}}/></label><label>Nhập kiểm tra AEO (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"aeo");e.target.value="";}}/></label></div>
    {error&&<p role="alert" className="gva-msg err">{error}</p>}
@@ -48,6 +58,6 @@ export default function IntelligencePanel(){
      <div className="gva-card"><h3>Đối thủ được đề xuất</h3>{current?.competitors.length?current.competitors.slice(0,20).map(r=><p key={r.name}>{r.name} · {r.count}</p>):<p>Chưa có bằng chứng.</p>}</div>
    </div>
    <div className="gva-card"><h3>AEO · Cơ hội cải thiện nội dung</h3><div className="gva-table-wrap"><table className="gva-table"><thead><tr><th>Câu hỏi</th><th>Trạng thái</th><th>Trang & ghi chú</th></tr></thead><tbody>{registry.filter((r)=>r.destination===destination&&r.language===language).map(p=>{const review=aeo.reviews.find(r=>r.promptId===p.promptId&&r.language===p.language);return <tr key={p.promptId}><td>{p.text}</td><td>{review?({covered:"Đầy đủ",partial:"Một phần",missing:"Thiếu"} as Record<string,string>)[review.status]:"Chưa rà soát"}</td><td style={{overflowWrap:"anywhere"}}>{review?.pageUrl??"—"} {review?.reason??""}</td></tr>})}</tbody></table></div></div>
-   <div className="gva-card"><h3>Nguồn dữ liệu chưa kết nối</h3><p>Google Search Console · Local SEO · GA4 · API AI · WhatsApp · Booking/P&L: chưa có dữ liệu đồng bộ trong module này.</p></div>
+   <div className="gva-card"><h3>Nguồn dữ liệu chưa kết nối</h3><p>Local SEO · GA4 · API AI · WhatsApp · Booking/P&L: chưa có dữ liệu đồng bộ trong module này.</p></div>
  </section>;
 }
