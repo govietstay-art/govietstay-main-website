@@ -7,6 +7,46 @@ type Props = { params: Promise<{ token: string }> };
 
 const API = "https://vscffgnxaexestnayvae.supabase.co/functions/v1/booking-payment-public";
 
+
+type RubRate = { nominal: number; value: number; date: string };
+
+// CBR publishes RUB per Nominal units of foreign currency, not VND per RUB.
+function parseRubRate(xml: string): RubRate | null {
+  const date = xml.match(/<ValCurs\b[^>]*\bDate=["'](\d{2}\.\d{2}\.\d{4})["']/i)?.[1];
+  const entry = xml.match(/<Valute\b[^>]*>[\s\S]*?<\/Valute>/gi)?.find(
+    (block) => /<CharCode>\s*VND\s*<\/CharCode>/i.test(block)
+  );
+  if (!date || !entry) return null;
+  const nominal = Number(entry.match(/<Nominal>\s*(\d+)\s*<\/Nominal>/i)?.[1]);
+  const value = Number(entry.match(/<Value>\s*([\d.,]+)\s*<\/Value>/i)?.[1]?.replace(",", "."));
+  const [day, month, year] = date.split(".").map(Number);
+  const stamp = Date.UTC(year, month - 1, day);
+  const parsed = new Date(stamp);
+  if (parsed.getUTCDate() !== day || parsed.getUTCMonth() !== month - 1 ||
+      parsed.getUTCFullYear() !== year || stamp > Date.now() + 86400000 ||
+      Date.now() - stamp > 10 * 86400000 ||
+      !Number.isFinite(nominal) || nominal <= 0 ||
+      !Number.isFinite(value) || value <= 0) return null;
+  return { nominal, value, date };
+}
+
+async function getRubRate(): Promise<RubRate | null> {
+  try {
+    const response = await fetch("https://www.cbr.ru/scripts/XML_daily.asp", {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok) return null;
+    return parseRubRate(await response.text());
+  } catch {
+    return null;
+  }
+}
+
+function rubMoney(value: number) {
+  return new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" }).format(value);
+}
+
 function money(value: unknown) {
   return new Intl.NumberFormat("en-US").format(Number(value || 0)) + " VND";
 }
@@ -28,6 +68,12 @@ export default async function BookingPaymentPage({ params }: Props) {
   const data = await response.json();
   const active = data.link.status === "active";
   const paid = data.link.status === "paid";
+  const requestedVnd = Number(data.link.amount_vnd);
+  const rubRate = active ? await getRubRate() : null;
+  // Enable only after the exact merchant QR and remote Russian-bank payment route
+  // have been approved and verified end to end with MB Bank.
+  const rubQrEnabled = process.env.GVS_RUB_VIETQR_VERIFIED === "true" &&
+    Number.isFinite(requestedVnd) && requestedVnd > 0 && Boolean(data.payment.vietqr_url);
   const title = paid ? "Payment received" : active ? "Secure your booking" : "Payment link unavailable";
 
   return (
@@ -45,7 +91,7 @@ export default async function BookingPaymentPage({ params }: Props) {
       <article className="card">
         <header className="hero">
           <div className="safe"><span aria-hidden="true">&#128274;</span> Secure booking payment</div><h1>{title}</h1>
-          <p>{paid ? "This payment request has been marked as received." : active ? "Choose VietQR, Revolut bank transfer, or international PayPal/card payment below." : `This payment link is ${data.link.status}. Please contact GoVietStay for a new link.`}</p>
+          <p>{paid ? "This payment request has been marked as received." : active ? "Choose VietQR, Revolut bank transfer, RUB payment information, or international PayPal/card payment below." : `This payment link is ${data.link.status}. Please contact GoVietStay for a new link.`}</p>
           <div className={`status ${paid ? "paid" : ""}`}>{String(data.link.status).toUpperCase()}</div>
         </header>
         <section className="section">
@@ -95,6 +141,35 @@ export default async function BookingPaymentPage({ params }: Props) {
               reference={data.payment.transfer_reference}
             />
             <p className="hint">Revolut transfer availability, fees, exchange rates and delivery time vary by sender and route. This is a bank transfer, not a Revolut checkout. Sending a receipt does not automatically confirm payment; GoVietStay verifies funds received before updating your booking.</p>
+          </div>
+
+          <div className="or">OR</div>
+          <div className="method" lang="ru">
+            <div className="methodTop">
+              <div><b>Оплата в рублях (RUB)</b><span>Russian bank payment</span></div>
+              <div className="pill">{rubQrEnabled ? "QR" : "Справочно"}</div>
+            </div>
+            <div className="amount">
+              <span>Сумма к оплате</span><b>{money(data.link.amount_vnd)}</b>
+              {rubRate && Number.isFinite(requestedVnd) && requestedVnd > 0 ? <>
+                <span style={{marginTop:12}}>Примерная сумма в рублях</span>
+                <b style={{color:"#165f3e"}}>≈ {rubMoney(requestedVnd / rubRate.nominal * rubRate.value)}</b>
+                <p className="hint">Курс ЦБ РФ на {rubRate.date}: {rubRate.nominal.toLocaleString("ru-RU")} VND = {rubRate.value.toLocaleString("ru-RU",{maximumFractionDigits:6})} ₽.</p>
+              </> : <p className="hint">Курс RUB временно недоступен. Сумма к оплате в VND не изменилась.</p>}
+            </div>
+            <p className="hint">Курс ЦБ РФ приведён для справки. Итоговая сумма в рублях и возможная комиссия определяются вашим банком. Сумма, которую должен получить GoVietStay, указана в VND.</p>
+            {rubQrEnabled ? <>
+              <ol className="revolutSteps">
+                <li>Откройте приложение вашего банка, поддерживающего оплату по этому QR-коду.</li>
+                <li>Отсканируйте QR-код или импортируйте его из изображения, если приложение это позволяет.</li>
+                <li>Проверьте получателя, сумму в VND, сумму списания в RUB и комиссию. Не меняйте назначение платежа.</li>
+                <li>Подтвердите платёж и отправьте квитанцию GoVietStay. Оплата подтверждается только после поступления средств.</li>
+              </ol>
+              <img className="qr" src={data.payment.vietqr_url} alt="QR-код для оплаты" />
+              <div className="bank"><div><span>Получатель</span><b>{data.payment.bank_account_name}</b></div><div><span>Номер бронирования / назначение платежа</span><b>{data.payment.transfer_reference}</b></div></div>
+              {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">Я оплатил — отправить квитанцию в WhatsApp</a>}
+            </> : <p className="hint"><strong>Оплата из российского банка пока не подтверждена.</strong> Свяжитесь с менеджером GoVietStay перед переводом. Не используйте QR для оплаты из российского банка без подтверждения доступности.</p>}
+            <p className="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Источник курса: Банк России</a></p>
           </div>
           {data.payment.paypal_url && <><div className="or">OR</div><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
           {data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">I have paid &mdash; send receipt on WhatsApp</a>}
