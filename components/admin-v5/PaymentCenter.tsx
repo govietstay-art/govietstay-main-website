@@ -33,6 +33,9 @@ type Booking = {
   children: number;
   pax: number | null;
   gross_revenue_vnd: number;
+  quoted_total_usd?: number | null;
+  quoted_deposit_usd?: number | null;
+  quote_vnd_per_usd?: number | null;
   net_revenue_vnd: number | null;
   deposit_required_vnd: number;
   deposit_policy: "required" | "waived" | "not_required";
@@ -312,6 +315,21 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
     });
   }
 
+  function lockUsdQuote(b: Booking) {
+    if (b.quoted_total_usd != null) return setError("Booking đã khóa giá USD, không sửa đè báo giá.");
+    if (activeLink(b)) return setError("Hủy link active và kiểm tra giao dịch PayPal đang chờ trước khi khóa giá USD.");
+    const rawTotal = window.prompt("Giá USD đã báo khách (ví dụ 299.00):");
+    if(rawTotal===null)return;
+    const totalUsd = Number(rawTotal);
+    if(!Number.isFinite(totalUsd)||totalUsd<=0)return setError("Giá USD không hợp lệ.");
+    const rawDep = window.prompt("Tiền cọc USD đã thỏa thuận:",(Math.round(totalUsd*30)/100).toFixed(2));
+    if(rawDep===null)return;
+    const depositUsd = Number(rawDep);
+    if(!Number.isFinite(depositUsd)||depositUsd<0||depositUsd>totalUsd)return setError("Tiền cọc USD không hợp lệ.");
+    if(!window.confirm(`Khóa giá khách đã đồng ý: ${totalUsd.toFixed(2)} USD, cọc ${depositUsd.toFixed(2)} USD. Giữ nguyên toàn bộ VND ghi sổ?`))return;
+    void runAction(async()=>{await call("lock_usd_quote",{booking_id:b.id,total_usd:totalUsd,deposit_usd:depositUsd});setMessage("Đã khóa giá USD, không thay đổi VND.");});
+  }
+
   function createLink(b: Booking, purpose: "deposit" | "balance") {
     const amount = purpose === "deposit" ? depositDue(b) : balance(b);
     if (amount <= 0) return setError("Không còn số tiền cần thu cho mục này.");
@@ -489,6 +507,7 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
           </div>}
 
           <div className="gpay-actions">
+            {b.quoted_total_usd != null ? <span style={{fontSize:12,fontWeight:700}}>Locked USD · ${Number(b.quoted_total_usd).toFixed(2)} · Deposit ${Number(b.quoted_deposit_usd||0).toFixed(2)}</span> : <button className="gpay-btn light" type="button" onClick={() => lockUsdQuote(b)}>Lock agreed USD price</button>}
             <button className="gpay-btn light" type="button" onClick={() => setDeposit(b)}>Set deposit</button>
             {b.deposit_policy === "waived"
               ? <button className="gpay-btn light" type="button" onClick={() => restoreDeposit(b)}>Restore deposit</button>
