@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {loadRegistry,makeManualPlan} from "./registry.mjs";
+import {summarizePilot} from "./dashboard-model.mjs";
+import {summarizeAeo} from "./aeo.mjs";
+const registry=loadRegistry();
+const options={provider:"fixture",model:"fixture",market:"US",language:"en",surface:"manual",searchMode:"fixture",samplingProtocol:"fixture",runId:"example",destination:"long-thanh"};
+const plan=makeManualPlan(registry,options);
+const sample={observationId:plan[0].observationId,status:"reviewed",observedAt:"2026-12-02T15:00:00Z",answerReference:"fixture-1",answerHash:"a".repeat(64),reviewer:"reviewer-test",criteria:{mention:true,recommendation:true,citation:true,accuracy:true,relativePresence:true},citationUrls:["https://longthanh.govietstay.com/en/airport-transfers"],competitors:["Example Operator"]};
+test("empty AI results are unknown; full plan denominator",()=>{const r=summarizePilot(registry,{version:"1.0",options,submissions:[]});assert.equal(r.planned,50);assert.equal(r.metrics.score,null);assert.equal(r.unexecuted,50);});
+test("reviewed AI results retain full denominator and sources",()=>{const r=summarizePilot(registry,{version:"1.0",options,submissions:[sample]});assert.equal(r.metrics.coverage,1/50);assert.equal(r.unexecuted,49);assert.equal(r.citations[0].count,1);});
+test("mixed or duplicate cohorts rejected",()=>{assert.throws(()=>summarizePilot(registry,{version:"1.0",options:{...options,destination:undefined},submissions:[]}));assert.throws(()=>summarizePilot(registry,{version:"1.0",options,submissions:[sample,sample]}));});
+const review={promptId:"LT-001",promptVersion:"1.0",language:"en",status:"covered",reviewer:"owner",reviewedAt:"2026-12-02T15:00:00Z",pageUrl:"https://longthanh.govietstay.com/en",reason:"Fixture"};
+test("AEO does not confuse unreviewed with missing",()=>{const g=summarizeAeo(registry,[review]).groups.find(g=>g.destination==="long-thanh"&&g.language==="en");assert.equal(g.reviewed,1);assert.equal(g.unreviewed,49);assert.equal(g.verifiedCoverage,null);});
+test("AEO rejects duplicate and non-owned URL evidence",()=>{assert.throws(()=>summarizeAeo(registry,[review,review]));assert.throws(()=>summarizeAeo(registry,[{...review,pageUrl:"https://govietstay.com.example.org"}]));});
