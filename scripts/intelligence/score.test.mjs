@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {weights,scoreObservations} from "./score.mjs";
+const all=Object.fromEntries(Object.keys(weights).map(k=>[k,true]));
+const reviewed=criteria=>({status:"reviewed",criteria});
+test("empty sample is unknown, not zero",()=>assert.equal(scoreObservations([]).score,null));
+test("all criteria true",()=>assert.equal(scoreObservations([reviewed(all)]).score,100));
+test("all criteria false",()=>assert.equal(scoreObservations([reviewed(Object.fromEntries(Object.keys(weights).map(k=>[k,false])))]).score,0));
+test("missing eligibility prevents composite score",()=>assert.equal(scoreObservations([reviewed({...all,accuracy:null})]).score,null));
+test("failed runs reduce coverage but are not scored",()=>{const r=scoreObservations([reviewed(all),{status:"failed"}]);assert.equal(r.score,100);assert.equal(r.coverage,0.5);});
+test("weighted sample",()=>assert.equal(scoreObservations([reviewed(all),reviewed({...all,mention:false})]).score,87.5));
+test("missing criteria rejected",()=>assert.throws(()=>scoreObservations([reviewed({})]),TypeError));
