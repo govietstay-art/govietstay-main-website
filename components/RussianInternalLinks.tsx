@@ -24,6 +24,10 @@ export default function RussianInternalLinks() {
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-yellow-300">
           GoVietStay на русском
         </p>
+        <div className="mt-4 flex flex-wrap gap-3" aria-label="Связаться с GoVietStay">
+          <a href="https://wa.me/84937762607" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#087843] px-5 py-3 text-sm font-bold text-white hover:bg-[#08673a]">WhatsApp · Личная поддержка</a>
+          <a href="https://t.me/govietstay_travel_bot" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1676A3] px-5 py-3 text-sm font-bold text-white hover:bg-[#115d83]">Telegram · Помощник 24/7</a>
+        </div>
         <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm text-white/70">
           {links.map(([label, href]) => (
             <Link key={href} href={href} className="transition hover:text-yellow-300">
