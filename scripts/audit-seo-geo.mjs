@@ -2,6 +2,7 @@ import {spawn} from "node:child_process";
 import {readdir,mkdir,writeFile,appendFile} from "node:fs/promises";
 import path from "node:path";
 import {HTML_LOCALE_BY_PREFIX,getPageLocale} from "../lib/seo/locales.ts";
+import {publicUrl,sitemapLocations,reconcile} from "./intelligence/index-registry.mjs";
 
 const origin="http://127.0.0.1:3988", base="https://www.govietstay.com";
 const knownLocales=HTML_LOCALE_BY_PREFIX;
@@ -24,7 +25,7 @@ function selfPath(value,source="/"){
 function expected(pathname){return getPageLocale(pathname);}
 async function fetchLocal(urlPath){
  const res=await fetch(origin+urlPath,{signal:AbortSignal.timeout(30000)});
- return {status:res.status,body:await res.text(),actualPath:new URL(res.url).pathname};
+ return {status:res.status,body:await res.text(),actualPath:new URL(res.url).pathname,contentType:res.headers.get("content-type")||"",xRobots:res.headers.get("x-robots-tag")||""};
 }
 function htmlFacts(raw,urlPath,status){
  const head=raw.split(/<\/head>/i)[0]||raw.slice(0,150000);
@@ -79,24 +80,37 @@ async function run(){
  const robot=await fetchLocal("/robots.txt");
  const sitemapUrls=[...robot.body.matchAll(/^Sitemap:\s*(https?:\/\/\S+)/gim)].map(m=>selfPath(m[1])).filter(Boolean);
  if(!sitemapUrls.includes("/sitemap.xml"))sitemapUrls.unshift("/sitemap.xml");
- const sitemapMissing=[],sitemapPageCounts={},seen=new Map();
+ const sitemapMissing=[],sitemapPageCounts={},seen=new Map(),sitemapVisited=new Set();
  for(const s of sitemapUrls){
+  if(sitemapVisited.has(s))continue;
+  if(sitemapVisited.size>=1000)throw Error("Sitemap traversal exceeds safety budget; coverage incomplete");
+  sitemapVisited.add(s);
   try{
    const r=await fetchLocal(s);
    if(r.status!==200){sitemapMissing.push({path:s,status:r.status});continue;}
-   const urls=[...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>selfPath(m[1])).filter(Boolean);
+   const parsed=sitemapLocations(r.body);
+   if(parsed.kind==="index"){for(const loc of parsed.locations){const child=selfPath(loc);if(child&&!sitemapVisited.has(child)&&!sitemapUrls.includes(child))sitemapUrls.push(child);}continue;}
+   const urls=parsed.locations.filter(u=>publicUrl(u,base)).map(u=>selfPath(u)).filter(Boolean);
    sitemapPageCounts[s]=urls.length;
    for(const u of urls)seen.set(u,[...(seen.get(u)??[]),s]);
   }catch(e){sitemapMissing.push({path:s,error:String(e)});}
  }
  const staticUrls=await findStatic("app");
- const paths=[...new Set([...seen.keys(),...staticUrls])].sort().slice(0,800);
- const facts=[],errors=[],redirects=[];let counter=0;
+ const paths=[...new Set([...seen.keys(),...staticUrls])].filter(p=>publicUrl(p,base)).sort();
+ const allPaths=new Set(paths),facts=[],errors=[],redirects=[];let counter=0;
+ const maxUrls=Number(process.env.GVS_AUDIT_MAX_URLS||10000);
+ if(!Number.isInteger(maxUrls)||maxUrls<1||maxUrls>50000)throw Error("Invalid audit safety budget");
+ let budgetReached=paths.length>maxUrls;
+ const excludedFromCrawl=[];
  async function worker(){
-  while(counter<paths.length){
+  while(counter<paths.length&&counter<maxUrls){
    const p=paths[counter++];
    try{const r=await fetchLocal(p);if(r.actualPath!==p){redirects.push({path:p,destination:r.actualPath});continue;}
-    if(r.status===200)facts.push(htmlFacts(r.body,p,r.status));
+    if(r.status===200&&r.contentType.includes("text/html")){
+     const fact=htmlFacts(r.body,p,r.status);fact.robotsNoindex=fact.robotsNoindex||/noindex|\bnone\b/i.test(r.xRobots);
+     facts.push(fact);
+     for(const href of fact.outbound){if(!publicUrl(href,base)||allPaths.has(href))continue;allPaths.add(href);if(paths.length<maxUrls)paths.push(href);else {budgetReached=true;excludedFromCrawl.push(href);}}
+    }
     else errors.push({path:p,status:r.status});}
    catch(e){errors.push({path:p,error:String(e).slice(0,200)});}
   }
@@ -121,7 +135,8 @@ async function run(){
   duplicatedBrand=indexable.filter(f=>/govietstay\s*[|—\-]\s*govietstay/i.test(f.title)),
   thinReview=indexable.filter(f=>f.words<180),orphan=indexable.filter(f=>seen.has(f.path)&&!inbound.get(f.path)&&f.path!=="/"),
   duplicateSitemap=[...seen].filter(([p,s])=>s.length>1).map(([p,s])=>({path:p,in:s}));
- const results={redirects,auditedAt:new Date().toISOString(),note:"Automated editorial signals are review queues, not Google ranking scores.",site:base,sitemapPageCounts,sitemapMissing,summary:{
+ const coverage={discovered:allPaths.size,attempted:Math.min(counter,maxUrls),unattempted:[...paths.slice(maxUrls),...excludedFromCrawl],budgetReached};
+ const results={coverage,redirects,auditedAt:new Date().toISOString(),note:"Automated editorial signals are review queues, not Google ranking scores.",site:base,sitemapPageCounts,sitemapMissing,summary:{
   uniqueSitemapUrls:seen.size,staticRouteCount:staticUrls.length,scanned:facts.length,httpErrors:errors.length,
   langMismatch:badLang.length,withoutAnyHreflang:pagesWithoutAnyHreflang.length,missingOrIncorrectCanonical:missingCanonical.length,
   missingOgImage:missingOG.length,longTitlesForReview:verboseTitle.length,duplicatedBrandTitles:duplicatedBrand.length,
@@ -140,6 +155,13 @@ async function run(){
  },pages:facts.map(({outbound,...rest})=>({...rest,inbound:inbound.get(rest.path)??0}))};
  await mkdir("seo-audit",{recursive:true});
  await writeFile("seo-audit/seo-geo-audit.json",JSON.stringify(results,null,2));
+ // Existing robots policy is intentionally narrow; unknown policy stays unknown.
+ const robotLines=robot.body.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith("#"));
+ const rules=robotLines.filter(s=>/^(user-agent|allow|disallow):/i.test(s));
+ const knownRobots=robot.status===200&&rules.length===3&&rules.some(s=>/^user-agent:\s*\*$/i.test(s))&&rules.some(s=>/^allow:\s*\/$/i.test(s))&&rules.some(s=>/^disallow:\s*\/api\/$/i.test(s));
+ const registry=reconcile({origin:base,created:staticUrls.map(p=>base+p),sitemaps:Object.keys(sitemapPageCounts).map(s=>({url:base+s,urls:[...seen].filter(([,maps])=>maps.includes(s)).map(([p])=>base+p)})),observations:[...facts.map(f=>({url:base+f.path,httpStatus:f.status,canonical:f.canonical?base+f.canonical:null,noindex:f.robotsNoindex,robotsAllowed:knownRobots?true:null})),...errors.map(e=>({url:base+e.path,httpStatus:e.status??null})),...redirects.map(e=>({url:base+e.path,redirectTo:e.destination})),...coverage.unattempted.map(p=>({url:base+p}))]});
+ await writeFile("seo-audit/index-registry.json",JSON.stringify({version:"1.0",environment:"local-build",auditedAt:results.auditedAt,coverage,sitemapMissing,...registry},null,2));
+ console.log("Index registry (local build, not production or Google): "+JSON.stringify(registry.summary));
  const summary="# GoVietStay multilingual SEO / GEO crawl\n\n> Missing hreflang alone is not an SEO error when a page has no equivalent translation. Verify exact counterparts before linking.\n\n"+Object.entries(results.summary).map(([k,v])=>"- "+k+": "+v).join("\n")+"\n\nSitemaps: "+JSON.stringify(sitemapPageCounts)+"\n";
  await writeFile("seo-audit/summary.md",summary);
  if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,summary);
@@ -147,7 +169,7 @@ async function run(){
  console.log("Top orphan URLs: "+JSON.stringify(results.issues.orphan.slice(0,15)));
  console.log("Top hreflang findings: "+JSON.stringify(results.issues.hreflang.slice(0,12)));
  const blockers={
-  httpErrors:errors.length,sitemapMissing:sitemapMissing.length,langMismatch:badLang.length,
+  incompleteCoverage:budgetReached?1:0,httpErrors:errors.length,sitemapMissing:sitemapMissing.length,langMismatch:badLang.length,
   missingOrIncorrectCanonical:missingCanonical.length,missingOgImage:missingOG.length,
   orphanSitemapUrls:orphan.length,
   nonreciprocalOrUnverifiedHreflang:reciprocity.length,duplicateSitemapEntries:duplicateSitemap.length,
