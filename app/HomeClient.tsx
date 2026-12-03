@@ -10,22 +10,7 @@ const EXCHANGE_RATE = 26000;
 const formatVND = (value: number) => value.toLocaleString("en-US") + " VND";
 const formatUSD = (value: number) => "$" + Math.round(value / EXCHANGE_RATE);
 
-const DAO_WHATSAPP_LINK =
-  "https://wa.me/84937762607?text=" +
-  encodeURIComponent(
-    "Hello GoVietStay, I would like to ask Đào for local travel help in Da Nang, Hoi An, Hue, Phu Quoc or future Ho Tram.",
-  );
-
-type ChatMessage = {
-  role: "assistant" | "user";
-  content: string;
-};
-
-const DAO_STARTER_MESSAGE: ChatMessage = {
-  role: "assistant",
-  content:
-    "Xin chào, em là Đào – Local Travel Assistant của GoVietStay. Em có thể giúp anh/chị lên lịch trình Đà Nẵng, Hội An, Huế, Phú Quốc, Hồ Tràm tương lai, tour riêng, xe sân bay, SIM/eSIM và local travel knowledge. Anh/chị đang cần hỗ trợ gì cho chuyến đi ạ?",
-};
+const TELEGRAM_ASSISTANT_LINK = "https://t.me/govietstay_travel_bot";
 
 const buildWhatsAppLink = (message: string) =>
   "https://wa.me/84937762607?text=" + encodeURIComponent(message);
@@ -2041,53 +2026,7 @@ export default function Home() {
   const [selectedMemory, setSelectedMemory] = useState<string | null>(null);
   const [happyTravelers, setHappyTravelers] = useState<string[]>([]);
   const [showAllTravelers, setShowAllTravelers] = useState(false);
-  const [daoOpen, setDaoOpen] = useState(false);
-  const [daoInput, setDaoInput] = useState("");
-  const [daoMessages, setDaoMessages] = useState<ChatMessage[]>([
-    DAO_STARTER_MESSAGE,
-  ]);
   const [journeyOpen, setJourneyOpen] = useState(false);
-
-  const sendDaoMessage = async () => {
-    const trimmed = daoInput.trim();
-    if (!trimmed) return;
-
-    const userMessage: ChatMessage = { role: "user", content: trimmed };
-
-    setDaoMessages((prev) => [...prev, userMessage]);
-    setDaoInput("");
-
-    try {
-      const response = await fetch("/api/dao", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ message: trimmed }),
-      });
-
-      const data = await response.json();
-
-      setDaoMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content:
-            data.reply ||
-            "Sorry, Đào is temporarily unavailable. Please contact GoVietStay via WhatsApp +84 937 762 607.",
-        },
-      ]);
-    } catch (error) {
-      setDaoMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content:
-            "Sorry, Đào is temporarily unavailable. Please contact GoVietStay via WhatsApp +84 937 762 607.",
-        },
-      ]);
-    }
-  };
 
   const openBookingForm = () => {
     setBookingForm(emptyBookingForm);
@@ -2988,12 +2927,14 @@ export default function Home() {
                   Chat with David on WhatsApp
                 </a>
 
-                <button
-                  onClick={() => setDaoOpen(true)}
+                <a
+                  href={TELEGRAM_ASSISTANT_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-full border border-[#06251b]/30 px-7 py-4 font-semibold hover:bg-[#06251b] hover:text-white transition"
                 >
-                  Ask Đào First
-                </button>
+                  Ask on Telegram
+                </a>
               </div>
             </div>
           </div>
@@ -3929,12 +3870,14 @@ export default function Home() {
               Plan on WhatsApp
             </a>
 
-            <button
-              onClick={() => setDaoOpen(true)}
+            <a
+              href={TELEGRAM_ASSISTANT_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-white/40 px-8 py-4 font-semibold hover:bg-white hover:text-black transition"
             >
-              Ask Đào
-            </button>
+              Ask on Telegram
+            </a>
           </div>
         </div>
       </section>
@@ -4094,110 +4037,33 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ĐÀO FLOATING 24/7 SUPPORT — OUTSIDE MOBILE BOTTOM NAV */}
+      {/* TELEGRAM ASSISTANT — OUTSIDE MOBILE BOTTOM NAV */}
       <div className="fixed bottom-[92px] right-4 z-[60] md:bottom-6 md:right-6">
-        <button
-          onClick={() => setDaoOpen(true)}
-          aria-label="Ask Đào — GoVietStay 24/7 Local Travel Assistant"
-          className="dao-floating-button group flex items-center gap-3 rounded-full border border-white/15 bg-[#0b6b4f] p-2 shadow-2xl transition-all duration-300 hover:scale-105 md:px-4 md:py-3"
+        <a
+          href={TELEGRAM_ASSISTANT_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GoVietStay Assistant — open Telegram travel support"
+          className="dao-floating-button group flex items-center gap-3 rounded-full border border-white/15 bg-[#1676A3] p-2 shadow-2xl transition-all duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:px-4 md:py-3"
         >
-          <div className="dao-floating-avatar relative flex h-14 w-14 items-center justify-center rounded-full bg-yellow-400 text-2xl shadow-lg md:h-14 md:w-14">
-            <span className="relative z-10">👩🏻</span>
-            <span className="dao-online-dot absolute right-0 top-0 z-20 h-4 w-4 rounded-full border-2 border-white bg-green-500 shadow-md" />
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg md:h-14 md:w-14">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8 text-[#1676A3]" fill="currentColor">
+              <path d="M21.7 3.4 2.8 10.7c-1 .4-1 1 .2 1.4l4.8 1.5 1.8 5.5c.2.6.4.7.8.3l2.7-2.6 5.5 4c.6.3 1 .1 1.2-.7l3.1-15.5c.2-.9-.3-1.5-1.2-1.2ZM9.5 13.3l9.3-6.2c.5-.3.8-.1.4.3l-7.7 7.3-.3 3.4-1.7-4.8Z" />
+            </svg>
           </div>
 
           <div className="hidden pr-2 text-left sm:block">
-            <div className="font-bold leading-tight text-white">Đào</div>
-            <div className="text-xs text-white/75">
-              Online now • Support 24/7
+            <div className="font-bold leading-tight text-white">GoVietStay Assistant</div>
+            <div className="text-xs text-white/90">
+              Telegram · Support 24/7
             </div>
           </div>
 
-          <span className="absolute -top-2 right-0 rounded-full bg-red-500 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-white shadow-lg sm:hidden">
+          <span className="absolute -top-2 right-0 rounded-full bg-white px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#1676A3] shadow-lg sm:hidden">
             24/7
           </span>
-        </button>
+        </a>
       </div>
-
-      {daoOpen && (
-        <div
-          className="gvs-overlay fixed inset-0 z-[999] bg-black/80 flex items-end md:items-center justify-center p-0 md:p-6"
-          onClick={() => setDaoOpen(false)}
-        >
-          <div
-            className="gvs-panel bg-[#f7f1df] text-[#06251b] rounded-t-3xl md:rounded-3xl w-full max-w-2xl h-[85svh] md:h-[78vh] flex flex-col overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-[#0b6b4f] text-white p-5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 text-2xl">
-                  👩🏻
-                </div>
-                <div>
-                  <div className="font-bold text-lg">Đào</div>
-                  <div className="text-sm text-white/80">
-                    GoVietStay Local Travel Assistant
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setDaoOpen(false)}
-                className="text-3xl leading-none hover:opacity-70"
-              >
-                ×
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#f7f1df]">
-              {daoMessages.map((msg, index) => (
-                <div
-                  key={index}
-                  className={
-                    msg.role === "assistant"
-                      ? "max-w-[86%] rounded-2xl bg-white border border-[#06251b]/10 p-4 text-[#06251b]/80 leading-relaxed"
-                      : "max-w-[86%] ml-auto rounded-2xl bg-[#0b6b4f] p-4 text-white leading-relaxed"
-                  }
-                >
-                  {msg.content}
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-[#06251b]/10 p-4 bg-white/80">
-              <div className="flex gap-2">
-                <input
-                  value={daoInput}
-                  onChange={(e) => setDaoInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") sendDaoMessage();
-                  }}
-                  placeholder="Ask Đào about Da Nang, Hoi An, Hue..."
-                  className="flex-1 rounded-full border border-[#06251b]/20 px-5 py-3 text-[#06251b] outline-none focus:border-[#0b6b4f]"
-                />
-
-                <button
-                  onClick={sendDaoMessage}
-                  className="rounded-full bg-[#0b6b4f] px-6 py-3 font-semibold text-white hover:bg-green-700 transition"
-                >
-                  Send
-                </button>
-              </div>
-
-              <a
-                href={buildWhatsAppLink(
-                  "Hello GoVietStay, I would like help planning my trip with Đào.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 block rounded-full bg-green-600 px-6 py-3 text-center font-semibold text-white hover:bg-green-700 transition"
-              >
-                Continue on WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
 
       {selectedMemory && (
         <div
