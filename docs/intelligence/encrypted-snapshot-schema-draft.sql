@@ -7,9 +7,9 @@ create table public.intelligence_encrypted_snapshots (
   created_at timestamptz not null default now(),
   envelope jsonb not null,
   check (jsonb_typeof(envelope)='object' and envelope ?& array['format','salt','iv','ciphertext']),
-  check (envelope->>'format'='gvs-intelligence-encrypted-v1'),
-  check (envelope->>'salt' ~ '^[0-9a-f]{32}$'),
-  check (envelope->>'iv' ~ '^[0-9a-f]{24}$'),
+  check (jsonb_typeof(envelope->'format')='string' and envelope->>'format'='gvs-intelligence-encrypted-v1'),
+  check (jsonb_typeof(envelope->'salt')='string' and envelope->>'salt' ~ '^[0-9a-f]{32}$'),
+  check (jsonb_typeof(envelope->'iv')='string' and envelope->>'iv' ~ '^[0-9a-f]{24}$'),
   check (jsonb_typeof(envelope->'ciphertext')='string' and length(envelope->>'ciphertext') between 32 and 4000032 and length(envelope->>'ciphertext')%2=0 and envelope->>'ciphertext' ~ '^[0-9a-f]+$'),
   check (envelope - array['format','salt','iv','ciphertext'] = '{}'::jsonb)
 );
