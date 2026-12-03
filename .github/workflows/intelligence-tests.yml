@@ -50,3 +50,6 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
           psql -v ON_ERROR_STOP=1 -f docs/intelligence/storage-schema-draft.sql
           psql -v ON_ERROR_STOP=1 -f docs/intelligence/storage-schema-ci.sql
+          psql -v ON_ERROR_STOP=1 -f docs/intelligence/encrypted-snapshot-ci-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f docs/intelligence/encrypted-snapshot-schema-draft.sql
+          psql -v ON_ERROR_STOP=1 -f docs/intelligence/encrypted-snapshot-ci.sql
