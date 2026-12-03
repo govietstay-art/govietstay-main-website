@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import IndexRegistryPanel from "./IndexRegistryPanel";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import roots from "../../scripts/intelligence/prompt-roots.v1.json";
 import locales from "../../scripts/intelligence/prompt-locales.v1.json";
@@ -131,5 +132,6 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    </div>
    <div className="gva-card"><h3>AEO · Cơ hội cải thiện nội dung</h3><div className="gva-table-wrap"><table className="gva-table"><thead><tr><th>Câu hỏi</th><th>Trạng thái</th><th>Trang & ghi chú</th></tr></thead><tbody>{registry.filter((r)=>r.destination===destination&&r.language===language).map(p=>{const review=aeo.reviews.find(r=>r.promptId===p.promptId&&r.language===p.language);return <tr key={p.promptId}><td>{p.text}</td><td>{review?({covered:"Đầy đủ",partial:"Một phần",missing:"Thiếu"} as Record<string,string>)[review.status]:"Chưa rà soát"}</td><td style={{overflowWrap:"anywhere"}}>{review?.pageUrl??"—"} {review?.reason??""}</td></tr>})}</tbody></table></div></div>
    <div className="gva-card"><h3>Nguồn dữ liệu chưa kết nối</h3><p>Local SEO · GA4 · API AI · WhatsApp · Booking/P&L: chưa có dữ liệu đồng bộ trong module này.</p></div>
+   <IndexRegistryPanel/>
  </section>;
 }
