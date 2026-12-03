@@ -47,6 +47,7 @@ export default function RussianPhuQuocGuidePage({ page }: { page: RussianPhuQuoc
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/88 md:text-xl">{page.lead}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#20a65a] px-6 py-4 font-black text-white shadow-lg transition hover:bg-[#168849]">Спросить GoVietStay бесплатно</a>
+              <a href="https://t.me/govietstay_travel_bot" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1676A3] px-6 py-4 font-black text-white shadow-lg transition hover:bg-[#115d83]">Telegram · Помощник 24/7</a>
               <Link href="/ru/phu-quoc-help" className="rounded-full border border-white/40 px-6 py-4 font-bold backdrop-blur hover:bg-white/10">Местная помощь на русском</Link>
             </div>
           </div>
@@ -187,7 +188,8 @@ export default function RussianPhuQuocGuidePage({ page }: { page: RussianPhuQuoc
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/80">Не нужно сначала выбирать экскурсию. Опишите поездку — мы подскажем по-русски, что логично именно для вашего района и количества дней.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-6 py-4 font-black text-green-900 hover:bg-green-50">WhatsApp</a>
-            <a href="https://t.me/GoVietStay" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-6 py-4 font-bold hover:bg-white/10">Telegram</a>
+            <a href="https://t.me/govietstay_travel_bot" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1676A3] px-6 py-4 font-black text-white hover:bg-[#115d83]">Telegram · Помощник 24/7</a>
+            <a href="https://t.me/GoVietStay" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-6 py-4 font-bold hover:bg-white/10">Сообщество Telegram</a>
           </div>
         </section>
       </div>
