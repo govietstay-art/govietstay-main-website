@@ -1149,7 +1149,7 @@ export default function AdminV5() {
       </>}
 
       {tab==="yandex"&&<YandexSeoPanel supabase={supabase} days={days}/>}
-      {tab==="intelligence"&&staff.role==="owner"&&<IntelligencePanel seoOverview={seoOverview} seoLastSync={seoLastSync} days={days} onSync={syncSearchConsole} syncing={syncingSeo}/>}
+      {tab==="intelligence"&&staff.role==="owner"&&<IntelligencePanel supabase={supabase} seoOverview={seoOverview} seoLastSync={seoLastSync} days={days} onSync={syncSearchConsole} syncing={syncingSeo}/>}
 
       {tab==="web_inquiries"&&<><StaffSalesTeam supabase={supabase} adminStaff={staff} mode="website"/><PublicInquiryPanel supabase={supabase}/></>}
 
