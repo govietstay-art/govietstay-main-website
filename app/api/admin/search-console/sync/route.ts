@@ -155,17 +155,19 @@ async function insertRun(token:string,userId:string,startDate:string,endDate:str
     cache:"no-store"
   });
   const data = await res.json();
-  if(!res.ok) throw new Error(`Không tạo được sync run: ${data?.message||res.status}`);
-  return data?.[0]?.id as string;
+  if(!res.ok || typeof data?.[0]?.id!=="string") throw new Error("Không tạo được nhật ký đồng bộ Search Console.");
+  return data[0].id as string;
 }
 async function updateRun(token:string,id:string,patch:any) {
-  if(!id) return;
-  await fetch(`${SUPABASE_URL}/rest/v1/search_console_sync_runs?id=eq.${encodeURIComponent(id)}`,{
+  if(!id) throw new Error("Thiếu ID nhật ký đồng bộ.");
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/search_console_sync_runs?id=eq.${encodeURIComponent(id)}`,{
     method:"PATCH",
-    headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${token}`,"Content-Type":"application/json",Prefer:"return=minimal"},
+    headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${token}`,"Content-Type":"application/json",Prefer:"return=representation"},
     body:JSON.stringify(patch),
     cache:"no-store"
   });
+  const rows=await res.json().catch(()=>null);
+  if(!res.ok||!Array.isArray(rows)||rows.length!==1||rows[0]?.id!==id||rows[0]?.status!==patch.status)throw new Error("Không xác nhận được cập nhật nhật ký đồng bộ.");
 }
 async function upsertRows(token:string,records:any[]) {
   let total=0;
@@ -204,7 +206,9 @@ export async function POST(request:NextRequest){
   let runId="";
   try{
     const body=await request.json().catch(()=>({}));
-    const requestedDays=Math.max(7,Math.min(Number(body?.days||90),180));
+    const days=body?.days??90;
+    if(typeof days!=="number"||!Number.isInteger(days)||days<7||days>180)return NextResponse.json({error:"Khoảng đồng bộ phải từ 7 đến 180 ngày."},{status:400});
+    const requestedDays=days;
     const end=new Date(Date.now()-2*86400000);
     const start=new Date(end.getTime()-(requestedDays-1)*86400000);
     const startDate=isoDate(start),endDate=isoDate(end);
@@ -236,7 +240,7 @@ export async function POST(request:NextRequest){
     return NextResponse.json({ok:true,start_date:startDate,end_date:endDate,rows_received:rows.length,rows_upserted:upserted});
   }catch(error:any){
     const message=String(error?.message||"Không đồng bộ được Search Console").slice(0,1000);
-    if(runId) await updateRun(token,runId,{completed_at:new Date().toISOString(),status:"failed",error_message:message});
+    if(runId){try{await updateRun(token,runId,{completed_at:new Date().toISOString(),status:"failed",error_message:message});}catch{console.error("GSC sync status update failed");}}
     console.error("GSC sync failed",message);
     return NextResponse.json({error:message},{status:500});
   }
