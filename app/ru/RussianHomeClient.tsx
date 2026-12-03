@@ -2755,13 +2755,16 @@ export default function RussianPage() {
             >
               WhatsApp
             </a>
+            <a href="https://t.me/govietstay_travel_bot" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1676A3] px-6 py-4 text-center font-extrabold text-white shadow-xl">
+              Telegram · Помощник 24/7
+            </a>
             <a
               href="https://t.me/GoVietStay"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-sky-500 px-6 py-4 text-center font-extrabold text-white shadow-xl"
             >
-              Telegram
+              Сообщество Telegram
             </a>
           </div>
         </div>
@@ -2798,16 +2801,21 @@ export default function RussianPage() {
         </div>
       </footer>
 
-      <a
-        href={contactWa(
-          "Здравствуйте! Помогите выбрать экскурсию GoVietStay. Дата: … Гостей: … Отель: …",
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-3 right-3 z-50 rounded-full bg-green-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-2xl transition hover:bg-green-600 md:bottom-5 md:right-5"
-      >
-        WhatsApp • Написать
-      </a>
+      <div className="fixed bottom-3 right-3 left-3 z-50 flex justify-end gap-2 md:bottom-5 md:right-5 md:left-auto" aria-label="Связаться с GoVietStay">
+        <a
+          href={contactWa(
+            "Здравствуйте! Помогите выбрать экскурсию GoVietStay. Дата: … Гостей: … Отель: …",
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-12 items-center justify-center rounded-full bg-green-500 px-4 py-3.5 text-center text-sm font-extrabold text-white shadow-2xl transition hover:bg-green-600"
+        >
+          WhatsApp
+        </a>
+        <a href="https://t.me/govietstay_travel_bot" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-full bg-[#1676A3] px-4 py-3.5 text-center text-sm font-extrabold text-white shadow-2xl transition hover:bg-[#115d83]" aria-label="GoVietStay Assistant в Telegram — помощь 24/7">
+          Telegram 24/7
+        </a>
+      </div>
 
       <BookingModal pkg={bookingPackage} onClose={() => setBookingPackage(null)} />
     </main>
