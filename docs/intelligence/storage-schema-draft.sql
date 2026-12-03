@@ -69,21 +69,7 @@ create table govietstay_intelligence.aeo_reviews (
   page_url text,
   reason text not null check(length(reason) between 1 and 500),
   primary key(audit_id,prompt_id,prompt_version,language),
-  check ((status='missing' and page_url is null) or (status in ('covered','partial') and page_url is not null and page_url ~* '^https://([a-z0-9-]+\.)*govietstay\.com(/[^?#[:space:]]*)? on govietstay_intelligence.planned_observations(run_id,destination);
-create index intelligence_result_time on govietstay_intelligence.results(observed_at);
-alter table govietstay_intelligence.runs enable row level security;
-alter table govietstay_intelligence.planned_observations enable row level security;
-alter table govietstay_intelligence.results enable row level security;
-alter table govietstay_intelligence.citations enable row level security;
-alter table govietstay_intelligence.competitors enable row level security;
-alter table govietstay_intelligence.aeo_reviews enable row level security;
-revoke all on all tables in schema govietstay_intelligence from public,anon,authenticated,service_role;
--- No client grants or policies. Before deployment create a dedicated server writer and
--- reader with least privilege, verify schema is not exposed, and test role access.
--- Ingestion MUST validate with collect.mjs and commit result/citations/competitors atomically.
--- Cross-table evidence consistency needs transaction-level validation in the adapter.
-commit;
-))
+  check ((status='missing' and page_url is null) or (status in ('covered','partial') and page_url is not null and page_url ~* '^https://([a-z0-9-]+[.])*govietstay[.]com(/[^?#[:space:]]*)?$'))
 );
 create index intelligence_run_destination on govietstay_intelligence.planned_observations(run_id,destination);
 create index intelligence_result_time on govietstay_intelligence.results(observed_at);
@@ -92,9 +78,8 @@ alter table govietstay_intelligence.planned_observations enable row level securi
 alter table govietstay_intelligence.results enable row level security;
 alter table govietstay_intelligence.citations enable row level security;
 alter table govietstay_intelligence.competitors enable row level security;
+alter table govietstay_intelligence.aeo_reviews enable row level security;
 revoke all on all tables in schema govietstay_intelligence from public,anon,authenticated,service_role;
--- No client grants or policies. Before deployment create a dedicated server writer and
--- reader with least privilege, verify schema is not exposed, and test role access.
--- Ingestion MUST validate with collect.mjs and commit result/citations/competitors atomically.
--- Cross-table evidence consistency needs transaction-level validation in the adapter.
+-- No client grants or policies. Dedicated server roles require separate staging review.
+-- Ingestion must validate evidence and write atomically.
 commit;
