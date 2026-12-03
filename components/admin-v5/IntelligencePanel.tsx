@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import type {SupabaseClient} from "@supabase/supabase-js";
 import roots from "../../scripts/intelligence/prompt-roots.v1.json";
 import locales from "../../scripts/intelligence/prompt-locales.v1.json";
 import {buildRegistry} from "../../scripts/intelligence/registry-core.mjs";
@@ -16,7 +17,7 @@ type Aeo=ReturnType<typeof summarizeAeo>;
 type SearchOverview={clicks?:unknown;impressions?:unknown;ctr?:unknown;avg_position?:unknown;pages?:unknown;queries?:unknown};
 type SearchSync={status?:string;completed_at?:string;start_date?:string;end_date?:string;rows_upserted?:number};
 const metric=(v:unknown)=>v===null||v===undefined||v===""||!Number.isFinite(Number(v))?"—":Number(v).toLocaleString("vi-VN",{maximumFractionDigits:2});
-export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,syncing}:{seoOverview:SearchOverview|null;seoLastSync:SearchSync|null;days:number;onSync:()=>void;syncing:boolean}){
+export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,syncing,supabase}:{seoOverview:SearchOverview|null;seoLastSync:SearchSync|null;days:number;onSync:()=>void;syncing:boolean;supabase:SupabaseClient}){
  const [pilot,setPilot]=useState<Pilot|null>(null);
  const [aeo,setAeo]=useState<Aeo>(()=>summarizeAeo(registry,[]));
  const [destination,setDestination]=useState("long-thanh");
@@ -39,6 +40,37 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    const reviews=data.reviews.map((r:any)=>Object.fromEntries(keys.filter(k=>r[k]!==undefined).map(k=>[k,r[k]])));
    return {report,file:{version:"1.0",reviews}};
  }
+ // Enabled only after the online schema and RLS are independently verified.
+ const onlineEnabled=process.env.NEXT_PUBLIC_GVS_INTELLIGENCE_ONLINE_ARCHIVE==="true";
+ function applyRestored(data:any){
+     if(data?.version!=="1.0"||(!data.ai&&!data.aeo))throw new Error("Tệp sao lưu không hợp lệ.");
+     const ai=data.ai?checkedAi(data.ai):null;
+     const ae=data.aeo?checkedAeo(data.aeo):null;
+     setPilot(ai?.report??null);setAeo(ae?.report??summarizeAeo(registry,[]));setBackup({ai:ai?.file??null,aeo:ae?.file??null});
+     if(ai){setDestination(ai.report.cohort.destination);setLanguage(ai.report.cohort.language);}
+ }
+ async function saveOnline(){
+   setError("");setNotice("");setBusy(true);
+   try{
+     if(!onlineEnabled||(!backup.ai&&!backup.aeo))throw new Error("Chưa sẵn sàng lưu trực tuyến.");
+     const envelope=await encryptArchive({version:"1.0",...backup},passphrase);
+     const {data,error}=await supabase.from("intelligence_encrypted_snapshots").insert({envelope}).select("id,created_at").single();
+     if(error||!data?.id)throw new Error("Không xác nhận được bản lưu trực tuyến. Kiểm tra cấu hình và quyền Owner.");
+     setNotice("Đã xác nhận bản lưu trực tuyến: "+new Date(data.created_at).toLocaleString("vi-VN"));
+   }catch(e){setError(e instanceof Error?e.message:"Không lưu được dữ liệu.");}
+   finally{setBusy(false);setPassphrase("");}
+ }
+ async function restoreOnline(){
+   setError("");setNotice("");setBusy(true);
+   try{
+     if(!onlineEnabled)throw new Error("Lưu trực tuyến chưa được kích hoạt.");
+     const {data,error}=await supabase.from("intelligence_encrypted_snapshots").select("id,created_at,envelope").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1).maybeSingle();
+     if(error||!data?.envelope)throw new Error("Chưa có bản lưu trực tuyến khả dụng.");
+     applyRestored(await decryptArchive(data.envelope,passphrase));
+     setNotice("Đã khôi phục bản lưu mới nhất và xác thực dữ liệu.");
+   }catch(e){setError(e instanceof Error?e.message:"Không khôi phục được dữ liệu.");}
+   finally{setBusy(false);setPassphrase("");}
+ }
  async function saveArchive(){
    setError("");setNotice("");setBusy(true);
    try{
@@ -55,11 +87,7 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    try{
      if(file.size>4_001_000)throw new Error("Tệp sao lưu quá lớn.");
      const data=await decryptArchive(JSON.parse(await file.text()),passphrase);
-     if(data?.version!=="1.0"||(!data.ai&&!data.aeo))throw new Error("Tệp sao lưu không hợp lệ.");
-     const ai=data.ai?checkedAi(data.ai):null;
-     const ae=data.aeo?checkedAeo(data.aeo):null;
-     setPilot(ai?.report??null);setAeo(ae?.report??summarizeAeo(registry,[]));setBackup({ai:ai?.file??null,aeo:ae?.file??null});
-     if(ai){setDestination(ai.report.cohort.destination);setLanguage(ai.report.cohort.language);}
+     applyRestored(data);
      setNotice("Đã mở bản sao lưu và xác thực lại dữ liệu.");
    }catch(e){setError(e instanceof Error?e.message:"Không mở được bản sao lưu.");}
    finally{setBusy(false);setPassphrase("");}
@@ -88,7 +116,7 @@ export default function IntelligencePanel({seoOverview,seoLastSync,days,onSync,s
    </div>
    <div className="gva-grid2"><label>Thị trường<select className="gva-select" value={destination} onChange={e=>setDestination(e.target.value)}>{Object.entries(destinations).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label><label>Ngôn ngữ<select className="gva-select" value={language} onChange={e=>setLanguage(e.target.value)}>{Object.entries(languages).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label></div>
    <div className="gva-grid2"><label>Nhập kết quả AI (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"ai");e.target.value="";}}/></label><label>Nhập kiểm tra AEO (JSON)<input className="gva-input" type="file" accept=".json,application/json" onChange={e=>{void importFile(e.target.files?.[0],"aeo");e.target.value="";}}/></label></div>
-   <div className="gva-card"><h3>Sao lưu dữ liệu AI / AEO mã hóa</h3><p className="gva-mini">Tệp riêng AES-256-GCM; không gửi lên máy chủ. Dùng mật khẩu dài ít nhất 16 ký tự, lưu riêng với tệp. Không nhập thông tin cá nhân khách hàng. Không thay thế database staging.</p><label>Mật khẩu sao lưu<input className="gva-input" type="password" autoComplete="off" value={passphrase} onChange={e=>setPassphrase(e.target.value)} disabled={busy}/></label><div className="gva-grid2"><button type="button" className="gva-btn" disabled={busy||passphrase.length<16||(!backup.ai&&!backup.aeo)} onClick={()=>void saveArchive()}>Tạo bản sao lưu mã hóa</button><label>Mở bản sao lưu (JSON)<input className="gva-input" disabled={busy||passphrase.length<16} type="file" accept=".json,application/json" onChange={e=>{void restoreArchive(e.target.files?.[0]);e.target.value="";}}/></label></div>{notice&&<p role="status">{notice}</p>}</div>
+   <div className="gva-card"><h3>Sao lưu dữ liệu AI / AEO mã hóa</h3><p className="gva-mini">Tệp riêng AES-256-GCM; bản lưu trực tuyến chỉ gửi dữ liệu đã mã hóa. Dùng mật khẩu dài ít nhất 16 ký tự, lưu riêng với tệp. Không nhập thông tin cá nhân khách hàng. Không thay thế database staging.</p><label>Mật khẩu sao lưu<input className="gva-input" type="password" autoComplete="off" value={passphrase} onChange={e=>setPassphrase(e.target.value)} disabled={busy}/></label><div className="gva-grid2"><button type="button" className="gva-btn" disabled={busy||passphrase.length<16||(!backup.ai&&!backup.aeo)} onClick={()=>void saveArchive()}>Tạo bản sao lưu mã hóa</button><label>Mở bản sao lưu (JSON)<input className="gva-input" disabled={busy||passphrase.length<16} type="file" accept=".json,application/json" onChange={e=>{void restoreArchive(e.target.files?.[0]);e.target.value="";}}/></label></div>{onlineEnabled?<div className="gva-grid2"><button type="button" className="gva-btn" disabled={busy||passphrase.length<16||(!backup.ai&&!backup.aeo)} onClick={()=>void saveOnline()}>Lưu bản mã hóa trực tuyến</button><button type="button" className="gva-btn" disabled={busy||passphrase.length<16} onClick={()=>void restoreOnline()}>Mở bản lưu trực tuyến mới nhất</button></div>:<p className="gva-mini">Lưu trữ trực tuyến chưa kích hoạt: chờ nghiệm thu schema và quyền truy cập.</p>}{notice&&<p role="status">{notice}</p>}</div>
    {error&&<p role="alert" className="gva-msg err">{error}</p>}
    <div className="gva-grid2" style={{marginTop:16}}>
      <div className="gva-card"><h3>GEO / AIO · AI Visibility</h3><h2>{current?.metrics.score??"—"}</h2><p className="gva-mini">Điểm mẫu / 100, không phải thị phần AI.</p>
