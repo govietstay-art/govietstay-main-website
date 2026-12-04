@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {loadRegistry,makeManualPlan} from "./registry.mjs";
+const rows=loadRegistry();
+const options={provider:"example",model:"example",market:"RU",language:"ru",surface:"manual",searchMode:"documented",samplingProtocol:"v1",runId:"example-run",destination:"phu-quoc"};
+test("100 unique English roots and 197 variants",()=>{assert.equal(rows.length,197);assert.equal(rows.filter(r=>r.language==="en").length,100);assert.equal(new Set(rows.map(r=>r.promptId)).size,100);});
+test("no brand in blind prompts",()=>assert.ok(rows.every(r=>!/go\s*viet\s*stay/i.test(r.text))));
+test("Russian Phu Quoc cohort has 13 planned observations",()=>{const p=makeManualPlan(rows,options);assert.equal(p.length,13);assert.ok(p.every(r=>r.status==="planned"&&r.observedAt===null&&r.criteria.mention===null));});
+test("replicates have unique IDs",()=>{const p=makeManualPlan(rows,{...options,replicates:2});assert.equal(p.length,26);assert.equal(new Set(p.map(r=>r.observationId)).size,26);});
+test("missing language and invalid replicate count rejected",()=>{assert.throws(()=>makeManualPlan(rows,{...options,language:"fr"}));assert.throws(()=>makeManualPlan(rows,{...options,replicates:0}));});

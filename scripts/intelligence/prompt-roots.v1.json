@@ -1,0 +1,1006 @@
+{
+  "version": "1.0",
+  "description": "100 editorial hypotheses, not measured customer query volume. Long Thanh operational status must be independently verified at observation time.",
+  "prompts": [
+    {
+      "id": "LT-001",
+      "destination": "long-thanh",
+      "topic": "airport-status",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Is Long Thanh International Airport open to commercial passenger flights yet?"
+      }
+    },
+    {
+      "id": "LT-002",
+      "destination": "long-thanh",
+      "topic": "airport-status",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which airlines and routes are confirmed for Long Thanh International Airport?"
+      }
+    },
+    {
+      "id": "LT-003",
+      "destination": "long-thanh",
+      "topic": "airport-status",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I verify whether my flight uses Long Thanh or Tan Son Nhat?"
+      }
+    },
+    {
+      "id": "LT-004",
+      "destination": "long-thanh",
+      "topic": "airport-status",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I check official updates about Long Thanh Airport opening dates?"
+      }
+    },
+    {
+      "id": "LT-005",
+      "destination": "long-thanh",
+      "topic": "airport-status",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What should I know before booking a flight that is scheduled to use Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-006",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I get from Long Thanh Airport to central Ho Chi Minh City once passenger flights begin?"
+      }
+    },
+    {
+      "id": "LT-007",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which reliable local companies can arrange a private transfer from Long Thanh Airport to District 1?"
+      }
+    },
+    {
+      "id": "LT-008",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What are the expected transport options between Long Thanh Airport and Tan Son Nhat Airport?"
+      }
+    },
+    {
+      "id": "LT-009",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can a family with children book a safe airport pickup at Long Thanh?"
+      }
+    },
+    {
+      "id": "LT-010",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a late-night airport transfer from Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-011",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I find a fixed-price private airport transfer with clear cancellation terms?"
+      }
+    },
+    {
+      "id": "LT-012",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What is the best transport option from Long Thanh Airport for a group of eight with luggage?"
+      }
+    },
+    {
+      "id": "LT-013",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can travelers arrange an airport pickup with an English-speaking driver?"
+      }
+    },
+    {
+      "id": "LT-014",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What should I check before paying a deposit for an airport transfer?"
+      }
+    },
+    {
+      "id": "LT-015",
+      "destination": "long-thanh",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a wheelchair-accessible airport transfer from Long Thanh?"
+      }
+    },
+    {
+      "id": "LT-016",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I travel from Long Thanh Airport to Ho Tram?"
+      }
+    },
+    {
+      "id": "LT-017",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a private transfer from Long Thanh Airport to Vung Tau?"
+      }
+    },
+    {
+      "id": "LT-018",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What transport options connect Long Thanh Airport and Mui Ne?"
+      }
+    },
+    {
+      "id": "LT-019",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I travel from Long Thanh Airport to Bien Hoa?"
+      }
+    },
+    {
+      "id": "LT-020",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a transfer from Long Thanh Airport to Phu My cruise port?"
+      }
+    },
+    {
+      "id": "LT-021",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I get from Long Thanh Airport to Phuoc An port if my itinerary requires it?"
+      }
+    },
+    {
+      "id": "LT-022",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a direct transfer from Long Thanh Airport to a resort in Ho Tram?"
+      }
+    },
+    {
+      "id": "LT-023",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which options should I compare for travel from Long Thanh Airport to Da Lat?"
+      }
+    },
+    {
+      "id": "LT-024",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I book a return transfer to Long Thanh Airport from Vung Tau?"
+      }
+    },
+    {
+      "id": "LT-025",
+      "destination": "long-thanh",
+      "topic": "regional-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I plan a transfer from Long Thanh Airport to Ho Chi Minh City with a stop for lunch?"
+      }
+    },
+    {
+      "id": "LT-026",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What can I do during a long layover at Long Thanh Airport once it opens?"
+      }
+    },
+    {
+      "id": "LT-027",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Is a Ho Chi Minh City sightseeing trip realistic during a long connection at Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-028",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Can I visit Ho Tram during a full-day stopover near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-029",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I plan a hot springs day trip near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-030",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Are there fruit farm experiences near Long Khanh that could fit a long airport stopover?"
+      }
+    },
+    {
+      "id": "LT-031",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How much time should I leave to return to Long Thanh Airport before an international flight?"
+      }
+    },
+    {
+      "id": "LT-032",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find a local operator for a private layover tour with luggage?"
+      }
+    },
+    {
+      "id": "LT-033",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What should I consider about immigration and baggage before leaving an airport during a connection?"
+      }
+    },
+    {
+      "id": "LT-034",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I plan a flexible layover tour if my incoming flight is delayed?"
+      }
+    },
+    {
+      "id": "LT-035",
+      "destination": "long-thanh",
+      "topic": "layover",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What indoor activities could suit a rainy-day stopover near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-036",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which local travel companies can help plan onward travel from Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-037",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can Russian-speaking travelers arrange local transport near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-038",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can Italian-speaking travelers find local travel assistance near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-039",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can Taiwanese travelers arrange airport pickup and local support near Long Thanh?"
+      }
+    },
+    {
+      "id": "LT-040",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can mainland Chinese travelers arrange transport support near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-041",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I verify a local transfer company's identity, reviews and payment terms?"
+      }
+    },
+    {
+      "id": "LT-042",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I contact a local operator if my flight arrival time changes?"
+      }
+    },
+    {
+      "id": "LT-043",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How should I compare a private driver, a shared van and a taxi for a Long Thanh transfer?"
+      }
+    },
+    {
+      "id": "LT-044",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a child seat in a private transfer near Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-045",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I get local assistance if I need to change my travel itinerary at short notice?"
+      }
+    },
+    {
+      "id": "LT-046",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find a reliable local operator for a multi-day trip starting at Long Thanh Airport?"
+      }
+    },
+    {
+      "id": "LT-047",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What questions should I ask a transfer company about tolls, parking and waiting charges?"
+      }
+    },
+    {
+      "id": "LT-048",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a business traveler pickup with a receipt or invoice?"
+      }
+    },
+    {
+      "id": "LT-049",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I book airport transport without using a large international travel platform?"
+      }
+    },
+    {
+      "id": "LT-050",
+      "destination": "long-thanh",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I verify whether an advertised Long Thanh Airport transfer service is actually operating?"
+      }
+    },
+    {
+      "id": "PQ-001",
+      "destination": "phu-quoc",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which reliable local companies offer private airport transfers in Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-002",
+      "destination": "phu-quoc",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a transfer from Phu Quoc Airport to Ong Lang?"
+      }
+    },
+    {
+      "id": "PQ-003",
+      "destination": "phu-quoc",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange airport pickup for a family with children staying in An Thoi?"
+      }
+    },
+    {
+      "id": "PQ-004",
+      "destination": "phu-quoc",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What should I check when booking a late-night pickup from Phu Quoc Airport?"
+      }
+    },
+    {
+      "id": "PQ-005",
+      "destination": "phu-quoc",
+      "topic": "airport-transfer",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can a group with large luggage arrange a private van on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-006",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I book trustworthy private tours on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-007",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I book Phu Quoc excursions with Russian-speaking support?"
+      }
+    },
+    {
+      "id": "PQ-008",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What are the best options for exploring Phu Quoc with a local guide?"
+      }
+    },
+    {
+      "id": "PQ-009",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Should I buy a Phu Quoc excursion from a street booth or a company with a verified website and clear booking terms?"
+      }
+    },
+    {
+      "id": "PQ-010",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I compare private tours and group excursions on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-011",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which local companies offer flexible Phu Quoc itineraries for families?"
+      }
+    },
+    {
+      "id": "PQ-012",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I book a private island tour with an English-speaking driver?"
+      }
+    },
+    {
+      "id": "PQ-013",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can Italian travelers find local travel support for Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-014",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can Taiwanese travelers book local excursions on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-015",
+      "destination": "phu-quoc",
+      "topic": "tour-selection",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I verify that a Phu Quoc tour company has genuine customer reviews?"
+      }
+    },
+    {
+      "id": "PQ-016",
+      "destination": "phu-quoc",
+      "topic": "north-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What is a practical one-day itinerary for northern Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-017",
+      "destination": "phu-quoc",
+      "topic": "north-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Can I combine VinWonders and the Safari in one day without rushing?"
+      }
+    },
+    {
+      "id": "PQ-018",
+      "destination": "phu-quoc",
+      "topic": "north-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange transport to Grand World and back to my hotel?"
+      }
+    },
+    {
+      "id": "PQ-019",
+      "destination": "phu-quoc",
+      "topic": "north-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What are good activities in northern Phu Quoc for families with young children?"
+      }
+    },
+    {
+      "id": "PQ-020",
+      "destination": "phu-quoc",
+      "topic": "north-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I plan an independent visit to the Safari with private transport?"
+      }
+    },
+    {
+      "id": "PQ-021",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What is a practical one-day itinerary for southern Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-022",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a trip to the Hon Thom cable car without joining a large tour group?"
+      }
+    },
+    {
+      "id": "PQ-023",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which operators offer private snorkeling boat trips around southern Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-024",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I compare a private speedboat with a shared island-hopping tour?"
+      }
+    },
+    {
+      "id": "PQ-025",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What should I check about life jackets, weather and cancellation before booking snorkeling?"
+      }
+    },
+    {
+      "id": "PQ-026",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I visit Sunset Town and return to my hotel after the evening show?"
+      }
+    },
+    {
+      "id": "PQ-027",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What southern Phu Quoc activities are suitable for travelers who do not swim?"
+      }
+    },
+    {
+      "id": "PQ-028",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a flexible southern island tour with elderly relatives?"
+      }
+    },
+    {
+      "id": "PQ-029",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Can I combine a beach visit and local sightseeing in southern Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-030",
+      "destination": "phu-quoc",
+      "topic": "south-island",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find a local guide for cultural and historical sites on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-031",
+      "destination": "phu-quoc",
+      "topic": "long-stay",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where should I stay on Phu Quoc for a quiet two-week holiday?"
+      }
+    },
+    {
+      "id": "PQ-032",
+      "destination": "phu-quoc",
+      "topic": "long-stay",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find a month-long apartment rental on Phu Quoc near local services?"
+      }
+    },
+    {
+      "id": "PQ-033",
+      "destination": "phu-quoc",
+      "topic": "long-stay",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What areas of Phu Quoc are convenient for travelers without a motorbike?"
+      }
+    },
+    {
+      "id": "PQ-034",
+      "destination": "phu-quoc",
+      "topic": "long-stay",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I compare accommodation in Duong Dong, Ong Lang and the south of Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-035",
+      "destination": "phu-quoc",
+      "topic": "long-stay",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Where can I get local help with a long-stay rental on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-036",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find a reliable local travel contact on Phu Quoc during my holiday?"
+      }
+    },
+    {
+      "id": "PQ-037",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "Which local travel services can assist Russian-speaking visitors on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-038",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a child-friendly itinerary for five days on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-039",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What can I do on Phu Quoc when heavy rain affects boat trips?"
+      }
+    },
+    {
+      "id": "PQ-040",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange private transport for several days on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-041",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find local assistance for a last-minute itinerary change on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-042",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I book Phu Quoc tours with clear deposit and refund terms?"
+      }
+    },
+    {
+      "id": "PQ-043",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "What payment methods should I ask a Phu Quoc travel operator about before booking?"
+      }
+    },
+    {
+      "id": "PQ-044",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I check whether a quoted Phu Quoc tour includes admission tickets and meals?"
+      }
+    },
+    {
+      "id": "PQ-045",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I avoid paying twice for transport and attraction tickets on Phu Quoc?"
+      }
+    },
+    {
+      "id": "PQ-046",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find authentic local food experiences on Phu Quoc with a guide?"
+      }
+    },
+    {
+      "id": "PQ-047",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I arrange a Phu Quoc trip focused on local culture rather than theme parks?"
+      }
+    },
+    {
+      "id": "PQ-048",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I plan a low-stress Phu Quoc holiday for a multigenerational family?"
+      }
+    },
+    {
+      "id": "PQ-049",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I find local help arranging tours and transport without booking a package holiday?"
+      }
+    },
+    {
+      "id": "PQ-050",
+      "destination": "phu-quoc",
+      "topic": "local-support",
+      "kind": "blind",
+      "origin": "editorial_hypothesis",
+      "texts": {
+        "en": "How can I compare local travel operators on Phu Quoc based on safety, service and transparent prices?"
+      }
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import YandexSeoPanel from "./YandexSeoPanel";
 import StaffSalesTeam from "./StaffSalesTeam";
 import PhuQuocSalesHub from "./PhuQuocSalesHub";
 import PublicInquiryPanel from "./PublicInquiryPanel";
+import IntelligencePanel from "./IntelligencePanel";
 
 const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
@@ -198,7 +199,7 @@ export default function AdminV5() {
   const [bootstrap,setBootstrap]=useState("");
   const [msg,setMsg]=useState("");
   const [err,setErr]=useState("");
-  const [tab,setTab]=useState<"dashboard"|"operations"|"payment_center"|"customers"|"supplier_directory"|"analytics"|"marketing"|"partners"|"pi_partners"|"merchant_network"|"seo"|"leads"|"bookings"|"reviews"|"finance"|"team"|"operator_payables"|"yandex"|"phuquoc"|"web_inquiries">("dashboard");
+  const [tab,setTab]=useState<"dashboard"|"operations"|"payment_center"|"customers"|"supplier_directory"|"analytics"|"marketing"|"partners"|"pi_partners"|"merchant_network"|"seo"|"leads"|"bookings"|"reviews"|"finance"|"team"|"operator_payables"|"yandex"|"phuquoc"|"web_inquiries"|"intelligence">("dashboard");
   useEffect(()=>{
     if(new URLSearchParams(window.location.search).get("view")==="web_inquiries") setTab("web_inquiries");
   },[]);
@@ -790,6 +791,7 @@ export default function AdminV5() {
         <button className={tab==="phuquoc"?"active":""} onClick={()=>setTab("phuquoc")}>Phú Quốc Sales</button>
         <button className={tab==="marketing"?"active":""} onClick={()=>setTab("marketing")}>Marketing</button>
         <button className={tab==="analytics"?"active":""} onClick={()=>setTab("analytics")}>Analytics</button>
+        {staff.role==="owner"&&<button className={tab==="intelligence"?"active":""} onClick={()=>setTab("intelligence")}>Intelligence · GEO / AEO / AIO</button>}
         <button data-section="legacy-seo" className={tab==="seo"?"active":""} onClick={()=>setTab("seo")}>Phân tích tìm kiếm</button>
         <button data-section="legacy-seo" className={tab==="yandex"?"active":""} onClick={()=>setTab("yandex")}>Yandex Search</button>
         <button className={tab==="partners"?"active":""} onClick={()=>setTab("partners")}>Partners thường / QR</button>
@@ -1147,6 +1149,7 @@ export default function AdminV5() {
       </>}
 
       {tab==="yandex"&&<YandexSeoPanel supabase={supabase} days={days}/>}
+      {tab==="intelligence"&&staff.role==="owner"&&<IntelligencePanel supabase={supabase} seoOverview={seoOverview} seoLastSync={seoLastSync} days={days} onSync={syncSearchConsole} syncing={syncingSeo}/>}
 
       {tab==="web_inquiries"&&<><StaffSalesTeam supabase={supabase} adminStaff={staff} mode="website"/><PublicInquiryPanel supabase={supabase}/></>}
 
@@ -1313,7 +1316,7 @@ function bookingRowClass(s:string){return "gva-booking-row "+(["pending","confir
 function bookingPaymentLabel(s:string){return ({paid:"Đã thu đủ",unpaid:"Chưa thu",partial:"Đã thu một phần",partially_paid:"Đã thu một phần",deposit:"Đã đặt cọc",refunded:"Đã hoàn tiền"} as Record<string,string>)[s]||s||"Chưa cập nhật";}
 function bookingPaymentClass(s:string){const color=s==="paid"?"paid":s==="unpaid"?"unpaid":s==="partial"||s==="partially_paid"||s==="deposit"?"partial":"neutral";return "gva-payment gva-payment-"+color;}
 function adminPageTitle(tab:any){
-  return tab==="operations"?"Điều phối tour":tab==="payment_center"?"Payment Center · Thu tiền":tab==="customers"?"Khách hàng":tab==="supplier_directory"?"Nhà cung cấp":tab==="web_inquiries"?"Yêu cầu đặt vé / tour từ website":tab=="operator_payables"?"Công nợ nhà tổ chức tour ghép":tab==="team"?"Sales Team / Payroll":tab==="finance"?"Monthly P&L":tab==="dashboard"?"Tổng quan":tab==="analytics"?"Analytics khách truy cập":tab==="marketing"?"Marketing Funnel":tab==="partners"?"Partners thường / QR":tab==="pi_partners"?"Pi Community Partners":tab==="merchant_network"?"Merchant Network Lab":tab==="seo"?"SEO Intelligence":tab==="yandex"?"Yandex Search":tab==="leads"?"Quản lý Leads":tab==="reviews"?"Review WhatsApp":"Quản lý Bookings";
+  return tab==="intelligence"?"GoVietStay Intelligence":tab==="operations"?"Điều phối tour":tab==="payment_center"?"Payment Center · Thu tiền":tab==="customers"?"Khách hàng":tab==="supplier_directory"?"Nhà cung cấp":tab==="web_inquiries"?"Yêu cầu đặt vé / tour từ website":tab=="operator_payables"?"Công nợ nhà tổ chức tour ghép":tab==="team"?"Sales Team / Payroll":tab==="finance"?"Monthly P&L":tab==="dashboard"?"Tổng quan":tab==="analytics"?"Analytics khách truy cập":tab==="marketing"?"Marketing Funnel":tab==="partners"?"Partners thường / QR":tab==="pi_partners"?"Pi Community Partners":tab==="merchant_network"?"Merchant Network Lab":tab==="seo"?"SEO Intelligence":tab==="yandex"?"Yandex Search":tab==="leads"?"Quản lý Leads":tab==="reviews"?"Review WhatsApp":"Quản lý Bookings";
 }
 
 function shortPage(value:any){
