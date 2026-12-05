@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
+import { comboPriceText, comboUsdText, comboSavingText, tourPriceText } from "../../lib/publicPriceCatalog";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import { phuQuocTours, type PhuQuocTour } from "./phuQuocPartnerTours";
@@ -130,9 +131,9 @@ const signaturePackages: SignaturePackage[] = [
       "Англоговорящий гид",
       "Локальные рекомендации GoVietStay",
     ],
-    priceVnd: "2,660,000 VND / человек",
-    priceUsd: "≈ 102.31 USD / человек",
-    saving: "Экономия 140,000 VND",
+    priceVnd: comboPriceText("combo1"),
+    priceUsd: comboUsdText("combo1"),
+    saving: comboSavingText("combo1"),
   },
   {
     id: "combo-2-sea-heritage",
@@ -172,9 +173,9 @@ const signaturePackages: SignaturePackage[] = [
       "Минеральная вода",
       "Поддержка 24/7",
     ],
-    priceVnd: "2,090,000 VND / человек",
-    priceUsd: "≈ 80.38 USD / человек",
-    saving: "Экономия 110,000 VND",
+    priceVnd: comboPriceText("combo2"),
+    priceUsd: comboUsdText("combo2"),
+    saving: comboSavingText("combo2"),
   },
   {
     id: "combo-3-top-central-vietnam",
@@ -218,9 +219,9 @@ const signaturePackages: SignaturePackage[] = [
       "Минеральная вода",
       "Поддержка WhatsApp / Telegram",
     ],
-    priceVnd: "3,500,000 VND / человек",
-    priceUsd: "≈ 134.62 USD / человек",
-    saving: "Экономия 250,000 VND",
+    priceVnd: comboPriceText("combo3"),
+    priceUsd: comboUsdText("combo3"),
+    saving: comboSavingText("combo3"),
   },
   {
     id: "combo-4-cultural-journey",
@@ -274,9 +275,9 @@ const signaturePackages: SignaturePackage[] = [
       "Минеральная вода",
       "Поддержка 24/7",
     ],
-    priceVnd: "3,995,000 VND / человек",
-    priceUsd: "≈ 153.65 USD / человек",
-    saving: "Экономия 255,000 VND",
+    priceVnd: comboPriceText("combo4"),
+    priceUsd: comboUsdText("combo4"),
+    saving: comboSavingText("combo4"),
   },
 ];
 
@@ -511,8 +512,8 @@ const ruTours: RuTour[] = [
     duration: "На весь день",
     intro:
       "Золотой мост, французская деревня, канатная дорога и один из самых известных видов Центрального Вьетнама.",
-    groupPriceAdult: "от 1,550,000 VND (~$60)",
-    groupPriceChild: "от 1,450,000 VND (~$56)",
+    groupPriceAdult: tourPriceText("bana", "adult"),
+    groupPriceChild: tourPriceText("bana", "child"),
     ruPriceAdult: "от 2,200,000 VND (~$85)",
     ruPriceChild: "от 2,000,000 VND (~$77)",
     upgradeNote:
@@ -551,8 +552,8 @@ const ruTours: RuTour[] = [
     duration: "На полдня / день",
     intro:
       "Быстрый катер, пляж, островная атмосфера и отдых на море недалеко от Хойана.",
-    groupPriceAdult: "от 950,000 VND (~$37) / чел.",
-    groupPriceChild: "уточняется",
+    groupPriceAdult: tourPriceText("cham", "adult"),
+    groupPriceChild: tourPriceText("cham", "child"),
     ruPriceAdult: "от 1,800,000 VND (~$69) / чел.",
     ruPriceChild: "от 1,500,000 VND (~$58) / чел.",
     upgradeNote:
@@ -586,8 +587,8 @@ const ruTours: RuTour[] = [
     duration: "Полдня",
     intro:
       "Знаменитая корзинная лодка, кокосовый лес и лёгкая программа, которую удобно сочетать с древним городом Хойан.",
-    groupPriceAdult: "от 1,250,000 VND (~$48)",
-    groupPriceChild: "от 1,000,000 VND (~$38)",
+    groupPriceAdult: tourPriceText("hoian", "adult"),
+    groupPriceChild: tourPriceText("hoian", "child"),
     ruPriceAdult: "от 1,800,000 VND (~$69)",
     ruPriceChild: "от 1,600,000 VND (~$62)",
     upgradeNote:
@@ -664,8 +665,8 @@ const ruTours: RuTour[] = [
     duration: "На весь день",
     intro:
       "Классический маршрут в Хюэ: цитадель, история императорской династии и одна из самых культурных экскурсий Центрального Вьетнама.",
-    groupPriceAdult: "от 1,450,000 VND (~$56)",
-    groupPriceChild: "от 1,250,000 VND (~$48)",
+    groupPriceAdult: tourPriceText("hue", "adult"),
+    groupPriceChild: tourPriceText("hue", "child"),
     ruPriceAdult: "от 1,950,000 VND (~$75)",
     ruPriceChild: "от 1,750,000 VND (~$67)",
     upgradeNote:
