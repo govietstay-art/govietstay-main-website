@@ -1,3 +1,4 @@
+import ItalySupport from "./ItalySupport";
 import type {ItalySeoPage} from "../../../lib/italySeoPages";
 import {italyMarketConfig} from "../../../lib/italyMarketConfig";
 import {getItalyVisual} from "../../../lib/italyVisuals";
@@ -15,13 +16,15 @@ export default function ItalyPage({page,related}:{page:ItalySeoPage;related:Ital
   const visual=getItalyVisual(page.slug,page.destination);
   const canonical=`https://www.govietstay.com/it/${page.slug}`;
   const schema={"@context":"https://schema.org","@type":page.type==="guide"?"Article":"WebPage",headline:page.h1,description:page.desc,url:canonical,inLanguage:"it-IT",dateModified:page.updated,author:{"@type":"Organization",name:"GoVietStay"}};
+  const breadcrumbSchema={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"GoVietStay Italia",item:"https://www.govietstay.com/it"},{"@type":"ListItem",position:2,name:page.h1,item:canonical}]};
   const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:page.faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
   const privateLike=page.type==="private"||page.slug.includes("bambini")||page.slug.includes("coppia");
   return <main className={styles.page} lang="it-IT">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema)}}/>
     <header className={styles.nav}><a href="/it" className={styles.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay"/><span><b>GoVietStay</b><small>ITALIA → VIETNAM</small></span></a><nav><a href="/it">Home Italia</a><a href="/it/tour-privato-da-nang">Privato</a><a href="/it/vietnam-centrale-fai-da-te">Centro</a><a href="/it/phu-quoc-fai-da-te">Phu Quoc</a><a className={styles.cta} href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></nav></header>
 
-    <section className={styles.hero}><img src={visual.hero} alt={page.h1} fetchPriority="high"/><div className={styles.shade}/><div className={styles.heroInner}><div><p>{page.destination} · VIAGGIATORI ITALIANI</p><h1>{page.h1}</h1><h2>{page.desc}</h2><blockquote>{page.wiifm}</blockquote><div className={styles.actions}><a href="#prezzo">Prezzo / opzioni</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div></div><aside><small>IL PUNTO IN 30 SECONDI</small><h3>Standard per risparmiare. Privato per controllare il tempo.</h3><p>Confronta sempre lo stesso pacchetto. Il privato viene quotato sul gruppo.</p><div><span>Guida</span><b>Lingua richiesta*</b></div><div><span>Prezzo standard</span><b>Verifica il pacchetto</b></div><div><span>Privato</span><b>Il tuo gruppo</b></div></aside></div></section>
+    <section className={styles.hero}><img src={visual.hero} alt={page.h1} fetchPriority="high"/><div className={styles.shade}/><div className={styles.heroInner}><div><p>{page.destination} · VIAGGIATORI ITALIANI</p><h1>{page.h1}</h1><h2>{page.desc}</h2><blockquote>{page.wiifm}</blockquote><div className={styles.actions}><a href="#prezzo">Prezzo / opzioni</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div></div><aside><small>IL PUNTO IN 30 SECONDI</small><h3>{page.wiifm}</h3><p>{page.bullets[0]}</p><div><span>Guida</span><b>Lingua richiesta*</b></div><div><span>Prezzo standard</span><b>Verifica il pacchetto</b></div><div><span>Privato</span><b>Il tuo gruppo</b></div></aside></div></section>
 
     <section className={styles.gallery}>{visual.gallery.map((src,i)=><figure key={src}><img src={src} alt={`${visual.label} ${i+1}`} loading="lazy"/>{i===0?<figcaption>Foto reali GoVietStay</figcaption>:null}</figure>)}</section>
     <section className={styles.scan}>{page.bullets.map((x,i)=><div key={x}><small>0{i+1}</small><b>{x}</b></div>)}</section>
@@ -41,6 +44,6 @@ export default function ItalyPage({page,related}:{page:ItalySeoPage;related:Ital
     </div>
 
     <section className={styles.related}><p>POTREBBE SERVIRTI ANCHE</p><h2>Pagine collegate</h2><div>{related.map(x=>{const v=getItalyVisual(x.slug,x.destination);return <a href={`/it/${x.slug}`} key={x.slug}><img src={v.hero} alt={x.h1} loading="lazy"/><div><small>{x.destination}</small><b>{x.h1}</b><span>Apri →</span></div></a>})}</div></section>
-    <div className={styles.mobile}><a href={whatsappUrl} target="_blank" rel="noreferrer">💬 WhatsApp</a><a href="/it/tour-privato-da-nang">★ Privato</a><a href="/it/phu-quoc-fai-da-te">🏝 Phu Quoc</a></div>
+    <ItalySupport whatsappUrl={whatsappUrl}/>
   </main>
 }
