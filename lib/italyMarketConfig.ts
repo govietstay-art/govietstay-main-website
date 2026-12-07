@@ -51,7 +51,7 @@ export const italyMarketConfig={
   },
   "pq3": {
     "vnd": PHU_QUOC_PUBLISHED_RATES["TRIP 3"].adult,
-    "eur": 34.2,
+    "eur": 26.9,
     "label": "John’s Tours: 3 isole in barca (TRIP 3)",
     "note": "Tariffa pubblicata per TRIP 3 di John’s Tours con guida in inglese. Non confondere con altri tour in motoscafo o pacchetti con drone; transfer e inclusioni da confermare."
   },
