@@ -45,7 +45,7 @@ Public research import uses JSON through this same directory. It marks every imp
 
 ## Configuration for hosted preview, after local review
 
-Apply `supabase/migrations/20261207022952_supplier_registration.sql` to an isolated hosted staging database first. The script is additive but not idempotent; apply once through the normal migration process. Keep a schema snapshot before deployment. The live Admin client currently points at the established production project; use staging configuration for a true hosted Admin preview rather than pointing test submissions at live data.
+Apply `supabase/migrations/20261207022952_supplier_registration.sql`, then `supabase/migrations/20261207071520_supplier_merge_preserve_profile.sql` to an isolated hosted staging database first. The script is additive but not idempotent; apply once through the normal migration process. Keep a schema snapshot before deployment. The live Admin client currently points at the established production project; use staging configuration for a true hosted Admin preview rather than pointing test submissions at live data.
 
 Server-only variables:
 
@@ -72,3 +72,15 @@ A dedicated `/admin/suppliers` entry renders the same SupplierDirectory componen
 The server can use a scoped Edge gateway instead of a service-role key in Vercel: SUPPLIER_GATEWAY_URL and SUPPLIER_GATEWAY_SECRET. Its random secret is stored in the preview environment; only its SHA-256 hash is deployed in ignored gateway-config.json. The Edge function accepts only the three supplier registration RPCs and the private supplier-rate-cards storage operations. It has no general SQL or table proxy. The Supabase privileged key remains inside the Edge runtime.
 
 Static PDF limit is 3 MB, below the Vercel request limit. Test real hosted behavior with tests/supplier-registration/hosted-acceptance.mjs and a private synthetic-credentials manifest. Do not commit that manifest, raw tokens or signed downloads. The existing WhatsApp staging project is reused without modifying its functions or production.
+
+## Hosted acceptance result — 7 December 2026
+
+All 14 checks in docs/supplier-hosted-acceptance-20261207.json passed on the immutable Vercel preview of application commit f2da358fd7be0b64c40745008af6d6434d15e3c5. This run used real Supabase Auth, PostgREST, RPC/RLS and private Storage; no adapters. Browser requests were restricted to the exact preview origin and staging Supabase origin before the first navigation; telemetry and all other third parties were denied.
+
+Twelve researched suppliers were imported into staging only through the existing import UI as researched/inactive, not as confirmed partners. Synthetic supplier fixtures were subsequently removed. Production still has its original 86 supplier records and no registration migration was applied there. No supplier contact or outreach occurred.
+
+The security advisor flags SECURITY DEFINER routines callable by authenticated users; the Admin routines intentionally need private-token/audit access and all enforce the existing database-backed owner/admin predicate. A real non-admin account was denied reading, approval and file signing. Private token/rate tables intentionally have no user-access policy. Staging password-breach protection remains an account-level setting; only generated, high-entropy synthetic passwords were used.
+
+Production release requires owner approval after reviewing the concrete preview. The release must apply the additive registration migration to the existing production suppliers table, deploy the scoped gateway to production with a separate secret, configure production server variables and release the reviewed commit. Never copy staging test accounts into production. Research import remains inactive/uncontacted and requires duplicate review against the existing 86 records.
+
+The merge follow-up also retains existing rate-card files and nonempty fields when the incoming duplicate has no values, combines service categories without changing the primary order, and retains legacy group_tour_operator/ticket/general classifications used by Finance. Both migration files are required for production. The local regression suite now has 16 passing database checks, including file/data preservation and legacy Finance compatibility.

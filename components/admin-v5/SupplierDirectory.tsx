@@ -5,7 +5,7 @@ import {EMPTY_PROFILE,SERVICES,STATUSES,SupplierProfile,Service,validateProfile,
 import ProfileFields from "../suppliers/ProfileFields";
 import "../suppliers/suppliers.css";
 type Row={id:string;name:string;contact_name:string|null;phone:string|null;whatsapp:string|null;service_area:string|null;supplier_type:string;active:boolean;payment_terms_days:number;notes:string|null;registration_status:string;registration_profile:SupplierProfile|null;proposed_profile:SupplierProfile|null;registration_source:string;registration_revision:number};
-function current(r:Row):SupplierProfile{return r.proposed_profile||r.registration_profile||{...EMPTY_PROFILE,name:r.name,contact_name:r.contact_name||"",phone:r.phone||"",handle:r.whatsapp||r.phone||"",channel:r.whatsapp?"WhatsApp":"Zalo",service_area:r.service_area||"",services:[Object.hasOwn(SERVICES,r.supplier_type)?r.supplier_type as Service:"other"]};}
+function current(r:Row):SupplierProfile{return r.proposed_profile||r.registration_profile||{...EMPTY_PROFILE,name:r.name,contact_name:r.contact_name||"",phone:r.phone||"",handle:r.whatsapp||r.phone||"",channel:r.whatsapp?"WhatsApp":"Zalo",service_area:r.service_area||"",services:[Object.hasOwn(SERVICES,r.supplier_type)?r.supplier_type as Service:r.supplier_type==="group_tour_operator"?"tour":"other"]};}
 export default function SupplierDirectory({supabase}:{supabase:SupabaseClient}){
  const [rows,setRows]=useState<Row[]>([]),[query,setQuery]=useState(""),[status,setStatus]=useState("all"),[service,setService]=useState("all"),[area,setArea]=useState("");
  const [busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState(""),[page,setPage]=useState(0);

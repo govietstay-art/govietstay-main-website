@@ -12,6 +12,7 @@ export async function createDatabase(){
  grant usage on schema public,auth to anon,authenticated,service_role;
  grant select,insert,update,delete on suppliers to anon,authenticated,service_role;`);
  await db.exec(await readFile(new URL('../../supabase/migrations/20261207022952_supplier_registration.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261207071520_supplier_merge_preserve_profile.sql',import.meta.url),'utf8'));
  return db;
 }
 export async function asRole(db,role,admin,fn){

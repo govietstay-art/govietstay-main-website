@@ -14,6 +14,24 @@ await test('Partner update stages changes without overwriting approved data',asy
 await test('Stale review revision rejected',async()=>{await asRole(db,'authenticated',true,()=>assert.rejects(rpc("select admin_supplier_review($1,'approve',0,'',null)",[id]),/changed/));});
 await test('Admin rejects proposed changes, preserving approved profile and link',async()=>{await asRole(db,'authenticated',true,()=>rpc("select admin_supplier_review($1,'reject',2,'Rejected update',null)",[id]));assert.equal((await row()).registration_status,'approved');assert.equal((await row()).name,p.name);});
 await test('Duplicate phone normalization detected and merge preserves canonical ID',async()=>{id2=(await asRole(db,'service_role',false,()=>rpc('select supplier_registration_submit($1,$2,null) id',[{...p,phone:'0901234567'},hash2]))).rows[0].id;await asRole(db,'authenticated',true,async()=>{const matches=await rpc('select * from admin_supplier_duplicates($1)',[id2]);assert.ok(matches.rows.some(r=>r.id===id));await rpc('select admin_supplier_merge($1,$2,0)',[id2,id]);});assert.equal((await row()).registration_status,'approved');assert.equal((await db.query('select merged_into from suppliers where id=$1',[id2])).rows[0].merged_into,id);await asRole(db,'service_role',false,()=>assert.rejects(rpc('select supplier_registration_read($1)',[hash2]),/Invalid/));});
+await test('Merge preserves approved file, nonempty contact details and both service sets',async()=>{
+ const older={...p,name:'Existing merge target',services:['transport'],email:'keep@example.invalid',file_path:'f'.repeat(64)+'.pdf',file_name:'existing.pdf'};
+ const newer={...p,name:'Incoming duplicate',email:'',services:['guide'],intro:''};
+ const target=(await asRole(db,'service_role',false,()=>rpc('select supplier_registration_submit($1,$2,null) id',[older,'d'.repeat(64)]))).rows[0].id;
+ await asRole(db,'authenticated',true,()=>rpc("select admin_supplier_review($1,'approve',0,'',null)",[target]));
+ const source=(await asRole(db,'service_role',false,()=>rpc('select supplier_registration_submit($1,$2,null) id',[newer,'e'.repeat(64)]))).rows[0].id;
+ await asRole(db,'authenticated',true,()=>rpc('select admin_supplier_merge($1,$2,0)',[source,target]));
+ const merged=(await db.query('select proposed_profile p from suppliers where id=$1',[target])).rows[0].p;
+ assert.equal(merged.file_path,older.file_path);assert.equal(merged.email,older.email);assert.deepEqual(merged.services,['transport','guide']);
+});
+await test('Review keeps the legacy group-tour classification required by Finance',async()=>{
+ const legacy=(await db.query("insert into suppliers(name,supplier_type,phone,contact_name) values('Legacy operator','group_tour_operator','0901234567','Contact') returning id")).rows[0].id;
+ await asRole(db,'authenticated',true,()=>rpc('select admin_supplier_link($1,$2)',[legacy,'f'.repeat(64)]));
+ const profile=(await asRole(db,'service_role',false,()=>rpc('select supplier_registration_read($1) p',['f'.repeat(64)]))).rows[0].p;
+ assert.deepEqual(profile.services,['tour']);
+ await asRole(db,'authenticated',true,()=>rpc("select admin_supplier_review($1,'approve',0,'',$2)",[legacy,{...p,services:['tour']}]));
+ assert.equal((await db.query('select supplier_type from suppliers where id=$1',[legacy])).rows[0].supplier_type,'group_tour_operator');
+});
 await test('Cross profile edits cannot select another supplier by ID',async()=>{await asRole(db,'service_role',false,()=>assert.rejects(rpc('select supplier_registration_submit($1,$2,$3)',[{...p,id},hash2,'c'.repeat(64)]),/Invalid/));});
 await test('Revoke and expiry deny read and edit',async()=>{await asRole(db,'authenticated',true,()=>rpc('select admin_supplier_link($1,null)',[id]));await asRole(db,'service_role',false,()=>assert.rejects(rpc('select supplier_registration_read($1)',[hash]),/Invalid/));await asRole(db,'authenticated',true,()=>rpc('select admin_supplier_link($1,$2)',[id,hash]));await db.query("update supplier_private.edit_tokens set expires_at=now()-interval '1 day' where token_hash=$1",[hash]);await asRole(db,'service_role',false,()=>assert.rejects(rpc('select supplier_registration_submit($1,$2,$2)',[p,hash]),/Invalid/));});
 await test('Rate counter persists and rejects request 13',async()=>{await asRole(db,'service_role',false,async()=>{for(let i=0;i<12;i++)assert.equal((await rpc("select supplier_registration_rate('test-ip') allowed")).rows[0].allowed,true);assert.equal((await rpc("select supplier_registration_rate('test-ip') allowed")).rows[0].allowed,false);});});
