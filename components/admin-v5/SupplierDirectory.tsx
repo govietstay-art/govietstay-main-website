@@ -6,7 +6,7 @@ import ProfileFields from "../suppliers/ProfileFields";
 import "../suppliers/suppliers.css";
 type Row={id:string;name:string;contact_name:string|null;phone:string|null;whatsapp:string|null;service_area:string|null;supplier_type:string;active:boolean;payment_terms_days:number;notes:string|null;registration_status:string;registration_profile:SupplierProfile|null;proposed_profile:SupplierProfile|null;registration_source:string;registration_revision:number};
 function current(r:Row):SupplierProfile{return r.proposed_profile||r.registration_profile||{...EMPTY_PROFILE,name:r.name,contact_name:r.contact_name||"",phone:r.phone||"",handle:r.whatsapp||r.phone||"",channel:r.whatsapp?"WhatsApp":"Zalo",service_area:r.service_area||"",services:[Object.hasOwn(SERVICES,r.supplier_type)?r.supplier_type as Service:r.supplier_type==="group_tour_operator"?"tour":"other"]};}
-export default function SupplierDirectory({supabase}:{supabase:SupabaseClient}){
+export default function SupplierDirectory({supabase,refreshKey=0}:{supabase:SupabaseClient;refreshKey?:number}){
  const [rows,setRows]=useState<Row[]>([]),[query,setQuery]=useState(""),[status,setStatus]=useState("all"),[service,setService]=useState("all"),[area,setArea]=useState("");
  const [busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState(""),[page,setPage]=useState(0);
  const [selected,setSelected]=useState<Row|null>(null),[edit,setEdit]=useState<SupplierProfile|null>(null),[note,setNote]=useState("");
@@ -19,7 +19,10 @@ export default function SupplierDirectory({supabase}:{supabase:SupabaseClient}){
    all.push(...data as Row[]);if(data.length<500)break;offset+=500;
   }setRows(all);
  }
- useEffect(()=>{const t=setTimeout(()=>void load(),0);return()=>clearTimeout(t);},[supabase]); // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{const t=setTimeout(()=>{
+  if(new URLSearchParams(window.location.search).get("status")==="pending")setStatus("pending");
+ },0);return()=>clearTimeout(t);},[]);
+ useEffect(()=>{const t=setTimeout(()=>void load(),0);return()=>clearTimeout(t);},[supabase,refreshKey]); // eslint-disable-line react-hooks/exhaustive-deps
  async function run(fn:()=>Promise<void>){setBusy(true);setError("");setMessage("");try{await fn();await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function open(row:Row){setSelected(row);setPaymentDays(row.payment_terms_days||0);setNote(row.notes||"");setEdit(null);setLink("");setDuplicates([]);const {data,error}=await supabase.rpc("admin_supplier_duplicates",{p_id:row.id});if(error)setError(error.message);else setDuplicates(data||[]);}
  async function review(action:string){if(!selected)return;await run(async()=>{
@@ -50,10 +53,11 @@ export default function SupplierDirectory({supabase}:{supabase:SupabaseClient}){
    &&(service==="all"||p.services.includes(service as Service))&&p.service_area.toLowerCase().includes(area.toLowerCase())
    &&[p.name,p.phone,p.email,p.contact_name].some(v=>(v||"").toLowerCase().includes(query.toLowerCase()));
  });
+ const pendingCount=rows.filter(r=>r.registration_status==="pending").length;
  const pages=Math.max(1,Math.ceil(filtered.length/20)),displayPage=Math.min(page,pages-1);
  return <section className="supplier-admin">
   <div className="gva-section-head"><div><h2>Đối tác / Nhà cung cấp</h2><p>Danh bạ dùng chung với Điều hành và Công nợ. Hồ sơ chờ duyệt chưa được đưa vào điều phối.</p></div></div>
-  <div className="supplier-controls"><button disabled={busy} onClick={()=>setNewProfile({...EMPTY_PROFILE})}>+ Thêm nhà cung cấp</button><a href="/cooperate" target="_blank" rel="noreferrer">Mở form đăng ký</a><button onClick={()=>run(async()=>{await navigator.clipboard.writeText(window.location.origin+"/cooperate");setMessage("Đã sao chép link đăng ký.");})}>Sao chép link đăng ký</button><button className="secondary" onClick={()=>void load()} disabled={busy}>Tải lại</button>
+  <div className="supplier-controls"><button className="secondary" aria-pressed={status==="pending"} onClick={()=>{setStatus("pending");setPage(0);void load();}}>Đăng ký chờ duyệt ({pendingCount})</button><button disabled={busy} onClick={()=>setNewProfile({...EMPTY_PROFILE})}>+ Thêm nhà cung cấp</button><a href="/cooperate" target="_blank" rel="noreferrer">Mở form đăng ký</a><button onClick={()=>run(async()=>{await navigator.clipboard.writeText(window.location.origin+"/cooperate");setMessage("Đã sao chép link đăng ký.");})}>Sao chép link đăng ký</button><button className="secondary" onClick={()=>void load()} disabled={busy}>Tải lại</button>
   <label>Nhập hồ sơ nghiên cứu (JSON)<input type="file" accept="application/json,.json" disabled={busy} onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f)void importResearch(f);}}/></label></div>
   <div className="supplier-controls"><input aria-label="Tìm đối tác" placeholder="Tên, điện thoại, email..." value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/>
    <select aria-label="Trạng thái" value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="all">Tất cả hồ sơ chưa gộp</option><option value="updates">Có thông tin chờ duyệt</option>{Object.entries(STATUSES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
