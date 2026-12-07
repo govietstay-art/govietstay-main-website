@@ -1,5 +1,6 @@
 import {createHmac,randomBytes,timingSafeEqual,createHash} from "node:crypto";
 import {createClient} from "@supabase/supabase-js";
+import {CHALLENGE_MIN_AGE_MS} from "./supplierRegistration";
 export const BUCKET="supplier-rate-cards";
 export function supplierServer(){
  if(process.env.SUPPLIER_REGISTRATION_ENABLED!=="true")throw new Error("Registration unavailable");
@@ -23,7 +24,7 @@ export function checkChallenge(value:string){
  const parts=value.split(".");if(parts.length!==3)return false;
  const expected=sign(parts.slice(0,2).join("."));
  const age=Date.now()-Number(parts[0]);
- return /^[a-f0-9]{64}$/.test(parts[2])&&timingSafeEqual(Buffer.from(expected),Buffer.from(parts[2]))&&age>=2000&&age<3600000;
+ return /^[a-f0-9]{64}$/.test(parts[2])&&timingSafeEqual(Buffer.from(expected),Buffer.from(parts[2]))&&age>=CHALLENGE_MIN_AGE_MS&&age<3600000;
 }
 export function checkOrigin(request:Request){
  const origin=request.headers.get("origin");

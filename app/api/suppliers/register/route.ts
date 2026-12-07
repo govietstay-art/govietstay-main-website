@@ -11,7 +11,12 @@ export async function POST(request:Request){
   db=await rateLimit(request,"supplier-write");
   const bytes=await readSmallBody(request);
   const form=await new Request(request.url,{method:"POST",headers:{"Content-Type":request.headers.get("content-type")||""},body:bytes}).formData();
-  if(form.get("company_fax")||!checkChallenge(String(form.get("challenge")||"")))throw new Error("Vui lòng tải lại form và thử lại.");
+  if(!checkChallenge(String(form.get("challenge")||""))){
+   return Response.json(
+    {ok:false,code:"CHALLENGE_INVALID",error:"Chưa xác thực được lượt gửi. Vui lòng nhấn Gửi lại."},
+    {status:409,headers},
+   );
+  }
   if(form.get("consent")!=="true")throw new Error("Vui lòng đồng ý xử lý thông tin đăng ký.");
   const profile=validateProfile(JSON.parse(String(form.get("profile")||"null")));
   const existing=String(form.get("edit_token")||"");
