@@ -28,7 +28,10 @@ try{
    assert.equal(r.status,200,p+": page unavailable");
    const preloads=(r.body.match(/<link[^>]+(?:rel="preload"|rel='preload')[^>]*>/gi)||[])
      .filter(tag=>/(?:imagesrcset|as="image")/.test(tag));
-   const heroPreloads=preloads.filter(tag=>tag.includes("hero-hoian.webp"));
+   // The Russian home now has its own Phu Quoc hero; keep the optimized responsive preload requirement for both locales.
+   const expectedHero=p==="/ru"?"hero-phu-quoc-premium-photo.png":"hero-hoian.webp";
+   const heroPreloads=preloads.filter(tag=>tag.includes(expectedHero)&&tag.includes("/_next/image?")&&/imagesrcset=/i.test(tag));
+   assert.equal(preloads.length,1,p+": expected only one image preload");
    assert.equal(heroPreloads.length,1,p+": expected one optimized hero image preload, got "+JSON.stringify(preloads));
    assert.ok(!preloads.some(tag=>tag.includes("hero-hoian-new.png")),p+": heavy PNG still preloaded");
    assert.ok(r.body.includes('sizes="100vw"'),p+": responsive hero sizes missing");

@@ -393,12 +393,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly", priority: 0.85,
       alternates: languageAlternates("/group-deals","/ru/group-deals"),
     },
-    {
-      url: `${BASE_URL}/visa`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.55,
-    },
+    // /visa belongs to visa-sitemap.xml with its complete reciprocal alternates.
     {
       url: `${BASE_URL}/secret`,
       lastModified: SITE_UPDATED,

@@ -50,7 +50,23 @@ export const italySeoPages:ItalySeoPage[] = [
       ]
     ],
     "officialUrl": "https://vnembassy-roma.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-172.html",
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Prima di acquistare voli non rimborsabili",
+        "paragraphs": [
+          "Controlla la regola vigente per la tua nazionalità, il tipo di passaporto e le date effettive di ingresso e uscita. Non basarti sul solo fatto che il volo parta dall'Italia.",
+          "Se il viaggio include Cambogia o Thailandia e un successivo rientro in Vietnam, verifica separatamente le condizioni del nuovo ingresso."
+        ]
+      },
+      {
+        "heading": "Documenti da preparare",
+        "paragraphs": [
+          "Tieni a disposizione passaporto, itinerario, indirizzo del primo alloggio e informazioni sul volo di uscita. Controlla i requisiti sul sito istituzionale indicato in questa pagina.",
+          "Per un caso particolare rivolgiti alle autorità competenti: il supporto locale non sostituisce una decisione dell'immigrazione."
+        ]
+      }
+    ]
   },
   {
     "slug": "viaggio-vietnam-fai-da-te",
@@ -84,7 +100,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "No: prima vengono confermati prezzo, inclusioni e disponibilità."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come costruire il viaggio senza un pacchetto rigido",
+        "paragraphs": [
+          "Scegli prima le basi e i trasferimenti tra regioni, poi l'hotel e infine le attività. Da Nang è una base pratica per alternare Hoi An, mare e visite culturali; Phu Quoc richiede una scelta della zona coerente con il tempo in resort.",
+          "Non prenotare ogni giornata in anticipo: lascia uno spazio per recuperare dal volo o cambiare piano."
+        ]
+      },
+      {
+        "heading": "Cosa organizzare con un team locale",
+        "paragraphs": [
+          "Un transfer è utile quando arrivi con molti bagagli; un'auto privata può unire più soste; una guida è utile quando vuoi approfondire la cultura. Puoi richiedere ciascuna componente separatamente.",
+          "Confronta preventivi con lo stesso itinerario, durata, lingua, biglietti e condizioni di cancellazione."
+        ]
+      }
+    ]
   },
   {
     "slug": "da-nang-fai-da-te",
@@ -219,7 +251,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Spesso sì: meteo e stanchezza cambiano i programmi."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Tre, quattro o cinque giorni: scegli in base alle notti",
+        "paragraphs": [
+          "Con tre giorni effettivi scegli una giornata a Bà Nà Hills, un pomeriggio a Hoi An e tempo per Da Nang. Con quattro puoi inserire Marble Mountains o una giornata più lenta.",
+          "Con cinque, valuta Hue come giornata intera oppure una giornata di mare. Non contare come giorno completo un arrivo serale o una partenza al mattino."
+        ]
+      },
+      {
+        "heading": "Come evitare di perdere tempo nei trasferimenti",
+        "paragraphs": [
+          "Raggruppa le visite secondo la direzione: Hoi An e Marble Mountains possono essere compatibili, mentre Hue è una giornata separata verso nord.",
+          "Prima di confermare un tour considera zona dell'hotel, orario di rientro e condizioni meteo."
+        ]
+      }
+    ]
   },
   {
     "slug": "itinerario-da-nang-4-giorni",
@@ -253,7 +301,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, con ritmi e orari adattati."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Esempio di programma giorno per giorno",
+        "paragraphs": [
+          "Giorno 1: arrivo, hotel e passeggiata vicino all'alloggio. Giorno 2: Bà Nà Hills, verificando orari e visibilità. Giorno 3: Hoi An nel pomeriggio con una possibile sosta a Marble Mountains.",
+          "Giorno 4: spiaggia, mercato o visita breve, secondo l'orario del volo. Se Hue è irrinunciabile, sostituisci una giornata invece di comprimere due escursioni."
+        ]
+      },
+      {
+        "heading": "Come trasformarlo in un preventivo",
+        "paragraphs": [
+          "Indica orari di volo, hotel, numero di adulti ed età dei bambini, oltre agli interessi del gruppo. Separa i servizi necessari dalle attività facoltative.",
+          "Conferma sempre se il prezzo include biglietti, pasti, auto, guida e tempi di attesa."
+        ]
+      }
+    ]
   },
   {
     "slug": "ba-na-hills-ponte-dorato",
@@ -287,7 +351,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Solo se scritto nella conferma finale."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come organizzare la giornata al Golden Bridge",
+        "paragraphs": [
+          "Dedica una giornata al complesso se vuoi visitare il ponte, il villaggio e le altre attrazioni senza correre. Controlla le condizioni in quota: il cielo può essere diverso rispetto alla costa.",
+          "Un trasferimento privato consente di concordare l'orario di partenza e rientro, ma non elimina le code degli impianti."
+        ]
+      },
+      {
+        "heading": "Standard o privato: cosa confrontare",
+        "paragraphs": [
+          "Verifica se il pacchetto include ingresso, funivia, buffet, transfer e guida. Comunica età e altezza dei bambini per verificare la tariffa applicabile.",
+          "La guida in italiano non è automatica: chiedi una conferma separata e scritta."
+        ]
+      }
+    ]
   },
   {
     "slug": "hoi-an-in-un-giorno",
@@ -321,7 +401,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "No."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Un itinerario dal pomeriggio alla sera",
+        "paragraphs": [
+          "Se parti da Da Nang, puoi scegliere una visita breve a Marble Mountains oppure la foresta di cocco, poi raggiungere il centro storico di Hoi An. Non è necessario fare entrambe le soste.",
+          "Lascia tempo per attraversare le vie pedonali, scegliere la cena e vedere le lanterne dopo il tramonto."
+        ]
+      },
+      {
+        "heading": "Come scegliere le attività",
+        "paragraphs": [
+          "Una guida ha valore per chi vuole capire le case storiche e le tradizioni; una passeggiata autonoma è spesso sufficiente per chi vuole soprattutto atmosfera e fotografie.",
+          "Concorda in anticipo punto di incontro, rientro e biglietti eventualmente esclusi."
+        ]
+      }
+    ]
   },
   {
     "slug": "tour-privato-hoi-an",
@@ -355,7 +451,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Il privato viene quotato in base a numero di persone, auto, guida e durata."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Costruisci un percorso intorno al tuo gruppo",
+        "paragraphs": [
+          "Scegli tra centro storico, foresta di cocco, laboratori artigianali e tempo libero. Se viaggi con bambini o senior, limita le soste e lascia spazio per pasti e pause.",
+          "Il centro storico richiede tratti a piedi; chiedi un punto di discesa comodo e concorda il ritrovo con l'autista."
+        ]
+      },
+      {
+        "heading": "Cosa deve contenere la conferma privata",
+        "paragraphs": [
+          "Chiedi veicolo, durata, guida e lingua confermata, ingressi, eventuale barca e pasti. Auto privata non significa automaticamente che tutte le attività siano esclusive.",
+          "Indica se preferisci un programma culturale, fotografico o gastronomico, così il preventivo rispecchia le tue priorità."
+        ]
+      }
+    ]
   },
   {
     "slug": "foresta-di-cocco-hoi-an",
@@ -463,7 +575,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Il pickup dipende dalla posizione dell'hotel."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Quando ha senso scegliere Cham Island",
+        "paragraphs": [
+          "È una giornata di mare: scegli questa escursione se ti interessa soprattutto la barca e lo snorkeling, non come semplice sostituto di una visita in città.",
+          "Verifica la partenza con l'operatore e non considerare il bel tempo sulla costa una garanzia delle condizioni in mare."
+        ]
+      },
+      {
+        "heading": "Prima di salire a bordo",
+        "paragraphs": [
+          "Comunica età dei bambini e ogni esigenza rilevante per la sicurezza; verifica giubbotti, modalità di snorkeling, transfer e pranzo inclusi.",
+          "Chiedi in anticipo le condizioni di riprogrammazione o cancellazione e prepara un'alternativa a Hoi An se l'uscita non è operativa."
+        ]
+      }
+    ]
   },
   {
     "slug": "hue-da-da-nang",
@@ -497,7 +625,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, soggetta a disponibilità e conferma."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Una giornata culturale verso nord",
+        "paragraphs": [
+          "Scegli Cittadella e uno o più luoghi legati alla storia imperiale secondo il tuo interesse. Evita di aggiungere troppe tappe se parti e rientri a Da Nang nello stesso giorno.",
+          "Concorda le pause e il percorso: una sosta panoramica è utile solo se resta tempo sufficiente per le visite."
+        ]
+      },
+      {
+        "heading": "Auto privata o visita guidata",
+        "paragraphs": [
+          "L'auto privata offre flessibilità negli spostamenti; una guida può spiegare architettura, storia e contesto. Sono servizi distinti.",
+          "Prima di prenotare verifica ingressi, pranzo, durata, lingua e punto di rientro."
+        ]
+      }
+    ]
   },
   {
     "slug": "my-son-da-hoi-an",
@@ -531,7 +675,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, da verificare per la data."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come visitare il santuario Cham",
+        "paragraphs": [
+          "Una partenza al mattino può aiutare a evitare parte del caldo; porta acqua e scarpe adatte a camminare. Il percorso dipende dal tempo a disposizione e dal ritmo del gruppo.",
+          "Una guida è particolarmente utile se vuoi distinguere le diverse strutture e comprendere il contesto storico."
+        ]
+      },
+      {
+        "heading": "Come abbinarlo a Hoi An",
+        "paragraphs": [
+          "Per una giornata equilibrata visita My Son prima e lascia il centro storico di Hoi An per più tardi, con una pausa pranzo.",
+          "Verifica se ingresso, guida, trasferimento e attese sono inclusi nel preventivo."
+        ]
+      }
+    ]
   },
   {
     "slug": "transfer-aeroporto-da-nang",
@@ -565,7 +725,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Le condizioni vengono confermate nella prenotazione."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Quali informazioni inviare per il pickup",
+        "paragraphs": [
+          "Indica data locale, numero del volo, aeroporto di arrivo, hotel esatto, adulti, bambini e quantità e dimensioni dei bagagli. Un numero di passeggeri da solo non basta per scegliere il veicolo.",
+          "Per un arrivo internazionale considera il tempo necessario per i controlli e il ritiro bagagli."
+        ]
+      },
+      {
+        "heading": "Prima della conferma del trasferimento",
+        "paragraphs": [
+          "Chiedi prezzo per veicolo, luogo di incontro, condizioni in caso di ritardo, eventuali supplementi e contatto operativo. Comunica in anticipo l'eventuale necessità di un seggiolino.",
+          "Se il volo cambia, avvisa il team e attendi la conferma del nuovo pickup."
+        ]
+      }
+    ]
   },
   {
     "slug": "auto-privata-da-nang-hoi-an",
@@ -599,7 +775,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, in base a persone e bagagli."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Trasferimento diretto oppure auto con soste?",
+        "paragraphs": [
+          "Se devi soltanto cambiare hotel, chiedi un trasferimento diretto. Se vuoi visitare Marble Mountains o altri luoghi lungo il percorso, indica le fermate e il tempo previsto.",
+          "In una giornata con più tappe, concorda durata complessiva, punto di rientro e spazio per i bagagli."
+        ]
+      },
+      {
+        "heading": "Come leggere il preventivo",
+        "paragraphs": [
+          "Verifica se si tratta di sola auto con autista oppure di auto più guida. Chiedi se pedaggi, parcheggi, attesa e ingressi sono inclusi.",
+          "Per gruppi e famiglie, numero e dimensione dei bagagli determinano il tipo di veicolo insieme ai posti necessari."
+        ]
+      }
+    ]
   },
   {
     "slug": "tour-privato-da-nang",
@@ -732,7 +924,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Va richiesto e confermato in anticipo."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Organizza le giornate secondo l'età",
+        "paragraphs": [
+          "Con bambini piccoli lascia tempo per sonnellini e pasti e scegli una sola attività importante. Con bambini più grandi puoi alternare cultura, spiaggia e parchi, senza programmare ogni ora.",
+          "Scegli l'hotel vicino alle attività principali per limitare i trasferimenti ripetuti."
+        ]
+      },
+      {
+        "heading": "Dati utili per un programma family",
+        "paragraphs": [
+          "Comunica età e, per attività con limiti di accesso, altezza dei bambini. Verifica disponibilità dei seggiolini e condizioni dei tour in barca.",
+          "Chiedi in anticipo quali biglietti hanno tariffe bambini, cosa succede con il maltempo e quali attività possono essere sostituite."
+        ]
+      }
+    ]
   },
   {
     "slug": "vietnam-in-coppia",
@@ -766,7 +974,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Alterna momenti speciali e tempo libero",
+        "paragraphs": [
+          "Per il Vietnam centrale combina una serata a Hoi An, una giornata culturale e mattine senza programmi rigidi. A Phu Quoc scegli una zona del resort coerente con le escursioni che desideri.",
+          "Se un tramonto è importante, mantieni un piano alternativo in caso di nuvole o pioggia."
+        ]
+      },
+      {
+        "heading": "Dove investire in un servizio privato",
+        "paragraphs": [
+          "Scegli l'auto privata nei giorni con più spostamenti o quando vuoi decidere il ritmo. Per le attività semplici, valuta servizi standard o una visita autonoma.",
+          "Concorda eventuali richieste speciali prima del pagamento, senza assumere che siano comprese nel pacchetto."
+        ]
+      }
+    ]
   },
   {
     "slug": "vietnam-centrale-fai-da-te",
@@ -1007,7 +1231,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Quando disponibilità e condizioni lo permettono, sì."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Scegli il periodo secondo il tipo di vacanza",
+        "paragraphs": [
+          "Se il mare è prioritario, controlla soprattutto condizioni della costa e operatività delle barche. Se preferisci cultura e gastronomia, puoi organizzare giornate utili anche con meteo variabile.",
+          "Le previsioni per Bà Nà Hills e Da Nang possono differire; verifica la visibilità poco prima della visita."
+        ]
+      },
+      {
+        "heading": "Un programma resistente al maltempo",
+        "paragraphs": [
+          "Tieni una giornata intercambiabile tra escursione in barca, visita culturale e riposo. Evita di basare una vacanza breve su una sola uscita in mare.",
+          "Verifica previsioni e condizioni di modifica delle prenotazioni con l'operatore prima di impegnare il budget."
+        ]
+      }
+    ]
   },
   {
     "slug": "cosa-mangiare-a-da-nang",
@@ -1041,7 +1281,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, se concordato."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Cosa assaggiare e come scegliere il quartiere",
+        "paragraphs": [
+          "Prova mì Quảng, bánh xèo e caffè vietnamita; per il pesce scegli un locale che spieghi chiaramente peso, prezzo e preparazione. La zona di My Khe e il centro offrono esperienze diverse.",
+          "Chiedi la composizione del piatto se non conosci salse e condimenti."
+        ]
+      },
+      {
+        "heading": "Come ordinare senza sorprese",
+        "paragraphs": [
+          "Prima di ordinare frutti di mare verifica se il prezzo è per porzione o per peso e chiedi il totale. Per allergie, comunica l'ingrediente da evitare e verifica il rischio di contaminazione.",
+          "Per un percorso gastronomico privato indica quartiere, budget, preferenze e alimenti che non mangi."
+        ]
+      }
+    ]
   },
   {
     "slug": "massaggi-spa-da-nang",
@@ -1075,7 +1331,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Per alcune opzioni, sì."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come confrontare due centri benessere",
+        "paragraphs": [
+          "Chiedi durata effettiva del trattamento, tipologia di massaggio, prezzo totale e condizioni di prenotazione. Controlla igiene, privacy e recensioni recenti, non soltanto le foto.",
+          "Se desideri un trattamento di coppia, chiedi se la stanza e gli orari sono disponibili per entrambi."
+        ]
+      },
+      {
+        "heading": "Prima di prenotare",
+        "paragraphs": [
+          "Comunica eventuali esigenze o condizioni di salute al centro e chiedi se il trattamento è appropriato; non considerare un massaggio turistico una cura medica.",
+          "Per gruppi o orari serali, conferma disponibilità e tempi di trasferimento prima di costruire il resto del programma."
+        ]
+      }
+    ]
   },
   {
     "slug": "phu-quoc-fai-da-te",
@@ -1217,7 +1489,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Le soste o la partenza possono cambiare secondo le condizioni reali e le decisioni del capitano. Chiedi prima le condizioni di riprogrammazione."
       ]
     ],
-    "updated": "2026-09-28"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Quale tour stai confrontando?",
+        "paragraphs": [
+          "La tariffa qui indicata riguarda TRIP 3 in barca di John's Tours, non un generico tour in motoscafo. Confronta itinerario, tipo di imbarcazione, pranzo, snorkeling e zona di pickup.",
+          "Se cerchi una giornata esclusiva chiedi un preventivo distinto per barca privata; la guida italiana va verificata separatamente."
+        ]
+      },
+      {
+        "heading": "Come prepararsi alla giornata",
+        "paragraphs": [
+          "Comunica età dei bambini, posizione dell'hotel ed esigenze rilevanti per la sicurezza in mare. Chiedi l'equipaggiamento disponibile e le condizioni di modifica in caso di mare mosso.",
+          "Verifica soste e programma nella conferma scritta prima di pagare: l'ordine può cambiare per ragioni operative."
+        ]
+      }
+    ]
   },
   {
     "slug": "tour-4-isole-hon-thom",
@@ -1251,7 +1539,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Puoi richiederle, ma non fanno parte automaticamente del pacchetto standard. Disponibilità e tariffa vengono confermate separatamente."
       ]
     ],
-    "updated": "2026-09-28"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come valutare una giornata con funivia",
+        "paragraphs": [
+          "Il pacchetto CABLE CAR TRIP di John's Tours combina la parte in mare e la funivia: valuta se preferisci una giornata intensa o una visita a Hon Thom più rilassata.",
+          "Non dare per scontato che qualsiasi attività sull'isola sia inclusa; confronta il programma e gli ingressi della proposta specifica."
+        ]
+      },
+      {
+        "heading": "Dati per verificare prezzo e accesso",
+        "paragraphs": [
+          "Indica data, hotel, numero di adulti, età e altezza dei bambini. Chiedi lingua della guida, transfer, condizioni di riprogrammazione e programma in caso di maltempo.",
+          "La guida in italiano e la versione privata richiedono conferma e preventivo distinti."
+        ]
+      }
+    ]
   },
   {
     "slug": "auto-privata-phu-quoc",
@@ -1387,7 +1691,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Nord o sud: come evitare ore inutili in auto",
+        "paragraphs": [
+          "Se la priorità è Safari e VinWonders, valuta una base al nord. Se preferisci Hon Thom e Sunset Town, il sud può essere più comodo. Se vuoi alternare entrambe le zone, distribuisci le attività in giorni diversi.",
+          "Lascia una giornata senza attrazioni per goderti la piscina, la spiaggia e i ritmi dei bambini."
+        ]
+      },
+      {
+        "heading": "Programma family e prenotazioni",
+        "paragraphs": [
+          "Chiedi età e altezza richieste per attrazioni e tariffe, disponibilità di seggiolini e condizioni della barca. Non combinare molte attività lontane solo perché sono sulla stessa isola.",
+          "Un preventivo familiare dovrebbe distinguere costi adulti, bambini, auto, ingressi e attività facoltative."
+        ]
+      }
+    ]
   },
   {
     "slug": "da-nang-o-phu-quoc",
@@ -1421,7 +1741,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, se hai abbastanza giorni per un volo interno."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Quale destinazione risponde ai tuoi interessi?",
+        "paragraphs": [
+          "Scegli Da Nang se vuoi alternare cultura, città, spiaggia e gite a Hoi An o Hue. Scegli Phu Quoc se il resort, il mare e le attrazioni dell'isola sono centrali nel tuo viaggio.",
+          "Per entrambe controlla il meteo nelle date reali e la posizione dell'hotel: non scegliere soltanto in base alle foto."
+        ]
+      },
+      {
+        "heading": "Come confrontare il costo totale",
+        "paragraphs": [
+          "Considera voli, notti, trasferimenti, biglietti e attività desiderate, non soltanto la tariffa dell'hotel. Se combini entrambe le destinazioni considera il tempo perso durante il cambio di base.",
+          "Con pochi giorni, una sola base può offrire più tempo di vacanza rispetto a un itinerario con molti spostamenti."
+        ]
+      }
+    ]
   },
   {
     "slug": "tour-su-misura-vietnam-centrale",
@@ -1455,7 +1791,23 @@ export const italySeoPages:ItalySeoPage[] = [
         "Quando disponibilità e condizioni lo permettono, sì."
       ]
     ],
-    "updated": "2026-08-27"
+    "updated": "2026-12-07",
+    "sections": [
+      {
+        "heading": "Come nasce un itinerario su misura",
+        "paragraphs": [
+          "Indica date, voli, hotel, partecipanti, interessi e ritmo desiderato. Possiamo partire dai luoghi prioritari e costruire un ordine logico tra Da Nang, Hoi An e Hue.",
+          "Specifica quali giorni vuoi tenere liberi e quali attività preferisci fare autonomamente."
+        ]
+      },
+      {
+        "heading": "Cosa deve essere chiaro nel preventivo",
+        "paragraphs": [
+          "Prima di confermare confronta giorno per giorno auto, guida e lingua, ingressi, pasti, durata e servizi esclusi. Se viaggi con bambini indica età e altezza quando rilevanti.",
+          "Il prezzo e le condizioni devono essere confermati prima del pagamento; eventuali modifiche successive dipendono da disponibilità e condizioni concordate."
+        ]
+      }
+    ]
   },
   {
     "slug": "guida-in-italiano-vietnam-centrale",
