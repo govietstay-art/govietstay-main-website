@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 _backup_*/
+
+# Supplier registration local-only harness
+/app/supplier-local-admin/
+/app/__supplier-local-admin/
+/supabase/.temp/
