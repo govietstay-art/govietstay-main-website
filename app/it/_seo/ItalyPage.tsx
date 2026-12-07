@@ -12,7 +12,7 @@ function PriceBox({page,whatsappUrl}:{page:ItalySeoPage;whatsappUrl:string}){
 }
 
 export default function ItalyPage({page,related}:{page:ItalySeoPage;related:ItalySeoPage[]}){
-  const whatsappUrl=buildWhatsappInquiryUrl(page.whatsappText);
+  const whatsappUrl=buildWhatsappInquiryUrl(page.whatsappText || `Ciao GoVietStay! Vorrei informazioni: ${page.h1}. Date: ... Persone: ... Hotel: ...`);
   const visual=getItalyVisual(page.slug,page.destination);
   const canonical=`https://www.govietstay.com/it/${page.slug}`;
   const schema={"@context":"https://schema.org","@type":page.type==="guide"?"Article":"WebPage",headline:page.h1,description:page.desc,url:canonical,inLanguage:"it-IT",dateModified:page.updated,author:{"@type":"Organization",name:"GoVietStay"}};
@@ -24,7 +24,7 @@ export default function ItalyPage({page,related}:{page:ItalySeoPage;related:Ital
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema)}}/>
     <header className={styles.nav}><a href="/it" className={styles.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay"/><span><b>GoVietStay</b><small>ITALIA → VIETNAM</small></span></a><nav><a href="/it">Home Italia</a><a href="/it/tour-privato-da-nang">Privato</a><a href="/it/vietnam-centrale-fai-da-te">Centro</a><a href="/it/phu-quoc-fai-da-te">Phu Quoc</a><a className={styles.cta} href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></nav></header>
 
-    <section className={styles.hero}><img src={visual.hero} alt={page.h1} fetchPriority="high"/><div className={styles.shade}/><div className={styles.heroInner}><div><p>{page.destination} · VIAGGIATORI ITALIANI</p><h1>{page.h1}</h1><h2>{page.desc}</h2><blockquote>{page.wiifm}</blockquote><div className={styles.actions}><a href="#prezzo">Prezzo / opzioni</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div></div><aside><small>IL PUNTO IN 30 SECONDI</small><h3>{page.wiifm}</h3><p>{page.bullets[0]}</p><div><span>Guida</span><b>Lingua richiesta*</b></div><div><span>Prezzo standard</span><b>Verifica il pacchetto</b></div><div><span>Privato</span><b>Il tuo gruppo</b></div></aside></div></section>
+    <section className={styles.hero}><img src={visual.hero} alt={page.h1} fetchPriority="high"/><div className={styles.shade}/><div className={styles.heroInner}><div><p>{page.destination} · VIAGGIATORI ITALIANI</p><h1>{page.h1}</h1><h2>{page.desc}</h2><blockquote>{page.wiifm}</blockquote><div className={styles.actions}><a href="#prezzo">Prezzo / opzioni</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div></div><aside><small>IL PUNTO IN 30 SECONDI</small><h3>{page.wiifm}</h3><p>{page.bullets[0]}</p>{page.type!=="guide"?<><div><span>Guida</span><b>Lingua su conferma</b></div><div><span>Prezzo</span><b>Verifica il pacchetto</b></div><div><span>Privato</span><b>Il tuo gruppo</b></div></>:<div><span>Consiglio locale</span><b>{page.destination}</b></div>}</aside></div></section>
 
     <section className={styles.gallery}>{visual.gallery.map((src,i)=><figure key={src}><img src={src} alt={`${visual.label} ${i+1}`} loading="lazy"/>{i===0?<figcaption>Foto reali GoVietStay</figcaption>:null}</figure>)}</section>
     <section className={styles.scan}>{page.bullets.map((x,i)=><div key={x}><small>0{i+1}</small><b>{x}</b></div>)}</section>
