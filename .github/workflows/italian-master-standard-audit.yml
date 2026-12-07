@@ -15,10 +15,17 @@ jobs:
         with:
           node-version: '22'
       - name: Install isolated audit tooling
+        id: install
         run: |
           mkdir -p /tmp/gvs-it-audit evidence
-          npm install --prefix /tmp/gvs-it-audit --no-audit --no-fund --ignore-scripts playwright@1.56.1 axe-core@4.10.3 lighthouse@12.6.0
-          /tmp/gvs-it-audit/node_modules/.bin/playwright install --with-deps chromium
+          npm install --prefix /tmp/gvs-it-audit --no-audit --no-fund --ignore-scripts playwright@1.65.2 axe-core@4.14.1 lighthouse@13.7.0
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            /tmp/gvs-it-audit/node_modules/.bin/playwright install --with-deps chromium
+            CHROME_PATH="$(cd /tmp/gvs-it-audit && node -p "require('playwright').chromium.executablePath()")"
+          fi
+          test -x "$CHROME_PATH"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
       - name: Production browser and link audit
         shell: bash
         run: |
@@ -34,7 +41,7 @@ jobs:
           const urls=['/it',...JSON.parse(registry).map(p=>'/it/'+p.slug),'/it/free-vietnam-esim'];
           const reps=['/it','/it/da-nang-fai-da-te','/it/itinerario-da-nang-4-giorni','/it/transfer-aeroporto-da-nang','/it/tour-3-isole-phu-quoc','/it/guida-in-italiano-vietnam-centrale','/it/free-vietnam-esim'];
           const widths=[360,390,768,1024,1440];
-          const browser=await chromium.launch({headless:true});
+          const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
           const results=[], failures=[], assets=new Set(), links=new Set();
           const record=(kind,route,detail)=>failures.push({kind,route,detail});
           const axe=await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8');
@@ -106,10 +113,10 @@ jobs:
           JS
           node /tmp/gvs-it-audit/audit.mjs
       - name: Lighthouse mobile lab (two runs per representative template)
-        if: always()
+        if: always() && steps.install.outcome == 'success'
         shell: bash
         run: |
-          export CHROME_PATH="$(cd /tmp/gvs-it-audit && node -p "require('playwright').chromium.executablePath()")"
+          test -x "$CHROME_PATH"
           mkdir -p evidence
           for route in it it/da-nang-fai-da-te it/transfer-aeroporto-da-nang it/tour-3-isole-phu-quoc it/free-vietnam-esim; do
             for run in 1 2; do
