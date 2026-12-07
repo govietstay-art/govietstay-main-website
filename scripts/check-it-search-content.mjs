@@ -65,6 +65,17 @@ try{
    }
  }
  console.log("PASS: 31 Italian routes, unique metadata, practical content, dual contact, canonical, H1, FAQ and sitemap.");
+ const esim=await fetch(origin+"/it/free-vietnam-esim",{signal:AbortSignal.timeout(30000)});
+ assert.equal(esim.status,200,"Italian eSIM route unavailable");
+ const esimHtml=await esim.text();
+ assert.ok(esimHtml.includes("https://t.me/govietstay_travel_bot"),"Italian eSIM Telegram missing");
+ assert.ok(esimHtml.includes("wa.me/84937762607?text=")&&esimHtml.includes(encodeURIComponent("Ciao GoVietStay!")),"Italian eSIM localized WhatsApp missing");
+ assert.ok(esimHtml.includes('href="https://www.govietstay.com/it/free-vietnam-esim"'),"Italian eSIM canonical missing");
+ assert.ok(esimHtml.includes('property="og:image"')&&esimHtml.includes("FAQPage"),"Italian eSIM metadata missing");
+ const esimSitemap=await(await fetch(origin+"/free-esim-sitemap.xml")).text();
+ assert.ok(esimSitemap.includes("<loc>https://www.govietstay.com/it/free-vietnam-esim</loc>"),"Italian eSIM sitemap missing");
+ console.log("PASS: Italian eSIM localized dual contact, canonical, FAQ, Open Graph and sitemap.");
+
  console.log("PASS: Italian buyer-intent Phu Quoc private car and original search landings, FAQ, sources, canonical and sitemap.");
 }catch(e){console.error(e);console.error(stderr);process.exitCode=1;}
 finally{try{if(child.pid)process.kill(-child.pid,"SIGTERM");}catch{child.kill("SIGTERM");}child.stdout.destroy();child.stderr.destroy();}
