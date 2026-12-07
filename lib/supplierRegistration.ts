@@ -1,3 +1,4 @@
+export const CHALLENGE_MIN_AGE_MS=2000;
 export const SERVICES = {transport:"Xe vận chuyển",guide:"Hướng dẫn viên",jeep:"Jeep",cruise:"Tàu / du thuyền",tour:"Tour",hotel:"Lưu trú",other:"Dịch vụ khác"} as const;
 export type Service = keyof typeof SERVICES;
 export const STATUSES:Record<string,string> = {pending:"Chờ duyệt",approved:"Đã duyệt",researched:"Nguồn công khai — chưa liên hệ",rejected:"Từ chối",merged:"Đã gộp"};

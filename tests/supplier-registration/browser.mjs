@@ -8,14 +8,26 @@ export async function browserChecks(){
  // Block all external requests; synthetic data never leaves this test environment.
  await context.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('http://localhost:3201')?route.continue():route.abort());
  await page.goto(base+'/cooperate');await page.getByText('Đăng ký hợp tác',{exact:true}).waitFor();
- await page.locator('input[name=name]').fill('TEST Xe Demo');await page.locator('input[name=contact_name]').fill('TEST Điều hành');await page.locator('input[name=phone]').fill('0901234567');
  await page.locator('select[name=channel]').selectOption('WhatsApp');await page.locator('input[name=services][value=transport]').check();
- await page.locator('input[name=service_area]').fill('Hà Nội, Hạ Long');await page.locator('input[name=consent]').check();
+ // Model autofill that changes DOM values without emitting React change events.
+ await page.locator('input[name=name]').evaluate(input=>{input.value='TEST Xe Demo';});
+ await page.locator('input[name=contact_name]').evaluate(input=>{input.value='TEST Điều hành';});
+ await page.locator('input[name=phone]').evaluate(input=>{input.value='0901234567';});
+ await page.locator('input[name=service_area]').evaluate(input=>{input.value='Hà Nội, Hạ Long';});
+ await page.locator('input[name=consent]').check();
+ let challengeRequests=0;
+ await page.route(base+'/api/suppliers/register',route=>{
+  if(route.request().method()==='GET'&&++challengeRequests===1){
+   return route.fulfill({json:{challenge:'stale'}});
+  }
+  return route.fallback();
+ });
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);check('Mobile form 390px: no horizontal overflow');
  assert.equal(await page.locator('script[src*=metrika],iframe[src*=googletagmanager]').count(),0);check('No analytics embedded on registration/edit surface');
  await page.locator('input[name=file]').setInputFiles({name:'rates.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n1 0 obj<< /Type /Catalog >>endobj\n%%EOF')});
- await page.waitForTimeout(2200);await page.getByRole('button',{name:'Gửi đăng ký hợp tác',exact:true}).click();
+ await page.getByRole('button',{name:'Gửi đăng ký hợp tác',exact:true}).click();
  await page.getByRole('heading',{name:'Đã nhận thông tin — chờ duyệt'}).waitFor({timeout:20000});
+ assert.equal(challengeRequests,2);check('Form retries an invalid challenge and keeps autofilled values and attachment');
  const editLink=await page.locator('input[readonly]').inputValue();check('Real form POST persisted pending profile in local PostgreSQL');
  const admin=await context.newPage();await admin.goto(base+'/supplier-local-admin');
  await admin.getByRole('heading',{name:'TEST Xe Demo',exact:true}).waitFor({timeout:20000});check('Submitted profile appears in existing SupplierDirectory component');
