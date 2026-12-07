@@ -204,6 +204,7 @@ export default function AdminV5() {
     const view=new URLSearchParams(window.location.search).get("view");
     if(view==="web_inquiries"||view==="supplier_directory") setTab(view);
   },[]);
+  const [supplierRefreshKey,setSupplierRefreshKey]=useState(0);
   const [days,setDays]=useState(7);
   const [bookingDays,setBookingDays]=useState(7);
   const [metrics,setMetrics]=useState<any>(null);
@@ -779,7 +780,7 @@ export default function AdminV5() {
         <div className="gva-title"><h1>{adminPageTitle(tab)}</h1><p>{staff.display_name} · {staff.role}</p></div>
         <div className="gva-top-actions">
           <select className="gva-select" aria-label={tab==="bookings"?"Khoảng ngày tour":"Khoảng thống kê"} value={tab==="bookings"?bookingDays:days} onChange={e=>tab==="bookings"?setBookingDays(Number(e.target.value)):setDays(Number(e.target.value))}><option value={1}>Hôm nay</option><option value={7}>7 ngày</option><option value={28}>28 ngày</option><option value={30}>30 ngày</option><option value={90}>90 ngày</option>{tab==="bookings"&&<option value={0}>Mọi ngày</option>}</select>
-          <button className="gva-btn secondary" onClick={loadAll}>Làm mới</button><button className="gva-btn secondary" onClick={logout}>Đăng xuất</button>
+          <button className="gva-btn secondary" onClick={()=>tab==="supplier_directory"?setSupplierRefreshKey(key=>key+1):void loadAll()}>Làm mới</button><button className="gva-btn secondary" onClick={logout}>Đăng xuất</button>
         </div>
       </div>
       {err&&<div className="gva-msg err">{err}</div>}
@@ -1209,7 +1210,7 @@ export default function AdminV5() {
           </>:<div className="gva-empty">Chọn một khách để xem lịch sử booking.</div>}</div>
         </div>
       </>}
-      {tab==="supplier_directory"&&<SupplierDirectory supabase={supabase}/>}
+      {tab==="supplier_directory"&&<SupplierDirectory supabase={supabase} refreshKey={supplierRefreshKey}/>}
       {tab==="bookings"&&<>
         <div className="gva-section-head"><div><h2>Bookings · Điều hành</h2><div className="gva-mini">Tour chưa hoàn thành được ưu tiên. Dữ liệu hoàn thành/hủy vẫn lưu để tra cứu, Finance và Reviews.</div></div><button className="gva-btn" onClick={()=>setModal("booking")}>+ Tạo Booking</button></div>
         <div className="gva-analytics-note" style={{marginBottom:12}}>

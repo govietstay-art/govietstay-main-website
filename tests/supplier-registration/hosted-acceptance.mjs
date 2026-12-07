@@ -22,11 +22,11 @@ try{
   if(file)await page.locator('input[name=file]').setInputFiles({name:'acceptance.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n1 0 obj<< /Type /Catalog >>endobj\n%%EOF')});
   await page.waitForTimeout(2300);
   await page.getByRole('button',{name:'Gửi đăng ký hợp tác',exact:true}).click();
-  await page.getByRole('heading',{name:'Đã nhận thông tin — chờ duyệt'}).waitFor({timeout:30000});
-  return page.locator('input[readonly]').inputValue();
+  await page.getByRole('heading',{name:'Cảm ơn anh/chị đã chọn kết nối với GoVietStay'}).waitFor({timeout:30000});
+  assert.equal(await page.locator('input[readonly]').count(),0);
  }
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));check('Mobile form has no overflow at 390px');
- const oldLink=await fillForm(page,name,true);check('HTTPS form saves an inactive pending application with a real private PDF upload');
+ await fillForm(page,name,true);check('HTTPS form saves an inactive pending application with a real private PDF upload');
  const admin=await context.newPage();await admin.setViewportSize({width:1280,height:900});await admin.goto(base+'/admin/suppliers');
  await admin.locator('input[name=email]').fill(cfg.adminEmail);await admin.locator('input[name=password]').fill(cfg.adminPassword);await admin.getByRole('button',{name:'Đăng nhập',exact:true}).click();
  await admin.getByRole('heading',{name,exact:true}).waitFor();check('Real Supabase password login loads the existing supplier directory');
@@ -40,7 +40,12 @@ try{
  const internal=admin.locator('label').filter({hasText:'Ghi chú nội bộ'}).locator('textarea');await internal.fill('Synthetic internal note');
  await admin.getByRole('button',{name:'Lưu ghi chú',exact:true}).click();await admin.getByRole('button',{name:'Xem hồ sơ',exact:true}).click();
  await admin.getByRole('button',{name:'Duyệt hồ sơ',exact:true}).click();await admin.getByRole('status').filter({hasText:'Đã duyệt'}).waitFor();row=(await adminDB.from('suppliers').select('*').eq('id',canonical).single()).data;assert.equal(row.active,true);assert.equal(row.notes,'Synthetic internal note');check('Admin notes and approval persist through real PostgREST/RLS');
- await page.goto(oldLink);await page.locator('input[name=name]').fill(updated);await page.locator('input[name=consent]').check();await page.waitForTimeout(2300);await page.getByRole('button',{name:'Gửi cập nhật để xét duyệt'}).click();await page.getByRole('heading',{name:'Đã nhận thông tin — chờ duyệt'}).waitFor();
+ await admin.getByRole('button',{name:'Xem hồ sơ',exact:true}).click();
+ const firstLinkResponse=admin.waitForResponse(r=>r.url()===base+'/api/suppliers/admin'&&r.request().method()==='POST');
+ await admin.getByRole('button',{name:'Cấp lại link riêng'}).click();
+ const {url:oldLink}=await (await firstLinkResponse).json();
+ assert.ok(oldLink.startsWith(base+'/cooperate/update#'));
+ await page.goto(oldLink);await page.locator('input[name=name]').fill(updated);await page.locator('input[name=consent]').check();await page.waitForTimeout(2300);await page.getByRole('button',{name:'Gửi cập nhật để xét duyệt'}).click();await page.getByRole('heading',{name:'Cảm ơn anh/chị đã cập nhật hồ sơ'}).waitFor();
  row=(await adminDB.from('suppliers').select('*').eq('id',canonical).single()).data;assert.equal(row.name,name);assert.equal(row.proposed_profile.name,updated);assert.ok(row.proposed_profile.file_path);check('Partner update is staged, preserving official information and the existing file');
  await admin.getByRole('button',{name:'Tải lại',exact:true}).click();await admin.getByRole('heading',{name:updated,exact:true}).waitFor();await admin.getByRole('button',{name:'Xem hồ sơ',exact:true}).click();await admin.getByRole('button',{name:'Duyệt hồ sơ',exact:true}).click();check('Admin approves the proposed update through the real UI');
  await page.goto(base+'/cooperate');await fillForm(page,duplicate);
