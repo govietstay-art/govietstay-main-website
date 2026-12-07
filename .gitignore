@@ -45,3 +45,5 @@ _backup_*/
 /app/supplier-local-admin/
 /app/__supplier-local-admin/
 /supabase/.temp/
+/supabase/functions/gvs-supplier-gateway/gateway-config.json
+/.private/

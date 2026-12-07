@@ -3,9 +3,17 @@ import {createClient} from "@supabase/supabase-js";
 export const BUCKET="supplier-rate-cards";
 export function supplierServer(){
  if(process.env.SUPPLIER_REGISTRATION_ENABLED!=="true")throw new Error("Registration unavailable");
- const url=process.env.SUPPLIER_SUPABASE_URL,key=process.env.SUPPLIER_SUPABASE_SERVICE_KEY;
- if(!url||!key||!process.env.SUPPLIER_REGISTRATION_SECRET)throw new Error("Registration unavailable");
- return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+ const url=process.env.SUPPLIER_SUPABASE_URL;
+ const gateway=process.env.SUPPLIER_GATEWAY_URL,gatewayKey=process.env.SUPPLIER_GATEWAY_SECRET;
+ const key=process.env.SUPPLIER_SUPABASE_SERVICE_KEY||(gateway?"scoped-supplier-gateway":undefined);
+ if(!url||!key||!process.env.SUPPLIER_REGISTRATION_SECRET||(gateway&&!gatewayKey))throw new Error("Registration unavailable");
+ const scopedFetch:typeof fetch=async(input,init)=>{
+  const destination=new URL(typeof input==="string"?input:input instanceof URL?input.href:input.url);
+  if(destination.origin!==new URL(url).origin)throw new Error("Registration unavailable");
+  const headers=new Headers(init?.headers);headers.delete("authorization");headers.delete("apikey");headers.set("x-supplier-gateway-key",gatewayKey!);
+  return fetch(gateway+"?path="+encodeURIComponent(destination.pathname+destination.search),{...init,headers});
+ };
+ return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},...(gateway?{global:{fetch:scopedFetch}}:{})});
 }
 export function secret(){return randomBytes(32).toString("hex");}
 export function hash(value:string){return createHash("sha256").update(value).digest("hex");}
@@ -41,7 +49,7 @@ export async function readSmallBody(request:Request,max=6*1024*1024){
  return Buffer.concat(chunks);
 }
 export async function validatedPdf(file:File){
- if(file.size<10||file.size>5242880||file.type!=="application/pdf"||!file.name.toLowerCase().endsWith(".pdf"))throw new Error("Chỉ nhận PDF tối đa 5 MB; có thể dán link bảng giá thay thế.");
+ if(file.size<10||file.size>3145728||file.type!=="application/pdf"||!file.name.toLowerCase().endsWith(".pdf"))throw new Error("Chỉ nhận PDF tối đa 3 MB; có thể dán link bảng giá thay thế.");
  const bytes=Buffer.from(await file.arrayBuffer()),text=bytes.toString("latin1");
  // Restrict uploads; keep private and force downloads. Reject encrypted/active PDFs.
  if(!text.startsWith("%PDF-")||!text.trimEnd().endsWith("%%EOF")||/\/(JavaScript|JS|Launch|EmbeddedFile|OpenAction|AA|Encrypt)\b|#[0-9a-f]{2}/i.test(text))throw new Error("PDF không hợp lệ hoặc có nội dung chủ động. Vui lòng dùng PDF tĩnh.");

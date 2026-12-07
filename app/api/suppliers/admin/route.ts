@@ -6,7 +6,7 @@ export async function POST(request:Request){
   checkOrigin(request);const service=supplierServer();
   const bearer=request.headers.get("authorization")||"";
   if(!bearer.startsWith("Bearer "))return Response.json({error:"Forbidden"},{status:403});
-  const scoped=createClient(process.env.SUPPLIER_SUPABASE_URL!,process.env.SUPPLIER_SUPABASE_SERVICE_KEY!,{global:{headers:{Authorization:bearer}},auth:{persistSession:false,autoRefreshToken:false}});
+  const scoped=createClient(process.env.SUPPLIER_SUPABASE_URL!,(process.env.SUPPLIER_SUPABASE_PUBLIC_KEY||process.env.SUPPLIER_SUPABASE_SERVICE_KEY)!,{global:{headers:{Authorization:bearer}},auth:{persistSession:false,autoRefreshToken:false}});
   const {data:admin,error}=await scoped.rpc("is_govietstay_admin");
   if(error||!admin)return Response.json({error:"Forbidden"},{status:403});
   const body=JSON.parse((await readSmallBody(request,2048)).toString());

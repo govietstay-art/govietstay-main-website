@@ -64,3 +64,11 @@ Uploads: static PDFs only, 5 MB maximum, MIME/extension/magic/EOF/active-content
 ## Owner workflow
 
 Open Admin → Đối tác / Nhà cung cấp. Copy the public form link after the online preview is ready. New suppliers appear as Chờ duyệt; research entries appear as Nguồn công khai — chưa liên hệ. Filter by service, area and status, then open a profile. Review contact details and possible duplicates, add internal notes and settlement days, and approve explicitly. For updates, compare the official profile with proposed details before approving or rejecting. Use Cấp lại link riêng to rotate a 90-day link and Thu hồi link riêng to revoke it. Send that link only to the intended partner after verifying the contact.
+
+## Hosted acceptance extension
+
+A dedicated `/admin/suppliers` entry renders the same SupplierDirectory component and queries the same suppliers table. It uses real Supabase password authentication; staging URL/key are supplied only to this preview branch via NEXT_PUBLIC_SUPPLIER_ADMIN_URL/KEY. Production defaults continue to use the established project.
+
+The server can use a scoped Edge gateway instead of a service-role key in Vercel: SUPPLIER_GATEWAY_URL and SUPPLIER_GATEWAY_SECRET. Its random secret is stored in the preview environment; only its SHA-256 hash is deployed in ignored gateway-config.json. The Edge function accepts only the three supplier registration RPCs and the private supplier-rate-cards storage operations. It has no general SQL or table proxy. The Supabase privileged key remains inside the Edge runtime.
+
+Static PDF limit is 3 MB, below the Vercel request limit. Test real hosted behavior with tests/supplier-registration/hosted-acceptance.mjs and a private synthetic-credentials manifest. Do not commit that manifest, raw tokens or signed downloads. The existing WhatsApp staging project is reused without modifying its functions or production.
