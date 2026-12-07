@@ -38,11 +38,33 @@ try{
  const xml=await(await fetch(origin+"/sitemap.xml")).text();
  for(const slug of ["guida-in-italiano-vietnam-centrale","itinerario-vietnam-centrale","foresta-di-cocco-hoi-an","tour-3-isole-phu-quoc","tour-4-isole-hon-thom"]){
   const i=xml.indexOf("<loc>https://www.govietstay.com/it/"+slug+"</loc>");
-  assert.ok(i>=0&&xml.slice(i,i+500).includes("2026-09-28"),"Updated Italian sitemap date missing "+slug);
+  assert.ok(i>=0&&xml.slice(i,i+500).includes(slug.startsWith("tour-")?"2026-12-07":"2026-09-28"),"Updated Italian sitemap date missing "+slug);
  }
  const carLoc="<loc>https://www.govietstay.com/it/auto-privata-phu-quoc</loc>";
  const carPos=xml.indexOf(carLoc);
  assert.ok(carPos>=0&&xml.slice(carPos,carPos+210).includes("2026-10-12"),"Italian private car sitemap date missing");
+ const registry=JSON.parse(src.split("export const italySeoPages:ItalySeoPage[] = ")[1].split(";\n\nexport const getItalyPage")[0]);
+ assert.equal(registry.length,30,"Italian registry must contain 30 landings");
+ for(const key of ["slug","title","desc"])assert.equal(new Set(registry.map(p=>p[key])).size,registry.length,"Duplicate Italian "+key);
+ for(const p of registry)assert.ok(p.sections?.length>=2,"Missing practical depth: "+p.slug);
+ for(const path of ["/it",...registry.map(p=>"/it/"+p.slug)]){
+   const response=await fetch(origin+path,{signal:AbortSignal.timeout(30000)});
+   assert.equal(response.status,200,"Italian route failed: "+path);
+   const html=await response.text();
+   assert.ok(html.includes("https://t.me/govietstay_travel_bot"),"Telegram missing: "+path);
+   assert.ok(html.includes("wa.me/84937762607?text="),"Contextual WhatsApp missing: "+path);
+   assert.ok(html.includes('href="https://www.govietstay.com'+path+'"'),"Canonical missing: "+path);
+   assert.equal((html.match(/<h1(?:\s|>)/gi)||[]).length,1,"Expected one H1: "+path);
+   assert.ok(xml.includes("<loc>https://www.govietstay.com"+path+"</loc>"),"Sitemap missing: "+path);
+   if(path!=="/it"){
+     const p=registry.find(x=>"/it/"+x.slug===path);
+     assert.ok(html.includes("BreadcrumbList"),"Breadcrumb missing: "+path);
+     const schemas=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{try{const x=JSON.parse(m[1]);return Array.isArray(x)?x:x["@graph"]??[x]}catch{return[]}});
+     const faq=schemas.find(x=>x["@type"]==="FAQPage");
+     assert.equal(faq?.mainEntity?.length,p.faqs.length,"FAQ count mismatch: "+path);
+   }
+ }
+ console.log("PASS: 31 Italian routes, unique metadata, practical content, dual contact, canonical, H1, FAQ and sitemap.");
  console.log("PASS: Italian buyer-intent Phu Quoc private car and original search landings, FAQ, sources, canonical and sitemap.");
 }catch(e){console.error(e);console.error(stderr);process.exitCode=1;}
 finally{try{if(child.pid)process.kill(-child.pid,"SIGTERM");}catch{child.kill("SIGTERM");}child.stdout.destroy();child.stderr.destroy();}
