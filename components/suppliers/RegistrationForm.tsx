@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import {useEffect,useState} from "react";
 import {EMPTY_PROFILE,SupplierProfile,validateProfile} from "../../lib/supplierRegistration";
 import ProfileFields from "./ProfileFields";
@@ -29,7 +30,7 @@ export default function RegistrationForm({updating=false}:{updating?:boolean}){
    setDone(window.location.origin+"/cooperate/update#"+d.edit_token);
   }catch(e){setError((e as Error).message);}finally{setBusy(false);}
  }
- return <main className="supplier-page"><header><a href="https://www.govietstay.com">GoVietStay</a><span>TRUSTED LOCAL SUPPORT</span></header>
+ return <main className="supplier-page"><header><a className="supplier-brand" href="https://www.govietstay.com" aria-label="GoVietStay — trang chủ"><Image src="/brand/govietstay-official-logo.jpg" width={56} height={56} alt="" preload /><span>GoVietStay</span></a><span>TRUSTED LOCAL SUPPORT</span></header>
   <div className="supplier-hero"><p>ĐỒNG HÀNH LÂU DÀI</p><h1>{updating?"Cập nhật hồ sơ hợp tác":"Cùng GoVietStay đón những hành trình mới"}</h1><p>Chia sẻ dịch vụ và khu vực hoạt động của anh/chị. GoVietStay sẽ xem xét và trao đổi trực tiếp về cơ hội hợp tác.</p></div>
   {done?<section className="supplier-card"><h2>Đã nhận thông tin — chờ duyệt</h2><p>Cảm ơn anh/chị. Hồ sơ đã được lưu để GoVietStay xem xét. Đăng ký chưa đồng nghĩa với việc xác nhận hợp tác.</p><label className="supplier-field">Link riêng để xem và cập nhật hồ sơ<input readOnly value={done} onFocus={e=>e.target.select()}/></label><button type="button" onClick={()=>navigator.clipboard.writeText(done).catch(()=>setError("Vui lòng chọn và sao chép link ở trên."))}>Sao chép link cập nhật</button><p>Hãy lưu link này và giữ riêng. Link có hiệu lực 90 ngày; GoVietStay có thể cấp lại hoặc thu hồi.</p></section>:
    <section className="supplier-card"><h2>{updating?"Thông tin của anh/chị":"Đăng ký hợp tác"}</h2><p>Không cần tài khoản · Dấu * là thông tin bắt buộc</p>{loading?<p>Đang tải…</p>:<form onSubmit={submit} className="supplier-grid">
