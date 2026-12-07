@@ -7,7 +7,7 @@ import "../suppliers/suppliers.css";
 type Row={id:string;name:string;contact_name:string|null;phone:string|null;whatsapp:string|null;service_area:string|null;supplier_type:string;active:boolean;payment_terms_days:number;notes:string|null;registration_status:string;registration_profile:SupplierProfile|null;proposed_profile:SupplierProfile|null;registration_source:string;registration_revision:number};
 function current(r:Row):SupplierProfile{return r.proposed_profile||r.registration_profile||{...EMPTY_PROFILE,name:r.name,contact_name:r.contact_name||"",phone:r.phone||"",handle:r.whatsapp||r.phone||"",channel:r.whatsapp?"WhatsApp":"Zalo",service_area:r.service_area||"",services:[Object.hasOwn(SERVICES,r.supplier_type)?r.supplier_type as Service:r.supplier_type==="group_tour_operator"?"tour":"other"]};}
 export default function SupplierDirectory({supabase,refreshKey=0}:{supabase:SupabaseClient;refreshKey?:number}){
- const [rows,setRows]=useState<Row[]>([]),[query,setQuery]=useState(""),[status,setStatus]=useState("all"),[service,setService]=useState("all"),[area,setArea]=useState("");
+ const [rows,setRows]=useState<Row[]>([]),[query,setQuery]=useState(""),[status,setStatus]=useState("approved"),[service,setService]=useState("all"),[area,setArea]=useState("");
  const [busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState(""),[page,setPage]=useState(0);
  const [selected,setSelected]=useState<Row|null>(null),[edit,setEdit]=useState<SupplierProfile|null>(null),[note,setNote]=useState("");
  const [newProfile,setNewProfile]=useState<SupplierProfile|null>(null),[paymentDays,setPaymentDays]=useState(0);
@@ -51,15 +51,15 @@ export default function SupplierDirectory({supabase,refreshKey=0}:{supabase:Supa
  const filtered=rows.filter(r=>{
   const p=current(r);return (status==="all"?r.registration_status!=="merged":status==="updates"?!!r.proposed_profile:r.registration_status===status)
    &&(service==="all"||p.services.includes(service as Service))&&p.service_area.toLowerCase().includes(area.toLowerCase())
-   &&[p.name,p.phone,p.email,p.contact_name].some(v=>(v||"").toLowerCase().includes(query.toLowerCase()));
+   &&[p.name,p.phone,p.email,p.contact_name,p.service_area,p.handle,r.name,r.phone,r.whatsapp,r.service_area].some(v=>(v||"").toLowerCase().includes(query.toLowerCase()));
  });
  const pendingCount=rows.filter(r=>r.registration_status==="pending").length;
  const pages=Math.max(1,Math.ceil(filtered.length/20)),displayPage=Math.min(page,pages-1);
  return <section className="supplier-admin">
   <div className="gva-section-head"><div><h2>Đối tác / Nhà cung cấp</h2><p>Danh bạ dùng chung với Điều hành và Công nợ. Hồ sơ chờ duyệt chưa được đưa vào điều phối.</p></div></div>
-  <div className="supplier-controls"><button className="secondary" aria-pressed={status==="pending"} onClick={()=>{setStatus("pending");setPage(0);void load();}}>Đăng ký chờ duyệt ({pendingCount})</button><button disabled={busy} onClick={()=>setNewProfile({...EMPTY_PROFILE})}>+ Thêm nhà cung cấp</button><a href="/cooperate" target="_blank" rel="noreferrer">Mở form đăng ký</a><button onClick={()=>run(async()=>{await navigator.clipboard.writeText(window.location.origin+"/cooperate");setMessage("Đã sao chép link đăng ký.");})}>Sao chép link đăng ký</button><button className="secondary" onClick={()=>void load()} disabled={busy}>Tải lại</button>
+  <div className="gva-booking-toolbar"><input className="gva-input gva-booking-search" aria-label="Tìm đối tác" placeholder="Tìm tên, khu vực hoặc số điện thoại..." value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></div><div className="supplier-controls"><button className="secondary" aria-pressed={status==="approved"} onClick={()=>{setStatus("approved");setPage(0);void load();}}>Danh bạ nhà cung cấp ({rows.filter(r=>r.registration_status==="approved").length})</button><button className="secondary" aria-pressed={status==="pending"} onClick={()=>{setStatus("pending");setPage(0);void load();}}>Đăng ký chờ duyệt ({pendingCount})</button><button disabled={busy} onClick={()=>setNewProfile({...EMPTY_PROFILE})}>+ Thêm nhà cung cấp</button><a href="/cooperate" target="_blank" rel="noreferrer">Mở form đăng ký</a><button onClick={()=>run(async()=>{await navigator.clipboard.writeText(window.location.origin+"/cooperate");setMessage("Đã sao chép link đăng ký.");})}>Sao chép link đăng ký</button><button className="secondary" onClick={()=>void load()} disabled={busy}>Tải lại</button>
   <label>Nhập hồ sơ nghiên cứu (JSON)<input type="file" accept="application/json,.json" disabled={busy} onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f)void importResearch(f);}}/></label></div>
-  <div className="supplier-controls"><input aria-label="Tìm đối tác" placeholder="Tên, điện thoại, email..." value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/>
+  <div className="supplier-controls">
    <select aria-label="Trạng thái" value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="all">Tất cả hồ sơ chưa gộp</option><option value="updates">Có thông tin chờ duyệt</option>{Object.entries(STATUSES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
    <select aria-label="Dịch vụ" value={service} onChange={e=>{setService(e.target.value);setPage(0);}}><option value="all">Tất cả dịch vụ</option>{Object.entries(SERVICES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
    <input aria-label="Địa bàn" placeholder="Địa bàn..." value={area} onChange={e=>{setArea(e.target.value);setPage(0);}}/>
@@ -68,10 +68,10 @@ export default function SupplierDirectory({supabase,refreshKey=0}:{supabase:Supa
   {error&&<p role="alert" className="supplier-error">{error}</p>}{message&&<p role="status">{message}</p>}
   {link&&<div className="supplier-link"><b>Link cập nhật riêng · giữ bí mật · hiệu lực 90 ngày</b><p>{link}</p><button onClick={()=>navigator.clipboard.writeText(link).catch(()=>setError("Hãy chọn và sao chép link."))}>Sao chép link riêng</button></div>}
   <p>{filtered.length} hồ sơ phù hợp</p>
-  {filtered.slice(displayPage*20,displayPage*20+20).map(r=>{const p=current(r);const url=contactUrl(p);return <article key={r.id}>
-   <h3>{p.name}</h3><span className="supplier-badge">{STATUSES[r.registration_status]}{r.registration_status==="approved"&&r.proposed_profile?" · Có cập nhật chờ duyệt":""}</span>
-   <p>{p.services.map(s=>SERVICES[s]).join(" · ")} · {p.service_area}</p><p>{p.contact_name} · {p.phone} {p.email?" · "+p.email:""}</p>
-   <div className="supplier-controls"><button className="secondary" disabled={busy} onClick={()=>void open(r)}>Xem hồ sơ</button>{url&&<a href={url} target="_blank" rel="noreferrer">Mở {p.channel}</a>}{/^\+?\d{9,15}$/.test(p.phone)&&<a href={"tel:"+p.phone}>Gọi điện</a>}</div>
+  <div className="gva-operations-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,300px),1fr))",gap:12}}>{filtered.slice(displayPage*20,displayPage*20+20).map(r=>{const p=current(r);const url=contactUrl(p);return <article className="gva-card" key={r.id} style={selected?.id===r.id?{gridColumn:"1 / -1"}:undefined}>
+   <div className="gva-operation-top"><div><b>{p.name}</b><div className="gva-mini">{r.supplier_type} · {p.service_area||"Chưa có khu vực"}</div></div><span className={r.active?"gva-status gva-status-completed":"gva-status gva-status-cancelled"}>{r.registration_status==="approved"?(r.active?"Đang hợp tác":"Ngưng"):STATUSES[r.registration_status]}{r.registration_status==="approved"&&r.proposed_profile?" · Có cập nhật chờ duyệt":""}</span></div>
+   <div className="gva-mini" style={{marginTop:10}}>Liên hệ: {p.contact_name||"—"} · {p.phone||"Chưa có số"} {p.email?" · "+p.email:""}</div><div className="gva-mini">Điều khoản thanh toán: {r.payment_terms_days||0} ngày</div>
+   <div className="supplier-controls"><button className="secondary" disabled={busy} onClick={()=>void open(r)}>Chỉnh sửa / Xem hồ sơ</button>{url&&<a href={url} target="_blank" rel="noreferrer">Mở {p.channel}</a>}{/^\+?\d{9,15}$/.test(p.phone)&&<a href={"tel:"+p.phone}>Gọi điện</a>}</div>
    {selected?.id===r.id&&<div className="supplier-review">
     <p>Nguồn: {r.registration_source}</p>
     {r.proposed_profile&&r.registration_profile&&<details><summary>Xem thông tin chính thức trước khi cập nhật</summary><pre>{JSON.stringify(r.registration_profile,null,2)}</pre></details>}
@@ -92,7 +92,7 @@ export default function SupplierDirectory({supabase,refreshKey=0}:{supabase:Supa
     </div>
     <h4>Hồ sơ có thể trùng liên hệ</h4>{!duplicates.length?<p>Chưa thấy trùng số điện thoại hoặc email.</p>:duplicates.map(d=><div key={d.id}><p>{d.name} · {d.phone} · {STATUSES[d.registration_status]}</p>{["pending","researched"].includes(r.registration_status)&&!r.active&&<button disabled={busy||!!d.proposed_profile} title={d.proposed_profile?"Cần duyệt thông tin đang chờ của hồ sơ đích trước":"Chuyển thông tin sang hồ sơ đích để duyệt"} onClick={()=>run(async()=>{const {error}=await supabase.rpc("admin_supplier_merge",{p_source:r.id,p_target:d.id,p_revision:r.registration_revision});if(error)throw error;setSelected(null);setMessage("Đã gộp thông tin vào hồ sơ đích để chờ duyệt. Giữ nguyên các liên kết tài chính.");})}>Gộp hồ sơ này vào {d.name}</button>}</div>)}
    </div>}
-  </article>;})}
+  </article>;})}{!filtered.length&&<p>Không có hồ sơ phù hợp.</p>}</div>
   <div className="supplier-pagination"><button disabled={displayPage===0} onClick={()=>setPage(displayPage-1)}>Trước</button><span>Trang {displayPage+1}/{pages}</span><button disabled={displayPage>=pages-1} onClick={()=>setPage(displayPage+1)}>Sau</button></div>
  </section>;
 }
