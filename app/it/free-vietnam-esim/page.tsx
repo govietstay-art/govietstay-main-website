@@ -5,6 +5,6 @@ export const metadata:Metadata={
  title:"eSIM gratuita per turisti in Vietnam | GoVietStay",description:"Prima volta in Vietnam? Richiedi una eSIM omaggio tramite WhatsApp GoVietStay. Verifica requisiti, compatibilità, dati e attivazione.",
  alternates:{canonical:base+"/it/free-vietnam-esim",languages:{en:base+"/en/free-vietnam-esim",ru:base+"/ru/free-vietnam-esim",it:base+"/it/free-vietnam-esim","x-default":base+"/en/free-vietnam-esim"}},
  robots:{index:true,follow:true},
- openGraph:{type:"website",title:"eSIM gratuita per turisti in Vietnam | GoVietStay",description:"Prima volta in Vietnam? Richiedi una eSIM omaggio tramite WhatsApp GoVietStay. Verifica requisiti, compatibilità, dati e attivazione.",url:base+"/it/free-vietnam-esim",siteName:"GoVietStay"}
+ openGraph:{type:"website",title:"eSIM gratuita per turisti in Vietnam | GoVietStay",description:"Prima volta in Vietnam? Richiedi una eSIM omaggio tramite WhatsApp GoVietStay. Verifica requisiti, compatibilità, dati e attivazione.",url:base+"/it/free-vietnam-esim",siteName:"GoVietStay",images:[{url:base+"/travel-kit/da-nang-lady-buddha.webp",alt:"GoVietStay Vietnam"}]}
 };
 export default function Page(){return <FreeEsimLanding locale="it"/>;}
