@@ -362,7 +362,7 @@ export default function OperationsCenter({embedded=false}:{embedded?:boolean} = 
         supabase.from("booking_guides").select("id,booking_id,guide_id,status,agreed_fee_vnd,notes").limit(2000),
         supabase.from("booking_costs").select("id,booking_id,cost_type,description,amount_vnd").limit(3000),
         supabase.from("booking_financials").select("booking_id,amount_received_vnd").limit(3000),
-        supabase.from("suppliers").select("id,name,contact_name,phone,whatsapp,service_area,notes,active,payment_terms_days").eq("supplier_type", "transport").order("name"),
+        supabase.from("suppliers").select("id,name,contact_name,phone,whatsapp,service_area,notes,active,payment_terms_days").eq("supplier_type", "transport").eq("registration_status","approved").order("name"),
         supabase.from("booking_supplier_payables").select("id,booking_id,supplier_id,description,amount_vnd,status,notes").eq("source", "transport_operations").limit(2000),
         supabase.from("suppliers").select("id,name,supplier_type,active,service_area").eq("active",true).order("name"),
       ]);

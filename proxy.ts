@@ -22,6 +22,9 @@ export function proxy(request:NextRequest){
  }
  const requestHeaders=new Headers(request.headers);
  requestHeaders.set("x-govietstay-locale",getPageLocale(pathname));
+ if(pathname==="/cooperate"||pathname.startsWith("/cooperate/")||pathname==="/admin/suppliers"){
+  requestHeaders.set("x-govietstay-surface","supplier-registration");
+ }
  // Isolated Travel Kit surface. No other route sets this header.
  if(/^\/(en|ru|it)\/travel-kit(\/|$)/.test(pathname)){
   requestHeaders.set("x-govietstay-surface","travel-kit");

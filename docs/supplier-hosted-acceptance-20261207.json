@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07T07:13:26.911Z",
+  "preview": "https://govietstay-main-website-qcla9czdy-david-tran-s-projects.vercel.app",
+  "project": "chzwudzcocljcadlayus",
+  "checks": [
+    "Mobile form has no overflow at 390px",
+    "HTTPS form saves an inactive pending application with a real private PDF upload",
+    "Real Supabase password login loads the existing supplier directory",
+    "Only authenticated Admin obtains a functioning signed private Storage download",
+    "Admin notes and approval persist through real PostgREST/RLS",
+    "Partner update is staged, preserving official information and the existing file",
+    "Admin approves the proposed update through the real UI",
+    "Duplicate detection and merge keep the canonical ID and stage the incoming details",
+    "Rotating a link revokes the old secret",
+    "Revoking the current link denies subsequent reads",
+    "Non-admin cannot read or approve suppliers; unauthenticated file access is denied",
+    "Anonymous users cannot enumerate suppliers or invoke service-only token RPCs",
+    "The 12 researched suppliers import into the same directory as uncontacted inactive records",
+    "Status, service and area/search filters work against hosted records"
+  ],
+  "application_commit": "f2da358fd7be0b64c40745008af6d6434d15e3c5",
+  "outreach_sent": false,
+  "production_changed": false
+}

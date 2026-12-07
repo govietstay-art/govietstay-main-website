@@ -102,11 +102,12 @@ export default async function RootLayout({
   const requestedLocale = headerList.get("x-govietstay-locale");
   const locale = isKnownLocale(requestedLocale) ? requestedLocale! : "en";
   // Travel Kit opts out of site chrome and analytics. Every other route leaves this false.
-  const travelKit = headerList.get("x-govietstay-surface") === "travel-kit";
+  const supplierRegistration = headerList.get("x-govietstay-surface") === "supplier-registration";
+  const travelKit = headerList.get("x-govietstay-surface") === "travel-kit" || supplierRegistration;
 
   return (
     <html
-      lang={locale}
+      lang={supplierRegistration ? "vi" : locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
       suppressHydrationWarning
       className="h-full antialiased"
@@ -125,7 +126,7 @@ export default async function RootLayout({
         ) : null}
         {travelKit ? null : <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
       </head>
-      <body className="min-h-full flex flex-col" data-surface={travelKit ? "travel-kit" : undefined}>
+      <body className="min-h-full flex flex-col" data-surface={supplierRegistration ? "supplier-registration" : travelKit ? "travel-kit" : undefined}>
         {travelKit ? null : <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WRPCZ9X3"
@@ -135,7 +136,7 @@ export default async function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>}
-        <HtmlLanguageSync />
+        {supplierRegistration ? null : <HtmlLanguageSync />}
         {travelKit ? null : <YandexMetrika />}
         {travelKit ? null : <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>}
         {travelKit ? null : <script
