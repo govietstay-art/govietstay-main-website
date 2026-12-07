@@ -1,0 +1,132 @@
+name: Italian Master Standard production audit
+on:
+  push:
+    branches: [audit/italian-master-standard-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install isolated audit tooling
+        run: |
+          mkdir -p /tmp/gvs-it-audit evidence
+          npm install --prefix /tmp/gvs-it-audit --no-audit --no-fund --ignore-scripts playwright@1.56.1 axe-core@4.10.3 lighthouse@12.6.0
+          /tmp/gvs-it-audit/node_modules/.bin/playwright install --with-deps chromium
+      - name: Production browser and link audit
+        shell: bash
+        run: |
+          cat > /tmp/gvs-it-audit/audit.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          import path from 'node:path';
+          import {createRequire} from 'node:module';
+          const require=createRequire(import.meta.url);
+          const base='https://www.govietstay.com';
+          const evidence=path.resolve('evidence');
+          const registry=(await fs.readFile('lib/italySeoPages.ts','utf8')).split('export const italySeoPages:ItalySeoPage[] = ')[1].split(';\n\nexport const getItalyPage')[0];
+          const urls=['/it',...JSON.parse(registry).map(p=>'/it/'+p.slug),'/it/free-vietnam-esim'];
+          const reps=['/it','/it/da-nang-fai-da-te','/it/itinerario-da-nang-4-giorni','/it/transfer-aeroporto-da-nang','/it/tour-3-isole-phu-quoc','/it/guida-in-italiano-vietnam-centrale','/it/free-vietnam-esim'];
+          const widths=[360,390,768,1024,1440];
+          const browser=await chromium.launch({headless:true});
+          const results=[], failures=[], assets=new Set(), links=new Set();
+          const record=(kind,route,detail)=>failures.push({kind,route,detail});
+          const axe=await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8');
+          for(const route of urls){
+            const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+            try{
+              const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:45000});
+              await page.waitForLoadState('load',{timeout:20000}).catch(()=>{});
+              const dom=await page.evaluate(()=>{
+                const q=s=>document.querySelector(s);
+                const meta=k=>q('meta[name="'+k+'"]')?.content||'';
+                const og=k=>q('meta[property="og:'+k+'"]')?.content||'';
+                const anchor=[...document.querySelectorAll('a[href]')].map(a=>a.href);
+                const imgs=[...document.images].map(i=>({url:i.currentSrc||i.src,alt:i.getAttribute('alt'),loading:i.loading}));
+                const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch{return null}});
+                return {title:document.title,description:meta('description'),canonical:q('link[rel=canonical]')?.href,h1:document.querySelectorAll('h1').length,lang:document.documentElement.lang,robots:meta('robots'),og:{image:og('image'),title:og('title'),description:og('description')},anchor,imgs,schema,overflow:document.documentElement.scrollWidth>innerWidth+1,wa:anchor.some(a=>a.includes('wa.me/84937762607')),telegram:anchor.some(a=>a.startsWith('https://t.me/govietstay_travel_bot')),hreflang:[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(a=>({lang:a.hreflang,href:a.href}))};
+              });
+              const errors=[];
+              if(res?.status()!==200)errors.push('HTTP '+res?.status());
+              if(dom.canonical!==base+route)errors.push('canonical');
+              if(!dom.title||!dom.description||dom.h1!==1)errors.push('metadata or H1');
+              if(/noindex/i.test(dom.robots)||/noindex/i.test(res?.headers()['x-robots-tag']||''))errors.push('noindex');
+              if(!dom.og.image||!dom.og.title||!dom.og.description)errors.push('OG');
+              if(!dom.wa||!dom.telegram)errors.push('contact');
+              if(dom.overflow)errors.push('horizontal overflow');
+              if(dom.schema.some(x=>x===null))errors.push('invalid JSON-LD');
+              if(dom.imgs.some(x=>x.alt===null))errors.push('missing alt');
+              if(!dom.hreflang.some(x=>x.href===base+route&&/^it(?:-|$)/i.test(x.lang)))errors.push('self hreflang');
+              for(const a of dom.anchor){const u=new URL(a);if(u.origin===base&&!u.pathname.startsWith('/api/')&&!u.pathname.startsWith('/admin')&&!u.pathname.startsWith('/secret'))links.add(u.origin+u.pathname);}
+              for(const img of dom.imgs)if(img.url.startsWith(base+'/'))assets.add(img.url);
+              if(dom.og.image.startsWith(base+'/'))assets.add(dom.og.image);
+              if(errors.length)record('route',route,errors);
+              results.push({route,status:res?.status(),title:dom.title,description:dom.description,canonical:dom.canonical,images:dom.imgs.length,errors});
+              if(reps.includes(route)){
+                for(const w of widths){
+                  await page.setViewportSize({width:w,height:w<768?844:900});
+                  await page.waitForTimeout(300);
+                  const layout=await page.evaluate(()=>{
+                    const c=[...document.querySelectorAll('nav[aria-label="Contatta GoVietStay"] a')];
+                    return {overflow:document.documentElement.scrollWidth>innerWidth+1,contact:c.map(a=>{const r=a.getBoundingClientRect();const p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {text:a.textContent,visible:r.width>0&&r.height>=44&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1,hit:!!p&&a.contains(p)}})};
+                  });
+                  if(layout.overflow||layout.contact.length!==2||layout.contact.some(a=>!a.visible||!a.hit))record('viewport',route,{width:w,...layout});
+                  await page.screenshot({path:path.join(evidence,route.replaceAll('/','_')+'-'+w+'.png'),fullPage:false});
+                }
+                await page.setViewportSize({width:390,height:844});
+                await page.addScriptTag({content:axe});
+                const ax=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
+                if(ax.violations.length)record('accessibility',route,ax.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})));
+                await page.locator('nav[aria-label="Contatta GoVietStay"] a').first().focus();
+                if(!(await page.locator('nav[aria-label="Contatta GoVietStay"] a').first().evaluate(a=>a===document.activeElement)))record('keyboard',route,'contact not focusable');
+              }
+            }catch(e){record('browser',route,String(e));}
+            finally{await page.close();}
+          }
+          await browser.close();
+          const seenTitles=new Set(), seenDescriptions=new Set();
+          for(const r of results){if(seenTitles.has(r.title))record('duplicate-title',r.route,r.title);seenTitles.add(r.title);if(seenDescriptions.has(r.description))record('duplicate-description',r.route,r.description);seenDescriptions.add(r.description);}
+          const get=async(u)=>{try{const r=await fetch(u,{redirect:'manual',signal:AbortSignal.timeout(20000)});const status=r.status,location=r.headers.get('location'),type=r.headers.get('content-type');await r.body?.cancel();return {url:u,status,location,type}}catch(e){return {url:u,error:String(e)}}};
+          const assetResults=[], linkResults=[];
+          for(const [set,out,kind] of [[assets,assetResults,'media'],[links,linkResults,'link']]){
+            const a=[...set];for(let i=0;i<a.length;i+=6){const batch=await Promise.all(a.slice(i,i+6).map(get));out.push(...batch);for(const r of batch){if(r.error||r.status>=400||r.status<200||(kind==='media'&&(r.status!==200||!r.type?.startsWith('image/'))))record(kind,r.url,r);}}
+          }
+          const sm=await Promise.all(['/sitemap.xml','/free-esim-sitemap.xml','/robots.txt'].map(async p=>({p,body:await(await fetch(base+p)).text()})));
+          for(const route of urls)if(!sm.some(s=>s.body.includes('<loc>'+base+route+'</loc>')))record('sitemap',route,'missing');
+          const report={scope:urls.length,browserWidths:widths,representativeRoutes:reps,results,assetResults,linkResults,failures,notes:['No messages or booking submitted. Internal redirects recorded for review. Media rights and field CWV not inferred.']};
+          await fs.writeFile(path.join(evidence,'browser-audit.json'),JSON.stringify(report,null,2));
+          console.log(JSON.stringify({scope:urls.length,checked:results.length,media:assetResults.length,links:linkResults.length,failures},null,2));
+          if(failures.length)process.exitCode=1;
+          JS
+          node /tmp/gvs-it-audit/audit.mjs
+      - name: Lighthouse mobile lab (two runs per representative template)
+        if: always()
+        shell: bash
+        run: |
+          export CHROME_PATH="$(cd /tmp/gvs-it-audit && node -p "require('playwright').chromium.executablePath()")"
+          mkdir -p evidence
+          for route in it it/da-nang-fai-da-te it/transfer-aeroporto-da-nang it/tour-3-isole-phu-quoc it/free-vietnam-esim; do
+            for run in 1 2; do
+              name="$(echo "$route" | tr / _)-$run"
+              /tmp/gvs-it-audit/node_modules/.bin/lighthouse "https://www.govietstay.com/$route" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path="evidence/lh-$name.json" || true
+            done
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const files=fs.readdirSync('evidence').filter(x=>x.startsWith('lh-')&&x.endsWith('.json'));
+          const rows=files.map(file=>{const x=JSON.parse(fs.readFileSync('evidence/'+file));return {file,url:x.finalDisplayedUrl||x.finalUrl,score:Math.round((x.categories?.performance?.score??0)*100),lcp:x.audits?.['largest-contentful-paint']?.numericValue,cls:x.audits?.['cumulative-layout-shift']?.numericValue,tbt:x.audits?.['total-blocking-time']?.numericValue,error:x.runtimeError??null};});
+          fs.writeFileSync('evidence/lighthouse-summary.json',JSON.stringify(rows,null,2));console.log(JSON.stringify(rows,null,2));
+          if(rows.length!==10||rows.some(r=>r.error||r.score<90||!(r.lcp<=2500)||!(r.cls<=0.1)))process.exitCode=1;
+          JS
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: italian-master-standard-evidence
+          path: evidence/
