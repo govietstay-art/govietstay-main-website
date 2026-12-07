@@ -50,7 +50,7 @@ export const italySeoPages:ItalySeoPage[] = [
       ]
     ],
     "officialUrl": "https://vnembassy-roma.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-172.html",
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Prima di acquistare voli non rimborsabili",
@@ -100,7 +100,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "No: prima vengono confermati prezzo, inclusioni e disponibilità."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come costruire il viaggio senza un pacchetto rigido",
@@ -251,7 +251,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Spesso sì: meteo e stanchezza cambiano i programmi."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Tre, quattro o cinque giorni: scegli in base alle notti",
@@ -301,7 +301,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, con ritmi e orari adattati."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Esempio di programma giorno per giorno",
@@ -351,7 +351,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Solo se scritto nella conferma finale."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come organizzare la giornata al Golden Bridge",
@@ -401,7 +401,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "No."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Un itinerario dal pomeriggio alla sera",
@@ -451,7 +451,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Il privato viene quotato in base a numero di persone, auto, guida e durata."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Costruisci un percorso intorno al tuo gruppo",
@@ -575,7 +575,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Il pickup dipende dalla posizione dell'hotel."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Quando ha senso scegliere Cham Island",
@@ -625,7 +625,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, soggetta a disponibilità e conferma."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Una giornata culturale verso nord",
@@ -675,7 +675,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, da verificare per la data."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come visitare il santuario Cham",
@@ -725,7 +725,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Le condizioni vengono confermate nella prenotazione."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Quali informazioni inviare per il pickup",
@@ -775,7 +775,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, in base a persone e bagagli."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Trasferimento diretto oppure auto con soste?",
@@ -924,7 +924,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Va richiesto e confermato in anticipo."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Organizza le giornate secondo l'età",
@@ -974,7 +974,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Alterna momenti speciali e tempo libero",
@@ -1231,7 +1231,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Quando disponibilità e condizioni lo permettono, sì."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Scegli il periodo secondo il tipo di vacanza",
@@ -1281,7 +1281,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, se concordato."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Cosa assaggiare e come scegliere il quartiere",
@@ -1331,7 +1331,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Per alcune opzioni, sì."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come confrontare due centri benessere",
@@ -1489,7 +1489,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Le soste o la partenza possono cambiare secondo le condizioni reali e le decisioni del capitano. Chiedi prima le condizioni di riprogrammazione."
       ]
     ],
-    "updated": "2026-09-28",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Quale tour stai confrontando?",
@@ -1539,7 +1539,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Puoi richiederle, ma non fanno parte automaticamente del pacchetto standard. Disponibilità e tariffa vengono confermate separatamente."
       ]
     ],
-    "updated": "2026-09-28",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come valutare una giornata con funivia",
@@ -1691,7 +1691,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Nord o sud: come evitare ore inutili in auto",
@@ -1741,7 +1741,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Sì, se hai abbastanza giorni per un volo interno."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Quale destinazione risponde ai tuoi interessi?",
@@ -1791,7 +1791,7 @@ export const italySeoPages:ItalySeoPage[] = [
         "Quando disponibilità e condizioni lo permettono, sì."
       ]
     ],
-    "updated": "2026-08-27",
+    "updated": "2026-12-07",
     "sections": [
       {
         "heading": "Come nasce un itinerario su misura",
