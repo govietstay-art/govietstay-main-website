@@ -160,6 +160,23 @@ function Table({ data }: { data: { caption: string; head: string[]; rows: string
   );
 }
 
+const TELEGRAM_URL = "https://t.me/govietstay_travel_bot";
+
+function ContactFloat({ message }: { message: string }) {
+  return (
+    <div className={styles.contactFloat} role="group" aria-label="WhatsApp / Telegram">
+      <a className={styles.floatTg} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat on Telegram">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.6 10.8c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.9 5.8c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.9L23 4.9c.3-1.3-.5-1.8-1.5-1.4ZM9.1 13.4l9.6-6c.5-.3.9-.1.5.3l-8 7.3-.3 3.4-1.8-5Z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a className={styles.floatWa} href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.1-1.33A10 10 0 1 0 12 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.33-.2-3.02.8.8-2.94-.22-.35A8.1 8.1 0 1 1 12 20.1Zm4.44-6.04c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49l.36-.42c.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  );
+}
+
 function Hub({ locale }: { locale: HotramLocale }) {
   const copy = ui[locale];
   const allFaqs = locale === "en" ? [...faqs, ...moreFaqs] : faqs;
@@ -260,6 +277,9 @@ function Hub({ locale }: { locale: HotramLocale }) {
               rel="noreferrer"
             >
               {copy.contact}
+            </a>
+            <a className={styles.secondary} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Telegram
             </a>
             <a className={styles.secondary} href="#six-experiences">
               {copy.toursTitle}
@@ -467,6 +487,7 @@ function Hub({ locale }: { locale: HotramLocale }) {
           </a>
         </div>
       </footer>
+      <ContactFloat message="Hello GoVietStay, I would like help planning my trip to Ho Tram." />
     </main>
   );
 }
@@ -695,6 +716,7 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
           <a href={MAIN_SITE}>GoVietStay.com</a>
         </div>
       </footer>
+      <ContactFloat message={`Hello GoVietStay, I am interested in ${tour.name} in Ho Tram.`} />
     </main>
   );
 }
