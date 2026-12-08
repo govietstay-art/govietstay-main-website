@@ -1,7 +1,7 @@
 export const HOTRAM_BASE = "https://hotram.govietstay.com";
 export const MAIN_SITE = "https://www.govietstay.com";
 export const WHATSAPP_NUMBER = "84937762607";
-export const LAST_REVIEWED = "2026-10-05";
+export const LAST_REVIEWED = "2026-12-08";
 
 export const hubVisuals = [
   {
@@ -572,3 +572,92 @@ export function publicUrl(locale: HotramLocale, slug?: string) {
 export function whatsappUrl(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+// Added 2026-12-08: strategic Ho Tram content (EN hub). The future GoVietStay stay is a plan only: never bookable here.
+export const hubWhy = {
+  kicker: "WHY HO TRAM",
+  title: "Rừng vàng, biển bạc: golden forest, silver sea",
+  paragraphs: [
+    "Vietnamese people describe this coast with an old saying: rừng vàng, biển bạc, golden forest and silver sea. Behind the beach lies one of the last intact coastal forests in southern Vietnam; inland, quiet lanes run past pepper, cashew and dragon-fruit gardens, rice fields and small streams, much like the Mekong Delta countryside but only about two hours from Saigon. The weather is warm all year.",
+    "Our founder worked for years at Ho Tram's largest integrated resort, casino and golf complex and has lived in the area for years. That is why we plan Ho Tram around local people, the seasons and the small places that standard tours miss.",
+    "Very few companies organize experiences here yet. You will often have a fishing harbour, a farm lane or a forest trail almost to yourself.",
+  ],
+};
+
+export const countrysideExperiences = [
+  {
+    title: "Countryside by bicycle",
+    duration: "About 4 hours",
+    detail: "Flat inland lanes past pepper, cashew and dragon-fruit gardens and rice fields, with stops to meet the farmers, seasonal fruit tasting and a village lunch. Bicycles or e-bikes, with a support car the whole way. The Hoi An-style countryside ride, on lanes where you rarely meet another group.",
+    request: "Hello GoVietStay, I am interested in the Ho Tram countryside bicycle ride. My date, group size and hotel are:",
+  },
+  {
+    title: "Mekong-style farm and fishing day",
+    duration: "Half or full day",
+    detail: "Spend time with a local farming family: garden work, simple fishing in a farm pond or stream, rice fields and farm animals depending on the season, then cook and share what you caught or picked. Offered only after we confirm a suitable host family and season for your dates.",
+    request: "Hello GoVietStay, I am interested in a Ho Tram farm and fishing day with a local family. My date, group size and hotel are:",
+  },
+  {
+    title: "Binh Chau fishing port at sunrise",
+    duration: "About 3–4 hours",
+    detail: "Boats coming in at first light, the morning seafood market with a local who explains the catch and fair prices, and breakfast by the harbour. A short boat crossing to the breakwater only when the sea is calm. We never promise a specific catch or boat time.",
+    request: "Hello GoVietStay, I am interested in a sunrise visit to Binh Chau fishing port. My date, group size and hotel are:",
+  },
+];
+
+export const places = [
+  { name: "Ho Tram beach", detail: "Long, quiet beach in front of the resorts. Best at sunrise and sunset; swim only where conditions are calm." },
+  { name: "Ho Coc beach", detail: "Sand, rocks and casuarina trees at the edge of the forest. Less crowded and very scenic." },
+  { name: "Binh Chau–Phuoc Buu Nature Reserve", detail: "Nearly 11,000 hectares of protected coastal forest, lakes and wildlife. Short signposted trails; longer routes such as Tam Bo peak need a reserve guide." },
+  { name: "Binh Chau hot springs", detail: "More than 70 natural hot-water vents: mineral soaks, mud baths and eggs boiled in the spring water." },
+  { name: "Binh Chau fishing port", detail: "Hundreds of fishing boats, most lively early morning and late afternoon." },
+  { name: "Xuyen Moc countryside", detail: "Pepper, cashew and dragon-fruit gardens, rice fields and streams. Ideal for cycling and farm visits." },
+  { name: "Long Hai and Minh Dam", detail: "Fishing town and a low mountain range with wartime history and sea views, on the coastal road toward Vung Tau." },
+  { name: "Phuoc Hai and Loc An", detail: "Working fishing community and lagoon on the way from Vung Tau, good for markets and seafood." },
+];
+
+export const futureStay = {
+  kicker: "LOOKING AHEAD",
+  title: "GoVietStay Ho Tram: our future home on the coast",
+  paragraphs: [
+    "Ho Tram is where we plan to put down roots. Our long-term plan is a small GoVietStay stay here: a simple, locally run base for travelers who want the countryside, the fishing coast and the forest, with our team close by.",
+    "Status: planning. It is not open, there are no prices or dates, and it cannot be booked. We will only announce details once they are real.",
+  ],
+  cta: "Keep me informed",
+  request: "Hello GoVietStay, please keep me informed about the future GoVietStay stay in Ho Tram.",
+};
+
+export const travelTimes = {
+  caption: "Getting to Ho Tram: typical travel times by road",
+  head: ["From", "Typical time", "Good to know"],
+  rows: [
+    ["Central Ho Chi Minh City", "About 2–3 hours", "Weekend and holiday traffic adds time; leave early."],
+    ["Long Thanh International Airport (LTH)", "About 1–1.5 hours", "Confirm your airport first; good for arrivals straight to the coast."],
+    ["Tan Son Nhat Airport (SGN)", "About 2–3 hours", "Crosses the city; allow a buffer for traffic."],
+    ["Phu My cruise port", "About 1–1.5 hours", "Shore days only with a safe return buffer."],
+    ["Vung Tau", "About 1–1.5 hours", "Coastal road via Long Hai."],
+    ["Mui Ne / Phan Thiet", "About 3–3.5 hours", "Coastal road; easy to combine both coasts."],
+  ],
+};
+
+export const compareTable = {
+  caption: "Ho Tram, Vung Tau or Mui Ne?",
+  head: ["", "Ho Tram", "Vung Tau", "Mui Ne"],
+  rows: [
+    ["Feel", "Quiet coast, forest and countryside", "Busy seaside city", "Dunes, wind and fishing villages"],
+    ["Best for", "Slow stays, families, golf, nature", "City beach, food, short trips", "Dunes, kitesurfing, longer stays"],
+    ["From HCMC", "About 2–3 h", "About 2 h", "About 4–5 h"],
+    ["Getting around", "Car or driver needed", "Walkable centre, taxis", "Car or driver for most sights"],
+  ],
+};
+
+export const moreFaqs = [
+  { q: "How far is Ho Tram from Ho Chi Minh City?", a: "About 100–130 km depending on route. Allow about 2–3 hours by private car from central Ho Chi Minh City; weekends and holidays can add more. There is no train." },
+  { q: "How far is Ho Tram from Long Thanh International Airport (LTH)?", a: "Roughly 1–1.5 hours by road, depending on traffic and your hotel. Always confirm which airport your flight uses before booking a transfer." },
+  { q: "Can I visit Ho Tram on a cruise stop at Phu My?", a: "Yes, as a short private shore day. The drive is around 1–1.5 hours each way, so we keep it to one or two stops and plan the return with a generous buffer before all-aboard time." },
+  { q: "How many days do I need in Ho Tram?", a: "One night works for a beach break with one outing. Two or three nights let you combine the countryside, the fishing coast and the forest or hot springs without rushing." },
+  { q: "When is the best time to visit Ho Tram?", a: "Ho Tram is warm all year. The dry season, roughly December to April, has the most reliable sunshine. May to November is greener with often-short showers; good for countryside and hot springs, but the sea can be rougher." },
+  { q: "Is it safe to swim at Ho Tram?", a: "Often yes, but conditions change. Some stretches have strong waves and currents, especially in windier months. Swim near your resort, follow lifeguard flags, avoid the sea after dark or alone, and ask about the day's conditions." },
+  { q: "Do you offer duck herding or fishing like in the Mekong Delta?", a: "We are developing hands-on farm and fishing activities with local families and only offer what we have confirmed for your dates and season." },
+  { q: "Does GoVietStay have its own place to stay in Ho Tram?", a: "Not yet. A small GoVietStay stay in Ho Tram is a future plan. It is not open and cannot be booked. Today we help you choose a suitable resort, villa or homestay." },
+];

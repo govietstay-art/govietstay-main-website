@@ -129,3 +129,23 @@
 .homeGallery figcaption{font-size:12px;font-weight:800;padding:9px 3px 0;letter-spacing:.02em}
 .footerBrand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
 .footerLogo{width:52px;height:52px;object-fit:contain;border-radius:50%}
+/* 2026-12-08 strategic content */
+.why,.future{max-width:1220px;margin:0 auto;padding:64px 24px}
+.why h2,.future h2{font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:12px 0 18px;max-width:900px}
+.why p:not(.kicker),.future p:not(.kicker){line-height:1.7;max-width:860px;opacity:.82;margin:0 0 14px}
+.future{border-top:1px solid var(--line)}
+.future .secondary{display:inline-flex;margin-top:8px}
+.sectionLead{letter-spacing:normal !important;text-transform:none !important;font-size:16px !important;font-weight:400 !important;margin-top:16px !important;color:inherit !important;opacity:.75}
+.placesSection{max-width:none;padding:64px 24px;background:var(--paper)}
+.placesGrid{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.placesGrid article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.placesGrid h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.placesGrid p{line-height:1.55;margin:0;opacity:.72;font-size:15px}
+.tables{max-width:1220px;margin:28px auto 0;display:grid;gap:18px}
+.tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;font-size:15px}
+.table caption{text-align:left;font-weight:800;padding:0 0 10px;font-size:18px}
+.table th,.table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.table thead th{background:#eef3ee}
+@media(max-width:860px){.placesGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.placesGrid{grid-template-columns:1fr}.table{font-size:14px}.table th,.table td{padding:7px 8px}}
