@@ -149,3 +149,11 @@
 .table thead th{background:#eef3ee}
 @media(max-width:860px){.placesGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.placesGrid{grid-template-columns:1fr}.table{font-size:14px}.table th,.table td{padding:7px 8px}}
+/* Floating WhatsApp + Telegram pair (Master Standard: both channels on every page) */
+.contactFloat{position:fixed;z-index:100;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;width:min(310px,calc(100vw - 40px))}
+.floatWa,.floatTg{flex:1 1 0;min-height:50px;padding:10px 8px;border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;text-decoration:none;font-size:14px;font-weight:750;box-shadow:0 5px 22px rgba(0,0,0,.2)}
+.floatWa{background:#087b45}.floatTg{background:#086e9d}
+.floatWa:hover,.floatTg:hover{filter:brightness(.92)}
+.floatWa:focus-visible,.floatTg:focus-visible{outline:3px solid #d5ad63;outline-offset:3px}
+.footer{padding-bottom:110px}
+@media(max-width:540px){.contactFloat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 24px))}.floatWa,.floatTg{font-size:13px;min-height:48px}}
