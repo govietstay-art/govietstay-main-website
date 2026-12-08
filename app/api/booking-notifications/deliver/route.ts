@@ -60,9 +60,12 @@ export async function POST(req: NextRequest) {
   const isReminder = typeof kind === "string" && /^booking_reminder_(7|3|1)$/.test(kind);
   const reminderDays = isReminder ? kind!.split("_").pop() : null;
   const isSupplierRegistration = kind === "supplier_registration";
-  const destination = isSupplierRegistration ? "https://www.govietstay.com/admin?view=supplier_directory&status=pending"
+  const isFollowup = kind === "followup_draft";
+  const destination = isFollowup ? "https://www.govietstay.com/admin/followup"
+    : isSupplierRegistration ? "https://www.govietstay.com/admin?view=supplier_directory&status=pending"
     : isReminder ? "https://www.govietstay.com/admin/operations" : "https://www.govietstay.com/admin";
-  const message = isSupplierRegistration ? "Có hồ sơ đăng ký hợp tác mới đang chờ duyệt trong mục Nhà cung cấp."
+  const message = isFollowup ? "Có booking đến mốc nhắc khách (5 ngày). Mở Follow-up Center để xem bản nháp và gửi qua WhatsApp."
+    : isSupplierRegistration ? "Có hồ sơ đăng ký hợp tác mới đang chờ duyệt trong mục Nhà cung cấp."
     : isReminder ? `Có tour khởi hành sau ${reminderDays} ngày. Mở Operations Center để kiểm tra lịch trình tiếng Việt, HDV, xe, vé và giờ đón.`
     : kind === "staff_intake" ? "Co yeu cau tu nhan vien cho duyet. Mo Admin de xem."
     : kind === "partner_booking" ? "Co booking tu doi tac can kiem tra. Mo Admin de xem."
@@ -76,10 +79,10 @@ export async function POST(req: NextRequest) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        topic, title: isSupplierRegistration ? "GoVietStay: đăng ký hợp tác mới" : isReminder ? `GoVietStay: nhắc tour D-${reminderDays}` : "GoVietStay: booking mới",
+        topic, title: isFollowup ? "GoVietStay: nhắc khách sắp đi tour" : isSupplierRegistration ? "GoVietStay: đăng ký hợp tác mới" : isReminder ? `GoVietStay: nhắc tour D-${reminderDays}` : "GoVietStay: booking mới",
         message, priority: isReminder && reminderDays === "1" ? 5 : 4, tags: ["bell"],
         click: destination,
-        actions: [{ action: "view", label: isSupplierRegistration ? "Xem hồ sơ chờ duyệt" : isReminder ? "Mở điều hành" : "Mở Admin", url: destination }]
+        actions: [{ action: "view", label: isFollowup ? "Mở Follow-up" : isSupplierRegistration ? "Xem hồ sơ chờ duyệt" : isReminder ? "Mở điều hành" : "Mở Admin", url: destination }]
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(7000)
