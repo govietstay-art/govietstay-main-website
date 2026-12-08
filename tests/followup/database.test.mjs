@@ -17,6 +17,16 @@ async function setup(){
   grant usage on schema public, auth to authenticated, anon;
   insert into staff_profiles(id,auth_user_id,role) values ('${ADMIN}','${ADMIN}','owner'),('${SALES}','${SALES}','sales');`);
  await db.exec(await readFile(new URL('../../supabase/migrations/20261208120000_booking_followup_center.sql',import.meta.url),'utf8'));
+ // Stand-in for the live outbox: same check constraint, uniqueness and statuses as production.
+ await db.exec(`create table public.gvs_booking_push_outbox(id uuid primary key default gen_random_uuid(), event_token uuid default gen_random_uuid(),
+   source_kind text not null, source_id uuid not null, status text not null default 'queued' check (status in ('queued','sent','cancelled')),
+   attempts int not null default 0 check (attempts>=0), unique(source_kind,source_id),
+   constraint gvs_booking_push_outbox_source_kind_check check (source_kind in ('staff_intake','partner_booking','staff_direct_booking','direct_booking','public_inquiry','system_test','hotel_partner_review','hotel_partner_access','booking_reminder_7','booking_reminder_3','booking_reminder_1','supplier_registration')));
+  insert into public.gvs_booking_push_outbox(source_kind,source_id) values ('booking_reminder_7',gen_random_uuid());
+  create function public.gvs_booking_push_dispatch(p_event_id uuid) returns boolean language plpgsql as $f$
+  begin if current_setting('test.dispatch_fail',true)='true' then raise exception 'net down'; end if;
+    update public.gvs_booking_push_outbox set attempts=attempts+1 where id=p_event_id; return found; end $f$;`);
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261208130000_followup_ntfy_notification.sql',import.meta.url),'utf8'));
  return db;
 }
 async function booking(db,{date,status='confirmed',lang='en',code='B'}={}){
@@ -102,4 +112,32 @@ test('permissions: sales and anonymous cannot read or act; tables closed to dire
  await asUser(db,'33333333-3333-4333-8333-333333333333',()=>assert.rejects(()=>db.query(`select * from followup_list('upcoming')`),/not authorized/));
  await asUser(db,ADMIN,async()=>{assert.equal((await db.query(`select * from followup_list('upcoming')`)).rows.length,1);
   await assert.rejects(()=>db.query(`select gvs_private.followup_scan()`),/permission denied/);});
+});
+
+test('ntfy: one push per scan batch, never duplicated, existing outbox rows untouched', async()=>{
+ const db=await setup(); await booking(db,{date:'2026-12-13',code:'A'}); await booking(db,{date:'2026-12-13',code:'B'});
+ const before=(await db.query(`select md5(string_agg(id::text||status||attempts::text,',' order by id)) h from gvs_booking_push_outbox`)).rows[0].h;
+ assert.equal((await scan(db,'2026-12-08')).created,2);
+ const ob=(await db.query(`select source_kind,attempts from gvs_booking_push_outbox where source_kind='followup_draft'`)).rows;
+ assert.deepEqual(ob,[{source_kind:'followup_draft',attempts:1}],'exactly one push for two reminders, dispatched once');
+ assert.equal(await count(db,`notify_status='sent' and notify_event_id is not null`),2);
+ await scan(db,'2026-12-08'); assert.equal((await db.query(`select count(*)::int n from gvs_booking_push_outbox where source_kind='followup_draft'`)).rows[0].n,1);
+ const after=(await db.query(`select md5(string_agg(id::text||status||attempts::text,',' order by id)) h from gvs_booking_push_outbox where source_kind<>'followup_draft'`)).rows[0].h;
+ assert.equal(after,before,'pre-existing outbox rows unchanged');
+ await assert.rejects(()=>db.query(`insert into gvs_booking_push_outbox(source_kind,source_id) values('bogus',gen_random_uuid())`),/check constraint/);
+});
+test('ntfy: no push when nothing new; push failure never breaks the scan and shows as failed', async()=>{
+ const db=await setup(); assert.equal((await scan(db,'2026-12-08')).created,0);
+ assert.equal((await db.query(`select count(*)::int n from gvs_booking_push_outbox where source_kind='followup_draft'`)).rows[0].n,0);
+ await booking(db,{date:'2026-12-13'}); await db.exec(`select set_config('test.dispatch_fail','true',false)`);
+ const r=await scan(db,'2026-12-08'); assert.equal(r.created,1,'scan still completes');
+ assert.equal(await count(db,`notify_status='failed'`),1);
+ assert.equal((await db.query(`select count(*)::int n from gvs_booking_push_outbox where source_kind='followup_draft'`)).rows[0].n,0,'failed enqueue rolled back, no half-written event');
+ await asUser(db,ADMIN,async()=>assert.equal((await db.query(`select * from followup_list('failed')`)).rows.length,1));
+});
+test('ntfy: exhausted retries (9 attempts) appear under Failed Notifications', async()=>{
+ const db=await setup(); await booking(db,{date:'2026-12-13'}); await scan(db,'2026-12-08');
+ await asUser(db,ADMIN,async()=>assert.equal((await db.query(`select * from followup_list('failed')`)).rows.length,0));
+ await db.query(`update gvs_booking_push_outbox set attempts=9 where source_kind='followup_draft'`);
+ await asUser(db,ADMIN,async()=>assert.equal((await db.query(`select * from followup_list('failed')`)).rows.length,1));
 });
