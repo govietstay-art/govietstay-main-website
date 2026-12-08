@@ -2,15 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase } from "../../lib/adminSupabase";
 import YandexSeoPanel from "./YandexSeoPanel";
 import "./admin-v5.css";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://vscffgnxaexestnayvae.supabase.co",
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV",
-  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
-);
+const supabase = adminSupabase;
 
 type Engine = "google" | "bing" | "yandex";
 type View = "all" | Engine;

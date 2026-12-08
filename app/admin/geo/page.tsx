@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {createClient} from "@supabase/supabase-js";
-const db=createClient("https://vscffgnxaexestnayvae.supabase.co","sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV",{auth:{persistSession:true,autoRefreshToken:true}});
+import { adminSupabase } from "../../../lib/adminSupabase";
+const db = adminSupabase;
 type Q={id:number;market:string;question:string;initial_status:string;answer_angle:string;workflow:string;target_url:string|null};
 type C={id:number;query_id:number;platform:string;observation:string;cited_url:string|null;checked_at:string;is_test:boolean};
 const markets=["ALL","RU","IT","FR","DE","ME"];

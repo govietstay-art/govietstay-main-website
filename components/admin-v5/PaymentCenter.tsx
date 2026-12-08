@@ -2,16 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase } from "../../lib/adminSupabase";
 import "./payment-v4.css";
 
 const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
 const ADMIN_FN = `${SUPABASE_URL}/functions/v1/booking-payment-admin`;
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-});
+const supabase = adminSupabase;
 
 type PaymentMethodView = "all" | "vnd" | "rub" | "transfer" | "paypal";
 const paymentViews: { value: PaymentMethodView; label: string }[] = [

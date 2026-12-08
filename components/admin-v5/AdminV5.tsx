@@ -4,7 +4,7 @@
 // GVS_MARKETING_LINK_GENERATOR_V8
 
 import { useEffect, useMemo, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase, ensureAdminSession, friendlyAdminError } from "../../lib/adminSupabase";
 import "./admin-v5.css";
 import MarketingTools from "./MarketingTools";
 import ReviewRequestTools from "./ReviewRequestTools";
@@ -22,11 +22,7 @@ import PhuQuocSalesHub from "./PhuQuocSalesHub";
 import SupplierDirectory from "./SupplierDirectory";
 import PublicInquiryPanel from "./PublicInquiryPanel";
 
-const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-});
+const supabase = adminSupabase;
 
 type Staff = { id:string; display_name:string; role:string; active:boolean; auth_user_id:string|null };
 type Tour = { id:string; name:string; destination:string|null; adult_price_vnd:number|null; active:boolean };
@@ -545,6 +541,7 @@ export default function AdminV5() {
   async function logout() { await supabase.auth.signOut(); }
 
   async function createContact(values:any) {
+    await ensureAdminSession();
     const whatsapp=String(values.whatsapp||"").trim();
     if(whatsapp){
       const {data:existing,error:lookupError}=await supabase.from("contacts")
@@ -577,7 +574,7 @@ export default function AdminV5() {
       });
       if(error) throw error;
       setModal(null); await loadAll();
-    } catch(e:any){setErr(e.message)} finally{setSaving(false)}
+    } catch(e:any){setErr(friendlyAdminError(e))} finally{setSaving(false)}
   }
 
   async function addBooking(e:any) {
@@ -614,7 +611,7 @@ export default function AdminV5() {
       }
       setModal(null); await loadAll();
       setMsg(depositEntry?`Đã tạo Booking và ${depositEntry.status==="received"?"ghi nhận tiền cọc đã thu":"lưu cọc chờ đối soát"}.`:"Đã tạo Booking.");
-    }catch(e:any){setErr(e.message)}finally{setSaving(false)}
+    }catch(e:any){setErr(friendlyAdminError(e))}finally{setSaving(false)}
   }
 
   async function updateBooking(e:any,booking:Booking) {
