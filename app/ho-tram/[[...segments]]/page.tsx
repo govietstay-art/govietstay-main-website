@@ -6,8 +6,15 @@ import {
   HOTRAM_BASE,
   LAST_REVIEWED,
   MAIN_SITE,
+  compareTable,
+  countrysideExperiences,
   faqs,
+  futureStay,
   hubVisuals,
+  hubWhy,
+  moreFaqs,
+  places,
+  travelTimes,
   localeConfig,
   publicUrl,
   tours,
@@ -139,8 +146,23 @@ function JsonLd({ data }: { data: unknown }) {
   );
 }
 
+function Table({ data }: { data: { caption: string; head: string[]; rows: string[][] } }) {
+  return (
+    <div className={styles.tableWrap}>
+      <table className={styles.table}>
+        <caption>{data.caption}</caption>
+        <thead><tr>{data.head.map((cell, i) => <th scope="col" key={i}>{cell}</th>)}</tr></thead>
+        <tbody>{data.rows.map((row) => (
+          <tr key={row[0]}><th scope="row">{row[0]}</th>{row.slice(1).map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+
 function Hub({ locale }: { locale: HotramLocale }) {
   const copy = ui[locale];
+  const allFaqs = locale === "en" ? [...faqs, ...moreFaqs] : faqs;
   const canonical = publicUrl(locale);
   const schema = {
     "@context": "https://schema.org",
@@ -187,6 +209,24 @@ function Hub({ locale }: { locale: HotramLocale }) {
           name: tour.name,
         })),
       },
+      ...(locale === "en" ? [{
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        url: canonical,
+        inLanguage: "en",
+        mainEntity: allFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }, {
+        "@type": "TouristDestination",
+        "@id": `${canonical}#destination`,
+        name: "Ho Tram",
+        alternateName: "Hồ Tràm",
+        geo: { "@type": "GeoCoordinates", latitude: 10.4936, longitude: 107.4733 },
+        includesAttraction: places.map((place) => ({ "@type": "TouristAttraction", name: place.name, description: place.detail })),
+      }] : []),
     ],
   };
 
@@ -283,6 +323,14 @@ function Hub({ locale }: { locale: HotramLocale }) {
       </section>
 
       {locale === "en" && (
+        <section className={styles.why} id="why-ho-tram" aria-labelledby="why-title">
+          <p className={styles.kicker}>{hubWhy.kicker}</p>
+          <h2 id="why-title">{hubWhy.title}</h2>
+          {hubWhy.paragraphs.map((text) => <p key={text}>{text}</p>)}
+        </section>
+      )}
+
+      {locale === "en" && (
         <section className={styles.tours} id="luxury-concierge" aria-labelledby="concierge-title">
           <div className={styles.sectionHead}>
             <p>GOVIETSTAY · LOCAL CONCIERGE</p>
@@ -335,19 +383,65 @@ function Hub({ locale }: { locale: HotramLocale }) {
         </div>
       </section>
 
+      {locale === "en" && (
+        <>
+          <section className={styles.tours} id="countryside" aria-labelledby="countryside-title">
+            <div className={styles.sectionHead}>
+              <p>COUNTRYSIDE · FISHING COAST</p>
+              <h2 id="countryside-title">More of the real Ho Tram, on request</h2>
+              <p className={styles.sectionLead}>Routes we plan from local knowledge and confirm with local hosts for your date and season before quoting.</p>
+            </div>
+            <div className={styles.grid}>
+              {countrysideExperiences.map((item, index) => (
+                <article className={styles.card} key={item.title}>
+                  <div className={styles.cardTop}><span>{String(index + 1).padStart(2, "0")}</span><small>{item.duration}</small></div>
+                  <h3>{item.title}</h3><p>{item.detail}</p>
+                  <a className={styles.primary} href={whatsappUrl(item.request)} target="_blank" rel="noreferrer" style={{ marginTop: "auto" }}>Ask about this</a>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.placesSection} id="places" aria-labelledby="places-title">
+            <div className={styles.sectionHead}>
+              <p>WHERE TO GO</p>
+              <h2 id="places-title">Top places around Ho Tram</h2>
+            </div>
+            <div className={styles.placesGrid}>
+              {places.map((place) => (
+                <article key={place.name}><h3>{place.name}</h3><p>{place.detail}</p></article>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.future} id="govietstay-ho-tram" aria-labelledby="future-title">
+            <p className={styles.kicker}>{futureStay.kicker}</p>
+            <h2 id="future-title">{futureStay.title}</h2>
+            {futureStay.paragraphs.map((text) => <p key={text}>{text}</p>)}
+            <a className={styles.secondary} href={whatsappUrl(futureStay.request)} target="_blank" rel="noreferrer">{futureStay.cta}</a>
+          </section>
+        </>
+      )}
+
       <section className={styles.faq}>
         <div className={styles.sectionHead}>
           <p>PLAN YOUR TRIP</p>
           <h2>{copy.faqTitle}</h2>
         </div>
         <div className={styles.faqGrid}>
-          {faqs.map((item) => (
+          {allFaqs.map((item) => (
             <article key={item.q}>
               <h3>{item.q}</h3>
               <p>{item.a}</p>
             </article>
           ))}
         </div>
+        {locale === "en" && (
+          <div className={styles.tables}>
+            <Table data={travelTimes} />
+            <Table data={compareTable} />
+          </div>
+        )}
       </section>
 
       <section className={styles.trust}>
