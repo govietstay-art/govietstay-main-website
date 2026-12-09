@@ -27,7 +27,7 @@ export const turkeySeoPages: TurkeySeoPage[] = [
     type: "guide",
     destination: "Türkiye → Vietnam",
     priceKey: null,
-    title: "Türk vatandaşları için Vietnam e-vizesi 2026 | GoVietStay",
+    title: "Türk vatandaşları için Vietnam e-vizesi 2026–2027 | GoVietStay",
     h1: "Türk vatandaşları için Vietnam e-vizesi",
     desc: "Umuma mahsus pasaport sahibi Türk vatandaşları için Vietnam seyahatinde vize gerekir. Başvuruyu resmi Vietnam e-vize sistemi üzerinden yapmak en güvenli başlangıçtır.",
     wiifm: "Aracı sitelere gereksiz ödeme yapmadan, resmi başvuru yolunu ve en sık yapılan hataları birkaç dakikada anlayın.",

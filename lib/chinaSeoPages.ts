@@ -292,7 +292,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "岘港",
     "priceKey": "bana",
-    "title": "岘港巴拿山金桥一日游 2026 | 中国游客试运营价 | GoVietStay",
+    "title": "岘港巴拿山金桥一日游 2026–2027 | 中国游客试运营价 | GoVietStay",
     "h1": "巴拿山 + 金桥：第一次来岘港最容易做决定的一日游",
     "desc": "酒店接送、门票/缆车和具体包含项目在微信确认后锁定。试运营价格只用于部分日期和组合。",
     "chips": [
@@ -721,7 +721,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "中国游客富国岛免签30天 2026 | 条件说明 | GoVietStay",
+    "title": "中国游客富国岛免签30天 2026–2027 | 条件说明 | GoVietStay",
     "h1": "中国游客去富国岛：30天免签是最大优势之一，但条件要看清",
     "desc": "越南官方政策允许符合条件的外国护照进入富国岛免签停留不超过30天，包括在越南国际口岸过境区转机后继续前往富国岛的情况。",
     "chips": [
@@ -799,7 +799,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "富国岛",
     "priceKey": "pq3",
-    "title": "富国岛三岛一日游 2026 | 快艇浮潜 | 中国游客试运营价 | GoVietStay",
+    "title": "富国岛三岛一日游 2026–2027 | 快艇浮潜 | 中国游客试运营价 | GoVietStay",
     "h1": "富国岛三岛：想看海、浮潜和白沙滩，这是一条最直接的路线",
     "desc": "中国市场试运营起价用于部分日期/组合。酒店接送、午餐、快艇和拍摄项目按当天套餐确认。",
     "chips": [

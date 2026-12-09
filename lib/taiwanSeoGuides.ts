@@ -201,7 +201,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "vietnam-evisa-taiwan",
-    "title": "越南電子簽證 2026｜台灣旅客 e-Visa 官方申請重點｜GoVietStay",
+    "title": "越南電子簽證 2026–2027｜台灣旅客 e-Visa 官方申請重點｜GoVietStay",
     "h1": "越南電子簽證：台灣旅客請只以官方 e-Visa 網站為準",
     "description": "2026 台灣旅客越南電子簽證實用指南：官方網站、效期、單次／多次入境、峴港機場與申請前檢查重點。",
     "keywords": [

@@ -913,7 +913,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "vietnam-evisa-guide",
-    "title": "Vietnam e-Visa 2026 | Official Application & Travel Guide | GoVietStay",
+    "title": "Vietnam e-Visa 2026–2027 | Official Application & Travel Guide",
     "h1": "Vietnam e-Visa: use the official Immigration portal first",
     "description": "A practical Vietnam e-Visa guide covering the official portal, maximum validity, entry type and Da Nang/Phu Quoc travel planning.",
     "keywords": [

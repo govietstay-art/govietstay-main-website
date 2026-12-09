@@ -19,7 +19,7 @@ export const philippinesSeoPages: PhilippinesSeoPage[] = [
     "type": "guide",
     "destination": "Philippines → Vietnam",
     "priceKey": null,
-    "title": "Vietnam Visa-Free for Filipinos 2026 | 21 Days | GoVietStay",
+    "title": "Vietnam Visa-Free for Filipinos 2026–2027 | 21 Days | GoVietStay",
     "h1": "Filipino passport holders can visit Vietnam visa-free for up to 21 days",
     "desc": "For an ordinary Philippine passport, Vietnam's official visa-exemption list currently states a 21-day visa-free stay. Recheck the rule before flying, especially for longer stays or unusual itineraries.",
     "hook": "One less form to worry about before your Vietnam trip.",
