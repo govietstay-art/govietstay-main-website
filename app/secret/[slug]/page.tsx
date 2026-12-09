@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { secretGems } from "../data";
@@ -25,7 +26,7 @@ export async function generateMetadata({
       title: `${gem.title} | GoVietStay Secret Explorer`,
       description: gem.short,
       url: canonical,
-      images: [{ url: gem.image, alt: gem.title }],
+      images: [{ url: lightPreviewImage(gem.image), alt: gem.title }],
     },
   };
 }

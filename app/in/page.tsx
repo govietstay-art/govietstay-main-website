@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "Local Da Nang trip planning for Indian families, couples and groups.",
     images: [
       {
-        url: "https://www.govietstay.com/tour/cham-island/guest-on-island.jpg",
+        url: "https://www.govietstay.com/og/tour-cham-island-guest-on-island.jpg",
         width: 1200,
         height: 630,
         alt: "GoVietStay local travel support in Da Nang, Vietnam",

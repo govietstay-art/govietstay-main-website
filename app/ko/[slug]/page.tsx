@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
 import KoreanSeoGuidePage from "../_seo/KoreanSeoGuidePage";
 import {
@@ -42,7 +43,7 @@ export async function generateMetadata({
       description: guide.description,
       images: [
         {
-          url: "https://www.govietstay.com/tour/cham-island/guest-on-island.jpg",
+          url: topicPreviewImageUrl(guide.slug,guide.title),
           width: 1200,
           height: 630,
           alt: `${guide.h1} - GoVietStay`,
@@ -53,7 +54,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: guide.title,
       description: guide.description,
-      images: ["https://www.govietstay.com/tour/cham-island/guest-on-island.jpg"],
+      images: [topicPreviewImageUrl(guide.slug,guide.title)],
     },
     robots: {
       index: true,

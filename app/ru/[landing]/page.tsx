@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../components/JsonLd";
@@ -43,13 +44,13 @@ export async function generateMetadata({
       siteName: "GoVietStay",
       title: `${landing.metaTitle} | GoVietStay`,
       description: landing.description,
-      images: [{ url: image, alt: landing.imageAlt }],
+      images: [{ url: lightPreviewImage(image), alt: landing.imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${landing.metaTitle} | GoVietStay`,
       description: landing.description,
-      images: [image],
+      images: [lightPreviewImage(image)],
     },
   };
 }

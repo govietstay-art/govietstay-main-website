@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.excerpt,
       publishedTime: article.published,
       modifiedTime: article.modified,
-      images: [{ url: article.image, alt: article.imageAlt }],
+      images: [{ url: lightPreviewImage(article.image), alt: article.imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: article.title, description: article.excerpt, images: [article.image] },
+    twitter: { card: "summary_large_image", title: article.title, description: article.excerpt, images: [lightPreviewImage(article.image)] },
   };
 }
 

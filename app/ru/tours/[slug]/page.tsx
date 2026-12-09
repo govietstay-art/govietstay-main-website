@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../../components/JsonLd";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: tour.promise,
       url,
       locale: "ru_RU",
-      images: [{ url: tour.image }],
+      images: [{ url: lightPreviewImage(tour.image) }],
     },
   };
 }

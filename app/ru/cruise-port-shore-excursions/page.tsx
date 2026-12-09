@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
     title: "Экскурсии из портов Чан Май и Тьен Са",
     description:
       "Понимайте заранее, что реально успеть за время стоянки лайнера — с частным транспортом, координацией встречи и безопасным возвратом к судну.",
-    images: [`${BASE_URL}/hero-hoian-new.png`],
+    images: [lightPreviewImage(`${BASE_URL}/hero-hoian-new.png`)],
   },
 };
 

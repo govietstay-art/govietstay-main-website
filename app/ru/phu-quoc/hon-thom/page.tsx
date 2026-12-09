@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     title: "Хон Тхом и канатная дорога Фукуок — как спланировать день | GoVietStay",
     description: "Хон Тхом Фукуок: где канатная дорога Sunset Town, сколько стоят билеты, Aquatopia, последняя обратная канатка и combo с четырьмя островами.",
     siteName: "GoVietStay",
-    images: [{ url: "https://www.govietstay.com/tour/phuquoc/tour-06-1.jpg", alt: "Фукуок — GoVietStay" }],
+    images: [{ url: "https://www.govietstay.com/og/tour-phuquoc-tour-06-1.jpg", alt: "Фукуок — GoVietStay" }],
   },
-  twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/tour/phuquoc/tour-06-1.jpg"] },
+  twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/tour-phuquoc-tour-06-1.jpg"] },
 };
 
 const config = {

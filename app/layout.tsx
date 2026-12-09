@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "GoVietStay",
     type: "website",
-    images:[{url:"/tour/hoian.jpg",alt:"GoVietStay Vietnam travel"}],
+    images:[{url:"/og/hoi-an-lanterns.jpg",alt:"GoVietStay Vietnam travel"}],
   },
 };
 

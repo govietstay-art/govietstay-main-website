@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url,
     locale: "ar_AR",
     type: "website",
-    images: [{ url: "https://www.govietstay.com/tour/hoian.jpg", alt: "جولات دا نانغ وهوي آن" }],
+    images: [{ url: "https://www.govietstay.com/og/hoi-an-lanterns.jpg", alt: "جولات دا نانغ وهوي آن" }],
   },
   robots: { index: true, follow: true },
 };

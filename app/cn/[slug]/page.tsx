@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import {notFound} from "next/navigation";
 import {chinaSeoPages,getChinaPage,getChinaRelated} from "../../../lib/chinaSeoPages";
 import ChinaPage from "../_seo/ChinaPage";
@@ -22,7 +23,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
     description:page.desc,
     alternates:{canonical,languages:{"zh-CN":canonical}},
     robots:{index:true,follow:true},
-    openGraph:{type:"article",url:canonical,title:page.title,description:page.desc,locale:"zh_CN",siteName:"GoVietStay",images:[{url:"https://www.govietstay.com/hero-hoian-new.png",alt:"GoVietStay Vietnam travel"}]},twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:["https://www.govietstay.com/hero-hoian-new.png"]},
+    openGraph:{type:"article",url:canonical,title:page.title,description:page.desc,locale:"zh_CN",siteName:"GoVietStay",images:[{url:topicPreviewImageUrl(page.slug,page.title),alt:"GoVietStay Vietnam travel"}]},twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:[topicPreviewImageUrl(page.slug,page.title)]},
     other:{"content-language":"zh-CN","applicable-device":"pc,mobile"},
   };
 }

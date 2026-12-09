@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "برنامج فيتنام 11 يوماً للعائلة | هانوي إلى فو كوك | GoVietStay",
   description: "برنامج فيتنام 11 يوماً للعائلات: هانوي، نينه بينه، خليج هالونغ، دا نانغ، هوي آن وفو كوك مع سيارات خاصة وإيقاع مريح.",
   alternates:{canonical:url},
-  openGraph:{title:"برنامج فيتنام 11 يوماً للعائلة",description:"مسار من هانوي إلى فو كوك بإيقاع عائلي منطقي وقابل للتعديل.",url,locale:"ar_AR",type:"article",images:[{url:"https://www.govietstay.com/tour/bana.jpg",alt:"برنامج فيتنام 11 يوماً"}]},
+  openGraph:{title:"برنامج فيتنام 11 يوماً للعائلة",description:"مسار من هانوي إلى فو كوك بإيقاع عائلي منطقي وقابل للتعديل.",url,locale:"ar_AR",type:"article",images:[{url:"https://www.govietstay.com/og/ba-na-hills.jpg",alt:"برنامج فيتنام 11 يوماً"}]},
   robots:{index:true,follow:true},
 };
 

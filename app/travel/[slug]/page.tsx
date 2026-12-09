@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import EnglishSeoGuidePage from "../_seo/EnglishSeoGuidePage";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   const canonical = `https://www.govietstay.com/travel/${guide.slug}`;
   const image = guide.slug === "ho-tram-travel-guide"
     ? "https://images.pexels.com/photos/31768434/pexels-photo-31768434.jpeg?cs=srgb"
-    : `https://www.govietstay.com${englishGuideImage(guide.slug)}`;
+    : `https://www.govietstay.com${englishGuideImage(guide.slug, guide.title)}`;
   const german = getGermanForEnglish(`/travel/${guide.slug}`);
 
   return {
@@ -43,9 +44,9 @@ export async function generateMetadata({
       title: guide.title,
       description: guide.description,
       siteName: "GoVietStay",
-      images: [{ url: image, alt: guide.h1 }],
+      images: [{ url: lightPreviewImage(image), alt: guide.h1 }],
     },
-    twitter: { card: "summary_large_image", images: [image] },
+    twitter: { card: "summary_large_image", images: [lightPreviewImage(image)] },
   };
 }
 

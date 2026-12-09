@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   keywords: ["морская рыбалка", "рыбалка в Дананге", "морская рыбалка в Дананге", "рыбалка на Фукуоке", "морская рыбалка на Фукуоке", "профессиональная рыбалка Вьетнам", "ночная ловля кальмара", "ловля кальмаров Вьетнам"],
   alternates: { canonical: CANONICAL, languages: { ru: CANONICAL, "ru-KZ": CANONICAL } },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", locale: "ru_RU", url: CANONICAL, siteName: "GoVietStay", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная морская рыбалка для опытных гостей, дневные выходы и ночная ловля кальмара. Только Дананг и Фукуок.", images: [{ url: `${BASE}${HERO}`, width: 720, height: 540, alt: "Морская рыбалка GoVietStay во Вьетнаме" }] },
-  twitter: { card: "summary_large_image", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная рыбалка, дневные выходы и ночная ловля кальмара. Дананг и Фукуок.", images: [`${BASE}${HERO}`] },
+  openGraph: { type: "website", locale: "ru_RU", url: CANONICAL, siteName: "GoVietStay", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная морская рыбалка для опытных гостей, дневные выходы и ночная ловля кальмара. Только Дананг и Фукуок.", images: [{ url: lightPreviewImage(`${BASE}${HERO}`), width: 720, height: 540, alt: "Морская рыбалка GoVietStay во Вьетнаме" }] },
+  twitter: { card: "summary_large_image", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная рыбалка, дневные выходы и ночная ловля кальмара. Дананг и Фукуок.", images: [lightPreviewImage(`${BASE}${HERO}`)] },
 };
 
 const faqs = [

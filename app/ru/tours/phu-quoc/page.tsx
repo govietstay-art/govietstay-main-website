@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     images: [
       {
-        url: "/tour/phuquoc/johns/trip3-may-rut-trong.jpg",
+        url: "/og/tour-phuquoc-johns-trip3-may-rut-trong.jpg",
         alt: "Экскурсии на Фукуоке: 3 острова, 4 острова и Хон Тхом",
       },
     ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seoTitle,
     description: seoDescription,
-    images: ["/tour/phuquoc/johns/trip3-may-rut-trong.jpg"],
+    images: ["/og/tour-phuquoc-johns-trip3-may-rut-trong.jpg"],
   },
 };
 

@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
       "One remarkable day: travel the Hai Van coastline by heritage train, discover the UNESCO-listed Hue monuments, return to Da Nang with local support.",
     images: [
       {
-        url: `${MEDIA}/heritage-train-bridge-hai-van.jpeg`,
+        url: lightPreviewImage(`${MEDIA}/heritage-train-bridge-hai-van.jpeg`),
         width: 1122,
         height: 1402,
         alt: "Scenic heritage train illustration above a green valley and the coastline",
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Da Nang → Hue by Heritage Train | One-Day Experience",
     description: "Scenic rail across Hai Van Pass, Hue royal monuments and a comfortable same-day return.",
-    images: [`${MEDIA}/heritage-train-bridge-hai-van.jpeg`],
+    images: [lightPreviewImage(`${MEDIA}/heritage-train-bridge-hai-van.jpeg`)],
   },
 };
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description:
       "Ten hidden places around Da Nang with maps, local tips and responsible travel missions.",
     url: "https://www.govietstay.com/secret",
-    images: [{ url: "/secret/hoabac.png", alt: "Hidden places near Da Nang" }],
+    images: [{ url: "/og/secret-hoabac.jpg", alt: "Hidden places near Da Nang" }],
   },
 };
 

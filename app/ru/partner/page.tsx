@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Один прозрачный принцип для online и offline: базовая зарплата по количеству туров в месяц плюс комиссия за каждого гостя.",
     url: "https://www.govietstay.com/ru/partner",
     siteName: "GoVietStay",
-    images: [{ url: "https://www.govietstay.com/partner/cham.jpg", width: 1200, height: 800, alt: "GoVietStay Partner Network — Cham Island" }],
+    images: [{ url: "https://www.govietstay.com/og/partner-cham.jpg", width: 1200, height: 800, alt: "GoVietStay Partner Network — Cham Island" }],
     locale: "ru_RU",
     type: "website",
   },

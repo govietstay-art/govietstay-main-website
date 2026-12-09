@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url,
     locale: "ar_AR",
     type: "website",
-    images: [{ url: "https://www.govietstay.com/tour/phuquoc/tour-06-1.jpg", alt: "جولات فو كوك في فيتنام" }],
+    images: [{ url: "https://www.govietstay.com/og/tour-phuquoc-tour-06-1.jpg", alt: "جولات فو كوك في فيتنام" }],
   },
   robots: { index: true, follow: true },
 };

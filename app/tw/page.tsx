@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "峴港自由行｜台灣旅客中越旅遊專區｜GoVietStay",
     description: "峴港當地團隊整理的繁體中文旅行決策指南。",
     images: [{
-      url: "https://www.govietstay.com/tour/cham-island/guest-on-island.jpg",
+      url: "https://www.govietstay.com/og/tour-cham-island-guest-on-island.jpg",
       width: 1200, height: 630, alt: "GoVietStay 峴港自由行"
     }],
   },

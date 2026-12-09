@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { koreanPhuQuocGuides } from "../../../lib/koreanPhuQuocGuides";
 import styles from "../_seo/KoreanSeoGuidePage.module.css";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
       "날씨·숙소·동선부터 가족여행과 섬 투어까지. 푸꾸옥을 처음 준비하는 한국 여행객을 위한 정보 허브.",
     images: [
       {
-        url: image,
+        url: lightPreviewImage(image),
         width: 1200,
         height: 630,
         alt: "푸꾸옥 여행 2027 GoVietStay 한국어 가이드",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "푸꾸옥 여행 2027 | GoVietStay",
     description: "푸꾸옥 자유여행·날씨·숙소·가족여행·섬 투어 한국어 가이드.",
-    images: [image],
+    images: [lightPreviewImage(image)],
   },
   robots: {
     index: true,

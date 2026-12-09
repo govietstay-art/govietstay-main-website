@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: url, languages: { "ms-MY": url } },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", url, title, description, locale: "ms_MY", siteName: "GoVietStay", images: [{ url: "https://www.govietstay.com/hero-hoian-new.png", alt: "Tanglung dan perahu di Hoi An, Vietnam" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["https://www.govietstay.com/hero-hoian-new.png"] },
+  openGraph: { type: "website", url, title, description, locale: "ms_MY", siteName: "GoVietStay", images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "Tanglung dan perahu di Hoi An, Vietnam" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["https://www.govietstay.com/og/hoi-an.jpg"] },
   other: { "content-language": "ms-MY" },
 };
 

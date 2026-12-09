@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     images: [
       {
-        url: "https://www.govietstay.com/hero-hoian-new.png",
+        url: "https://www.govietstay.com/og/hoi-an.jpg",
         alt: "GoVietStay — туры во Вьетнаме на русском",
       },
     ],
