@@ -20,32 +20,32 @@ export type Draft = {
 type Pack = {
   greet: (n: string) => string; intro: (tour: string, date: string) => string;
   pickup: (t: string) => string; hotel: (h: string) => string; guests: (a: number, c: number) => string;
-  itinerary: string; close: string; locale: string;
+  itinerary: string; close: string; locale: string; askHotel: string; pickupPending: string;
 };
 
 const P: Record<Lang, Pack> = {
-  en: { locale: "en-GB", greet: (n) => `Hello ${n},`, intro: (t, d) => `This is a friendly reminder from GoVietStay about your ${t} on ${d}.`,
+  en: { locale: "en-GB", askHotel: "Could you please reply with your hotel name and address so we can arrange your pickup?", pickupPending: "Your pickup time has not been confirmed yet. We will message you as soon as it is.", greet: (n) => `Hello ${n},`, intro: (t, d) => `This is a friendly reminder from GoVietStay about your ${t} on ${d}.`,
     pickup: (t) => `Pickup time: ${t}`, hotel: (h) => `Hotel / pickup point: ${h}`, guests: (a, c) => `Guests: ${a} adult(s)${c ? `, ${c} child(ren)` : ""}`,
     itinerary: "Itinerary:", close: "Please reply here to confirm everything is correct or if anything needs to change. Thank you!" },
-  ru: { locale: "ru-RU", greet: (n) => `Здравствуйте, ${n}!`, intro: (t, d) => `Напоминаем от GoVietStay о вашей услуге «${t}» — ${d}.`,
+  ru: { locale: "ru-RU", askHotel: "Пожалуйста, напишите название и адрес вашего отеля, чтобы мы организовали трансфер.", pickupPending: "Время трансфера пока не подтверждено. Мы напишем вам, как только оно будет подтверждено.", greet: (n) => `Здравствуйте, ${n}!`, intro: (t, d) => `Напоминаем от GoVietStay о вашей услуге «${t}» — ${d}.`,
     pickup: (t) => `Время трансфера: ${t}`, hotel: (h) => `Отель / место встречи: ${h}`, guests: (a, c) => `Гостей: ${a} взр.${c ? `, ${c} дет.` : ""}`,
     itinerary: "Программа:", close: "Пожалуйста, ответьте на это сообщение, чтобы подтвердить, что всё верно, или сообщите об изменениях. Спасибо!" },
-  it: { locale: "it-IT", greet: (n) => `Buongiorno ${n},`, intro: (t, d) => `Un promemoria da GoVietStay per il vostro servizio "${t}" del ${d}.`,
+  it: { locale: "it-IT", askHotel: "Potreste rispondere indicando nome e indirizzo del vostro hotel, così da organizzare il ritiro?", pickupPending: "L'orario di ritiro non è ancora confermato. Vi scriveremo non appena sarà confermato.", greet: (n) => `Buongiorno ${n},`, intro: (t, d) => `Un promemoria da GoVietStay per il vostro servizio "${t}" del ${d}.`,
     pickup: (t) => `Orario di ritiro: ${t}`, hotel: (h) => `Hotel / punto di ritiro: ${h}`, guests: (a, c) => `Ospiti: ${a} adulti${c ? `, ${c} bambini` : ""}`,
     itinerary: "Programma:", close: "Vi preghiamo di rispondere qui per confermare che tutto sia corretto o per segnalare eventuali modifiche. Grazie!" },
-  "zh-TW": { locale: "zh-TW", greet: (n) => `${n} 您好，`, intro: (t, d) => `這是 GoVietStay 的溫馨提醒：您預訂的「${t}」將於 ${d} 進行。`,
+  "zh-TW": { locale: "zh-TW", askHotel: "請回覆您的飯店名稱與地址，以便我們安排接送。", pickupPending: "接送時間尚未確認，確認後會立即通知您。", greet: (n) => `${n} 您好，`, intro: (t, d) => `這是 GoVietStay 的溫馨提醒：您預訂的「${t}」將於 ${d} 進行。`,
     pickup: (t) => `接送時間：${t}`, hotel: (h) => `飯店／接送地點：${h}`, guests: (a, c) => `人數：成人 ${a} 位${c ? `，兒童 ${c} 位` : ""}`,
     itinerary: "行程：", close: "請直接回覆此訊息確認資訊無誤，或告知需要調整之處。謝謝您！" },
-  ko: { locale: "ko-KR", greet: (n) => `${n}님, 안녕하세요.`, intro: (t, d) => `GoVietStay에서 ${d} 예약하신 "${t}" 일정을 안내드립니다.`,
+  ko: { locale: "ko-KR", askHotel: "픽업을 준비할 수 있도록 호텔 이름과 주소를 회신해 주시겠어요?", pickupPending: "픽업 시간은 아직 확정되지 않았습니다. 확정되는 대로 안내드리겠습니다.", greet: (n) => `${n}님, 안녕하세요.`, intro: (t, d) => `GoVietStay에서 ${d} 예약하신 "${t}" 일정을 안내드립니다.`,
     pickup: (t) => `픽업 시간: ${t}`, hotel: (h) => `호텔 / 픽업 장소: ${h}`, guests: (a, c) => `인원: 성인 ${a}명${c ? `, 아동 ${c}명` : ""}`,
     itinerary: "일정:", close: "내용이 맞는지 확인하시거나 변경이 필요하시면 이 메시지로 답장해 주세요. 감사합니다!" },
-  ja: { locale: "ja-JP", greet: (n) => `${n}様、こんにちは。`, intro: (t, d) => `GoVietStayより、${d}にご予約の「${t}」についてのご案内です。`,
+  ja: { locale: "ja-JP", askHotel: "お迎えの手配のため、ホテル名と住所をご返信いただけますか？", pickupPending: "お迎え時間はまだ確定しておりません。確定次第ご連絡いたします。", greet: (n) => `${n}様、こんにちは。`, intro: (t, d) => `GoVietStayより、${d}にご予約の「${t}」についてのご案内です。`,
     pickup: (t) => `お迎え時間：${t}`, hotel: (h) => `ホテル／お迎え場所：${h}`, guests: (a, c) => `人数：大人${a}名${c ? `、お子様${c}名` : ""}`,
     itinerary: "行程：", close: "内容に間違いがないか、変更が必要な点がないか、このメッセージにご返信ください。よろしくお願いいたします。" },
-  de: { locale: "de-DE", greet: (n) => `Guten Tag ${n},`, intro: (t, d) => `Eine freundliche Erinnerung von GoVietStay an Ihre Leistung „${t}“ am ${d}.`,
+  de: { locale: "de-DE", askHotel: "Könnten Sie uns bitte Namen und Adresse Ihres Hotels mitteilen, damit wir die Abholung organisieren können?", pickupPending: "Die Abholzeit ist noch nicht bestätigt. Wir melden uns, sobald sie feststeht.", greet: (n) => `Guten Tag ${n},`, intro: (t, d) => `Eine freundliche Erinnerung von GoVietStay an Ihre Leistung „${t}“ am ${d}.`,
     pickup: (t) => `Abholzeit: ${t}`, hotel: (h) => `Hotel / Abholort: ${h}`, guests: (a, c) => `Gäste: ${a} Erwachsene${c ? `, ${c} Kinder` : ""}`,
     itinerary: "Programm:", close: "Bitte antworten Sie hier, um zu bestätigen, dass alles stimmt, oder falls sich etwas ändern muss. Vielen Dank!" },
-  vi: { locale: "vi-VN", greet: (n) => `Xin chào ${n},`, intro: (t, d) => `GoVietStay xin nhắc lịch dịch vụ "${t}" của quý khách vào ${d}.`,
+  vi: { locale: "vi-VN", askHotel: "Quý khách vui lòng cho biết tên và địa chỉ khách sạn để chúng tôi sắp xếp đón.", pickupPending: "Giờ đón chưa được xác nhận. Chúng tôi sẽ nhắn ngay khi có xác nhận.", greet: (n) => `Xin chào ${n},`, intro: (t, d) => `GoVietStay xin nhắc lịch dịch vụ "${t}" của quý khách vào ${d}.`,
     pickup: (t) => `Giờ đón: ${t}`, hotel: (h) => `Khách sạn / điểm đón: ${h}`, guests: (a, c) => `Số khách: ${a} người lớn${c ? `, ${c} trẻ em` : ""}`,
     itinerary: "Lịch trình:", close: "Quý khách vui lòng phản hồi tin nhắn này để xác nhận thông tin đúng hoặc báo thay đổi. Cảm ơn quý khách!" },
 };
@@ -65,7 +65,8 @@ export function buildDraft(s: Snapshot): Draft {
 
   const p = P[lang.language];
   const name = (s.customer_name ?? "").trim();
-  const tour = (s.tour_name ?? "").trim();
+  // Internal booking labels such as "Booking 1 – " must never reach the guest.
+  const tour = (s.tour_name ?? "").trim().replace(/^booking\s*#?\d+\s*[–—-]\s*/i, "").trim();
   if (!name) missing.push("customer_name");
   if (!tour) missing.push("tour_name");
   const pickup = (s.pickup_time ?? "").trim() || (s.start_time ? s.start_time.slice(0, 5) : "");
@@ -80,10 +81,13 @@ export function buildDraft(s: Snapshot): Draft {
   const lines: string[] = [];
   lines.push(name ? p.greet(name) : p.greet(""));
   lines.push("");
-  lines.push(p.intro(tour || "GoVietStay", formatDate(s.service_date, p.locale)));
+  lines.push(p.intro(tour || "GoVietStay", formatDate(s.service_date, p.locale)).replace(/\.\.$/, "."));
   if (pickup) lines.push(p.pickup(pickup));
   if (hotel) lines.push(p.hotel(hotel));
   if (s.adults != null) lines.push(p.guests(s.adults, s.children ?? 0));
+  // Missing details are asked for, never invented.
+  if (!hotel) lines.push(p.askHotel);
+  if (!pickup) lines.push(p.pickupPending);
   if (s.itinerary?.trim()) { lines.push(""); lines.push(p.itinerary); lines.push(s.itinerary.trim()); }
   lines.push("");
   lines.push(p.close);
