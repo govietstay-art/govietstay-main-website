@@ -15,26 +15,18 @@ export const metadata: Metadata = {
     "Фукуок экскурсии",
     "Вьетнам для туристов из Казахстана",
   ],
+  // Shared preview defaults for /ru pages. No title/description here, so each
+  // page's own title and description are used when its link is shared.
   openGraph: {
     type: "website",
     locale: "ru_RU",
     siteName: "GoVietStay",
-    title: "Экскурсии во Вьетнаме с поддержкой на русском",
-    description:
-      "Туры, трансферы и местная поддержка GoVietStay для русскоговорящих гостей во Вьетнаме.",
     images: [
       {
         url: "https://www.govietstay.com/hero-hoian-new.png",
         alt: "GoVietStay — туры во Вьетнаме на русском",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Экскурсии во Вьетнаме с поддержкой на русском",
-    description:
-      "Туры в Дананге, Хойане, Хюэ и на Фукуоке с поддержкой GoVietStay на русском языке.",
-    images: ["https://www.govietstay.com/hero-hoian-new.png"],
   },
 };
 

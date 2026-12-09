@@ -52,21 +52,14 @@ export const metadata: Metadata = {
     "Local Travel Support",
   ],
 
+  // Site-wide preview defaults only. Title and description are deliberately
+  // left out so every page's own title/description is used when its link is
+  // shared (WhatsApp, Telegram, Facebook, X). Twitter is left out so Next.js
+  // fills it from each page's Open Graph data.
   openGraph: {
-    title: "Private Tours in Da Nang, Hoi An, Hue & Phu Quoc | GoVietStay",
-    description:
-      "GoVietStay provides private tours, airport transfers, attraction tickets and trusted local travel support in Da Nang, Hoi An, Hue & Phu Quoc. WhatsApp 24/7.",
     siteName: "GoVietStay",
     type: "website",
     images:[{url:"/tour/hoian.jpg",alt:"GoVietStay Vietnam travel"}],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    images:["/tour/hoian.jpg"],
-    title: "Private Tours in Da Nang, Hoi An, Hue & Phu Quoc | GoVietStay",
-    description:
-      "GoVietStay provides private tours, airport transfers, attraction tickets and trusted local travel support in Da Nang, Hoi An, Hue & Phu Quoc. WhatsApp 24/7.",
   },
 };
 
