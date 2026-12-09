@@ -19,7 +19,7 @@ export type EnglishSeoGuide = {
 const RAW_GUIDES = [
   {
     "slug": "da-nang-travel-guide",
-    "title": "Da Nang Travel Guide 2026 | Things to Do, Stay & Day Trips | GoVietStay",
+    "title": "Da Nang Travel Guide 2026–2027 | Things to Do, Stay & Day Trips",
     "h1": "Da Nang Travel Guide 2026: plan Central Vietnam without rushing",
     "description": "Practical Da Nang travel planning for first-time visitors: where to stay, how many days, transport, Ba Na Hills, Hoi An, Hue, Cham Island and local support.",
     "keywords": [
@@ -101,7 +101,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "things-to-do-in-da-nang",
-    "title": "Best Things to Do in Da Nang 2026 | Local Planning Guide | GoVietStay",
+    "title": "Best Things to Do in Da Nang 2026–2027 | Local Planning Guide",
     "h1": "Things to do in Da Nang: choose experiences, not just a checklist",
     "description": "Discover the best things to do in Da Nang: My Khe Beach, Dragon Bridge, Ba Na Hills, Hoi An, Marble Mountains, Hue and Cham Island.",
     "keywords": [
@@ -182,7 +182,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-itinerary-4-days",
-    "title": "Da Nang 4 Day Itinerary 2026 | Hoi An, Ba Na Hills & Beach | GoVietStay",
+    "title": "Da Nang 4 Day Itinerary 2026–2027 | Hoi An, Ba Na Hills & Beach",
     "h1": "Da Nang 4-day itinerary: the highlights without four rushed days",
     "description": "A practical four-day Da Nang itinerary with Ba Na Hills, Hoi An, city time, beach time and an optional sea day.",
     "keywords": [
@@ -263,7 +263,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "best-time-to-visit-da-nang",
-    "title": "Best Time to Visit Da Nang 2026 | Weather & Trip Planning | GoVietStay",
+    "title": "Best Time to Visit Da Nang 2026–2027 | Weather & Trip Planning",
     "h1": "Best time to visit Da Nang: plan around the experience you care about",
     "description": "Understand Da Nang weather, mountain conditions, rainy periods and sea-trip flexibility before building your itinerary.",
     "keywords": [
@@ -344,7 +344,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "where-to-stay-in-da-nang",
-    "title": "Where to Stay in Da Nang 2026 | My Khe, Han River & An Thuong | GoVietStay",
+    "title": "Where to Stay in Da Nang 2026–2027 | My Khe, Han River & An Thuong",
     "h1": "Where to stay in Da Nang: choose how you want your evenings to feel",
     "description": "Compare My Khe Beach, Han River/Hai Chau and An Thuong for a first Da Nang trip.",
     "keywords": [
@@ -425,7 +425,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-airport-transfer",
-    "title": "Da Nang Airport Transfer 2026 | DAD to Hotel & Hoi An | GoVietStay",
+    "title": "Da Nang Airport Transfer 2026–2027 | DAD to Hotel & Hoi An",
     "h1": "Da Nang airport transfer: send the flight, guests, luggage and hotel",
     "description": "Plan Da Nang Airport transfer to My Khe, city hotels or Hoi An with practical luggage and flight-delay advice.",
     "keywords": [
@@ -506,7 +506,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-private-car",
-    "title": "Da Nang Private Car 2026 | Hoi An, Ba Na Hills & Hue | GoVietStay",
+    "title": "Da Nang Private Car 2026–2027 | Hoi An, Ba Na Hills & Hue | GoVietStay",
     "h1": "Da Nang private car: use flexibility where it actually saves time",
     "description": "Compare a private car with Grab and joined tours for Hoi An, Ba Na Hills, Hue and multi-stop days.",
     "keywords": [
@@ -587,7 +587,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "ba-na-hills-golden-bridge-guide",
-    "title": "Ba Na Hills & Golden Bridge 2026 | Da Nang Planning Guide | GoVietStay",
+    "title": "Ba Na Hills & Golden Bridge 2026–2027 | Da Nang Planning Guide",
     "h1": "Ba Na Hills and Golden Bridge: plan the full mountain day",
     "description": "Plan Ba Na Hills with Golden Bridge, cable cars, French Village, mountain weather, inclusions and family tips.",
     "keywords": [
@@ -669,7 +669,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "hoi-an-day-trip-from-da-nang",
-    "title": "Hoi An Day Trip from Da Nang 2026 | Basket Boat & Lanterns | GoVietStay",
+    "title": "Hoi An Day Trip from Da Nang 2026–2027 | Basket Boat & Lanterns",
     "h1": "Hoi An from Da Nang: afternoon to evening is the strongest route",
     "description": "Plan Hoi An from Da Nang with Cam Thanh Coconut Forest, basket boat, Ancient Town, dinner, lanterns and return timing.",
     "keywords": [
@@ -750,7 +750,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "cham-island-snorkeling-guide",
-    "title": "Cham Island Snorkeling 2026 | Da Nang & Hoi An Guide | GoVietStay",
+    "title": "Cham Island Snorkeling 2026–2027 | Da Nang & Hoi An Guide | GoVietStay",
     "h1": "Cham Island snorkeling: choose it because you want a real sea day",
     "description": "Plan Cham Island with speedboat, snorkeling, marine conditions, lunch, what to pack and family suitability.",
     "keywords": [
@@ -832,7 +832,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "hue-day-trip-from-da-nang",
-    "title": "Hue Day Trip from Da Nang 2026 | Imperial City & Hai Van Pass | GoVietStay",
+    "title": "Hue Day Trip from Da Nang 2026–2027 | Imperial City & Hai Van Pass",
     "h1": "Hue from Da Nang: make it a heritage day, not a rushed photo stop",
     "description": "Plan a Hue day trip from Da Nang with Imperial City, heritage context, Hai Van Pass routing and private vs joined options.",
     "keywords": [
@@ -913,7 +913,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "vietnam-evisa-guide",
-    "title": "Vietnam e-Visa 2026 | Official Application & Travel Guide | GoVietStay",
+    "title": "Vietnam e-Visa 2026–2027 | Official Application & Travel Guide",
     "h1": "Vietnam e-Visa: use the official Immigration portal first",
     "description": "A practical Vietnam e-Visa guide covering the official portal, maximum validity, entry type and Da Nang/Phu Quoc travel planning.",
     "keywords": [
@@ -1077,7 +1077,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-family-travel",
-    "title": "Da Nang Family Travel 2026 | Kids, Parents & Easy Itineraries | GoVietStay",
+    "title": "Da Nang Family Travel 2026–2027 | Kids, Parents & Easy Itineraries",
     "h1": "Da Nang with family: plan around energy, not attraction count",
     "description": "Plan Da Nang with kids, parents or a multigenerational family, including Ba Na Hills, Hoi An, transport and sea-trip suitability.",
     "keywords": [
@@ -1158,7 +1158,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-to-hoi-an",
-    "title": "Da Nang to Hoi An 2026 | Transfer, Private Car & Day Trip | GoVietStay",
+    "title": "Da Nang to Hoi An 2026–2027 | Transfer, Private Car & Day Trip",
     "h1": "Da Nang to Hoi An: choose transport based on what happens after you arrive",
     "description": "Compare Da Nang to Hoi An transfers, private cars, day trips and airport-to-Hoi-An options.",
     "keywords": [
@@ -1239,7 +1239,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "central-vietnam-itinerary",
-    "title": "Central Vietnam Itinerary 2026 | Da Nang, Hoi An & Hue | GoVietStay",
+    "title": "Central Vietnam Itinerary 2026–2027 | Da Nang, Hoi An & Hue",
     "h1": "Central Vietnam itinerary: use Da Nang as the logistics base, then slow down",
     "description": "Plan a Central Vietnam itinerary linking Da Nang, Hoi An, Hue, Ba Na Hills and optional Cham Island without unnecessary hotel changes.",
     "keywords": [
@@ -1320,7 +1320,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "da-nang-massage-guide",
-    "title": "Da Nang Massage Guide 2026 | Foot Massage, Spa & Timing | GoVietStay",
+    "title": "Da Nang Massage Guide 2026–2027 | Foot Massage, Spa & Timing",
     "h1": "Da Nang massage: use it to make the travel day easier",
     "description": "A practical Da Nang massage guide covering foot massage, full-body spa, arrival/departure timing and what to confirm before booking.",
     "keywords": [
@@ -1402,7 +1402,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "ho-tram-travel-guide",
-    "title": "Ho Tram Travel Guide 2026–2027 | Beaches, Stay & Things to Do | GoVietStay",
+    "title": "Ho Tram Travel Guide 2026–2027 | Beaches, Stay & Things to Do",
     "h1": "Ho Tram Travel Guide 2026–2027: beaches, forest, hot springs and a slower escape",
     "description": "Plan a Ho Tram beach escape from Ho Chi Minh City: where to stay, Ho Coc Beach, Binh Chau hot springs, seafood, transport, weather and a realistic 2-day itinerary.",
     "keywords": [

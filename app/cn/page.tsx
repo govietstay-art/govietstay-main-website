@@ -6,7 +6,7 @@ import styles from "./ChinaHub.module.css";
 import WeChatContact from "./_components/WeChatContact";
 
 export const metadata:Metadata={
-  title:{absolute:"中国游客越南自由行 2026 | 岘港·会安·富国岛 | GoVietStay"},
+  title:{absolute:"中国游客越南自由行 2026–2027 | 岘港·会安·富国岛 | GoVietStay"},
   description:"GoVietStay 中国游客落地服务：岘港、会安、顺化、富国岛，一日游、包车、私人团、亲子、微信中文服务与试运营直客价。",
   alternates:{canonical:"https://www.govietstay.com/cn",languages:{"zh-CN":"https://www.govietstay.com/cn","x-default":"https://www.govietstay.com"}},
   robots:{index:true,follow:true},

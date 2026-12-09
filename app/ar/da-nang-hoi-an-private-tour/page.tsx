@@ -3,7 +3,7 @@ import ArabicLandingPage from "../_components/ArabicLandingPage";
 
 const url = "https://www.govietstay.com/ar/da-nang-hoi-an-private-tour";
 export const metadata: Metadata = {
-  title: "رحلة دا نانغ وهوي آن الخاصة للعائلة 2026 | GoVietStay",
+  title: "رحلة دا نانغ وهوي آن الخاصة للعائلة 2026–2027 | GoVietStay",
   description: "برنامج خاص لدا نانغ وهوي آن مع الجسر الذهبي، الشاطئ، الجبال الرخامية، الفوانيس، سيارة خاصة وخيارات طعام تناسب العائلة.",
   alternates:{canonical:url},
   openGraph:{title:"رحلة دا نانغ وهوي آن الخاصة للعائلة",description:"برنامج 4 أيام أو أكثر بمرونة عائلية وسيارة خاصة.",url,locale:"ar_AR",type:"article",images:[{url:"https://www.govietstay.com/og/ba-na-hills.jpg",alt:"الجسر الذهبي قرب دا نانغ"}]},

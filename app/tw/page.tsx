@@ -9,7 +9,7 @@ const WA =
   encodeURIComponent("您好，我從台灣要去峴港。旅遊日期／人數／飯店是：");
 
 export const metadata: Metadata = {
-  title: "越南自由行 2026｜台灣旅客峴港・會安・富國島指南｜GoVietStay",
+  title: "越南自由行 2026–2027｜台灣旅客峴港・會安・富國島指南｜GoVietStay",
   description:
     "台灣旅客專屬越南自由行指南：峴港、會安、富國島、親子與包車行程。免費用繁體中文透過 LINE 諮詢在地團隊，了解行前準備及 eSIM 禮遇條件。",
   keywords: [

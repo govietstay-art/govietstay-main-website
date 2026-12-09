@@ -20,7 +20,7 @@ export type TaiwanSeoGuide = {
 export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   {
     "slug": "danang-free-travel",
-    "title": "峴港自由行 2026｜行程、交通、巴拿山、會安攻略｜GoVietStay",
+    "title": "峴港自由行 2026–2027｜行程、交通、巴拿山、會安攻略｜GoVietStay",
     "h1": "峴港自由行先排動線，不要先塞滿景點",
     "description": "2026 峴港自由行完整實用指南：巴拿山、會安、占婆島、機場接送、包車、親子與按摩行程，給台灣旅客的中越規劃方式。",
     "keywords": [
@@ -111,7 +111,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "danang-5d4n-itinerary",
-    "title": "峴港 5天4夜 2026｜會安、巴拿山、占婆島行程｜GoVietStay",
+    "title": "峴港 5天4夜 2026–2027｜會安、巴拿山、占婆島行程｜GoVietStay",
     "h1": "峴港 5 天 4 夜，重點是每天只放一個主角",
     "description": "台灣旅客適用的 2026 峴港 5 天 4 夜行程：抵達日、市區、巴拿山、會安、占婆島與機場動線一次排好。",
     "keywords": [
@@ -201,7 +201,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "vietnam-evisa-taiwan",
-    "title": "越南電子簽證 2026｜台灣旅客 e-Visa 官方申請重點｜GoVietStay",
+    "title": "越南電子簽證 2026–2027｜台灣旅客 e-Visa 官方申請重點｜GoVietStay",
     "h1": "越南電子簽證：台灣旅客請只以官方 e-Visa 網站為準",
     "description": "2026 台灣旅客越南電子簽證實用指南：官方網站、效期、單次／多次入境、峴港機場與申請前檢查重點。",
     "keywords": [
@@ -301,7 +301,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "danang-airport-transfer",
-    "title": "峴港機場接送 2026｜峴港、會安飯店接送攻略｜GoVietStay",
+    "title": "峴港機場接送 2026–2027｜峴港、會安飯店接送攻略｜GoVietStay",
     "h1": "峴港機場接送，先給航班、人數、行李、飯店就夠了",
     "description": "峴港機場接送給台灣旅客的實用指南：峴港／會安飯店、行李、家庭車型、航班延誤與接機資訊。",
     "keywords": [
@@ -391,7 +391,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "danang-private-car",
-    "title": "峴港包車 2026｜巴拿山、會安、順化怎麼選｜GoVietStay",
+    "title": "峴港包車 2026–2027｜巴拿山、會安、順化怎麼選｜GoVietStay",
     "h1": "峴港包車真正省的是體力與等待，不只是交通費",
     "description": "2026 峴港包車指南：巴拿山、會安、順化、多點移動、Grab 比較與親子／長輩旅遊的車型規劃。",
     "keywords": [
@@ -481,7 +481,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "ba-na-hills-golden-bridge",
-    "title": "巴拿山黃金佛手橋 2026｜纜車、天氣、行程攻略｜GoVietStay",
+    "title": "巴拿山黃金佛手橋 2026–2027｜纜車、天氣、行程攻略｜GoVietStay",
     "h1": "巴拿山不是只拍黃金佛手橋，整個山上行程要一起算",
     "description": "2026 巴拿山黃金佛手橋指南：纜車、法國村、山上天氣、門票、自助餐、親子與峴港接送。",
     "keywords": [
@@ -572,7 +572,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "hoi-an-basket-boat",
-    "title": "會安迦南島簸箕船 2026｜峴港出發午後夜景攻略｜GoVietStay",
+    "title": "會安迦南島簸箕船 2026–2027｜峴港出發午後夜景攻略｜GoVietStay",
     "h1": "會安＋迦南島簸箕船，最順是午後一路玩到燈籠夜景",
     "description": "2026 會安與迦南島簸箕船指南：峴港出發、水椰林、竹籃船、會安古城、晚餐、燈籠夜景與回程。",
     "keywords": [
@@ -662,7 +662,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "cham-island-snorkeling",
-    "title": "占婆島浮潛 2026｜峴港出發快艇、海況、準備攻略｜GoVietStay",
+    "title": "占婆島浮潛 2026–2027｜峴港出發快艇、海況、準備攻略｜GoVietStay",
     "h1": "占婆島適合把它當成整趟旅程的『海上日』",
     "description": "2026 占婆島浮潛指南：峴港／會安出發、快艇、浮潛、海況、午餐、暈船與台灣旅客準備清單。",
     "keywords": [
@@ -753,7 +753,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "danang-family-travel",
-    "title": "峴港親子自由行 2026｜帶小孩、爸媽行程攻略｜GoVietStay",
+    "title": "峴港親子自由行 2026–2027｜帶小孩、爸媽行程攻略｜GoVietStay",
     "h1": "峴港親子旅遊，先照家人的體力排，不要照景點清單排",
     "description": "2026 峴港親子／家庭旅遊指南：帶小孩、爸媽、巴拿山、會安、占婆島、包車與休息節奏。",
     "keywords": [
@@ -843,7 +843,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "danang-massage-guide",
-    "title": "峴港按摩 2026｜足底、全身按摩與最後一天安排｜GoVietStay",
+    "title": "峴港按摩 2026–2027｜足底、全身按摩與最後一天安排｜GoVietStay",
     "h1": "峴港按摩不要只找『最便宜』，先看位置、時間與是否順路",
     "description": "2026 峴港按摩指南：足底按摩、全身按摩、第一天／最後一天安排、行李與接機動線，給台灣自由行旅客。",
     "keywords": [
@@ -934,7 +934,7 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   },
   {
     "slug": "phu-quoc-free-travel",
-    "title": "富國島自由行 2026｜景點、交通、機場接送、海島攻略｜GoVietStay",
+    "title": "富國島自由行 2026–2027｜景點、交通、機場接送、海島攻略｜GoVietStay",
     "h1": "富國島自由行，適合把它當成另一個完整目的地，不是峴港的附加行程",
     "description": "2026 富國島自由行給台灣旅客的實用指南：直飛、住宿區域、機場接送、南北島動線、浮潛、親子與度假節奏。",
     "keywords": [

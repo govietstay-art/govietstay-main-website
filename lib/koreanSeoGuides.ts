@@ -19,7 +19,7 @@ export type KoreanSeoGuide = {
 export const koreanSeoGuides: KoreanSeoGuide[] = [
   {
     "slug": "danang-free-travel",
-    "title": "다낭 자유여행 2026 | 동선·투어·교통 가이드 | GoVietStay",
+    "title": "다낭 자유여행 2026–2027 | 동선·투어·교통 가이드 | GoVietStay",
     "h1": "다낭 자유여행, 처음부터 동선만 잘 잡으면 훨씬 편합니다",
     "description": "2026 다낭 자유여행을 준비하는 한국인을 위한 현지 가이드. 미케비치·바나힐·호이안·참섬 동선, 공항 이동, 일정 짜는 순서와 예약 전 체크포인트를 정리했습니다.",
     "keywords": [
@@ -110,7 +110,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "danang-family-travel",
-    "title": "다낭 가족여행 2026 | 아이·부모님과 편한 일정 | GoVietStay",
+    "title": "다낭 가족여행 2026–2027 | 아이·부모님과 편한 일정 | GoVietStay",
     "h1": "다낭 가족여행은 ‘많이 보기’보다 ‘덜 지치게 보기’가 중요합니다",
     "description": "아이·부모님과 함께하는 2026 다낭 가족여행 가이드. 바나힐, 호이안, 참섬, 차량, 휴식시간과 가족여행 일정 짜는 법을 현지 기준으로 정리했습니다.",
     "keywords": [
@@ -200,7 +200,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "cham-island-packing",
-    "title": "참섬 투어 준비물 2026 | 꾸라오참 스노클링 체크리스트 | GoVietStay",
+    "title": "참섬 투어 준비물 2026–2027 | 꾸라오참 스노클링 체크리스트 | GoVietStay",
     "h1": "참섬 투어 준비물, 이것만 챙기면 당일이 훨씬 편합니다",
     "description": "2026 다낭 참섬·꾸라오참 투어 준비물 가이드. 수영복, 방수팩, 멀미 대비, 스노클링, 날씨와 출항 확인까지 한국인 여행객용 체크리스트.",
     "keywords": [
@@ -290,7 +290,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "danang-airport-pickup",
-    "title": "다낭 공항픽업 2026 | 호텔 이동·차량 예약 체크리스트 | GoVietStay",
+    "title": "다낭 공항픽업 2026–2027 | 호텔 이동·차량 예약 체크리스트 | GoVietStay",
     "h1": "다낭 공항픽업, 도착시간·인원·호텔만 알면 준비가 쉬워집니다",
     "description": "2026 다낭 공항픽업 가이드. 공항에서 다낭·호이안 호텔 이동, 차량 크기, 짐, 항공편 지연과 예약 전 확인할 정보를 한국인 여행객 기준으로 정리.",
     "keywords": [
@@ -380,7 +380,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "danang-massage-guide",
-    "title": "다낭 마사지 추천 2026 | 여행 피로 풀기·예약 팁 | GoVietStay",
+    "title": "다낭 마사지 추천 2026–2027 | 여행 피로 풀기·예약 팁 | GoVietStay",
     "h1": "다낭 마사지, 유명한 곳보다 ‘내 일정에 맞는 곳’을 고르세요",
     "description": "2026 다낭 마사지 가이드. 발마사지·바디마사지 선택, 여행 첫날과 마지막날 이용법, 예약 전 위생·시간·위치 체크포인트와 GoVietStay 프로모션 안내.",
     "keywords": [
@@ -470,7 +470,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "ba-na-hills-golden-bridge",
-    "title": "바나힐 골든브릿지 투어 2026 | 동선·날씨·준비 팁 | GoVietStay",
+    "title": "바나힐 골든브릿지 투어 2026–2027 | 동선·날씨·준비 팁 | GoVietStay",
     "h1": "바나힐·골든브릿지, 사진만 보고 가면 놓치기 쉬운 것들",
     "description": "2026 다낭 바나힐 골든브릿지 가이드. 케이블카, 골든브릿지, 프렌치빌리지 동선, 산 위 날씨, 혼잡 시간과 예약 전 확인사항을 정리했습니다.",
     "keywords": [
@@ -560,7 +560,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "hoi-an-basket-boat",
-    "title": "호이안 바구니배 투어 2026 | 코코넛숲·올드타운 야경 | GoVietStay",
+    "title": "호이안 바구니배 투어 2026–2027 | 코코넛숲·올드타운 야경 | GoVietStay",
     "h1": "호이안 바구니배는 ‘오후→야경’으로 묶을 때 가장 효율적입니다",
     "description": "2026 호이안 바구니배·코코넛숲 가이드. 다낭 출발, 바구니배, 호이안 올드타운, 저녁과 등불 야경을 한 번에 묶는 동선과 예약 팁.",
     "keywords": [
@@ -650,7 +650,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "danang-3n4d-itinerary",
-    "title": "다낭 3박4일 일정 2026 | 처음 가는 한국인 여행 코스 | GoVietStay",
+    "title": "다낭 3박4일 일정 2026–2027 | 처음 가는 한국인 여행 코스 | GoVietStay",
     "h1": "다낭 3박4일, 욕심내지 않고도 핵심은 충분히 볼 수 있습니다",
     "description": "2026 다낭 3박4일 자유여행 일정. 도착일, 바나힐, 호이안, 참섬 선택과 공항 이동까지 한국인 여행객이 실제로 쓰기 편한 동선으로 정리.",
     "keywords": [
@@ -740,7 +740,7 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   },
   {
     "slug": "danang-with-kids",
-    "title": "다낭 아이와 가볼만한곳 2026 | 가족 동선·휴식 팁 | GoVietStay",
+    "title": "다낭 아이와 가볼만한곳 2026–2027 | 가족 동선·휴식 팁 | GoVietStay",
     "h1": "다낭 아이와 여행, 장소보다 ‘하루 리듬’을 먼저 정하세요",
     "description": "2026 다낭 아이와 가볼만한곳과 가족여행 동선. 바나힐, 호이안, 해변, 참섬 선택 기준, 더위·휴식·차량과 어린이 요금 확인 팁.",
     "keywords": [

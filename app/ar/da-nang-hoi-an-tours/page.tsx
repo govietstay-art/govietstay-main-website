@@ -4,7 +4,7 @@ import ArabicTourCatalogPage from "../_components/ArabicTourCatalogPage";
 const url = "https://www.govietstay.com/ar/da-nang-hoi-an-tours";
 
 export const metadata: Metadata = {
-  title: "جولات دا نانغ وهوي آن 2026 | الأسعار والحجز | GoVietStay",
+  title: "جولات دا نانغ وهوي آن 2026–2027 | الأسعار والحجز | GoVietStay",
   description: "قارن جولات دا نانغ وهوي آن: با نا هيلز والجسر الذهبي، هوي آن والفوانيس، الجبال الرخامية، جزيرة تشام، هوي، الطعام والكروز والمزيد.",
   alternates: { canonical: url },
   openGraph: {

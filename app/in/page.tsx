@@ -9,7 +9,7 @@ const WA =
   );
 
 export const metadata: Metadata = {
-  title: "Da Nang Vietnam for Indian Travellers 2026 | GoVietStay",
+  title: "Da Nang Vietnam for Indian Travellers 2026–2027 | GoVietStay",
   description:
     "Plan Da Nang and Central Vietnam from India: visa guide, Ba Na Hills, Hoi An, Cham Island, honeymoon, vegetarian/Jain planning and airport transfers.",
   keywords: [
