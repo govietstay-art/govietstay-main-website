@@ -134,7 +134,7 @@ export default function TaiwanHome() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/tw" className={styles.brand}>
-            <img src="/logo.png" alt="GoVietStay" width={40} height={40} />
+            <img src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
             <span><b>GoVietStay</b><small>越安心 · TRUSTED LOCAL SUPPORT</small></span>
           </Link>
           <nav aria-label="台灣旅客專區">

@@ -194,3 +194,4 @@
   .mobileBar a{display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;font-size:15px;min-height:46px;background:var(--cream);color:var(--green)}
   .mobileBar .mobileLine{background:var(--lineGreen);color:#fff!important}
 }
+.featureBody>a,.featureLinks a,.footerLinks a,.footerLang a,.planAlt a,.heroAlt a{display:inline-block;padding:8px 0;min-height:24px}

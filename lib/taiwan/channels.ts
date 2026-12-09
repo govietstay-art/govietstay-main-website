@@ -26,7 +26,9 @@ export type CommunityChannel = {
 export const TAIWAN_COMMUNITY_CHANNELS: CommunityChannel[] = [
   { key: "threads", label: "Threads", note: "越南旅行日常與即時分享", href: "https://www.threads.net/@govietstay" },
   { key: "instagram", label: "Instagram", note: "越南風景與在地生活", href: "https://www.instagram.com/govietstay/" },
-  { key: "youtube", label: "YouTube", note: "越南旅行影片", href: "https://www.youtube.com/@govietstay" },
+  // YouTube @govietstay is titled "Вьетнам на русском" (Russian content), so it is not shown
+  // to Taiwanese visitors until there is a zh-TW playlist or channel.
+  { key: "youtube", label: "YouTube", note: "越南旅行影片", href: null },
   // Facebook page "GoVietStay 越安心", link sent by the owner on 2026-12-09.
   { key: "facebook", label: "Facebook", note: "GoVietStay 越安心粉絲專頁", href: "https://www.facebook.com/share/1CrWPDXt6V/" },
 ];
