@@ -74,6 +74,11 @@ export default function OwnerPermissionsShortcut(){
       .gva-seo-embedded-root .gva-main{padding:0;max-width:none!important;margin:0!important}
       .gva-seo-embedded-root .gva-login{min-height:280px;border-radius:14px}
       @media(max-width:760px){.gva-layout > .gva-side .gva-nav{flex-direction:row}.gva-nav > .gva-unified-seo-button{min-width:160px;white-space:nowrap}}
+      /* Quick tools: floating on desktop, leave room so the last buttons can scroll clear of them. */
+      .gva-quick-tools{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:calc(100vw - 32px)}
+      body:has(.gva-quick-tools){padding-bottom:84px}
+      /* On phones a floating bar covers booking/payment buttons, so it becomes a normal row at the end of the page. */
+      @media(max-width:760px){.gva-quick-tools{position:static;justify-content:center;max-width:none;margin:16px 12px 24px}body:has(.gva-quick-tools){padding-bottom:0}}
     `}</style>
     {sidebar&&createPortal(
       <button type="button" className={`gva-unified-seo-button${seoOpen?" active":""}`} aria-current={seoOpen?"page":undefined} onClick={()=>setSeoOpen(true)}>
@@ -81,7 +86,7 @@ export default function OwnerPermissionsShortcut(){
       </button>,sidebar
     )}
     {seoOpen&&main&&createPortal(<div className="gva-seo-embedded-root"><UnifiedSeoCenter/></div>,main)}
-    <nav aria-label="Công cụ quản trị nhanh" style={{position:"fixed",right:18,bottom:18,zIndex:60,display:"flex",flexWrap:"wrap",justifyContent:"flex-end",gap:8,maxWidth:"calc(100vw - 32px)"}}>
+    <nav aria-label="Công cụ quản trị nhanh" className="gva-quick-tools">
       <Link href="/admin/qr" style={{...style,background:"#184b7c"}} aria-label="Mở công cụ tạo mã QR">▦ Tạo QR</Link>
       {role==="owner"&&<Link href="/admin/permissions" style={style} aria-label="Mở quản lý nhân sự và phân quyền">🔐 Nhân sự & Phân quyền</Link>}
     </nav>
