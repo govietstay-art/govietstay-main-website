@@ -121,6 +121,15 @@ async function urlsFromChanges(before, after) {
     ),
   );
 
+  const taiwanChange = files.some((f) =>
+    /^(app\/tw\/|lib\/taiwan|lib\/taiwanSeoGuides\.ts$)/.test(f.replaceAll("\\", "/")),
+  );
+
+  if (taiwanChange) {
+    const sitemap = await getSitemapUrls();
+    for (const u of sitemap.filter((x) => /^\/tw(\/|$)/.test(new URL(x).pathname)).slice(0, 100)) urls.add(u);
+  }
+
   if (sharedPhuQuocChange) {
     const sitemap = await getSitemapUrls();
     for (const u of priorityPhuQuoc(sitemap)) urls.add(u);
