@@ -2,25 +2,11 @@ import { notFound } from "next/navigation";
 import CopyTransferDetails from "../../../components/pay/CopyTransferDetails";
 import { vietnamBusinessConfig } from "../../../lib/vietnamBusinessConfig";
 import { buildWhatsappInquiryUrl } from "../../../lib/seo/whatsappInquiry";
-import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-// Payment links are shared privately (WhatsApp, Telegram, email). The preview
-// must be neutral and identical for every link: never put the guest's name,
-// amount, dates or tour into this metadata.
-const PAY_TITLE = "Secure payment link | GoVietStay";
-const PAY_DESCRIPTION = "Your private GoVietStay booking payment page. Please check the details with your GoVietStay contact before paying.";
-const PAY_IMAGE = { url: "/og/govietstay-secure-payment.jpg", width: 1200, height: 630, alt: "GoVietStay" };
-
-export const metadata: Metadata = {
-  title: { absolute: PAY_TITLE },
-  description: PAY_DESCRIPTION,
-  robots: { index: false, follow: false },
-  referrer: "no-referrer",
-  openGraph: { type: "website", siteName: "GoVietStay", title: PAY_TITLE, description: PAY_DESCRIPTION, images: [PAY_IMAGE] },
-  twitter: { card: "summary_large_image", title: PAY_TITLE, description: PAY_DESCRIPTION, images: [PAY_IMAGE.url] },
-};
+// Title, preview and noindex for payment links live in app/pay/layout.tsx so
+// they also apply to the "link not found" page.
 
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ method?: string | string[] }> };
 
