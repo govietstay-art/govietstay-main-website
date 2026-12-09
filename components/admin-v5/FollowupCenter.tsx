@@ -28,6 +28,7 @@ const STATUS: Record<string, [string, string]> = {
   needs_draft: ["Đang soạn", "gvf-b-gray"], draft: ["Bản nháp", "gvf-b-blue"], sent: ["Đã gửi", "gvf-b-green"],
   snoozed: ["Đang hoãn", "gvf-b-gray"], not_required: ["Không cần", "gvf-b-gray"], obsolete: ["Đã hủy nhắc", "gvf-b-red"],
 };
+const STAGE: Record<string, string> = { d_minus_5: "Nhắc 5 ngày", d_minus_2: "Xác nhận giờ đón (2 ngày)", d_minus_1: "Nhắc cuối (1 ngày)", d_plus_1: "Cảm ơn (sau 1 ngày)", d_plus_3: "Xin đánh giá (sau 3 ngày)" };
 const LANG: Record<string, string> = { en: "English", ru: "Русский", it: "Italiano", "zh-TW": "繁體中文", ko: "한국어", ja: "日本語", de: "Deutsch", vi: "Tiếng Việt" };
 const OBSOLETE: Record<string, string> = { booking_not_confirmed: "Booking không còn ở trạng thái xác nhận.", service_date_changed: "Ngày dịch vụ đã đổi." };
 
@@ -40,6 +41,7 @@ function reasonText(code: string): string {
     incomplete_itinerary: "Chưa có lịch trình gửi khách. Xem khung tham khảo bên dưới và tự thêm nếu cần.",
     saved_notes_check_special_requests: "Booking có ghi chú. Hãy kiểm tra yêu cầu đặc biệt của khách.",
     language_unknown: "Không rõ ngôn ngữ của khách. Hãy tự soạn tin.",
+    stage_not_supported: "Mốc nhắc này chưa có mẫu tin. Hãy tự soạn tin.",
     language_from_phone_country_only: "Ngôn ngữ chỉ đoán theo mã vùng điện thoại. Hãy xác nhận lại.",
     chinese_variant_unclear: "Chưa rõ tiếng Trung phồn thể hay giản thể.",
     chinese_variant_unclear_mainland_contact: "Khách có thể ở Trung Quốc đại lục. Kiểm tra phồn thể/giản thể.",
@@ -123,7 +125,7 @@ export default function FollowupCenter() {
     setRows(list);
     // Generate drafts for freshly scanned reminders (deterministic, from saved booking data only).
     for (const r of list.filter((x) => x.status === "needs_draft")) {
-      const d = buildDraft(r.snapshot);
+      const d = buildDraft(r.snapshot, r.stage);
       await supabase.rpc("followup_save_draft", {
         p_id: r.id, p_message: d.message ?? "", p_language: d.language ?? "", p_language_source: d.languageSource,
         p_needs_review: d.needsReview, p_reasons: d.reasons,
@@ -165,7 +167,7 @@ export default function FollowupCenter() {
   async function regenerate(r: Row) {
     const current = r.edited_message ?? r.draft_message ?? "";
     if (text !== current && !window.confirm("Bản sửa chưa lưu sẽ mất. Tạo lại từ dữ liệu booking hiện tại?")) return;
-    const d = buildDraft(r.snapshot);
+    const d = buildDraft(r.snapshot, r.stage);
     await act("followup_save_draft", { p_id: r.id, p_message: d.message ?? "", p_language: d.language ?? "", p_language_source: d.languageSource, p_needs_review: d.needsReview, p_reasons: d.reasons }, "Đã tạo lại bản nháp từ dữ liệu booking.");
     setOpen(null);
   }
@@ -208,6 +210,7 @@ export default function FollowupCenter() {
                 <div className="gvf-meta">{r.snapshot.booking_code ?? r.booking_id.slice(0, 8)} · {fmtDate(r.service_date)}{r.snapshot.tour_name ? ` · ${r.snapshot.tour_name}` : ""}</div>
               </div>
               <div className="gvf-chips">
+                <span className="gvf-b gvf-b-gray">{STAGE[r.stage] ?? r.stage}</span>
                 <span className={`gvf-b ${dCls}`}>{dLabel}</span>
                 {r.language && <span className="gvf-b gvf-b-gray">{LANG[r.language] ?? r.language}</span>}
                 {r.needs_manual_review && r.status !== "sent" && <span className="gvf-b gvf-b-amber">Cần xem lại</span>}
