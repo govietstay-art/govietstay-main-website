@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "السفر الحلال في فيتنام 2026 | للعائلات المسلمة | GoVietStay",
   description: "دليل عملي للسفر الحلال في فيتنام: الطعام الحلال، الفرق بين الحلال المعتمد والمناسب للمسلمين، الصلاة، الفنادق والسيارة الخاصة.",
   alternates: { canonical: url },
-  openGraph: { title: "السفر الحلال في فيتنام بلا تخمين", description: "تخطيط واضح للعائلات المسلمة في فيتنام مع تحقق من الطعام والصلاة والخدمات قبل الحجز.", url, locale: "ar_AR", type: "article", images:[{url:"https://www.govietstay.com/tour/hoian.jpg",alt:"السفر الحلال في فيتنام"}] },
+  openGraph: { title: "السفر الحلال في فيتنام بلا تخمين", description: "تخطيط واضح للعائلات المسلمة في فيتنام مع تحقق من الطعام والصلاة والخدمات قبل الحجز.", url, locale: "ar_AR", type: "article", images:[{url:"https://www.govietstay.com/og/hoi-an-lanterns.jpg",alt:"السفر الحلال في فيتنام"}] },
   robots: { index: true, follow: true },
 };
 

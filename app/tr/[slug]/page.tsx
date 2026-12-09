@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
 import { turkeySeoPages, getTurkeyPage, getTurkeyRelated } from "../../../lib/turkeySeoPages";
 import TurkeyPage from "../_seo/TurkeyPage";
@@ -29,9 +30,9 @@ export async function generateMetadata({
       description: page.desc,
       locale: "tr_TR",
       siteName: "GoVietStay",
-      images:[{url:"https://www.govietstay.com/hero-hoian-new.png",alt:"GoVietStay Vietnam travel"}],
+      images:[{url:topicPreviewImageUrl(page.slug,page.title),alt:"GoVietStay Vietnam travel"}],
     },
-    twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:["https://www.govietstay.com/hero-hoian-new.png"]},
+    twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:[topicPreviewImageUrl(page.slug,page.title)]},
     other: { "content-language": "tr-TR", "applicable-device": "pc,mobile" },
   };
 }

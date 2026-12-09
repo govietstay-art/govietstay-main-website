@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "رحلة فيتنام خاصة للعائلة | سيارة وفنادق وخطة مرنة | GoVietStay",
   description: "رحلات فيتنام الخاصة للعائلات مع سيارة خاصة، فنادق 4 أو 5 نجوم عند الطلب، برنامج مرن، تنسيق الطعام ودعم واتساب محلي.",
   alternates:{canonical:url},
-  openGraph:{title:"رحلة فيتنام خاصة لعائلتكم",description:"برنامج خاص من المطار إلى المطار، مبني حول الأطفال والراحة والوقت.",url,locale:"ar_AR",type:"article",images:[{url:"https://www.govietstay.com/tour/hoian.jpg",alt:"رحلة فيتنام خاصة للعائلة"}]},
+  openGraph:{title:"رحلة فيتنام خاصة لعائلتكم",description:"برنامج خاص من المطار إلى المطار، مبني حول الأطفال والراحة والوقت.",url,locale:"ar_AR",type:"article",images:[{url:"https://www.govietstay.com/og/hoi-an-lanterns.jpg",alt:"رحلة فيتنام خاصة للعائلة"}]},
   robots:{index:true,follow:true},
 };
 

@@ -7,7 +7,7 @@ export const metadata:Metadata={
  title:"ทัวร์ส่วนตัวดานัง ฮอยอัน เว้ และฟูก๊วก | GoVietStay",
  description:"เที่ยวเวียดนามกับคนที่คุณเลือก ทัวร์ส่วนตัวดานัง บานาฮิลล์ ฮอยอัน เว้ และฟูก๊วก มีรถรับส่งและทีมท้องถิ่นช่วยดูแล ขอราคาได้ก่อนจอง",
  alternates:{canonical:"https://www.govietstay.com/th",languages:{"th-TH":"https://www.govietstay.com/th"}},
- openGraph:{title:"เที่ยวดานัง ฮอยอัน และฟูก๊วกกับ GoVietStay",description:"เลือกทัวร์วันเดียว หรือจัดทริปส่วนตัวตามวันเดินทางของคุณ",images:["https://www.govietstay.com/tour/hoian.jpg"]},
+ openGraph:{title:"เที่ยวดานัง ฮอยอัน และฟูก๊วกกับ GoVietStay",description:"เลือกทัวร์วันเดียว หรือจัดทริปส่วนตัวตามวันเดินทางของคุณ",images:["https://www.govietstay.com/og/hoi-an-lanterns.jpg"]},
 };
 const cards=[
  {title:"บานาฮิลล์และสะพานมือ",detail:"ชมสะพานทองคำ เที่ยวสวนสนุกบนภูเขา เลือกวันเดินทางได้",price:"1,550,000 ดอง / คน",img:"/tour/bana.jpg",href:"/th/ba-na-hills-private-tour"},

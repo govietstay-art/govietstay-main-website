@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: canonical,
     images: [
       {
-        url: "/tour/phuquoc/johns/trip3-may-rut-trong.jpg",
+        url: "/og/tour-phuquoc-johns-trip3-may-rut-trong.jpg",
         alt: "Phu Quoc tours",
       },
     ],

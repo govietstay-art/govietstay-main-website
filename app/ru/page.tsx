@@ -7,7 +7,7 @@ export const metadata:Metadata={
  openGraph:{type:"website",locale:"ru_RU",url:"https://www.govietstay.com/ru",siteName:"GoVietStay",
   title:"Экскурсии на русском языке | GoVietStay",
   description:"Путешествия по Вьетнаму с местной поддержкой на русском языке.",
-  images:[{url:"https://www.govietstay.com/hero-hoian-new.png",alt:"Экскурсии GoVietStay"}]},
- twitter:{card:"summary_large_image",images:["https://www.govietstay.com/hero-hoian-new.png"]},
+  images:[{url:"https://www.govietstay.com/og/hoi-an.jpg",alt:"Экскурсии GoVietStay"}]},
+ twitter:{card:"summary_large_image",images:["https://www.govietstay.com/og/hoi-an.jpg"]},
 };
 export default function Page(){return <RussianHomeClient/>;}

@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 
@@ -76,7 +77,7 @@ export const metadata: Metadata = {
     title: "Private Shore Excursions from Chan May & Tien Sa Ports",
     description:
       "Know exactly what you can realistically visit during your time ashore — with private transport, port pickup coordination and a safe return-to-ship plan.",
-    images: [`${BASE_URL}/hero-hoian-new.png`],
+    images: [lightPreviewImage(`${BASE_URL}/hero-hoian-new.png`)],
   },
 };
 

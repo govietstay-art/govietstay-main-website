@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type {Metadata} from "next";
 import Image from "next/image";
 import {notFound} from "next/navigation";
@@ -9,7 +10,7 @@ export function generateStaticParams(){return finnishGuides.map(p=>({slug:p.slug
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params,p=getFinnishGuide(slug);if(!p)return {robots:{index:false}};
  const url=BASE+"/fi/"+slug;
- return {title:{absolute:p.meta+" | GoVietStay"},description:p.description,alternates:{canonical:url,languages:{"fi-FI":url}},robots:{index:true,follow:true},openGraph:{type:"article",locale:"fi_FI",siteName:"GoVietStay",url,title:p.meta,description:p.description,images:[{url:BASE+p.hero}]},twitter:{card:"summary_large_image",images:[BASE+p.hero]}};
+ return {title:{absolute:p.meta+" | GoVietStay"},description:p.description,alternates:{canonical:url,languages:{"fi-FI":url}},robots:{index:true,follow:true},openGraph:{type:"article",locale:"fi_FI",siteName:"GoVietStay",url,title:p.meta,description:p.description,images:[{url:lightPreviewImage(BASE+p.hero)}]},twitter:{card:"summary_large_image",images:[lightPreviewImage(BASE+p.hero)]}};
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params,p=getFinnishGuide(slug);if(!p)notFound();

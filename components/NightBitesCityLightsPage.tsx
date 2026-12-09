@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../lib/seo/previewImage";
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -36,7 +37,7 @@ export function nightMetadata(locale:NightLocale):Metadata {
   openGraph:{type:'website',siteName:'GoVietStay',url:canonical,
    title:copy.title,description:copy.description,
    locale:locale==='ru'?'ru_RU':locale==='it'?'it_IT':'en_US',
-   images:[{url:`${NIGHT_BASE}/govietstay-logo.jpg`,alt:'GoVietStay logo'}]},
+   images:[{url:lightPreviewImage(`${NIGHT_BASE}/govietstay-logo.jpg`),alt:'GoVietStay logo'}]},
  };
 }
 

@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import PhuQuocGuidePage from "../../../components/phu-quoc-guide/PhuQuocGuidePage";
 import { guidePages } from "../../../components/phu-quoc-guide/data";
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
     url: `https://www.govietstay.com/travel/${data.slug}`,
     siteName: "GoVietStay",
     type: "article",
-    images: [{ url: data.heroImage, alt: data.heroImageAlt }],
+    images: [{ url: lightPreviewImage(data.heroImage), alt: data.heroImageAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: seoTitle,
     description: seoDescription,
-    images: [data.heroImage],
+    images: [lightPreviewImage(data.heroImage)],
   },
 };
 

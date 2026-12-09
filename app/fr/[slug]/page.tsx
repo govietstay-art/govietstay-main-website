@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FrenchGuidePage from "../_seo/FrenchGuidePage";
@@ -43,7 +44,7 @@ export async function generateMetadata({
       description: guide.description,
       images: [
         {
-          url: image,
+          url: lightPreviewImage(image),
           width: 1200,
           height: 630,
           alt: guide.imageAlt,
@@ -54,7 +55,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: guide.title,
       description: guide.description,
-      images: [image],
+      images: [lightPreviewImage(image)],
     },
     robots: {
       index: true,

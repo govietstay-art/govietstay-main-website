@@ -12,6 +12,12 @@ export const metadata: Metadata = {
       "x-default": "https://www.govietstay.com/tours/hoi-an-coconut-forest",
     },
   },
+  openGraph: {
+    type: "website",
+    siteName: "GoVietStay",
+    url: "https://www.govietstay.com/tours/hoi-an-coconut-forest",
+    images: [{ url: "/og/coconut-forest.jpg", width: 1200, height: 630, alt: "Hoi An Coconut Forest basket boats" }],
+  },
 };
 
 export default function Page() {

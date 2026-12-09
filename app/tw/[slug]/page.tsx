@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
 import TaiwanSeoGuidePage from "../_seo/TaiwanSeoGuidePage";
 import { getTaiwanSeoGuide, taiwanSeoGuides, getRelatedTaiwanSeoGuides } from "../../../lib/taiwanSeoGuides";
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: guide.title, description: guide.description, keywords: guide.keywords,
     alternates: { canonical, languages: { "zh-TW": canonical } },
     openGraph: { type:"article", locale:"zh_TW", url:canonical, siteName:"GoVietStay", title:guide.title, description:guide.description,
-      images:[{url:"https://www.govietstay.com/tour/cham-island/guest-on-island.jpg",width:1200,height:630,alt:`${guide.h1} - GoVietStay`}] },
-    twitter:{card:"summary_large_image",title:guide.title,description:guide.description,images:["https://www.govietstay.com/tour/cham-island/guest-on-island.jpg"]},
+      images:[{url:topicPreviewImageUrl(guide.slug,guide.title),width:1200,height:630,alt:`${guide.h1} - GoVietStay`}] },
+    twitter:{card:"summary_large_image",title:guide.title,description:guide.description,images:[topicPreviewImageUrl(guide.slug,guide.title)]},
     robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}
   };
 }

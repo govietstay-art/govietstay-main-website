@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -39,13 +40,13 @@ export async function generateMetadata({
       url: canonical,
       title: guide.seoTitle,
       description: guide.description,
-      images: [{ url: ORIGIN + guide.cover, alt: guide.coverAlt }],
+      images: [{ url: lightPreviewImage(ORIGIN + guide.cover), alt: guide.coverAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: guide.seoTitle,
       description: guide.description,
-      images: [ORIGIN + guide.cover],
+      images: [lightPreviewImage(ORIGIN + guide.cover)],
     },
   };
 }

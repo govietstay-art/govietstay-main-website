@@ -23,7 +23,7 @@ export const metadata: Metadata = {
       "Золотой мост, канатная дорога и поддержка GoVietStay на русском языке.",
     url: "https://www.govietstay.com/ru/tours/ba-na-hills",
     locale: "ru_RU",
-    images: [{ url: "/tour/bana.jpg", alt: "Ba Na Hills и Золотой мост" }],
+    images: [{ url: "/og/ba-na-hills.jpg", alt: "Ba Na Hills и Золотой мост" }],
   },
 };
 

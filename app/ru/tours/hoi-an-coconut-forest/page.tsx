@@ -21,7 +21,7 @@ export const metadata: Metadata = {
       "Лодка-корзина, вечерний Хойан и поддержка GoVietStay на русском языке.",
     url: "https://www.govietstay.com/ru/tours/hoi-an-coconut-forest",
     locale: "ru_RU",
-    images: [{ url: "/tour/coconut.jpg", alt: "Кокосовый лес и Хойан" }],
+    images: [{ url: "/og/coconut-forest.jpg", alt: "Кокосовый лес и Хойан" }],
   },
 };
 

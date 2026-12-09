@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../lib/seo/previewImage";
 import Image from 'next/image';
 import Link from 'next/link';
 import PublicInquiryForm from './PublicInquiryForm';
@@ -35,7 +36,7 @@ export function signatureMetadata(locale:SignatureLocale,experience:SignatureExp
   robots:{index:true,follow:true},
   openGraph:{type:'website',siteName:'GoVietStay',url:canonical,title:c.title,description:c.description,
    locale:locale==='ru'?'ru_RU':locale==='it'?'it_IT':'en_US',
-   images:[{url:`${SIGNATURE_SITE}/govietstay-logo.jpg`,alt:'GoVietStay official logo'}]},
+   images:[{url:lightPreviewImage(`${SIGNATURE_SITE}/govietstay-logo.jpg`),alt:'GoVietStay official logo'}]},
  };
 }
 function jsonLd(locale:SignatureLocale,experience:SignatureExperience){

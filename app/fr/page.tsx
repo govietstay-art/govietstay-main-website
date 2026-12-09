@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { frenchSeoGuides } from "../../lib/frenchSeoGuides";
 import styles from "../ko/_seo/KoreanSeoGuidePage.module.css";
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
       "Phu Quoc, Da Nang, Hoi An et Hué : des guides pratiques en français pour préparer un voyage plus simple et plus flexible.",
     images: [
       {
-        url: image,
+        url: lightPreviewImage(image),
         width: 1200,
         height: 630,
         alt: "Voyage au Vietnam 2027 avec GoVietStay",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     title: "Voyage Vietnam 2027 | GoVietStay",
     description:
       "Guides en français pour Phu Quoc, Da Nang, Hoi An, Hué et les voyages privés au Vietnam.",
-    images: [image],
+    images: [lightPreviewImage(image)],
   },
   robots: {
     index: true,

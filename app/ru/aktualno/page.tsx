@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     title: "Актуально во Вьетнаме | GoVietStay",
     description: "Vietnam Radar, маршруты за 30 секунд и проверенная местная информация для русскоговорящих гостей.",
-    images: [{ url: "https://www.govietstay.com/hero-hoian-new.png", alt: "Актуально во Вьетнаме — GoVietStay" }],
+    images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "Актуально во Вьетнаме — GoVietStay" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Актуально во Вьетнаме | GoVietStay",
     description: "Живые сигналы из Дананга, Хойана и Хюэ.",
-    images: ["https://www.govietstay.com/hero-hoian-new.png"],
+    images: ["https://www.govietstay.com/og/hoi-an.jpg"],
   },
 };
 

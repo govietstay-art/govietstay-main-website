@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Real people, real stories, real Vietnam. Share, ask and connect.",
     url: "https://www.govietstay.com/community",
     type: "website",
-    images: ["/hero-hoian-new.png"],
+    images: ["/og/hoi-an.jpg"],
   },
 };
 

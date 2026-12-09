@@ -39,7 +39,7 @@ export const metadata = {
       '참섬, 바나힐, 호이안, 후에부터 공항픽업과 현지 여행지원까지. 한국 여행객을 위한 GoVietStay 다낭 현지 허브.',
     images: [
       {
-        url: 'https://www.govietstay.com/tour/cham-island/guest-on-island.jpg',
+        url: 'https://www.govietstay.com/og/tour-cham-island-guest-on-island.jpg',
         width: 1200,
         height: 630,
         alt: 'GoVietStay 다낭 참섬 실제 여행객',
@@ -50,7 +50,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: '다낭 자유여행 & 현지투어 | GoVietStay',
     description: '다낭에서 믿고 연락할 수 있는 현지 여행지원팀.',
-    images: ['https://www.govietstay.com/tour/cham-island/guest-on-island.jpg'],
+    images: ['https://www.govietstay.com/og/tour-cham-island-guest-on-island.jpg'],
   },
   robots: {
     index: true,

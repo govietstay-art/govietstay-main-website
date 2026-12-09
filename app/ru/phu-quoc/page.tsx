@@ -1,3 +1,4 @@
+import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 import RussianPhuQuocGuidePage from "../../../components/RussianPhuQuocGuidePage";
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     title: page.metaTitle,
     description: page.description,
-    images: [{ url: `${BASE_URL}${page.image}`, alt: page.shortTitle }],
+    images: [{ url: lightPreviewImage(`${BASE_URL}${page.image}`), alt: page.shortTitle }],
   },
-  twitter: { card: "summary_large_image", title: page.metaTitle, description: page.description, images: [`${BASE_URL}${page.image}`] },
+  twitter: { card: "summary_large_image", title: page.metaTitle, description: page.description, images: [lightPreviewImage(`${BASE_URL}${page.image}`)] },
 };
 
 export default function Page() {
