@@ -2,14 +2,11 @@ import { notFound } from "next/navigation";
 import CopyTransferDetails from "../../../components/pay/CopyTransferDetails";
 import { vietnamBusinessConfig } from "../../../lib/vietnamBusinessConfig";
 import { buildWhatsappInquiryUrl } from "../../../lib/seo/whatsappInquiry";
-import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  referrer: "no-referrer",
-};
+// Title, preview and noindex for payment links live in app/pay/layout.tsx so
+// they also apply to the "link not found" page.
 
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ method?: string | string[] }> };
 
