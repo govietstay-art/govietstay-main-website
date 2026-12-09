@@ -195,3 +195,11 @@
   .mobileBar .mobileLine{background:var(--lineGreen);color:#fff!important}
 }
 .featureBody>a,.featureLinks a,.footerLinks a,.footerLang a,.planAlt a,.heroAlt a{display:inline-block;padding:8px 0;min-height:24px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
+.quick>div{border-top:1px solid var(--line);padding:20px 0}
+.quick dt{font-weight:800;font-size:18px;margin-bottom:6px}
+.quick dd{margin:0;color:#3d4b43}
+.quick dd a{color:var(--green2);font-size:14px;font-weight:700;white-space:nowrap}
+.officialLinks{margin:20px 0 0;font-size:15px}
+.officialLinks a{color:var(--green2);font-weight:700;margin-left:14px;display:inline-block;padding:6px 0}
+@media(max-width:640px){.quick{grid-template-columns:1fr}}

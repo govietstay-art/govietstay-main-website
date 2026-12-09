@@ -57,6 +57,17 @@ const experiences = [
   { t: "美奈白沙丘與漁村", d: "清晨看沙丘、早上到漁村，從胡志明市出發可安排兩天一夜。", href: "#plan" },
 ];
 
+const UPDATED = "2026-12-09";
+
+const quickAnswers = [
+  { q: "台灣護照去越南需要簽證嗎？", a: "需要。一般可在越南官方 e-Visa 網站申請電子簽證，效期最長 90 天，單次入境 25 美元、多次入境 50 美元。規定可能變動，申請前請以官方網站為準。", src: { label: "越南政府新聞網", href: "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm" } },
+  { q: "只去富國島，也要辦簽證嗎？", a: "富國島有 30 天免簽政策，適用直接抵達富國島，或經越南國際機場轉機前往的外國旅客。行程若包含峴港、胡志明市等其他城市，仍需要簽證。", src: { label: "VnExpress International", href: "https://e.vnexpress.net/news/travel/places/what-to-know-about-the-30-day-visa-free-entry-for-foreign-tourists-to-asia-s-most-beautiful-island-5060271.html" } },
+  { q: "在越南換錢要注意什麼？", a: "外幣兌換應在銀行或合法換匯點進行，不要在路邊或未經授權的店家換錢。出發前可先準備少量越南盾，其餘以合法管道兌換或用卡支付。", src: { label: "TVBS 食尚玩家", href: "https://supertaste.tvbs.com.tw/hot/358283" } },
+  { q: "越南和台灣有時差嗎？", a: "有。越南時間（UTC+7）比台灣慢 1 小時。" },
+  { q: "GoVietStay 的私人行程適合幾個人？", a: "建議 2 到 6 人的私人小團，例如情侶、家庭或朋友。人數更多也可以詢問，車型與價格會另外報價。" },
+  { q: "怎麼辨別真假叫車司機？", a: "以叫車 App 裡顯示的車牌與司機資料為準；上車前就要求先付款，是常見的警訊。深夜抵達建議事先預約接送，司機會在出口舉名牌等候。" },
+];
+
 const steps = [
   { t: "傳訊息給我們", d: "用 LINE 或下方表單，告訴我們日期、人數、飯店和想去的地方。" },
   { t: "收到建議與報價", d: "我們回覆行程建議，報價寫清楚包含與不包含的項目，以及總價。" },
@@ -86,6 +97,7 @@ const schema = {
       name: TITLE,
       description: DESCRIPTION,
       inLanguage: "zh-TW",
+      dateModified: UPDATED,
       isPartOf: { "@id": `${BASE}/#website` },
       about: { "@id": `${BASE}/#organization` },
       breadcrumb: { "@id": `${CANONICAL}#breadcrumb` },
@@ -111,7 +123,7 @@ const schema = {
       "@type": "FAQPage",
       "@id": `${CANONICAL}#faq`,
       inLanguage: "zh-TW",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: [...quickAnswers, ...faqs].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
 };
@@ -317,6 +329,25 @@ export default function TaiwanHome() {
             <Link href="/tw/danang-airport-transfer">峴港機場接送 →</Link>
             <Link href="/tw/danang-private-car">峴港包車攻略 →</Link>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section} id="quick-answers" aria-labelledby="quick-title">
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>QUICK ANSWERS</p>
+            <h2 id="quick-title">出發前，30 秒快速回答</h2>
+            <p>資料更新：<time dateTime={UPDATED}>{UPDATED}</time>。簽證、免簽與換匯規定可能變動，出發前請再確認官方最新公告。</p>
+          </div>
+          <dl className={styles.quick}>
+            {quickAnswers.map((x) => (
+              <div key={x.q}>
+                <dt>{x.q}</dt>
+                <dd>{x.a}{x.src ? <> <a href={x.src.href} {...ext}>來源：{x.src.label} ↗</a></> : null}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.officialLinks}>官方網站：<a href="https://evisa.gov.vn/" {...ext}>越南 e-Visa ↗</a><a href="https://immigration.gov.vn/" {...ext}>越南移民局 ↗</a></p>
         </div>
       </section>
 
