@@ -56,3 +56,5 @@
   .final h2{font-size:29px}
   .footer{font-size:13px}
 }
+
+.lineCta{display:flex;justify-content:center;padding:12px;border-radius:999px;font-size:13px;font-weight:900;margin-top:8px;background:#06c755;color:#fff!important}
