@@ -79,3 +79,18 @@ test("no doubled full stop after an abbreviated date (Russian)", () => {
   const d = buildDraft({ ...base, customer_language: "ru" });
   assert.ok(!/\.\.(\n|$)/.test(d.message!), d.message!);
 });
+
+test("2-day stage uses its own pickup-verification wording in all 8 languages", () => {
+  for (const [l, re] of [["en", /verifying your pickup details/], ["ru", /Уточняем детали трансфера/], ["it", /Verifichiamo con voi/], ["zh", /想與您確認接送資訊/], ["ko", /픽업 정보를 확인드립니다/], ["ja", /お迎え情報を確認/], ["de", /Abholdetails/], ["vi", /xác nhận lại thông tin đón/]] as const) {
+    const d2 = buildDraft({ ...base, customer_language: l }, "d_minus_2");
+    const d5 = buildDraft({ ...base, customer_language: l }, "d_minus_5");
+    assert.match(d2.message!, re, l); assert.doesNotMatch(d5.message!, re, l);
+    assert.notEqual(d2.message, d5.message, l);
+    for (const v of ["07:30", "Hilton Da Nang"]) assert.ok(d2.message!.includes(v), `${l} ${v}`);
+  }
+});
+test("stages without a template return no draft instead of reusing the wrong text", () => {
+  for (const st of ["d_minus_1", "d_plus_1", "d_plus_3", "d_0"]) {
+    const d = buildDraft(base, st); assert.equal(d.message, null); assert.ok(d.reasons.includes("stage_not_supported")); assert.equal(d.needsReview, true);
+  }
+});

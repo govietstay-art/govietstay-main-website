@@ -141,3 +141,16 @@ test('ntfy: exhausted retries (9 attempts) appear under Failed Notifications', a
  await db.query(`update gvs_booking_push_outbox set attempts=9 where source_kind='followup_draft'`);
  await asUser(db,ADMIN,async()=>assert.equal((await db.query(`select * from followup_list('failed')`)).rows.length,1));
 });
+
+test('enabling the 2-day stage: independent reminder per stage, no duplicates, other stages stay off', async()=>{
+ const db=await setup(); await booking(db,{date:'2026-12-21',code:'S'});
+ await db.query(`update gvs_followup_stages set enabled=true where stage='d_minus_2'`);
+ assert.deepEqual((await db.query(`select stage from gvs_followup_stages where enabled order by days_offset desc`)).rows.map(r=>r.stage),['d_minus_5','d_minus_2']);
+ assert.equal((await scan(db,'2026-12-16')).created,1,'5 days before');
+ assert.equal((await scan(db,'2026-12-17')).created,0,'4 days before: nothing');
+ assert.equal((await scan(db,'2026-12-19')).created,1,'2 days before');
+ assert.equal((await scan(db,'2026-12-19')).created,0,'repeat run: no duplicate');
+ assert.equal((await scan(db,'2026-12-20')).created,0,'1 day before stays off');
+ assert.deepEqual((await db.query(`select stage,status from gvs_followup_reminders order by service_date, stage`)).rows.map(r=>r.stage).sort(),['d_minus_2','d_minus_5']);
+ assert.equal(await count(db,`reminder_key like '%|d_minus_2'`),1);
+});

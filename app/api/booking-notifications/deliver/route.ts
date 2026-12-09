@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
   const destination = isFollowup ? "https://www.govietstay.com/admin/followup"
     : isSupplierRegistration ? "https://www.govietstay.com/admin?view=supplier_directory&status=pending"
     : isReminder ? "https://www.govietstay.com/admin/operations" : "https://www.govietstay.com/admin";
-  const message = isFollowup ? "Có booking đến mốc nhắc khách (5 ngày). Mở Follow-up Center để xem bản nháp và gửi qua WhatsApp."
+  const message = isFollowup ? "Có booking đến mốc nhắc khách. Mở Follow-up Center để xem bản nháp và gửi qua WhatsApp."
     : isSupplierRegistration ? "Có hồ sơ đăng ký hợp tác mới đang chờ duyệt trong mục Nhà cung cấp."
     : isReminder ? `Có tour khởi hành sau ${reminderDays} ngày. Mở Operations Center để kiểm tra lịch trình tiếng Việt, HDV, xe, vé và giờ đón.`
     : kind === "staff_intake" ? "Co yeu cau tu nhan vien cho duyet. Mo Admin de xem."
