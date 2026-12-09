@@ -7,7 +7,7 @@ const WA = "https://wa.me/84937762607?text=" + encodeURIComponent(
 );
 
 export const metadata: Metadata = {
-  title: { absolute: "Vietnam Travel Guides 2026 | Da Nang, Hoi An, Hue & Phu Quoc | GoVietStay" },
+  title: { absolute: "Vietnam Travel Guides 2026–2027 | Da Nang, Hoi An, Hue & Phu Quoc" },
   description:
     "Practical Vietnam travel guides for Da Nang, Hoi An, Hue, Phu Quoc and Ho Tram: itineraries, beaches, transport, weather and local planning.",
   alternates: {

@@ -210,7 +210,7 @@ export const indiaSeoGuides: IndiaSeoGuide[] = [
   },
   {
     "slug": "danang-itinerary-4-days",
-    "title": "Da Nang 4 Day Itinerary 2026 | India-Friendly Plan | GoVietStay",
+    "title": "Da Nang 4 Day Itinerary 2026–2027 | India-Friendly Plan | GoVietStay",
     "h1": "Da Nang 4-day itinerary: enough time for the highlights without rushing",
     "description": "A practical 4-day Da Nang itinerary for Indian travellers with Ba Na Hills, Hoi An, optional Cham Island, airport planning and food-friendly pacing.",
     "keywords": [

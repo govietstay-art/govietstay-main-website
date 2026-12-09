@@ -5,7 +5,7 @@ import { turkeyGuestPhotos, turkeyHubVisuals } from "../../lib/turkeyVisuals";
 import styles from "./TurkeyFinal.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vietnam Gezi Rehberi ve Turlar 2026 | Türk Gezginler | GoVietStay" },
+  title: { absolute: "Vietnam Gezi Rehberi ve Turlar 2026–2027 | Türk Gezginler | GoVietStay" },
   description: "Türk gezginler için Vietnam: e-vize, Da Nang, Hoi An, Hue, Phu Quoc, tur fiyatları, özel tur ve gerçek yerel WhatsApp desteği.",
   alternates: { canonical: "https://www.govietstay.com/tr", languages: { "tr-TR": "https://www.govietstay.com/tr" } },
   robots: { index: true, follow: true },

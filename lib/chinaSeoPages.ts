@@ -19,7 +19,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "越南",
     "priceKey": null,
-    "title": "中国游客越南自由行攻略 2026 | 岘港·会安·富国岛 | GoVietStay",
+    "title": "中国游客越南自由行攻略 2026–2027 | 岘港·会安·富国岛 | GoVietStay",
     "h1": "第一次来越南，哪些要提前订，哪些落地再决定？",
     "desc": "机票和酒店可以在中国自己选；落地后的接送、一日游、包车和临时调整，交给越南当地团队会更灵活。",
     "chips": [
@@ -97,7 +97,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "越南支付",
     "priceKey": null,
-    "title": "越南可以用支付宝吗 2026 | Alipay + VietQRGlobal | GoVietStay",
+    "title": "越南可以用支付宝吗 2026–2027 | Alipay + VietQRGlobal | GoVietStay",
     "h1": "来越南可以用支付宝吗？可以，但要看商户是否支持 VietQRGlobal",
     "desc": "越南已扩展中国游客使用 Alipay 扫 VietQRGlobal 的跨境支付网络。具体能不能付，取决于店家是否属于支持网络。",
     "chips": [
@@ -136,7 +136,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "越南支付",
     "priceKey": null,
-    "title": "越南可以用微信支付吗 2026 | Weixin Pay + VietQRGlobal | GoVietStay",
+    "title": "越南可以用微信支付吗 2026–2027 | Weixin Pay + VietQRGlobal",
     "h1": "来越南可以用微信支付吗？2026年跨境 VietQRGlobal 已继续扩展",
     "desc": "NAPAS、BIDV 与 Weixin Pay 已公布跨境QR连接；中国游客可在参与 VietQRGlobal 的越南商户使用 Weixin Pay。",
     "chips": [
@@ -175,7 +175,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港自由行攻略 2026 | 中国游客 | GoVietStay",
+    "title": "岘港自由行攻略 2026–2027 | 中国游客 | GoVietStay",
     "h1": "岘港自由行：海滩、会安、巴拿山，一座城市可以玩很多种感觉",
     "desc": "岘港适合不想每天换酒店的人：海边住下来，再安排巴拿山、会安、占岛和顺化的一日行程。",
     "chips": [
@@ -214,7 +214,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "第一次去岘港怎么玩 2026 | 中国游客落地攻略 | GoVietStay",
+    "title": "第一次去岘港怎么玩 2026–2027 | 中国游客落地攻略 | GoVietStay",
     "h1": "第一次到岘港，第一天别急着去巴拿山",
     "desc": "长途飞行后先入住、吃饭、海边散步。真正的大行程从第二天开始，体验通常更好。",
     "chips": [
@@ -253,7 +253,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港4天3晚攻略 2026 | 巴拿山+会安 | GoVietStay",
+    "title": "岘港4天3晚攻略 2026–2027 | 巴拿山+会安 | GoVietStay",
     "h1": "岘港4天3晚：够玩，也要留一点空白",
     "desc": "推荐节奏：第一天岘港轻松逛；一天巴拿山；一天下午椰子林+会安；最后半天按航班安排。",
     "chips": [
@@ -331,7 +331,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "会安",
     "priceKey": "hoian",
-    "title": "会安古城+椰子林一日游 2026 | 中国游客 | GoVietStay",
+    "title": "会安古城+椰子林一日游 2026–2027 | 中国游客 | GoVietStay",
     "h1": "下午坐椰子船，傍晚进会安，等灯笼亮起来",
     "desc": "这个组合很适合中国游客拍照和轻松体验：白天不必太早出发，晚上再看会安最有氛围的一面。",
     "chips": [
@@ -370,7 +370,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "岘港·会安",
     "priceKey": "cham",
-    "title": "占岛一日游 2026 | 快艇+浮潜 | 中国游客 | GoVietStay",
+    "title": "占岛一日游 2026–2027 | 快艇+浮潜 | 中国游客 | GoVietStay",
     "h1": "占岛：离岘港和会安很近的海岛日，但要先看海况",
     "desc": "快艇、海岛、浮潜和午餐类组合按当天海况确认。GoVietStay不会在海况不好时只为了成交硬推。",
     "chips": [
@@ -409,7 +409,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "顺化",
     "priceKey": "hue",
-    "title": "岘港去顺化一日游 2026 | 中国游客 | GoVietStay",
+    "title": "岘港去顺化一日游 2026–2027 | 中国游客 | GoVietStay",
     "h1": "顺化一日游：路程更长，所以舒服比多打卡更重要",
     "desc": "皇城、历史和沿途景色适合真正想了解越南文化的客人。家庭可优先选择包车或更慢的节奏。",
     "chips": [
@@ -448,7 +448,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "transfer",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港机场接送 2026 | 中国游客微信预订 | GoVietStay",
+    "title": "岘港机场接送 2026–2027 | 中国游客微信预订 | GoVietStay",
     "h1": "岘港机场到酒店：下飞机以后别再现场比车",
     "desc": "把航班号、酒店、人数和行李发微信，GoVietStay按车型确认价格和接机信息。",
     "chips": [
@@ -487,7 +487,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "private",
     "destination": "岘港·会安·顺化",
     "priceKey": null,
-    "title": "岘港中文包车 2026 | 会安·顺化·巴拿山 | GoVietStay",
+    "title": "岘港中文包车 2026–2027 | 会安·顺化·巴拿山 | GoVietStay",
     "h1": "包车不是为了豪华，是为了少等、少绕路",
     "desc": "家庭、多人行李、老人或想自己控制时间时，包车往往比跟大团更合适。",
     "chips": [
@@ -526,7 +526,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "private",
     "destination": "岘港·会安",
     "priceKey": null,
-    "title": "岘港私人定制游 2026 | 中国家庭/情侣 | GoVietStay",
+    "title": "岘港私人定制游 2026–2027 | 中国家庭/情侣 | GoVietStay",
     "h1": "私人团：只和自己人走，不用跟陌生团赶时间",
     "desc": "把日期、人数、孩子年龄、酒店、喜欢什么和不喜欢什么发微信，再决定车、导游和路线。",
     "chips": [
@@ -565,7 +565,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港亲子游 2026 | 中国家庭 | GoVietStay",
+    "title": "岘港亲子游 2026–2027 | 中国家庭 | GoVietStay",
     "h1": "带孩子来岘港：每天一个大项目，通常已经够了",
     "desc": "巴拿山、会安、海滩都能带孩子，但年龄、午睡、天气和身高票规则会直接影响体验。",
     "chips": [
@@ -604,7 +604,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港美食攻略 2026 | 中国游客 | GoVietStay",
+    "title": "岘港美食攻略 2026–2027 | 中国游客 | GoVietStay",
     "h1": "岘港吃什么：别只找“网红店”，先看你住在哪一带",
     "desc": "海鲜、越南粉、米纸卷、烤肉和咖啡都值得试。真正好用的建议是离你酒店近、当天营业、价格透明。",
     "chips": [
@@ -643,7 +643,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港",
     "priceKey": null,
-    "title": "岘港按摩SPA攻略 2026 | 中国游客 | GoVietStay",
+    "title": "岘港按摩SPA攻略 2026–2027 | 中国游客 | GoVietStay",
     "h1": "岘港按摩很多，先看卫生、位置和真实评价",
     "desc": "不要只看最低价。接送、房间环境、疗程时间和是否有额外收费都要先看清。",
     "chips": [
@@ -682,7 +682,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛自由行攻略 2026 | 中国游客 | GoVietStay",
+    "title": "富国岛自由行攻略 2026–2027 | 中国游客 | GoVietStay",
     "h1": "富国岛自由行：先选度假村区域，再选你要玩的岛",
     "desc": "富国岛比地图看起来大。南岛、长滩、中部和北岛住哪里，会直接决定每天坐车多久。",
     "chips": [
@@ -760,7 +760,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "arrival",
     "destination": "成都 → 富国岛",
     "priceKey": null,
-    "title": "成都直飞富国岛 2026 | 航班+落地攻略 | GoVietStay",
+    "title": "成都直飞富国岛 2026–2027 | 航班+落地攻略 | GoVietStay",
     "h1": "成都直飞富国岛：不到4小时，落地后先去度假村",
     "desc": "Sun PhuQuoc Airways 已于2026年7月启动成都天府—富国岛定期直飞计划。航班频次会调整，请以航空公司实时信息为准。",
     "chips": [
@@ -838,7 +838,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "product",
     "destination": "富国岛",
     "priceKey": "pq4",
-    "title": "富国岛四岛+香岛缆车 2026 | 中国游客 | GoVietStay",
+    "title": "富国岛四岛+香岛缆车 2026–2027 | 中国游客 | GoVietStay",
     "h1": "四岛 + 香岛缆车：如果只想安排一个“玩很满”的海岛日",
     "desc": "快艇、浮潜、香岛缆车/水上乐园类组合在大型OTA价格跨度很大；GoVietStay按真实包含项目确认。",
     "chips": [
@@ -877,7 +877,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "transfer",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛机场接送 2026 | 中国游客微信预订 | GoVietStay",
+    "title": "富国岛机场接送 2026–2027 | 中国游客微信预订 | GoVietStay",
     "h1": "富国岛机场接送：先告诉我们酒店，因为岛真的很大",
     "desc": "同样是富国岛酒店，南岛、中部和北岛的距离差很多。发酒店全名、人数和行李再报价最准确。",
     "chips": [
@@ -916,7 +916,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "private",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛包车 2026 | 南岛·北岛·日落小镇 | GoVietStay",
+    "title": "富国岛包车 2026–2027 | 南岛·北岛·日落小镇 | GoVietStay",
     "h1": "富国岛包车：同一天别南北来回跑",
     "desc": "把想去的地方发来，GoVietStay先按区域重排，再报价。少绕路，才是真正省时间。",
     "chips": [
@@ -955,7 +955,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛亲子游 2026 | 中国家庭 | GoVietStay",
+    "title": "富国岛亲子游 2026–2027 | 中国家庭 | GoVietStay",
     "h1": "带孩子去富国岛：度假村时间本身就是行程",
     "desc": "不要每天都出门。Safari、VinWonders、Hon Thom和海岛团里选2–3个重点，孩子和父母都会更舒服。",
     "chips": [
@@ -994,7 +994,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛 VinWonders 攻略 2026 | 中国家庭 | GoVietStay",
+    "title": "富国岛 VinWonders 攻略 2026–2027 | 中国家庭 | GoVietStay",
     "h1": "VinWonders 富国岛：亲子全天项目，别再同一天排太多别的",
     "desc": "园区本身就能玩很久。住北岛最方便；住南岛则要提前算好往返时间。",
     "chips": [
@@ -1033,7 +1033,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛 Safari 攻略 2026 | 中国亲子游 | GoVietStay",
+    "title": "富国岛 Safari 攻略 2026–2027 | 中国亲子游 | GoVietStay",
     "h1": "Vinpearl Safari：有孩子的家庭，往往比再去一个海岛更合适",
     "desc": "北岛核心亲子项目。与VinWonders距离相对接近，但是否同一天玩两个要看孩子体力。",
     "chips": [
@@ -1072,7 +1072,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛日落小镇攻略 2026 | Sunset Town | GoVietStay",
+    "title": "富国岛日落小镇攻略 2026–2027 | Sunset Town | GoVietStay",
     "h1": "日落小镇：下午去，比大中午去更值得",
     "desc": "南岛拍照、餐厅、Kiss Bridge和夜间表演集中。最舒服的玩法是下午到，等日落，再决定是否看秀。",
     "chips": [
@@ -1111,7 +1111,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "富国岛",
     "priceKey": null,
-    "title": "富国岛 Kiss of the Sea 攻略 2026 | 中国游客 | GoVietStay",
+    "title": "富国岛 Kiss of the Sea 攻略 2026–2027 | 中国游客 | GoVietStay",
     "h1": "Kiss of the Sea：适合把富国岛的一天收在一个夜间表演里",
     "desc": "如果白天已在南岛，晚上衔接表演很顺。是否演出、票种和时间都应按当天官方信息确认。",
     "chips": [
@@ -1150,7 +1150,7 @@ export const chinaSeoPages: ChinaSeoPage[] = [
     "type": "guide",
     "destination": "岘港 vs 富国岛",
     "priceKey": null,
-    "title": "岘港还是富国岛 2026 | 中国游客怎么选 | GoVietStay",
+    "title": "岘港还是富国岛 2026–2027 | 中国游客怎么选 | GoVietStay",
     "h1": "岘港还是富国岛？别看谁照片更漂亮，看你想怎么度假",
     "desc": "想每天出去玩、看会安和文化，岘港更丰富；想住度假村、海岛和亲子乐园，富国岛通常更顺。",
     "chips": [
