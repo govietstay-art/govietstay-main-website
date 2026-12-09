@@ -118,6 +118,14 @@ export default function FollowupCenter() {
             {r.status === "obsolete" && <div className="gva-msg">Đã hủy nhắc: {r.obsolete_reason}</div>}
             {open === r.id && (
               <div>
+                {(r.snapshot.internal_itinerary_vi || r.snapshot.booking_notes || r.snapshot.customer_notes) && (
+                  <section aria-label="Tham khảo nội bộ" style={{ border: "1px solid #bfdbfe", background: "#eff6ff", borderRadius: 8, padding: 10, margin: "8px 0", whiteSpace: "pre-wrap" }}>
+                    <b>Tham khảo nội bộ (chỉ để xem, KHÔNG tự đưa vào tin gửi khách)</b>
+                    {r.snapshot.internal_itinerary_vi && <div><b>Lịch trình nội bộ (tiếng Việt)</b><div>{r.snapshot.internal_itinerary_vi}</div></div>}
+                    {r.snapshot.booking_notes && <div><b>Ghi chú booking</b><div>{r.snapshot.booking_notes}</div></div>}
+                    {r.snapshot.customer_notes && <div><b>Ghi chú khách</b><div>{r.snapshot.customer_notes}</div></div>}
+                  </section>
+                )}
                 <textarea className="gva-input" rows={12} value={text} onChange={(e) => setText(e.target.value)} disabled={!["draft", "snoozed"].includes(r.status)} />
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   <button className="gva-btn secondary" onClick={() => navigator.clipboard.writeText(final).then(() => setMsg("Đã copy."))}>Copy</button>

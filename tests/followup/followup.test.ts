@@ -57,3 +57,8 @@ test("whatsapp link only with a verified country code", () => {
   assert.equal(whatsappLink({ customer_phone: "0905123456" }, "x"), null);
   assert.ok(whatsappLink({ customer_phone: "0905123456", customer_country: "Vietnam" }, "x")!.includes("wa.me/84905123456"));
 });
+test("internal Vietnamese itinerary is shown to admin only, never copied into guest text", () => {
+  const d = buildDraft({ ...base, itinerary: undefined, internal_itinerary_vi: "Giá bán: 160 USD\nĐón và trả: Khách sạn tại Hội An" });
+  assert.ok(!d.message!.includes("160 USD")); assert.ok(!d.message!.includes("Hội An"));
+  assert.ok(d.reasons.includes("incomplete_itinerary"));
+});

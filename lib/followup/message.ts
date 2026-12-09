@@ -7,7 +7,7 @@ import { resolveLanguage, type Lang, type LangSource } from "./language";
 export type Snapshot = {
   booking_code?: string; service_date: string; pickup_time?: string; start_time?: string;
   hotel?: string; hotel_address?: string; adults?: number; children?: number;
-  tour_name?: string; itinerary?: string; booking_notes?: string; customer_notes?: string;
+  tour_name?: string; itinerary?: string; internal_itinerary_vi?: string; booking_notes?: string; customer_notes?: string;
   customer_name?: string; customer_phone?: string; customer_whatsapp?: string; customer_country?: string;
   customer_language?: string; guide_language?: string; payment_status?: string;
 };
