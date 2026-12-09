@@ -43,10 +43,23 @@ test("language found in saved notes", () => {
 test("unsupported explicit language needs review", () => {
   const r = resolveLanguage({ customer_language: "fr" }); assert.equal(r.language, null); assert.equal(r.needsReview, true);
 });
-test("incomplete itinerary / pickup are never invented", () => {
+test("missing hotel / pickup / itinerary are asked for or flagged, never invented", () => {
   const d = buildDraft({ ...base, itinerary: undefined, pickup_time: undefined, hotel: undefined });
-  assert.ok(!/pickup/i.test(d.message!.replace(/reminder/gi, "")) || !d.message!.includes("Pickup time"));
+  assert.ok(!d.message!.includes("Pickup time:") && !d.message!.includes("Hotel / pickup point:") && !d.message!.includes("07:30"));
+  assert.ok(d.message!.includes("reply with your hotel name and address"));
+  assert.ok(d.message!.includes("pickup time has not been confirmed yet"));
   assert.deepEqual(d.missing.sort(), ["hotel", "itinerary", "pickup_time"]); assert.equal(d.needsReview, true);
+});
+test("every language asks for missing hotel/pickup in its own language", () => {
+  for (const [l, re] of [["ru", /напишите название и адрес/], ["it", /nome e indirizzo/], ["zh", /飯店名稱與地址/], ["ko", /호텔 이름과 주소/], ["ja", /ホテル名と住所/], ["de", /Namen und Adresse/], ["vi", /tên và địa chỉ khách sạn/]] as const) {
+    const d = buildDraft({ ...base, customer_language: l, hotel: undefined, pickup_time: undefined });
+    assert.match(d.message!, re, l);
+  }
+});
+test("internal 'Booking N –' label is stripped from the tour name", () => {
+  const d = buildDraft({ ...base, tour_name: "Booking 1 – Ba Na Hills" });
+  assert.ok(d.message!.includes("Ba Na Hills")); assert.ok(!d.message!.includes("Booking 1"));
+  assert.ok(buildDraft({ ...base, tour_name: "Hoi An Lantern Night" }).message!.includes("Hoi An Lantern Night"));
 });
 test("internal notes are never copied into guest text", () => {
   const d = buildDraft({ ...base, booking_notes: "SECRET commission 12% internal" });
@@ -61,4 +74,8 @@ test("internal Vietnamese itinerary is shown to admin only, never copied into gu
   const d = buildDraft({ ...base, itinerary: undefined, internal_itinerary_vi: "Giá bán: 160 USD\nĐón và trả: Khách sạn tại Hội An" });
   assert.ok(!d.message!.includes("160 USD")); assert.ok(!d.message!.includes("Hội An"));
   assert.ok(d.reasons.includes("incomplete_itinerary"));
+});
+test("no doubled full stop after an abbreviated date (Russian)", () => {
+  const d = buildDraft({ ...base, customer_language: "ru" });
+  assert.ok(!/\.\.(\n|$)/.test(d.message!), d.message!);
 });
