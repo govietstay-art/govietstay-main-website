@@ -63,7 +63,7 @@
 .lineCardAlt .lineMark{background:var(--lineGreen);color:#fff}
 .lineCard b,.lineCardAlt b{font-size:18px;line-height:1.4}
 .lineCard small,.lineCardAlt small{font-size:14px;opacity:.9}
-.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .channels a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
 .channels b{font-size:15px}
 .channels span{font-size:13px;color:var(--muted);line-height:1.5}

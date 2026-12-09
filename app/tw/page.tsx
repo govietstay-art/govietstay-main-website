@@ -135,7 +135,7 @@ export default function TaiwanHome() {
         <div className={styles.headerInner}>
           <Link href="/tw" className={styles.brand}>
             <img src="/logo.png" alt="GoVietStay" width={40} height={40} />
-            <span><b>GoVietStay</b><small>越南心 · TRUSTED LOCAL SUPPORT</small></span>
+            <span><b>GoVietStay</b><small>越安心 · TRUSTED LOCAL SUPPORT</small></span>
           </Link>
           <nav aria-label="台灣旅客專區">
             <a href="#community">旅人社群</a>
@@ -403,7 +403,7 @@ export default function TaiwanHome() {
 
       <footer className={styles.footer}>
         <div className={styles.wrap}>
-          <p className={styles.footerBrand}>GoVietStay 越南心 · Trusted Local Support in Vietnam</p>
+          <p className={styles.footerBrand}>GoVietStay 越安心 · Trusted Local Support in Vietnam</p>
           <p className={styles.footerLinks}>
             <Link href="/tw">台灣旅客專區</Link><Link href="/tw/cruise-port-shore-excursions">郵輪岸上觀光</Link><Link href="/">GoVietStay</Link>
           </p>
