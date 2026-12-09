@@ -141,6 +141,8 @@ export default function TaiwanHome() {
   const channels = verifiedCommunityChannels();
   return (
     <main className={styles.page} lang="zh-Hant-TW">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" precedence="default" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>
@@ -168,59 +170,52 @@ export default function TaiwanHome() {
           <h1>越南在地旅遊支援<br /><span>私人客製化體驗</span></h1>
           <p className={styles.heroLead}>我們是住在越南的在地團隊。從峴港、會安、順化到富國島與胡志明市，用繁體中文陪你把行程排順，2 到 6 人的私人小團也能玩得自在。</p>
           <div className={styles.heroActions}>
-            <LineButton>用 LINE 免費詢問</LineButton>
-            <a className={styles.ghostBtn} href="#plan">填表規劃行程</a>
+            <a className={styles.lineBtn} href={LINE_GROUP} {...ext}><span className={styles.lineMark} aria-hidden="true">LINE</span>加入台灣旅人社群</a>
+            <a className={styles.ghostBtn} href={LINE} {...ext}>LINE 一對一詢問</a>
           </div>
-          <p className={styles.heroAlt}><a href="#community">加入 LINE 台灣旅人社群</a> · 也可以用 <a href={WA} {...ext}>WhatsApp</a> 或 <a href={TG} {...ext}>Telegram</a> 聯絡我們</p>
-          <ul className={styles.heroTrust}>
-            <li>越南在地團隊</li><li>繁體中文訊息</li><li>私人小團 2–6 人</li><li>不強制購物</li><li>先確認總價再付款</li>
-          </ul>
+          <p className={styles.heroAlt}><a href="#plan">填表規劃行程</a> · <a href={WA} {...ext}>WhatsApp</a> · <a href={TG} {...ext}>Telegram</a></p>
         </div>
       </section>
 
       <section className={styles.community} id="community" aria-labelledby="community-title">
-        <div className={styles.wrap}>
-          <div className={styles.communityHead}>
-            <p className={styles.eyebrow}>GoVietStay Taiwan Community</p>
-            <h2 id="community-title">越南旅遊交流・<br className={styles.mBr} />台灣旅人的在地資訊社群</h2>
-          </div>
-          <div className={styles.communityGrid}>
-            <div className={styles.communityPhotos}>
-              <img src="/taiwan/hue-train-coast.webp" alt="沿著中越海岸行駛的火車" width={720} height={480} loading="lazy" />
-              <img src="/taiwan/mi-quang.webp" alt="峴港在地美食廣南麵" width={841} height={630} loading="lazy" />
+        <div className={styles.communityHero}>
+          <div className={styles.communityText}>
+            <p className={styles.eyebrowLight}>GoVietStay Taiwan Community</p>
+            <h2 id="community-title">越南旅遊交流<br />台灣旅人的在地資訊社群</h2>
+            <p className={styles.communityLead}>正在計畫越南自由行嗎？</p>
+            <p>加入 GoVietStay 台灣旅人交流社群，與其他台灣旅人分享真實經驗、交流旅遊資訊、探索越南在地美食與景點。從行前準備到抵達越南，都能找到實用資訊與在地協助。</p>
+            <div className={styles.lineDuo}>
+              <a className={styles.lineCard} href={LINE_GROUP} {...ext}>
+                <span className={styles.lineMark} aria-hidden="true">LINE</span>
+                <b>加入 GoVietStay LINE 旅人社群</b>
+                <small>和其他台灣旅人交流越南旅行資訊</small>
+              </a>
+              <a className={styles.lineCardAlt} href={LINE} {...ext}>
+                <span className={styles.lineMark} aria-hidden="true">LINE</span>
+                <b>LINE 聯絡 GoVietStay 在地團隊</b>
+                <small>一對一詢問行程、交通與報價</small>
+              </a>
             </div>
-            <div className={styles.communityBody}>
-              <p className={styles.communityLead}>正在計畫越南自由行嗎？</p>
-              <p>加入 GoVietStay 台灣旅人交流社群，與其他台灣旅人分享真實經驗、交流旅遊資訊、探索越南在地美食與景點。</p>
-              <p>從行前準備到抵達越南，都能找到實用資訊與在地協助。</p>
-              <ul className={styles.benefits}>
-                <li><b>真實經驗交流</b><span>去過的人分享路線、住宿區域和踩過的雷。</span></li>
-                <li><b>行前問題有人回</b><span>簽證、換錢、網路、交通，在地團隊一起回答。</span></li>
-                <li><b>在地美食與景點</b><span>不只熱門打卡點，也有在地人常去的地方。</span></li>
-                <li><b>抵達後找得到人</b><span>人在越南遇到狀況，可以直接聯絡在地團隊。</span></li>
-              </ul>
-              <div className={styles.lineDuo}>
-                <a className={styles.lineCard} href={LINE_GROUP} {...ext}>
-                  <span className={styles.lineMark} aria-hidden="true">LINE</span>
-                  <b>加入 GoVietStay LINE 旅人社群</b>
-                  <small>和其他台灣旅人交流越南旅行資訊</small>
-                </a>
-                <a className={styles.lineCardAlt} href={LINE} {...ext}>
-                  <span className={styles.lineMark} aria-hidden="true">LINE</span>
-                  <b>LINE 聯絡 GoVietStay 在地團隊</b>
-                  <small>一對一詢問行程、交通與報價</small>
-                </a>
+            {channels.length ? (
+              <div className={styles.channels}>
+                {channels.map((c) => (
+                  <a key={c.key} href={c.href} {...ext}><b>{c.label}</b><span>{c.note}</span></a>
+                ))}
               </div>
-              {channels.length ? (
-                <div className={styles.channels}>
-                  {channels.map((c) => (
-                    <a key={c.key} href={c.href} {...ext}><b>{c.label}</b><span>{c.note}</span></a>
-                  ))}
-                </div>
-              ) : null}
-              <p className={styles.consent}>社群裡的旅人經驗，只有在當事人同意後才會分享到網站上。</p>
-            </div>
+            ) : null}
           </div>
+          <div className={styles.communityPhoto}>
+            <img src="/taiwan/hue-train-coast.webp" alt="沿著中越海岸行駛的火車" width={720} height={480} loading="lazy" />
+          </div>
+        </div>
+        <div className={styles.wrap}>
+          <ul className={styles.benefits}>
+            <li><b>真實經驗交流</b><span>去過的人分享路線、住宿區域和踩過的雷。</span></li>
+            <li><b>行前問題有人回</b><span>簽證、換錢、網路、交通，在地團隊一起回答。</span></li>
+            <li><b>在地美食與景點</b><span>不只熱門打卡點，也有在地人常去的地方。</span></li>
+            <li><b>抵達後找得到人</b><span>人在越南遇到狀況，可以直接聯絡在地團隊。</span></li>
+          </ul>
+          <p className={styles.consent}>社群裡的旅人經驗，只有在當事人同意後才會分享到網站上。</p>
           <div className={styles.questions}>
             <p className={styles.questionsTitle}>台灣旅人最常問</p>
             <div>
@@ -443,6 +438,7 @@ export default function TaiwanHome() {
       </footer>
 
       <div className={styles.mobileBar}>
+        <a className={styles.mobileLine} href={LINE_GROUP} {...ext}>LINE 社群</a>
         <a className={styles.mobileLine} href={LINE} {...ext}>LINE 詢問</a>
         <a href={WA} {...ext}>WhatsApp</a>
         <a href={TG} {...ext}>Telegram</a>
