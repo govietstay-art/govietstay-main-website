@@ -1,4 +1,4 @@
-.page{--ink:#14211a;--green:#0f3d30;--green2:#0f6b55;--teal:#1f8a8a;--orange:#e8762b;--cream:#f7f3ea;--line:#e3e0d6;--muted:#5d6a62;--lineGreen:#06c755;--mint:#e7f3ee;--sand:#fbf6ec;--peach:#fdebdc;
+.page{--ink:#14211a;--green:#0f3d30;--green2:#0f6b55;--teal:#1f8a8a;--orange:#e8762b;--cream:#f7f3ea;--line:#e3e0d6;--muted:#5d6a62;--lineGreen:#06c755;--mint:#e7f3ee;--sand:#fbf6ec;--peach:#fdebdc;--gold:#c9a36a;
   background:#fff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.8;padding-bottom:0}
 .page *{box-sizing:border-box}
 .page a{color:inherit;text-decoration:none}
@@ -228,3 +228,13 @@
 .officialLinks{margin:20px 0 0;font-size:15px}
 .officialLinks a{color:var(--green2);font-weight:700;margin-left:14px;display:inline-block;padding:6px 0}
 @media(max-width:640px){.quick{grid-template-columns:1fr}}
+
+/* refined details */
+.eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+.heroVisual::before{content:"";position:absolute;top:-16px;right:-16px;width:62%;height:70%;border:1px solid var(--gold);border-radius:36px;opacity:.7}
+.heroImg{position:relative}
+.whyGrid article,.benefits li{border-top-color:var(--gold)}
+.steps b{background:#fff;color:var(--green);border:1px solid var(--gold);font-family:"Noto Serif TC","Songti TC",serif}
+.planForm{border-top:3px solid var(--gold)}
+.head h2,.split h2{letter-spacing:.02em}
+@media(max-width:640px){.heroVisual::before{top:-8px;right:-8px;border-radius:26px}}
