@@ -149,7 +149,7 @@ export default function TaiwanHome() {
         <div className={styles.headerInner}>
           <Link href="/tw" className={styles.brand}>
             <img src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
-            <span><b>GoVietStay</b><small>越安心 · TRUSTED LOCAL SUPPORT</small></span>
+            <span><b>GoVietStay</b><small><em>越安心</em><i> · TRUSTED LOCAL SUPPORT</i></small></span>
           </Link>
           <nav aria-label="台灣旅客專區">
             <a href="#community">旅人社群</a>
@@ -158,22 +158,35 @@ export default function TaiwanHome() {
             <a href="#booking">預訂流程</a>
             <a href="#guides">旅遊攻略</a>
           </nav>
-          <a className={styles.headerLine} href={LINE} {...ext}>LINE 詢問</a>
         </div>
       </header>
 
       <section className={styles.hero}>
-        <img className={styles.heroImg} src="/taiwan/hoi-an-lantern-river.webp" alt="會安古城傍晚的秋盆河與燈籠船" width={1068} height={736} fetchPriority="high" />
-        <div className={styles.heroShade} />
         <div className={styles.heroInner}>
-          <p className={styles.heroEyebrow}>GoVietStay Taiwan · 台灣旅客專區</p>
-          <h1>越南在地旅遊支援<br /><span>私人客製化體驗</span></h1>
-          <p className={styles.heroLead}>我們是住在越南的在地團隊。從峴港、會安、順化到富國島與胡志明市，用繁體中文陪你把行程排順，2 到 6 人的私人小團也能玩得自在。</p>
-          <div className={styles.heroActions}>
-            <a className={styles.lineBtn} href={LINE_GROUP} {...ext}><span className={styles.lineMark} aria-hidden="true">LINE</span>加入台灣旅人社群</a>
-            <a className={styles.ghostBtn} href={LINE} {...ext}>LINE 一對一詢問</a>
+          <div className={styles.heroText}>
+            <p className={styles.heroEyebrow}>台灣旅客專區 · 繁體中文服務</p>
+            <h1>越南在地旅遊支援<br /><span>私人客製化體驗</span></h1>
+            <p className={styles.heroLead}>我們是住在越南的在地團隊。從峴港、會安、順化到富國島與胡志明市，用繁體中文陪你把行程排順，2 到 6 人的私人小團也能玩得自在。</p>
+            <div className={styles.heroActions}>
+              <a className={styles.lineBtn} href={LINE_GROUP} {...ext}><span className={styles.lineMark} aria-hidden="true">LINE</span>加入台灣旅人社群</a>
+              <a className={styles.ghostBtn} href={LINE} {...ext}>LINE 一對一詢問</a>
+            </div>
+            <p className={styles.heroAlt}><a href="#plan">填表規劃行程</a> · <a href={WA} {...ext}>WhatsApp</a> · <a href={TG} {...ext}>Telegram</a></p>
+            <ul className={styles.heroTrust}>
+              <li>繁體中文溝通</li>
+              <li>2–6 人私人小團</li>
+              <li>無強迫購物</li>
+              <li>先確認行程再付款</li>
+            </ul>
           </div>
-          <p className={styles.heroAlt}><a href="#plan">填表規劃行程</a> · <a href={WA} {...ext}>WhatsApp</a> · <a href={TG} {...ext}>Telegram</a></p>
+          <div className={styles.heroVisual}>
+            <img className={styles.heroImg} src="/taiwan/phu-quoc-aerial-1200.webp" srcSet="/taiwan/phu-quoc-aerial-720.webp 720w, /taiwan/phu-quoc-aerial-1200.webp 1200w" sizes="(max-width: 1000px) 100vw, 640px" alt="富國島白沙灘與椰子林的空拍景色" width={1200} height={900} fetchPriority="high" />
+            <figure className={styles.heroCard}>
+              <img src="/taiwan/mi-quang.webp" alt="會安的廣南麵" width={841} height={630} loading="lazy" />
+              <figcaption><b>在地美食</b><span>廣南麵 · 會安</span></figcaption>
+            </figure>
+            <p className={styles.heroTag}>峴港 · 會安 · 順化 · 富國島 · 胡志明市</p>
+          </div>
         </div>
       </section>
 
