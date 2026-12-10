@@ -11,12 +11,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getTaiwanSeoGuide(slug);
   if (!guide) return {};
   const canonical = `https://www.govietstay.com/tw/${guide.slug}`;
+  const ogImage = guide.slug.startsWith("phu-quoc") ? "https://www.govietstay.com/og/phu-quoc.jpg" : topicPreviewImageUrl(guide.slug,guide.title);
   return {
     title: guide.title, description: guide.description, keywords: guide.keywords,
     alternates: { canonical, languages: { "zh-TW": canonical } },
     openGraph: { type:"article", locale:"zh_TW", url:canonical, siteName:"GoVietStay", title:guide.title, description:guide.description,
-      images:[{url:topicPreviewImageUrl(guide.slug,guide.title),width:1200,height:630,alt:`${guide.h1} - GoVietStay`}] },
-    twitter:{card:"summary_large_image",title:guide.title,description:guide.description,images:[topicPreviewImageUrl(guide.slug,guide.title)]},
+      images:[{url:ogImage,width:1200,height:630,alt:`${guide.h1} - GoVietStay`}] },
+    twitter:{card:"summary_large_image",title:guide.title,description:guide.description,images:[ogImage]},
     robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}
   };
 }
