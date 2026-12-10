@@ -275,7 +275,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/tw`,
-      lastModified: new Date("2026-12-09T00:00:00.000Z"),
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
       changeFrequency: "daily",
       priority: 1,
       alternates: { languages: { "zh-TW": `${BASE_URL}/tw` } },

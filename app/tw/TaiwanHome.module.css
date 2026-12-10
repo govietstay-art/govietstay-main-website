@@ -238,3 +238,5 @@
 .planForm{border-top:3px solid var(--gold)}
 .head h2,.split h2{letter-spacing:.02em}
 @media(max-width:640px){.heroVisual::before{top:-8px;right:-8px;border-radius:26px}}
+.guideGroup{font-size:22px;margin:40px 0 16px;color:var(--green)}
+.guideGroup:first-of-type{margin-top:0}

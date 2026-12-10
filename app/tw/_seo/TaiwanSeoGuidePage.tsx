@@ -14,7 +14,7 @@ export default function TaiwanSeoGuidePage({ guide, related }: { guide: TaiwanSe
   const articleSchema = {
     "@context":"https://schema.org","@type":"Article",headline:guide.h1,description:guide.description,
     image:`${BASE}${imgs.hero.src}`,
-    datePublished:"2026-08-26",dateModified:guide.updated,inLanguage:"zh-TW",mainEntityOfPage:canonical,
+    datePublished:guide.updated > "2026-08-26" && guide.slug.startsWith("phu-quoc-") && guide.slug !== "phu-quoc-free-travel" ? guide.updated : "2026-08-26",dateModified:guide.updated,inLanguage:"zh-TW",mainEntityOfPage:canonical,
     author:{"@type":"Organization",name:"GoVietStay",url:`${BASE}/tw`},
     publisher:{"@type":"Organization",name:"GoVietStay",logo:{"@type":"ImageObject",url:`${BASE}/logo.png`}},
     about:guide.keywords

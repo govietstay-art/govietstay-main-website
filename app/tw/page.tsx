@@ -53,15 +53,15 @@ const experiences = [
   { t: "巴拿山與黃金佛手橋", d: "需要完整一天。私人接送可以配合你想出發的時間與長輩的步調。", href: "/tw/ba-na-hills-golden-bridge" },
   { t: "順化皇城與在地小吃", d: "從峴港出發的一日文化行程，經過海雲嶺，邊走邊吃順化味道。", href: "#plan" },
   { t: "占婆島海上一日", d: "浮潛與島上時光。是否出海以當天海況和業者安全判斷為準。", href: "/tw/cham-island-snorkeling" },
-  { t: "富國島南北島私人路線", d: "海灘、纜車、夕陽，依你住的區域安排順路的動線。", href: "/tw/phu-quoc-free-travel" },
+  { t: "富國島南北島私人路線", d: "海灘、纜車、夕陽，依你住的區域安排順路的動線。", href: "/tw/phu-quoc-5d4n-itinerary" },
   { t: "美奈白沙丘與漁村", d: "清晨看沙丘、早上到漁村，從胡志明市出發可安排兩天一夜。", href: "#plan" },
 ];
 
-const UPDATED = "2026-12-09";
+const UPDATED = "2026-12-11";
 
 const quickAnswers = [
   { q: "台灣護照去越南需要簽證嗎？", a: "需要。一般可在越南官方 e-Visa 網站申請電子簽證，效期最長 90 天，單次入境 25 美元、多次入境 50 美元。規定可能變動，申請前請以官方網站為準。", src: { label: "越南政府新聞網", href: "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm" } },
-  { q: "只去富國島，也要辦簽證嗎？", a: "富國島有 30 天免簽政策，適用直接抵達富國島，或經越南國際機場轉機前往的外國旅客。行程若包含峴港、胡志明市等其他城市，仍需要簽證。", src: { label: "VnExpress International", href: "https://e.vnexpress.net/news/travel/places/what-to-know-about-the-30-day-visa-free-entry-for-foreign-tourists-to-asia-s-most-beautiful-island-5060271.html" } },
+  { q: "只去富國島，也要辦簽證嗎？", a: "富國島有 30 天免簽政策，適用直接抵達富國島，或經越南國際機場轉機前往的外國旅客。行程若包含峴港、胡志明市等其他城市，仍需要簽證。2026 年 6 月 1 日起，經富國國際機場入境的國際旅客需在出發前 3 天內到官方網站線上申報。", src: { label: "VnExpress International", href: "https://e.vnexpress.net/news/travel/places/what-to-know-about-the-30-day-visa-free-entry-for-foreign-tourists-to-asia-s-most-beautiful-island-5060271.html" } },
   { q: "在越南換錢要注意什麼？", a: "外幣兌換應在銀行或合法換匯點進行，不要在路邊或未經授權的店家換錢。出發前可先準備少量越南盾，其餘以合法管道兌換或用卡支付。", src: { label: "TVBS 食尚玩家", href: "https://supertaste.tvbs.com.tw/hot/358283" } },
   { q: "越南和台灣有時差嗎？", a: "有。越南時間（UTC+7）比台灣慢 1 小時。" },
   { q: "GoVietStay 的私人行程適合幾個人？", a: "建議 2 到 6 人的私人小團，例如情侶、家庭或朋友。人數更多也可以詢問，車型與價格會另外報價。" },
@@ -410,8 +410,15 @@ export default function TaiwanHome() {
             <h2>出發前，先讀這幾篇。</h2>
             <p>在地團隊整理的繁體中文攻略：行程、交通、簽證與親子安排。</p>
           </div>
+          <h3 className={styles.guideGroup}>富國島攻略</h3>
           <div className={styles.guideGrid}>
-            {taiwanSeoGuides.map((g) => (
+            {taiwanSeoGuides.filter((g) => g.slug.startsWith("phu-quoc")).map((g) => (
+              <Link key={g.slug} href={`/tw/${g.slug}`}><small>{g.eyebrow}</small><h3>{g.h1}</h3><span>閱讀 →</span></Link>
+            ))}
+          </div>
+          <h3 className={styles.guideGroup}>峴港・會安・中越與簽證</h3>
+          <div className={styles.guideGrid}>
+            {taiwanSeoGuides.filter((g) => !g.slug.startsWith("phu-quoc")).map((g) => (
               <Link key={g.slug} href={`/tw/${g.slug}`}><small>{g.eyebrow}</small><h3>{g.h1}</h3><span>閱讀 →</span></Link>
             ))}
             <Link href="/tw/cruise-port-shore-excursions"><small>郵輪岸上觀光</small><h3>越南郵輪靠港，私人包車岸上觀光</h3><span>閱讀 →</span></Link>
