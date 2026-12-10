@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${BASE}/og/tour-cham-island-guest-on-island.jpg`, width: 1200, height: 630, alt: "GoVietStay 台灣旅客專區" }],
+    images: [{ url: `${BASE}/og/tw-taiwan-hub.jpg`, width: 1200, height: 630, alt: "GoVietStay 台灣旅客專區" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${BASE}/og/tour-cham-island-guest-on-island.jpg`] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${BASE}/og/tw-taiwan-hub.jpg`] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
