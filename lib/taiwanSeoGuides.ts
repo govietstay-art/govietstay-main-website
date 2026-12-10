@@ -1,3 +1,4 @@
+import { taiwanPhuQuocGuides } from "./taiwan/phuQuocGuides";
 export type TaiwanSeoGuide = {
   slug: string;
   title: string;
@@ -17,7 +18,7 @@ export type TaiwanSeoGuide = {
   updated: string;
 };
 
-export const taiwanSeoGuides: TaiwanSeoGuide[] = [
+const baseTaiwanSeoGuides: TaiwanSeoGuide[] = [
   {
     "slug": "danang-free-travel",
     "title": "峴港自由行 2026–2027｜行程、交通、巴拿山、會安攻略｜GoVietStay",
@@ -1029,9 +1030,9 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
       }
     ],
     "related": [
-      "danang-free-travel",
-      "danang-family-travel",
-      "danang-airport-transfer"
+      "phu-quoc-where-to-stay",
+      "phu-quoc-5d4n-itinerary",
+      "phu-quoc-visa-free-entry"
     ],
     "primaryHref": "/tw",
     "primaryLabel": "回到台灣旅客越南專區"
@@ -1040,6 +1041,8 @@ export const taiwanSeoGuides: TaiwanSeoGuide[] = [
   ...guide,
   updated: "2026-08-26",
 }));
+
+export const taiwanSeoGuides: TaiwanSeoGuide[] = [...baseTaiwanSeoGuides, ...taiwanPhuQuocGuides];
 
 export function getTaiwanSeoGuide(slug: string) {
   return taiwanSeoGuides.find((guide) => guide.slug === slug);
