@@ -217,8 +217,8 @@ export const POLICIES: Record<PolicySlug, Policy> = {
           p("Your personal payment page shows the methods available for your booking:"),
           ul(
             "Vietnamese bank transfer in VND, by VietQR or bank account details shown on your payment page.",
-            "International bank transfer, for example with Revolut, to the account shown on your payment page.",
-            "PayPal or an eligible Visa / Mastercard, when this option is enabled for your booking.",
+            "International bank transfer with Wise, Revolut or your bank, to the account shown on your payment page.",
+            "PayPal or an eligible Visa / Mastercard, when this option is enabled for your booking. PayPal and card payments carry a 4.4% processing fee.",
           ),
           p("Availability depends on your country, your bank and the payment provider. We announce new payment methods only after we have checked that they work in practice."),
         ],
@@ -235,7 +235,8 @@ export const POLICIES: Record<PolicySlug, Policy> = {
         id: "fees",
         heading: "Payment fees",
         blocks: [
-          p("International payments can carry bank fees, transfer fees, processing fees, PayPal or card fees and exchange-rate differences. We tell you before you pay about any fee you are expected to cover. In some cases GoVietStay covers part or all of the fee."),
+          p("PayPal and card payments carry a 4.4% processing fee. Bank transfers (VietQR, Wise, Revolut or your bank) have no GoVietStay fee, but your bank or provider may charge its own transfer fee or exchange-rate margin."),
+          p("We tell you before you pay about any fee you are expected to cover. In some cases GoVietStay covers part or all of the fee."),
           p("We do not charge hidden fees, and we never ask you to pay an extra amount that was not agreed."),
         ],
       },
@@ -255,7 +256,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
     ],
     faq: [
       { q: "How much deposit do I pay?", a: "30% of the booking value for standard tours and services, with the 70% balance paid as agreed. Some services, such as hotels, cruises or flights, can need different terms, which we explain before you confirm." },
-      { q: "Can I pay with a card or PayPal?", a: "Yes, when that option is enabled for your booking. Your payment page shows it, together with any fee, before you pay." },
+      { q: "Can I pay with a card or PayPal?", a: "Yes, when that option is enabled for your booking. PayPal and card payments carry a 4.4% processing fee. Bank transfers by VietQR, Wise or Revolut have no GoVietStay fee." },
       { q: "How do I know a payment request is genuine?", a: "Official links start with https://www.govietstay.com/pay/ and are sent to you personally after we confirm your booking details. If anything looks unusual, message us on WhatsApp before paying." },
     ],
   },
@@ -268,7 +269,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
     metaDescription:
       "How cancellations and refunds work at GoVietStay: terms by service type, weather cancellations, cruise passengers and how refunds are calculated and paid.",
     summary:
-      "There is no single cancellation fee for every product. The cancellation terms that apply to you are the ones confirmed in your booking, and we explain them before you pay.",
+      "Day tours can be cancelled free of charge up to 24 hours before departure. Hotels, flights, tickets and cruises follow the provider's terms, which we confirm in your booking before you pay.",
     sections: [
       {
         id: "by-service",
@@ -278,15 +279,15 @@ export const POLICIES: Record<PolicySlug, Policy> = {
             type: "table",
             head: ["Service", "Which terms apply"],
             rows: [
-              ["Private tours and car services", "The cancellation terms confirmed in your booking."],
-              ["Join-in (shared) tours", "The terms of that product, shown on its page and in your quote."],
+              ["Day tours (private and join-in)", "Free cancellation at least 24 hours before departure. 50% of the booking total 12–24 hours before departure. 100% less than 12 hours before departure, or no-show."],
+              ["Car services and multi-day programmes", "The cancellation terms confirmed in your booking."],
               ["Hotels, resorts and apartments", "The room booking and cancellation conditions confirmed to you."],
               ["Flights and attraction tickets", "The conditions of the airline or ticket issuer."],
               ["Cruises (boat trips)", "The conditions of the cruise operator that you accepted."],
               ["Cruise-ship passengers on shore excursions", "Special handling when the ship changes port, cannot dock or changes its time in port. See below."],
             ],
           },
-          p("Where you agreed separate terms with us, we do not apply standard cancellation fees on top of them."),
+          p("If your booking confirmation states different terms, those terms apply. Where you agreed separate terms with us, we do not apply standard cancellation fees on top of them."),
         ],
       },
       {
@@ -322,7 +323,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
       },
     ],
     faq: [
-      { q: "Is there a free cancellation period?", a: "It depends on the service. The terms that apply to you are shown on the product page and confirmed in your booking before you pay." },
+      { q: "Is there a free cancellation period?", a: "For day tours, yes: cancel at least 24 hours before departure at no charge. Between 12 and 24 hours the fee is 50%, and under 12 hours or no-show it is 100%. Hotels, flights, tickets and cruises follow the provider's terms confirmed in your booking." },
       { q: "What happens if my tour is cancelled because of the weather?", a: "We offer another date, a changed itinerary, a replacement activity, or a full or partial refund when you are eligible under your booking terms." },
       { q: "How will I get my refund?", a: "Where possible, to the method you paid with. We confirm the amount first and send you confirmation when it is paid." },
     ],
@@ -370,7 +371,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
             "Database for enquiries and bookings: Supabase.",
             "Analytics: Google Tag Manager / Google Analytics and Yandex Metrica (including click maps and session replay).",
             "Messaging apps you choose to contact us on: WhatsApp, Telegram, LINE, KakaoTalk and others.",
-            "Payment providers: banks, Revolut and PayPal, under their own privacy terms.",
+            "Payment providers: banks, Wise, Revolut and PayPal, under their own privacy terms.",
           ),
           p("We do not sell your personal data."),
         ],
