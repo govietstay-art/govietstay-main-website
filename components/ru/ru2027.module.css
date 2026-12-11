@@ -198,3 +198,13 @@
 .tourGrid>*,.grid2>*,.grid3>*,.answerGrid>*,.stepsGrid>*,.heroInner>*{min-width:0}
 .fields input,.fields select{width:100%;min-width:0}
 .page :is(p,li,h1,h2,h3,span,b){overflow-wrap:anywhere}
+
+/* /ru/tours/phu-quoc: legacy Tailwind catalogue re-skinned to the 2027 palette */
+.pqSkin :global(#phuquoc-booking-form){background:radial-gradient(760px 420px at 0% 0%,rgba(233,211,168,.30),rgba(233,211,168,0) 70%),var(--ivory)!important;color:var(--ink)!important}
+.pqSkin :global(#phuquoc-booking-form) h2{color:var(--green)!important;font-weight:600!important}
+.pqSkin :global(#phuquoc-booking-form) :global(.text-amber-300){color:var(--gold)!important}
+.pqSkin :global(#phuquoc-booking-form) :is(:global(.text-white\/72),:global(.text-white\/80),:global(.text-white\/70),:global(.text-white\/75)){color:#3e4b44!important}
+.pqSkin :global(#phuquoc-booking-form)>div>div>div:not(form){color:var(--ink)}
+.pqSkin :is(h2,h3):global(.font-black){font-weight:600}
+.pqSkin :global(.bg-\[\#1fa85b\]){background:linear-gradient(135deg,#0f3d30,#175c48)!important}
+.pqSkin article:global(.rounded-\[1\.6rem\]){border-color:var(--hair)!important;box-shadow:0 24px 46px -36px rgba(90,64,24,.5)!important;background:#fffdf9}

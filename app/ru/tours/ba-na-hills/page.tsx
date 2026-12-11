@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BaNaHillsRussianPage from "../../../../components/BaNaHillsRussianPage";
 import JsonLd from "../../../../components/JsonLd";
-import "./ba-na-hills.css";
+// legacy styles ./ba-na-hills.css no longer used (2027 design)
 
 const canonical = "https://www.govietstay.com/ru/tours/ba-na-hills";
 

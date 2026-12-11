@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "./ru/RuShell";
 import { useMemo, useState } from "react";
 import PublicInquiryForm from "./PublicInquiryForm";
 
@@ -99,154 +101,184 @@ export default function Home() {
     return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
   }, [booking, optionName]);
 
+  const src = "tour_ba_na_hills";
+  const pick = (o: "morning" | "evening") => setOption(o);
+
   return (
-    <main>
-      <section className="hero">
-        <img src="https://www.govietstay.com/tour/bana.jpg" alt="Ba Na Hills and Golden Bridge" />
-        <div className="hero-shade" />
-        <div className="hero-inner">
-          <header>
-            <Link className="logo" href="/ru"><span>G</span><strong>GoVietStay</strong></Link>
-            <a className="header-book" href="#booking">Проверить места</a>
-          </header>
-          <div className="hero-copy" id="top">
-            <p className="eyebrow">Два варианта поездки в Ba Na Hills</p>
-            <h1>Золотой мост<br />утром или вечером</h1>
-            <p className="lead">Выберите классическую дневную программу или более поздний выезд с ужином и вечерней Французской деревней.</p>
-            <div className="chips"><span>Англоговорящий гид</span><span>От 1 550 000 VND</span><span>Дананг и Хойан</span></div>
-          </div>
-        </div>
-      </section>
+    <main className={s.page} lang="ru">
+      <RuHeader source={src} />
 
-      <section className="alert">
-        <div className="alert-icon">!</div>
-        <div>
-          <strong>Важная информация перед бронированием Ba Na Hills</strong>
-          <p>Ba Na Hills — одна из самых посещаемых достопримечательностей Центрального Вьетнама, особенно утром, в выходные, праздники и высокий сезон. GoVietStay не может гарантировать количество посетителей, время ожидания, видимость, погоду, работу канатной дороги или фактическую ситуацию на горе.</p>
-        </div>
-      </section>
-
-      <section className="section intro">
-        <div>
-          <p className="label">Выберите свой вариант</p>
-          <h2>Одна гора.<br />Два разных ритма.</h2>
-        </div>
-        <p>Утро — классическая программа и больше дневного времени. Дневной и вечерний вариант — более поздний выезд, прохлада и вечерняя атмосфера. Ни один вариант не может быть гарантированно без очередей.</p>
-      </section>
-
-      <section className="options">
-        <button className={option === "morning" ? "option active" : "option"} onClick={() => setOption("morning")}>
-          <div className="option-top"><span>01</span><em>Классический выбор</em></div>
-          <h3>Утренняя экскурсия</h3>
-          <p className="time">07:30–17:00</p>
-          <ul><li>Золотой мост при дневном свете</li><li>Обед «шведский стол»</li><li>Французская деревня и Fantasy Park</li><li>Больше времени днём</li></ul>
-          <strong>Выбрать утро →</strong>
-        </button>
-        <button className={option === "evening" ? "option active" : "option"} onClick={() => setOption("evening")}>
-          <div className="option-top"><span>02</span><em>Поздний выезд</em></div>
-          <h3>Днём и вечером</h3>
-          <p className="time">13:00–20:30/21:15</p>
-          <ul><li>Золотой мост во второй половине дня</li><li>Ужин в Beer Plaza</li><li>Французская деревня после заката</li><li>Прохладная вечерняя атмосфера</li></ul>
-          <strong>Выбрать дневной вариант →</strong>
-        </button>
-      </section>
-
-      <section className="section itinerary">
-        <div className="section-head">
-          <div><p className="label">Выбранная программа</p><h2>{optionName}</h2></div>
-          <span>{option === "morning" ? "07:30–17:00" : "13:00–20:30/21:15"}</span>
-        </div>
-        <div className="timeline">
-          {itinerary.map(([time, title, text], index) => (
-            <article key={time}>
-              <time>{time}</time><i>{index + 1}</i><div><h3>{title}</h3><p>{text}</p></div>
-            </article>
-          ))}
-        </div>
-        <p className="schedule-note">Программа и время ориентировочные. Гид может изменить порядок и продолжительность в зависимости от очередей, погоды, работы канатной дороги, официальных указаний и фактического движения группы.</p>
-      </section>
-
-      <section className="included-grid">
-        <div className="included"><p className="label">Включено</p><h2>Что входит в экскурсию</h2><ul>{included.map(x => <li key={x}><span>✓</span>{x}</li>)}</ul></div>
-        <div className="excluded"><p className="label">Не включено</p><h2>Оплачивается отдельно</h2><ul>{excluded.map(x => <li key={x}><span>—</span>{x}</li>)}</ul></div>
-      </section>
-
-      <section className="section cancellation-policy">
-        <p className="label">Условия отмены</p>
-        <h2>Понятные условия до бронирования</h2>
-        <ul>
-          <li>Отмена не позднее чем за 24 часа до отправления — бесплатно.</li>
-          <li>При отмене за 12–24 часа до отправления взимается 50% полной стоимости бронирования.</li>
-          <li>При отмене менее чем за 12 часов, отмене непосредственно перед отправлением или неявке взимается 100% полной стоимости бронирования.</li>
-        </ul>
-      </section>
-
-      <section className="section price-booking" id="booking">
-        <div className="price-copy">
-          <p className="label">Ориентировочная цена групповой экскурсии</p>
-          <h2>Понятная цена.<br />Подтверждение до оплаты.</h2>
-          <div className="prices">
-            <div><span>Взрослый</span><strong>1 550 000</strong><small>VND / человек</small></div>
-            <div><span>Ребёнок</span><strong>1 400 000</strong><small>VND / человек</small></div>
-          </div>
-          <p>Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно.</p>
-        </div>
-        <div className="form-card">
-          <p className="form-choice">Выбрано: <strong>{optionName}</strong></p>
-          <label>Дата поездки<input type="date" value={booking.date} onChange={e => setBooking({...booking, date:e.target.value})} /></label>
-          <div className="form-row">
-            <label>Взрослые<input inputMode="numeric" value={booking.adults} onChange={e => setBooking({...booking, adults:e.target.value})} /></label>
-            <label>Дети<input inputMode="numeric" value={booking.children} onChange={e => setBooking({...booking, children:e.target.value})} /></label>
-          </div>
-          <label>Возраст и рост детей<input placeholder="Например: 7 лет, 125 см" value={booking.childInfo} onChange={e => setBooking({...booking, childInfo:e.target.value})} /></label>
-          <label>Название отеля<input placeholder="Отель в Дананге или Хойане" value={booking.hotel} onChange={e => setBooking({...booking, hotel:e.target.value})} /></label>
-          <a href={whatsapp} target="_blank" rel="noreferrer">Проверить места в WhatsApp</a>
-          <small>Проверка мест бесплатна. Бронирование подтверждается только после ответа GoVietStay.</small>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-5 py-10"><PublicInquiryForm productCode="ba-na-hills-ru" productName="Ba Na Hills & Golden Bridge" sourcePage="/ru/tours/ba-na-hills" locale="ru"/></section>
-
-      <section className="reviews-section">
-        <div className="section reviews-inner">
-          <div className="reviews-head">
-            <div>
-              <p className="label">Проверенные отзывы гостей</p>
-              <h2>Что путешественники говорят о GoVietStay</h2>
-              <p>Настоящие отзывы Google. Оригинальные скриншоты доступны для проверки.</p>
+      <section className={s.hero} aria-labelledby="bana-title">
+        <div className={s.heroInner}>
+          <div id="top">
+            <nav aria-label="Хлебные крошки" className={s.crumbs}>
+              <Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/danang">Дананг</Link><span aria-hidden="true">/</span><span aria-current="page">Ba Na Hills</span>
+            </nav>
+            <p className={s.pill}>Два варианта поездки в Ba Na Hills</p>
+            <h1 id="bana-title">Золотой мост утром или вечером</h1>
+            <p className={s.lead}>Выберите классическую дневную программу или более поздний выезд с ужином и вечерней Французской деревней.</p>
+            <div className={s.chips}><span>Англоговорящий гид</span><span>От 1 550 000 VND</span><span>Дананг и Хойан</span></div>
+            <div className={s.actions}>
+              <a className={s.btnGhost} href="#booking">Проверить места и цену</a>
+              <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
             </div>
-            <a href="https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic" target="_blank" rel="noreferrer">Все отзывы в Google ↗</a>
+            <ul className={s.assure}><li>Проверка мест бесплатна</li><li>Трансфер, питание и итоговая сумма — до оплаты</li></ul>
           </div>
-          <div className="review-grid">
-            {reviews.map(review => (
-              <article className="review-card" key={review.image}>
-                <div className="stars" aria-label="Отзыв с пятью звёздами">★★★★★</div>
-                <blockquote>“{review.quote}”</blockquote>
-                <p>{review.detail}</p>
-                <div className="review-footer">
-                  <div><strong>{review.name}</strong><span>Отзыв Google · GoVietStay</span></div>
-                  <a href={review.image} target="_blank" rel="noreferrer">Открыть оригинал</a>
+          <div className={s.heroVisual}>
+            <Image className={s.heroImg} src="/social/golden-bridge-group.webp" alt="Гости GoVietStay из Казахстана на Золотом мосту Ba Na Hills" width={1260} height={1400} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="bana-alert">
+        <div className={s.wrap}>
+          <div className={`${s.card} ${s.block}`} style={{ borderLeft: "3px solid #c9a36a" }}>
+            <h2 id="bana-alert">Важная информация перед бронированием Ba Na Hills</h2>
+            <p>Ba Na Hills — одна из самых посещаемых достопримечательностей Центрального Вьетнама, особенно утром, в выходные, праздники и высокий сезон. GoVietStay не может гарантировать количество посетителей, время ожидания, видимость, погоду, работу канатной дороги или фактическую ситуацию на горе.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.sectionIvory} aria-labelledby="bana-choose">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Выберите свой вариант</p>
+            <h2 id="bana-choose" className={s.orn}>Одна гора. Два разных ритма.</h2>
+            <p>Утро — классическая программа и больше дневного времени. Дневной и вечерний вариант — более поздний выезд, прохлада и вечерняя атмосфера. Ни один вариант не может быть гарантированно без очередей.</p>
+          </div>
+          <div className={s.grid2}>
+            {([
+              ["morning", "01", "Классический выбор", "Утренняя экскурсия", "07:30–17:00", ["Золотой мост при дневном свете", "Обед «шведский стол»", "Французская деревня и Fantasy Park", "Больше времени днём"], "Выбрать утро →"],
+              ["evening", "02", "Поздний выезд", "Днём и вечером", "13:00–20:30/21:15", ["Золотой мост во второй половине дня", "Ужин в Beer Plaza", "Французская деревня после заката", "Прохладная вечерняя атмосфера"], "Выбрать дневной вариант →"],
+            ] as const).map(([key, n, tag, title, time, items, cta]) => (
+              <button key={key} type="button" onClick={() => pick(key)} aria-pressed={option === key} className={`${s.card} ${s.optCard}`} style={{ textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit", outline: option === key ? "2px solid #c9a36a" : undefined }}>
+                <p className={s.eyebrow}>{n} · {tag}</p>
+                <h3>{title}</h3>
+                <p className={s.cond}>{time}</p>
+                <ul className={s.check}>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+                <span style={{ marginTop: 14, fontWeight: 700, color: "#a87c3f" }}>{option === key ? "Выбрано ✓" : cta}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="bana-itinerary">
+        <div className={s.wrap}>
+          <div className={s.stepsGrid}>
+            <div className={s.head}>
+              <p className={s.eyebrow}>Выбранная программа · {option === "morning" ? "07:30–17:00" : "13:00–20:30/21:15"}</p>
+              <h2 id="bana-itinerary" className={s.orn}>{optionName}</h2>
+              <p>Программа и время ориентировочные. Гид может изменить порядок и продолжительность в зависимости от очередей, погоды, работы канатной дороги, официальных указаний и фактического движения группы.</p>
+            </div>
+            <ol className={s.steps}>
+              {itinerary.map(([time, title, text], index) => (
+                <li key={time} className={s.card}><b>{index + 1}</b><span><strong>{time} · {title}</strong><br />{text}</span></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.sectionIvory} aria-label="Что входит">
+        <div className={s.wrap}>
+          <div className={s.grid2}>
+            <article className={`${s.card} ${s.block}`}><p className={s.eyebrow}>Включено</p><h2>Что входит в экскурсию</h2><ul className={s.check}>{included.map((x) => <li key={x}>{x}</li>)}</ul></article>
+            <article className={`${s.card} ${s.block}`}><p className={s.eyebrow}>Не включено</p><h2>Оплачивается отдельно</h2><ul className={s.check}>{excluded.map((x) => <li key={x}>{x}</li>)}</ul></article>
+          </div>
+          <article className={`${s.card} ${s.block}`} style={{ marginTop: 18 }}>
+            <p className={s.eyebrow}>Условия отмены</p>
+            <h2>Понятные условия до бронирования</h2>
+            <ul className={s.check}>
+              <li>Отмена не позднее чем за 24 часа до отправления — бесплатно.</li>
+              <li>При отмене за 12–24 часа до отправления взимается 50% полной стоимости бронирования.</li>
+              <li>При отмене менее чем за 12 часов, отмене непосредственно перед отправлением или неявке взимается 100% полной стоимости бронирования.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section className={s.section} id="booking" aria-labelledby="bana-price" style={{ scrollMarginTop: 70 }}>
+        <div className={s.wrap}>
+          <div className={s.tourGrid}>
+            <div>
+              <div className={s.head}>
+                <p className={s.eyebrow}>Ориентировочная цена групповой экскурсии</p>
+                <h2 id="bana-price" className={s.orn}>Понятная цена. Подтверждение до оплаты.</h2>
+              </div>
+              <div className={s.facts} style={{ gridTemplateColumns: "1fr 1fr" }}>
+                <div className={s.fact}><small>Взрослый</small><b>1 550 000 VND</b></div>
+                <div className={s.fact}><small>Ребёнок</small><b>1 400 000 VND</b></div>
+              </div>
+              <p style={{ marginTop: 16, color: "#3e4b44" }}>Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно. Предоплата 30% — после подтверждения.</p>
+              <div style={{ marginTop: 18 }}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Ba Na Hills & Golden Bridge" sourcePage="/ru/tours/ba-na-hills" locale="ru" /></div>
+            </div>
+            <aside className={`${s.card} ${s.bookCard}`}>
+              <p className={s.price}>Выбрано: <strong>{optionName}</strong></p>
+              <div className={s.fields}>
+                <label>Дата поездки<input type="date" value={booking.date} onChange={(e) => setBooking({ ...booking, date: e.target.value })} /></label>
+                <div className={s.fields2}>
+                  <label>Взрослые<input inputMode="numeric" value={booking.adults} onChange={(e) => setBooking({ ...booking, adults: e.target.value })} /></label>
+                  <label>Дети<input inputMode="numeric" value={booking.children} onChange={(e) => setBooking({ ...booking, children: e.target.value })} /></label>
                 </div>
+                <label>Возраст и рост детей<input placeholder="Например: 7 лет, 125 см" value={booking.childInfo} onChange={(e) => setBooking({ ...booking, childInfo: e.target.value })} /></label>
+                <label>Название отеля<input placeholder="Отель в Дананге или Хойане" value={booking.hotel} onChange={(e) => setBooking({ ...booking, hotel: e.target.value })} /></label>
+              </div>
+              <div className={s.bookBtns}>
+                <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Проверить места в WhatsApp</a>
+                <a className={s.btnTg} href={ruTg(src, "book")} {...ruExt}><RuIco name="telegram" size={20} />Спросить в Telegram</a>
+              </div>
+              <p className={s.fine}>Проверка мест бесплатна. Бронирование подтверждается только после ответа GoVietStay.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.sectionIvory} aria-labelledby="bana-reviews">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Проверенные отзывы гостей</p>
+            <h2 id="bana-reviews" className={s.orn}>Что путешественники говорят о GoVietStay</h2>
+            <p>Настоящие отзывы Google. Оригинальные скриншоты доступны для проверки. <a className={s.more} href="https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic" {...ruExt}>Все отзывы в Google ↗</a></p>
+          </div>
+          <div className={s.grid2}>
+            {reviews.map((review) => (
+              <article className={`${s.card} ${s.block}`} key={review.image}>
+                <p style={{ color: "#c9932e", letterSpacing: 2, margin: "0 0 8px" }} aria-label="Отзыв с пятью звёздами">★★★★★</p>
+                <p className={s.quote}>«{review.quote}»</p>
+                <p>{review.detail}</p>
+                <p className={s.quoteMeta}><b>{review.name}</b> · Отзыв Google · <a href={review.image} {...ruExt}>Открыть оригинал</a></p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section faq">
-        <div><p className="label">Полезно знать</p><h2>Вопросы перед бронированием</h2></div>
-        <div>{faqs.map(([q,a]) => <details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>
+      <section className={s.section} aria-labelledby="bana-faq">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Полезно знать</p>
+            <h2 id="bana-faq" className={s.orn}>Вопросы перед бронированием</h2>
+          </div>
+          <div className={s.faq}>{faqs.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </div>
       </section>
 
-      <section className="final">
-        <p className="label">GoVietStay · Дананг · Хойан</p>
-        <h2>Выберите время.<br />Мы подтвердим реальные условия.</h2>
-        <p>Англоговорящий гид · Поддержка в WhatsApp · Все детали до оплаты</p>
-        <a href={whatsapp} target="_blank" rel="noreferrer">Написать GoVietStay</a>
+      <section className={s.final} aria-labelledby="bana-cta">
+        <div className={s.wrap}>
+          <p className={s.eyebrow} style={{ justifyContent: "center" }}>GoVietStay · Дананг · Хойан</p>
+          <h2 id="bana-cta" className={s.orn}>Выберите время. Мы подтвердим реальные условия.</h2>
+          <p>Англоговорящий гид · Поддержка на русском в Telegram и WhatsApp · Все детали до оплаты</p>
+          <div className={s.finalActions}>
+            <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
+            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Написать GoVietStay</a>
+          </div>
+          <p className={s.small}>WhatsApp: +84 937 762 607</p>
+        </div>
       </section>
 
-      <footer><strong>GoVietStay</strong><span>Надёжная местная поддержка</span><Link href="/ru/danang">Экскурсии в Дананге</Link><Link href="/ru">GoVietStay.com</Link><span>WhatsApp: +84 937 762 607</span></footer>
-      <a className="mobile-book" href={whatsapp} target="_blank" rel="noreferrer"><span>{option === "morning" ? "Утро" : "День и вечер"}</span>Бронировать в WhatsApp</a>
+      <RuFooter />
+      <RuBar source={src} whatsapp={whatsapp} />
     </main>
   );
 }

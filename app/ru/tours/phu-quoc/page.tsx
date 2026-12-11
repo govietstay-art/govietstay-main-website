@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RuBar, RuFooter, ruStyles } from "../../../../components/ru/RuShell";
 import PhuQuocJohnsCatalog from "../../../../components/PhuQuocJohnsCatalog";
 import JsonLd from "../../../../components/JsonLd";
 import Link from "next/link";
@@ -76,7 +77,7 @@ export default function Page() {
           ],
         }}
       />
-      <PhuQuocJohnsCatalog language="ru" />
+      <PhuQuocJohnsCatalog language="ru" ru2027 />
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -125,6 +126,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <div lang="ru" className={ruStyles.page}><RuFooter /><RuBar source="tours_pq" /></div>
     </>
   );
 }

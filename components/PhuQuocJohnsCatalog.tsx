@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { RuHeader, RuIco, ruExt, ruStyles as rs, ruTg } from "./ru/RuShell";
 import { FormEvent, useMemo, useState } from "react";
 import { PHU_QUOC_PUBLISHED_RATES } from "../lib/phuQuocPublishedRates";
 import { PHU_QUOC_TOUR_DETAILS } from "../lib/phuQuocTourDetails";
@@ -129,7 +131,7 @@ function buildWhatsApp(language:Language, selected:Tour|null, form:BookingForm, 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export default function PhuQuocJohnsCatalog({language}:{language:Language}){
+export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language:Language; ru2027?: boolean}){
   const t=i18n[language];
   const [selected,setSelected]=useState<Tour|null>(tours[0]);
   const [bookingOpen,setBookingOpen]=useState(false);
@@ -161,13 +163,34 @@ export default function PhuQuocJohnsCatalog({language}:{language:Language}){
     finally{ setSaving(false); }
   }
 
-  return <main className="min-h-screen bg-[#f7f1e5] pb-24 text-[#082f2b] md:pb-0">
-    <section className="relative overflow-hidden bg-[#052f2d] text-white">
+  return <main className={ru2027 ? `${rs.page} ${rs.pqSkin}` : "min-h-screen bg-[#f7f1e5] pb-24 text-[#082f2b] md:pb-0"} lang={ru2027 ? "ru" : undefined}>
+    {ru2027 ? <>
+      <RuHeader source="tours_pq" />
+      <section className={rs.hero} aria-labelledby="pq-tours-title">
+        <div className={rs.heroInner}>
+          <div>
+            <nav aria-label="Хлебные крошки" className={rs.crumbs}><a href="/ru">Главная</a><span aria-hidden="true">/</span><a href="/ru/phu-quoc">Фукуок</a><span aria-hidden="true">/</span><span aria-current="page">Экскурсии</span></nav>
+            <p className={rs.pill}>{t.eyebrow}</p>
+            <h1 id="pq-tours-title">{t.title}</h1>
+            <p className={rs.lead}>{t.lead}</p>
+            <div className={rs.actions}>
+              <a className={rs.btnGhost} href="#joint-tours">{t.jointTitle}</a>
+              <a className={rs.btnTg} href={ruTg("tours_pq", "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
+            </div>
+            <ul className={rs.assure}><li>Цены опубликованы заранее</li><li>Наличие мест и итоговая сумма — до оплаты, предоплата 30%</li></ul>
+          </div>
+          <div className={rs.heroVisual}>
+            <Image className={rs.heroImg} src={JOHNS_ISLAND} alt="Острова Фукуока и бирюзовое море" width={3000} height={2240} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
+          </div>
+        </div>
+      </section>
+    </> : <section className="relative overflow-hidden bg-[#052f2d] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-5 sm:py-14 md:px-8 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:gap-10 lg:py-20">
         <div><div className="mb-5 inline-flex max-w-[155px] overflow-hidden rounded-2xl bg-white p-2 shadow-lg sm:max-w-[175px]"><img src="/brand/govietstay-phu-quoc-logo.png" alt="GoVietStay Phu Quoc" className="h-auto w-full object-contain" /></div><p className="text-[11px] font-black uppercase tracking-[.2em] text-amber-300 sm:text-xs sm:tracking-[.22em]">{t.eyebrow}</p><h1 className="mt-4 max-w-4xl text-[2.45rem] font-black leading-[1.02] tracking-tight sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl">{t.title}</h1><p className="mt-5 max-w-3xl text-base leading-7 text-white/80 sm:mt-6 sm:text-lg sm:leading-8">{t.lead}</p><div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap"><a href="#joint-tours" className="w-full rounded-full bg-amber-300 px-6 py-3.5 text-center font-black text-[#07322f] sm:w-auto">{t.jointTitle}</a><a href="#phuquoc-booking-form" className="w-full rounded-full border border-white/35 px-6 py-3.5 text-center font-black text-white sm:w-auto">{t.book}</a></div></div>
         <div className="relative min-h-[300px] overflow-hidden rounded-[1.6rem] border border-white/15 shadow-2xl sm:min-h-[360px] sm:rounded-[2rem] md:min-h-[480px]"><SupplierImage src={JOHNS_ISLAND} fallback="/tour/phuquoc/tour-01-1.jpg" alt={language === "ru" ? "Острова Фукуока и бирюзовое море" : "Phu Quoc islands and turquoise sea"} className="absolute inset-0 h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#052f2d]/85 via-transparent to-transparent"/><div className="absolute bottom-0 left-0 right-0 p-6 md:p-8"><p className="text-[10px] font-black uppercase tracking-[.15em] text-amber-300 sm:text-xs">{language === "ru" ? "Фукуок · местная поддержка" : "Phu Quoc · local support"}</p></div></div>
       </div>
-    </section>
+    </section>}
+
 
     <section id="joint-tours" className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20"><div className="max-w-4xl"><p className="text-xs font-black uppercase tracking-[.2em] text-emerald-800">13 programs</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">{t.jointTitle}</h2><p className="mt-4 text-lg leading-8 text-[#315b56]">{t.jointText}</p>
         <div data-russian-guide-note="true" className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm sm:p-5">
@@ -309,7 +332,7 @@ export default function PhuQuocJohnsCatalog({language}:{language:Language}){
       </div>
     </section>
 
-    <a
+    {!ru2027 && <a
       data-phuquoc-whatsapp-floating="true"
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(language === "ru" ? "Здравствуйте! Мне нужна помощь с туром на Фукуоке." : "Hello! I need help choosing a Phu Quoc tour.")}`}
       target="_blank"
@@ -322,7 +345,7 @@ export default function PhuQuocJohnsCatalog({language}:{language:Language}){
         <path d="M16.02 3C8.84 3 3 8.72 3 15.75c0 2.25.6 4.45 1.74 6.39L3 29l7.02-1.79a13.2 13.2 0 0 0 6 1.45h.01C23.2 28.66 29 22.95 29 15.91 29 8.88 23.2 3 16.02 3zm0 23.51h-.01a11 11 0 0 1-5.59-1.52l-.4-.24-4.16 1.06 1.11-4.02-.26-.41a10.5 10.5 0 0 1-1.64-5.63c0-5.86 4.91-10.62 10.96-10.62 2.92 0 5.67 1.11 7.73 3.13a10.36 10.36 0 0 1 3.2 7.55c0 5.86-4.91 10.7-10.94 10.7z"/>
       </svg>
       <span>{language === "ru" ? "WhatsApp · Написать GoVietStay" : "WhatsApp · Chat with GoVietStay"}</span>
-    </a>
+    </a>}
 
   </main>;
 }
