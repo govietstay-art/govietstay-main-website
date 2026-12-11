@@ -12,7 +12,8 @@ export const TAIWAN_CONTACT = {
   /** LINE community group for Taiwanese travellers. */
   lineCommunity: "https://line.me/ti/g/RSdhNFnsh3",
   whatsapp: "https://wa.me/84937762607?text=" + encodeURIComponent(TW_PREFILL),
-  telegram: "https://t.me/GoVietStay",
+  /** Official GoVietStay Telegram bot (Mini App opens from its menu), not the personal-type account. */
+  telegram: "https://t.me/govietstay_travel_bot",
 } as const;
 
 export type CommunityChannel = {

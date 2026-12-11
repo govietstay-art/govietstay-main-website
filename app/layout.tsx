@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import HtmlLanguageSync from "../components/HtmlLanguageSync";
 import {isKnownLocale,isRtlLocale} from "../lib/seo/locales";
 import YandexMetrika from "../components/YandexMetrika";
+import MapsWelcome from "../components/marketing/MapsWelcome";
 import "./globals.css";
 
 const gtmBootstrap = String.raw`(function(w,d){
@@ -97,6 +98,7 @@ export default async function RootLayout({
   // Travel Kit opts out of site chrome and analytics. Every other route leaves this false.
   const supplierRegistration = headerList.get("x-govietstay-surface") === "supplier-registration";
   const travelKit = headerList.get("x-govietstay-surface") === "travel-kit" || supplierRegistration;
+  const mapsEntry = headerList.get("x-govietstay-entry") === "google_maps";
 
   return (
     <html
@@ -239,6 +241,7 @@ export default async function RootLayout({
             ]),
           }}
         />}
+        {mapsEntry && !travelKit ? <MapsWelcome locale={locale} /> : null}
         {children}
         {travelKit ? null : <footer
           aria-label="GoVietStay language travel guides"
@@ -274,7 +277,7 @@ export default async function RootLayout({
             <a href="/ja" hrefLang="ja-JP" style={{ color: "#315c51" }}>日本語</a>
           </nav>
         </footer>}
-        {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261026-source-attribution" defer></script>}
+        {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261211-google-maps-source" defer></script>}
       </body>
     </html>
   );
