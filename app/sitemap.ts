@@ -169,7 +169,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/ko`,
-      lastModified: new Date("2026-08-26T00:00:00.000Z"),
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
       changeFrequency: "daily",
       priority: 1,
       alternates: { languages: { "ko-KR": `${BASE_URL}/ko` } },
