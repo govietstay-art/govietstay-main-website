@@ -12,13 +12,14 @@ import type { Policy, PolicyBlock, PolicySlug } from "./policies";
 import { CANCELLATION_RU, PAYMENT_RU, PRIVACY_RU } from "./policyTranslations/ru";
 import { CANCELLATION_IT, PAYMENT_IT, PRIVACY_IT } from "./policyTranslations/it";
 import { CANCELLATION_ZH_TW, PAYMENT_ZH_TW, PRIVACY_ZH_TW } from "./policyTranslations/zhTW";
+import { BOOKING_KO, CANCELLATION_KO, PAYMENT_KO, PRIVACY_KO } from "./policyTranslations/ko";
 
-export type PolicyLocale = "en" | "ru" | "it" | "zh-TW";
+export type PolicyLocale = "en" | "ru" | "it" | "zh-TW" | "ko";
 
 /** URL prefix per locale; also drives <html lang> through lib/seo/locales.ts. */
-export const POLICY_LOCALE_PREFIX: Record<PolicyLocale, string> = { en: "", ru: "/ru", it: "/it", "zh-TW": "/tw" };
+export const POLICY_LOCALE_PREFIX: Record<PolicyLocale, string> = { en: "", ru: "/ru", it: "/it", "zh-TW": "/tw", ko: "/ko" };
 
-export const POLICY_LOCALE_NAME: Record<PolicyLocale, string> = { en: "English", ru: "Русский", it: "Italiano", "zh-TW": "繁體中文" };
+export const POLICY_LOCALE_NAME: Record<PolicyLocale, string> = { en: "English", ru: "Русский", it: "Italiano", "zh-TW": "繁體中文", ko: "한국어" };
 
 export type PolicyUi = {
   dateLocale: string;
@@ -38,6 +39,8 @@ export type PolicyUi = {
   contactLabel: string;
   contactShort: string;
   contactUrl?: string;
+  /** Official channels shown side by side (Korea standard: KakaoTalk + WhatsApp + Telegram always together). */
+  channels?: { label: string; href: string }[];
   navLabels: Record<PolicySlug, string>;
   englishOnly: string;
   languages: string;
@@ -128,6 +131,33 @@ export const POLICY_UI: Record<PolicyLocale, PolicyUi> = {
     navLabels: { "booking-policy": "預訂須知", "payment-policy": "付款須知", "cancellation-policy": "取消與退款", "privacy-policy": "隱私權" },
     englishOnly: "",
     languages: "語言",
+  },
+  ko: {
+    dateLocale: "ko-KR",
+    ogLocale: "ko_KR",
+    draftBanner: "검토 중인 초안입니다. 아직 시행되지 않았습니다.",
+    eyebrow: "고객 안내 규정",
+    version: "버전",
+    effective: "시행일",
+    onApproval: "승인 후 시행",
+    updated: "업데이트",
+    onThisPage: "이 페이지 내용",
+    questions: "자주 묻는 질문",
+    responsibleHeading: "운영 주체",
+    responsibleText: (b, _c, f) => `${b}, 베트남 다낭 기반 현지 여행 지원 팀, ${f}년 설립. 이 규정에 관한 문의:`,
+    responsibleOr: "또는 WhatsApp",
+    responsibleNote: "고객님의 예약에는 예약 확정 당시 유효한 조건이 적용됩니다. 이후 규정이 바뀌어도 이미 확정된 예약에는 적용되지 않습니다.",
+    contactLabel: "카카오톡으로 문의",
+    contactShort: "카카오톡",
+    contactUrl: "https://invite.kakao.com/tc/dr58xzejiG",
+    channels: [
+      { label: "카카오톡", href: "https://invite.kakao.com/tc/dr58xzejiG" },
+      { label: "WhatsApp", href: "https://wa.me/84937762607" },
+      { label: "Telegram", href: "https://t.me/govietstay_travel_bot" },
+    ],
+    navLabels: { "booking-policy": "예약 규정", "payment-policy": "결제 규정", "cancellation-policy": "취소·환불", "privacy-policy": "개인정보" },
+    englishOnly: "",
+    languages: "언어",
   },
 };
 
@@ -489,10 +519,10 @@ const BOOKING_ZH_TW: Policy = {
 
 /** Translated policies. A slug missing here is English-only for that locale. */
 export const POLICY_TRANSLATIONS: Partial<Record<PolicySlug, Partial<Record<Exclude<PolicyLocale, "en">, Policy>>>> = {
-  "booking-policy": { ru: BOOKING_RU, it: BOOKING_IT, "zh-TW": BOOKING_ZH_TW },
-  "payment-policy": { ru: PAYMENT_RU, it: PAYMENT_IT, "zh-TW": PAYMENT_ZH_TW },
-  "cancellation-policy": { ru: CANCELLATION_RU, it: CANCELLATION_IT, "zh-TW": CANCELLATION_ZH_TW },
-  "privacy-policy": { ru: PRIVACY_RU, it: PRIVACY_IT, "zh-TW": PRIVACY_ZH_TW },
+  "booking-policy": { ru: BOOKING_RU, it: BOOKING_IT, "zh-TW": BOOKING_ZH_TW, ko: BOOKING_KO },
+  "payment-policy": { ru: PAYMENT_RU, it: PAYMENT_IT, "zh-TW": PAYMENT_ZH_TW, ko: PAYMENT_KO },
+  "cancellation-policy": { ru: CANCELLATION_RU, it: CANCELLATION_IT, "zh-TW": CANCELLATION_ZH_TW, ko: CANCELLATION_KO },
+  "privacy-policy": { ru: PRIVACY_RU, it: PRIVACY_IT, "zh-TW": PRIVACY_ZH_TW, ko: PRIVACY_KO },
 };
 
 export function policyLocales(slug: PolicySlug): PolicyLocale[] {

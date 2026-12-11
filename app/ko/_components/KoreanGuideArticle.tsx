@@ -220,7 +220,7 @@ export default function KoreanGuideArticle({ guide, path, related, cluster, date
           <p className={styles.footerBrand}>GoVietStay · Trusted Local Support in Vietnam · 다낭 현지 여행지원팀</p>
           <p className={styles.footerLinks}>
             <Link href="/ko">한국어 홈</Link><Link href="/ko/phu-quoc">푸꾸옥 가이드</Link><Link href="/social">GoVietStay Connect</Link>
-            <Link href="/booking-policy">Booking Policy</Link><Link href="/cancellation-policy">Cancellation Policy</Link><Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/ko/booking-policy">예약 규정</Link><Link href="/ko/cancellation-policy">취소·환불</Link><Link href="/ko/privacy-policy">개인정보</Link>
           </p>
         </div>
       </footer>
