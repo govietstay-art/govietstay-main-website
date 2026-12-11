@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CONNECT_LOCALES, CONNECT_PATH } from "../lib/social/connectContent";
 import { israelSeoPages } from "../lib/israelSeoPages";
 import {israelSeoEditorial} from "../lib/israelSeoEditorial";
 import { italySeoPages } from "../lib/italySeoPages";
@@ -591,9 +592,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })
       : [];
 
+  // GoVietStay Connect (/social) in five languages.
+  const connectLanguages: Record<string, string> = Object.fromEntries(CONNECT_LOCALES.map((l) => [l, `${BASE_URL}${CONNECT_PATH[l]}`]));
+  connectLanguages["x-default"] = `${BASE_URL}${CONNECT_PATH.en}`;
+  const connectPages: MetadataRoute.Sitemap = CONNECT_LOCALES.map((l) => ({
+    url: `${BASE_URL}${CONNECT_PATH[l]}`,
+    lastModified: new Date("2026-12-11T00:00:00Z"),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    alternates: { languages: connectLanguages },
+  }));
+
   return [
     ...corePages,
     ...policyPages,
+    ...connectPages,
     ...vietnamGuidePages,
     ...israelPages,
     ...italyPages,
