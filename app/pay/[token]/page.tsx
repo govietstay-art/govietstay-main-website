@@ -76,12 +76,16 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   const active = data.link.status === "active";
   const paid = data.link.status === "paid";
   const requestedVnd = Number(data.link.amount_vnd);
+  // Optional per-link PayPal/card fee (payment_links.paypal_fee_percent). Older
+  // edge-function responses have no fee fields, which means no fee.
+  const paypalFeePercent = Math.max(0, Number(data.payment?.paypal_fee_percent) || 0);
+  const paypalFeeVnd = paypalFeePercent > 0 ? Math.max(0, Number(data.payment?.paypal_fee_vnd) || Math.round(requestedVnd * paypalFeePercent / 100)) : 0;
   const { method: rawMethod } = await searchParams;
   const choices = [
     { id: "vnd", title: "VietQR / MB Bank", subtitle: "Vietnamese bank apps · VND" },
     { id: "rub", title: "Оплата в рублях (RUB)", subtitle: "СберБанк · Т-Банк · ВТБ · по согласованию" },
     { id: "transfer", title: "International bank transfer", subtitle: "Wise · Revolut · VND to MB Bank" },
-    ...(data.payment.paypal_url ? [{ id: "paypal", title: "PayPal / International card", subtitle: "PayPal · eligible Visa / Mastercard" }] : []),
+    ...(data.payment.paypal_url ? [{ id: "paypal", title: "PayPal / International card", subtitle: paypalFeePercent > 0 ? `PayPal · eligible Visa / Mastercard · +${paypalFeePercent}% fee` : "PayPal · eligible Visa / Mastercard" }] : []),
   ];
   const selected = choices.find(option => option.id === rawMethod)?.id || "";
   const ru = selected === "rub";
@@ -237,7 +241,15 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
             <p className="hint">Инструкции банков: <a href="https://www.sberbank.ru/ru/person/remittance_foreign/transfer_bill" target="_blank" rel="noopener noreferrer">СберБанк</a> · <a href="https://www.tbank.ru/bank/help/cross-border/directions/v/vm/" target="_blank" rel="noopener noreferrer">Т-Банк</a> · <a href="https://www.vtb.ru/personal/platezhi-i-perevody/perevody-vo-vjetnam/" target="_blank" rel="noopener noreferrer">ВТБ</a>. Наличие направления «Вьетнам» не гарантирует возможность перевода на этот счёт.</p>
             <p className="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener noreferrer">Источник курса: Банк России</a></p>
           </div>}
-          {selected === "paypal" && data.payment.paypal_url && <><a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a></>}
+          {selected === "paypal" && data.payment.paypal_url && <>
+            {paypalFeePercent > 0 && <div className="bank">
+              <div><span>{t("Amount","Сумма","Số tiền")}</span><b>{money(requestedVnd)}</b></div>
+              <div><span>{t(`PayPal / card processing fee ${paypalFeePercent}%`,`Комиссия PayPal / карты ${paypalFeePercent}%`,`Phí xử lý PayPal / thẻ ${paypalFeePercent}%`)}</span><b>{money(paypalFeeVnd)}</b></div>
+              <div><span>{t("Total charged by PayPal (in USD at checkout)","Итого к оплате через PayPal (в USD при оплате)","Tổng thanh toán qua PayPal (quy ra USD khi thanh toán)")}</span><b>{money(requestedVnd + paypalFeeVnd)}</b></div>
+            </div>}
+            <a className="paypal" href={data.payment.paypal_url} target="_blank" rel="noopener noreferrer" aria-label="International payment by Visa or Mastercard"><span>PayPal / International Card Payment</span></a>
+            {paypalFeePercent > 0 && <p className="hint">{t("The processing fee applies only to PayPal and card payments. Bank transfer (VietQR, Wise, Revolut) has no GoVietStay fee.","Комиссия действует только при оплате через PayPal и картой. За банковский перевод (VietQR, Wise, Revolut) GoVietStay комиссию не берёт.","Phí chỉ áp dụng khi thanh toán qua PayPal hoặc thẻ. Chuyển khoản (VietQR, Wise, Revolut) GoVietStay không thu phí.")}</p>}
+          </>}
           {selected && data.payment.whatsapp_receipt_url && <a className="receipt" href={data.payment.whatsapp_receipt_url} target="_blank" rel="noopener noreferrer">{t("I have paid — send receipt on WhatsApp","Я оплатил — отправить квитанцию в WhatsApp","Đã thanh toán — gửi biên nhận qua WhatsApp")}</a>}
           <div className="lock"><span aria-hidden="true">&#128272;</span> {t("GoVietStay never asks for passwords, card PINs or OTP codes.","GoVietStay никогда не запрашивает пароли, PIN-коды или коды из SMS.","GoVietStay không yêu cầu mật khẩu, mã PIN hoặc OTP.")}</div>
         </section>}

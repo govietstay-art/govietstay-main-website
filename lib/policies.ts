@@ -15,7 +15,7 @@
 export type PolicySlug = "booking-policy" | "payment-policy" | "cancellation-policy" | "privacy-policy";
 
 export const POLICY_META = {
-  version: "1.0",
+  version: "1.1",
   status: "published" as "draft" | "published",
   /** ISO date; set on approval. */
   effectiveDate: "2026-12-11" as string | null,
@@ -218,7 +218,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
           ul(
             "Vietnamese bank transfer in VND, by VietQR or bank account details shown on your payment page.",
             "International bank transfer with Wise, Revolut or your bank, to the account shown on your payment page.",
-            "PayPal or an eligible Visa / Mastercard, when this option is enabled for your booking. PayPal and card payments carry a 4.4% processing fee.",
+            "PayPal or an eligible Visa / Mastercard, when this option is enabled for your booking. A processing fee of up to 4.4% may apply to PayPal and card payments; if it does, your payment page shows it before you pay.",
           ),
           p("Availability depends on your country, your bank and the payment provider. We announce new payment methods only after we have checked that they work in practice."),
         ],
@@ -235,7 +235,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
         id: "fees",
         heading: "Payment fees",
         blocks: [
-          p("PayPal and card payments carry a 4.4% processing fee. Bank transfers (VietQR, Wise, Revolut or your bank) have no GoVietStay fee, but your bank or provider may charge its own transfer fee or exchange-rate margin."),
+          p("PayPal and card payments may carry a processing fee of up to 4.4%. Whether it applies is agreed for each booking: when it does, your payment page shows the fee and the total before you pay; otherwise GoVietStay covers it. Bank transfers (VietQR, Wise, Revolut or your bank) have no GoVietStay fee, but your bank or provider may charge its own transfer fee or exchange-rate margin."),
           p("We tell you before you pay about any fee you are expected to cover. In some cases GoVietStay covers part or all of the fee."),
           p("We do not charge hidden fees, and we never ask you to pay an extra amount that was not agreed."),
         ],
@@ -256,7 +256,7 @@ export const POLICIES: Record<PolicySlug, Policy> = {
     ],
     faq: [
       { q: "How much deposit do I pay?", a: "30% of the booking value for standard tours and services, with the 70% balance paid as agreed. Some services, such as hotels, cruises or flights, can need different terms, which we explain before you confirm." },
-      { q: "Can I pay with a card or PayPal?", a: "Yes, when that option is enabled for your booking. PayPal and card payments carry a 4.4% processing fee. Bank transfers by VietQR, Wise or Revolut have no GoVietStay fee." },
+      { q: "Can I pay with a card or PayPal?", a: "Yes, when that option is enabled for your booking. PayPal and card payments may carry a processing fee of up to 4.4%, which we agree with you and show on your payment page before you pay. Bank transfers by VietQR, Wise or Revolut have no GoVietStay fee." },
       { q: "How do I know a payment request is genuine?", a: "Official links start with https://www.govietstay.com/pay/ and are sent to you personally after we confirm your booking details. If anything looks unusual, message us on WhatsApp before paying." },
     ],
   },

@@ -50,7 +50,7 @@ export const PAYMENT_ZH_TW: Policy = {
         ul(
           "越南銀行轉帳（越南盾），使用 VietQR 或付款頁面上的帳戶資料。",
           "國際匯款：透過 Wise、Revolut 或您的銀行，匯入付款頁面上的帳戶。",
-          "PayPal 或適用的 Visa / Mastercard 信用卡（若您的訂單開放此選項）。PayPal 與刷卡付款需加收 4.4% 手續費。",
+          "PayPal 或適用的 Visa / Mastercard 信用卡（若您的訂單開放此選項）。PayPal 與刷卡付款可能加收最高 4.4% 手續費；若適用，付款頁面會在您付款前顯示。",
         ),
         p("可用方式取決於您所在的國家、銀行與付款業者。新的付款方式要等我們實際測試可用後才會公告。"),
       ],
@@ -67,7 +67,7 @@ export const PAYMENT_ZH_TW: Policy = {
       id: "fees",
       heading: "付款手續費",
       blocks: [
-        p("PayPal 與刷卡付款需加收 4.4% 手續費。銀行轉帳（VietQR、Wise、Revolut 或您的銀行）GoVietStay 不收手續費，但您的銀行或付款業者可能收取自己的轉帳費或匯差。"),
+        p("PayPal 與刷卡付款可能加收最高 4.4% 手續費，是否收取依每筆訂單約定：若收取，付款頁面會在您付款前顯示手續費與總額；若不收取，則由 GoVietStay 負擔。銀行轉帳（VietQR、Wise、Revolut 或您的銀行）GoVietStay 不收手續費，但您的銀行或付款業者可能收取自己的轉帳費或匯差。"),
         p("任何需要由您負擔的費用，我們都會在付款前告知。部分情況下，GoVietStay 會負擔部分或全部手續費。"),
         p("我們沒有隱藏費用，也絕不會要求您支付未經約定的額外金額。"),
       ],
@@ -88,7 +88,7 @@ export const PAYMENT_ZH_TW: Policy = {
   ],
   faq: [
     { q: "訂金要付多少？", a: "一般行程與服務為訂單金額的 30%，尾款 70% 依約定支付。飯店、郵輪、機票等部分服務條件可能不同，我們會在您確認前說明。" },
-    { q: "可以刷卡或用 PayPal 付款嗎？", a: "可以，若您的訂單開放此選項。PayPal 與刷卡需加收 4.4% 手續費。以 VietQR、Wise 或 Revolut 轉帳，GoVietStay 不收手續費。" },
+    { q: "可以刷卡或用 PayPal 付款嗎？", a: "可以，若您的訂單開放此選項。PayPal 與刷卡可能加收最高 4.4% 手續費，會事先與您約定並在付款頁面顯示。以 VietQR、Wise 或 Revolut 轉帳，GoVietStay 不收手續費。" },
     { q: "怎麼確認付款要求是真的？", a: "官方連結以 https://www.govietstay.com/pay/ 開頭，並在我們確認訂單細節後個別傳給您。若有任何可疑之處，請先在 LINE 或 WhatsApp 問我們再付款。" },
   ],
 };
