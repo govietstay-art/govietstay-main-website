@@ -141,7 +141,10 @@ function canonicalSource(raw){
  if(/^(tiktok|www\.tiktok\.com|tiktok\.com)$/.test(value))return"tiktok";
  if(/^(facebook|fb|fb\.com|facebook\.com)$/.test(value))return"facebook";
  if(/^(instagram|ig|instagram\.com)$/.test(value))return"instagram";
- if(/^(google|google\.com|google_maps|google-maps|gbp)$/.test(value))return"google";
+ // Google Maps / Business Profile stays separate from Google Search (ops-hub #12).
+ // Historical rows already stored as "google" are not rewritten.
+ if(/^(google_maps|google-maps|googlemaps|gbp|google_business_profile|maps\.google\.com|maps\.app\.goo\.gl)$/.test(value))return"google_maps";
+ if(/^(google|google\.com)$/.test(value))return"google";
  if(/^(chatgpt|chatgpt\.com|openai)$/.test(value))return"chatgpt.com";
  if(/^(twitter|x|x\.com)$/.test(value))return"x";
  return value.slice(0,120)
