@@ -8,11 +8,46 @@ export type PublicInquiryPayload={
  adults:number;children:number;hotel?:string;details?:string;
  language?:string;website?:string;
 };
+/** Marketing attribution read from the existing first-party tracker storage. No PII. */
+export type InquiryAttribution={
+ utm_source?:string;utm_medium?:string;utm_campaign?:string;utm_content?:string;utm_term?:string;
+ landing_path?:string;ref_code?:string;visitor_id?:string;session_id?:string;
+};
+const clip=(v:unknown,n=200)=>String(v??"").trim().slice(0,n);
+/**
+ * Same priority as public/govietstay-partner-tracking.js: URL UTMs, then the session UTMs the
+ * tracker stored, then the 7-day gvs_marketing_attribution_v1 cookie set by /go/* routes.
+ * Never throws; returns {} when storage is unavailable.
+ */
+export function readInquiryAttribution():InquiryAttribution{
+ const out:InquiryAttribution={};
+ if(typeof window==="undefined")return out;
+ const keys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"] as const;
+ try{
+  const q=new URLSearchParams(window.location.search);
+  let utm:Record<string,string>={};
+  if(keys.some(k=>q.get(k)))keys.forEach(k=>{utm[k]=clip(q.get(k))});
+  if(!utm.utm_source){try{utm=JSON.parse(sessionStorage.getItem("gvs_utm_session_v1")||"{}")||{}}catch{utm={}}}
+  if(!utm.utm_source){
+   const c=document.cookie.split("; ").find(x=>x.startsWith("gvs_marketing_attribution_v1="));
+   if(c){const v=decodeURIComponent(c.slice(29)).split("|");utm={utm_source:v[0],utm_medium:v[1],utm_campaign:v[2],utm_content:v[3]}}
+  }
+  keys.forEach(k=>{const v=clip(utm[k]);if(v)out[k]=v});
+ }catch{}
+ try{const v=clip(sessionStorage.getItem("gvs_session_landing_v1"),500);if(v)out.landing_path=v}catch{}
+ try{const a=JSON.parse(localStorage.getItem("gvs_partner_attribution_v2")||"null");
+  const r=clip(a&&a.expiresAt>Date.now()?a.lastRef:"",80).toUpperCase();if(/^[A-Z0-9_-]{2,80}$/.test(r))out.ref_code=r}catch{}
+ try{const v=clip(localStorage.getItem("gvs_visitor_id_v1"),120);if(v)out.visitor_id=v}catch{}
+ try{const v=clip(sessionStorage.getItem("gvs_session_id_v1"),120);if(v)out.session_id=v}catch{}
+ return out;
+}
 export async function sendPublicInquiry(payload:PublicInquiryPayload):
  Promise<{inquiry_code:string;status:"pending"}>{
  const r=await fetch(ENDPOINT,{method:"POST",
   headers:{apikey:PUBLIC_ANON_JWT,Authorization:"Bearer "+PUBLIC_ANON_JWT,"Content-Type":"application/json"},
-  body:JSON.stringify(payload),cache:"no-store"});
+  // `attribution` is ignored by the database until migration 20261211120000 is applied,
+  // so existing forms keep working unchanged before and after.
+  body:JSON.stringify({...payload,attribution:readInquiryAttribution()}),cache:"no-store"});
  const j=await r.json().catch(()=>null);
  if(!r.ok||!j?.inquiry_code)throw new Error("Request not saved. Please contact GoVietStay on WhatsApp.");
  return {inquiry_code:j.inquiry_code,status:"pending"};

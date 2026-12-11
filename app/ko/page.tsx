@@ -1,3 +1,4 @@
+import KoreanSerifFont from "./_components/KoreanSerifFont";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
@@ -149,8 +150,7 @@ export default function KoreanHome() {
   const pqGuides = koreanPhuQuocGuides;
   return (
     <main className={styles.page} lang="ko">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <KoreanSerifFont />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>

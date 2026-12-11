@@ -1,3 +1,4 @@
+import KoreanSerifFont from "../_components/KoreanSerifFont";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { koreanPhuQuocGuides } from "../../../lib/koreanPhuQuocGuides";
@@ -127,8 +128,7 @@ export default function PhuQuocKoreanHub() {
   };
   return (
     <main className={styles.page} lang="ko">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <KoreanSerifFont />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>
