@@ -1,231 +1,206 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { RussianSeoLanding } from "../lib/russian-seo-landings";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "./ru/RuShell";
+
+// /ru/danang, /ru/hoi-an, /ru/hue, /ru/transfer-danang, /ru/visa-vietnam.
+// 2027 design (same family as the /ru home). Content comes unchanged from
+// lib/russian-seo-landings.ts. Previous version: git history of this file.
 
 const WHATSAPP_NUMBER = "84937762607";
 
-export default function RussianSeoLandingPage({
-  landing,
-}: {
-  landing: RussianSeoLanding;
-}) {
+// Hero photos sized for the arched frame (>= 1000 px on the short side), so
+// they stay sharp on retina phones. landing.image stays the OG / schema image.
+const HERO: Record<string, { src: string; alt: string }> = {
+  danang: { src: "/social/golden-bridge-group.webp", alt: "Гости из Казахстана с GoVietStay на Золотом мосту Ba Na Hills, Дананг" },
+  "hoi-an": { src: "/hero-hoian-new.png", alt: "Вечерний Хойан: фонари на лодках и старый город у реки Тхубон" },
+  "transfer-danang": { src: "/partner/guest-pickup.jpg", alt: "Гости GoVietStay у микроавтобуса перед трансфером" },
+};
+
+function CardLink({ href, label }: { href: string; label?: string }) {
+  return href.startsWith("http") ? (
+    <a href={href} {...ruExt}>{label || "Подробнее"} ↗</a>
+  ) : (
+    <Link href={href}>{label || "Подробнее"} →</Link>
+  );
+}
+
+export default function RussianSeoLandingPage({ landing }: { landing: RussianSeoLanding }) {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(landing.whatsappText)}`;
+  const src = landing.slug;
 
   return (
-    <main className="min-h-screen bg-[#f7f1df] text-[#06251b]">
-      <section className="relative isolate min-h-[72svh] overflow-hidden bg-[#06251b] text-white">
-        <Image
-          src={landing.image}
-          alt={landing.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 -z-0 bg-gradient-to-t from-[#031b14] via-[#031b14]/65 to-black/25" />
+    <main className={s.page} lang="ru">
+      <RuHeader source={src} />
 
-        <div className="relative z-10 mx-auto flex min-h-[72svh] max-w-6xl flex-col px-5 py-6 md:px-10 md:py-9">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <Link href="/ru" className="text-xl font-black tracking-tight">
-              GoVietStay
-            </Link>
-            <nav aria-label="Основная навигация" className="flex flex-wrap gap-2 text-sm font-semibold">
-              <Link className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10" href="/ru/danang">
-                Дананг
-              </Link>
-              <Link className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10" href="/ru/hoi-an">
-                Хойан
-              </Link>
-              <Link className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10" href="/ru/aktualno">
-                Актуально
-              </Link>
+      <section className={s.hero} aria-labelledby="landing-title">
+        <div className={s.heroInner}>
+          <div>
+            <nav aria-label="Хлебные крошки" className={s.crumbs}>
+              <Link href="/ru">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">{landing.shortTitle}</span>
             </nav>
-          </header>
-
-          <div className="mt-auto max-w-4xl pb-7 pt-20">
-            <nav aria-label="Хлебные крошки" className="mb-5 text-sm text-white/70">
-              <Link href="/ru" className="hover:text-white">Главная</Link>
-              <span aria-hidden="true" className="mx-2">/</span>
-              <span aria-current="page">{landing.shortTitle}</span>
-            </nav>
-            <p className="text-sm font-bold uppercase tracking-[.22em] text-amber-300">
-              {landing.eyebrow}
-            </p>
-            <h1 className="mt-4 max-w-4xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
-              {landing.title}
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85 md:text-xl">
-              {landing.lead}
-            </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex rounded-full bg-[#20a65a] px-6 py-4 font-bold text-white shadow-lg transition hover:bg-[#168849]"
-            >
-              Задать вопрос в WhatsApp
-            </a>
+            <p className={s.pill}>{landing.eyebrow}</p>
+            <h1 id="landing-title">{landing.title}</h1>
+            <p className={s.lead}>{landing.lead}</p>
+            <div className={s.actions}>
+              <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
+              <Link className={s.btnGhost} href="/ru#catalog">Экскурсии и цены</Link>
+            </div>
+            <ul className={s.assure}>
+              <li>Спросить — бесплатно и без обязательств</li>
+              <li>Цена и условия — письменно, до оплаты</li>
+            </ul>
+            <p className={s.alt}>Удобнее WhatsApp? <a href={whatsappUrl} {...ruExt}>Задать вопрос в WhatsApp</a></p>
+          </div>
+          <div className={s.heroVisual}>
+            <Image className={s.heroImg} src={(HERO[src] ?? { src: landing.image }).src} alt={HERO[src]?.alt ?? landing.imageAlt} width={1200} height={1260} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-10 px-5 py-10 md:px-10 md:py-16">
-        <section className="grid gap-6 md:grid-cols-[1.35fr_.65fr]">
-          <div className="rounded-[2rem] bg-white p-6 shadow-sm md:p-9">
-            <p className="text-sm font-bold uppercase tracking-[.18em] text-green-800">Короткий ответ</p>
-            <p className="mt-4 text-xl font-semibold leading-relaxed md:text-2xl">
-              {landing.quickAnswer}
-            </p>
+      <section className={s.section} aria-label="Короткий ответ">
+        <div className={s.wrap}>
+          <div className={s.answerGrid}>
+            <div className={`${s.card} ${s.answer}`}>
+              <p className={s.eyebrow}>Короткий ответ</p>
+              <p>{landing.quickAnswer}</p>
+            </div>
+            <div className={s.facts}>
+              {landing.facts.map((fact) => (
+                <div key={fact.label} className={s.fact}><small>{fact.label}</small><b>{fact.value}</b></div>
+              ))}
+            </div>
           </div>
-          <div className="grid gap-3">
-            {landing.facts.map((fact) => (
-              <div key={fact.label} className="rounded-3xl border border-[#06251b]/10 bg-[#efe5c8] p-5">
-                <p className="text-xs font-bold uppercase tracking-[.16em] text-[#06251b]/55">{fact.label}</p>
-                <p className="mt-2 text-xl font-black">{fact.value}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        </div>
+      </section>
 
-        {landing.weatherScenarios && (
-          <section aria-labelledby="danang-rain-options" className="rounded-[2rem] border border-amber-400/35 bg-[#f8efd6] p-6 md:p-10">
-            <p className="text-sm font-black uppercase tracking-[.18em] text-amber-800">План по фактической погоде</p>
-            <h2 id="danang-rain-options" className="mt-3 text-3xl font-black md:text-4xl">Дананг в дождь: три сценария на день</h2>
-            <p className="mt-4 max-w-4xl leading-relaxed text-[#06251b]/80">Ниже не прогноз на сегодня, а способ выбрать безопасный план. Перед поездкой сверяйте текущие предупреждения, погоду в конкретном пункте и условия забронированной программы.</p>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+      {landing.weatherScenarios && (
+        <section className={s.sectionIvory} aria-labelledby="danang-rain-options">
+          <div className={s.wrap}>
+            <div className={s.head}>
+              <p className={s.eyebrow}>План по фактической погоде</p>
+              <h2 id="danang-rain-options" className={s.orn}>Дананг в дождь: три сценария на день</h2>
+              <p>Ниже не прогноз на сегодня, а способ выбрать безопасный план. Перед поездкой сверяйте текущие предупреждения, погоду в конкретном пункте и условия забронированной программы.</p>
+            </div>
+            <div className={s.grid3}>
               {landing.weatherScenarios.map((plan) => (
-                <article key={plan.title} className="rounded-3xl bg-white p-6 shadow-sm">
-                  <h3 className="text-xl font-black text-green-900">{plan.title}</h3>
-                  <p className="mt-3 text-sm font-semibold text-[#245746]">{plan.conditions}</p>
-                  <p className="mt-4 leading-relaxed text-[#06251b]/80">{plan.activities}</p>
-                  <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900"><strong>Важно:</strong> {plan.caution}</p>
+                <article key={plan.title} className={`${s.card} ${s.block}`}>
+                  <h3>{plan.title}</h3>
+                  <p className={s.cond}>{plan.conditions}</p>
+                  <p>{plan.activities}</p>
+                  <p className={s.warn}><strong>Важно:</strong> {plan.caution}</p>
                 </article>
               ))}
             </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/ru/aktualno/bana-hills-in-rain" className="inline-flex min-h-11 items-center rounded-full bg-green-800 px-5 py-3 font-bold text-white">Бана Хиллс в дождь: подробный разбор →</Link>
-              <Link href="/ru/tours/ba-na-hills" className="inline-flex min-h-11 items-center rounded-full border border-green-800/20 bg-white px-5 py-3 font-bold text-green-800">Условия тура на Бана Хиллс →</Link>
+            <div className={s.actions} style={{ marginTop: 24 }}>
+              <Link href="/ru/aktualno/bana-hills-in-rain" className={s.btnGhost}>Бана Хиллс в дождь: подробный разбор →</Link>
+              <Link href="/ru/tours/ba-na-hills" className={s.btnGhost}>Условия тура на Бана Хиллс →</Link>
             </div>
-          </section>
-        )}
-
-        <section className="grid gap-6 md:grid-cols-2">
-          {landing.sections.map((section) => (
-            <article key={section.heading} className="rounded-[2rem] border border-[#06251b]/10 bg-white/70 p-6 md:p-8">
-              <h2 className="text-2xl font-black md:text-3xl">{section.heading}</h2>
-              <div className="mt-5 space-y-4 leading-relaxed text-[#06251b]/72">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-              {section.bullets && (
-                <ul className="mt-6 space-y-3">
-                  {section.bullets.map((item) => (
-                    <li key={item} className="flex gap-3 leading-relaxed text-[#06251b]/75">
-                      <span aria-hidden="true" className="mt-1 font-black text-green-700">✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
+          </div>
         </section>
+      )}
 
-        <section aria-labelledby="landing-options-title" className="rounded-[2rem] bg-[#06251b] p-6 text-white md:p-10">
-          <p className="text-sm font-bold uppercase tracking-[.18em] text-amber-300">Выбор маршрута</p>
-          <h2 id="landing-options-title" className="mt-3 text-3xl font-black md:text-4xl">{landing.cardsTitle}</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-white/70">{landing.cardsIntro}</p>
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
-            {landing.cards.map((card) => (
-              <article key={card.title} className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/10">
-                <h3 className="text-xl font-bold">{card.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/72">{card.text}</p>
-                {card.href && (
-                  card.href.startsWith("http") ? (
-                    <a href={card.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-bold text-amber-300 hover:text-amber-200">
-                      {card.label || "Подробнее"} ↗
-                    </a>
-                  ) : (
-                    <Link href={card.href} className="mt-5 inline-flex font-bold text-amber-300 hover:text-amber-200">
-                      {card.label || "Подробнее"} →
-                    </Link>
-                  )
+      <section className={landing.weatherScenarios ? s.section : s.sectionIvory} aria-label="Подробно">
+        <div className={s.wrap}>
+          <div className={s.grid2}>
+            {landing.sections.map((section) => (
+              <article key={section.heading} className={`${s.card} ${s.block}`}>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.bullets && (
+                  <ul className={s.check}>
+                    {section.bullets.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                 )}
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="grid gap-8 md:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[.18em] text-green-800">Понятный процесс</p>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">{landing.stepsTitle}</h2>
+      <section className={landing.weatherScenarios ? s.sectionIvory : s.section} aria-labelledby="landing-options-title">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Выбор маршрута</p>
+            <h2 id="landing-options-title" className={s.orn}>{landing.cardsTitle}</h2>
+            <p>{landing.cardsIntro}</p>
           </div>
-          <ol className="space-y-4">
-            {landing.steps.map((step, index) => (
-              <li key={step} className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-800 font-black text-white">
-                  {index + 1}
-                </span>
-                <span className="pt-1 leading-relaxed text-[#06251b]/75">{step}</span>
-              </li>
+          <div className={s.grid2}>
+            {landing.cards.map((card) => (
+              <article key={card.title} className={`${s.card} ${s.optCard}`}>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                {card.href && <CardLink href={card.href} label={card.label} />}
+              </article>
             ))}
-          </ol>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section className="rounded-[2rem] border border-[#06251b]/10 bg-white p-6 md:p-9">
-          <h2 className="text-3xl font-black">Частые вопросы</h2>
-          <div className="mt-5 divide-y divide-[#06251b]/10">
-            {landing.faq.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="cursor-pointer list-none pr-8 text-lg font-bold">
-                  {item.question}
-                  <span aria-hidden="true" className="float-right text-green-700 transition group-open:rotate-45">＋</span>
-                </summary>
-                <p className="mt-3 max-w-4xl leading-relaxed text-[#06251b]/68">{item.answer}</p>
+      <section className={landing.weatherScenarios ? s.section : s.sectionIvory} aria-labelledby="landing-steps-title">
+        <div className={s.wrap}>
+          <div className={s.stepsGrid}>
+            <div className={s.head}>
+              <p className={s.eyebrow}>Понятный процесс</p>
+              <h2 id="landing-steps-title" className={s.orn}>{landing.stepsTitle}</h2>
+              <p>Предоплата 30% — только после письменного подтверждения программы и цены. <Link href="/ru/booking-policy">Правила бронирования →</Link></p>
+            </div>
+            <ol className={s.steps}>
+              {landing.steps.map((step, index) => (
+                <li key={step} className={s.card}><b>{index + 1}</b><span>{step}</span></li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className={landing.weatherScenarios ? s.sectionIvory : s.section} aria-labelledby="landing-faq-title">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Вопросы и ответы</p>
+            <h2 id="landing-faq-title" className={s.orn}>Частые вопросы</h2>
+          </div>
+          <div className={s.faq}>
+            {landing.faq.map((item, i) => (
+              <details key={item.question} open={i === 0}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
               </details>
             ))}
           </div>
-          {landing.notice && <p className="mt-5 rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">{landing.notice}</p>}
-        </section>
+          {landing.notice && <p className={s.notice}>{landing.notice}</p>}
+        </div>
+      </section>
 
-        <section>
-          <h2 className="text-2xl font-black">Продолжить планирование</h2>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+      <section className={landing.weatherScenarios ? s.section : s.sectionIvory} aria-labelledby="landing-related-title">
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.eyebrow}>Дальше</p>
+            <h2 id="landing-related-title">Продолжить планирование</h2>
+          </div>
+          <div className={s.related}>
             {landing.relatedLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="group rounded-3xl border border-[#06251b]/10 bg-white/70 p-5 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md">
-                <p className="font-black text-green-800">{link.label} →</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#06251b]/65">{link.text}</p>
-              </Link>
+              <Link key={link.href} href={link.href} className={s.card}><b>{link.label} →</b><span>{link.text}</span></Link>
             ))}
           </div>
-        </section>
-
-        <section className="rounded-[2rem] bg-green-800 p-7 text-center text-white md:p-12">
-          <p className="text-sm font-bold uppercase tracking-[.2em] text-green-200">GoVietStay · поддержка на русском</p>
-          <h2 className="mx-auto mt-3 max-w-4xl text-3xl font-black md:text-5xl">{landing.ctaTitle}</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/80">{landing.ctaText}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-6 py-4 font-black text-green-900 transition hover:bg-green-50">
-              Написать в WhatsApp
-            </a>
-            <a href="https://t.me/GoVietStay" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-6 py-4 font-bold transition hover:bg-white/10">
-              Открыть Telegram
-            </a>
-          </div>
-          <p className="mt-5 text-sm text-white/65">WhatsApp: +84 937 762 607</p>
-        </section>
-      </div>
-
-      <footer className="border-t border-[#06251b]/10 px-5 py-8 text-center text-sm text-[#06251b]/60">
-        <p>GoVietStay · местные экскурсии, трансферы и поддержка во Вьетнаме</p>
-        <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold">
-          <Link href="/ru">Главная</Link>
-          <Link href="/ru/danang">Дананг</Link>
-          <Link href="/ru/hoi-an">Хойан</Link>
-          <Link href="/ru/hue">Хюэ</Link>
-          <Link href="/ru/transfer-danang">Трансфер</Link>
         </div>
-      </footer>
+      </section>
+
+      <section className={s.final} aria-labelledby="landing-cta-title">
+        <div className={s.wrap}>
+          <p className={s.eyebrow} style={{ justifyContent: "center" }}>GoVietStay · поддержка на русском</p>
+          <h2 id="landing-cta-title" className={s.orn}>{landing.ctaTitle}</h2>
+          <p>{landing.ctaText}</p>
+          <div className={s.finalActions}>
+            <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Открыть Telegram</a>
+            <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Написать в WhatsApp</a>
+          </div>
+          <p className={s.small}>WhatsApp: +84 937 762 607 · Telegram отвечает 24/7 на русском</p>
+        </div>
+      </section>
+
+      <RuFooter />
+      <RuBar source={src} whatsapp={whatsappUrl} />
     </main>
   );
 }
