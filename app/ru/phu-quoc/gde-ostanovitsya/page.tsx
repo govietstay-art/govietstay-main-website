@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["где остановиться на Фукуоке", "где жить Фукуок", "районы Фукуока", "отели Фукуок какой район"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya" },
   },
   robots: {
     index: true,

@@ -2279,3 +2279,8 @@
 .canvas:lang(ru) .main h2,
 .canvas:lang(ru) .main h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
 .canvas:lang(ru) .langOn { background: #1d5b43; color: #fff; }
+.ruTours {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(176, 141, 75, .55); color: #1d5b43 !important; font-weight: 700; font-size: 14px;
+  background: #fffdf9; white-space: nowrap;
+}

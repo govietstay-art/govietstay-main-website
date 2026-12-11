@@ -165,7 +165,7 @@ export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; 
         </div>
         <div className="mx-auto mt-12 max-w-5xl">
           <p className="text-xs font-semibold uppercase tracking-[4px] text-yellow-400">{ui.eyebrow}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight md:text-6xl">{policy.title}</h1>
+          <h1 className="mt-3 text-[2rem] font-bold leading-tight [overflow-wrap:anywhere] [hyphens:auto] sm:text-4xl md:text-6xl">{policy.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/80">{policy.summary}</p>
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/60">
             <div><dt className="inline">{ui.version} </dt><dd className="inline font-semibold text-white">{POLICY_META.version}</dd></div>
@@ -198,7 +198,7 @@ export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; 
         </div>
       </header>
 
-      <nav aria-label={ui.eyebrow} className="sticky top-0 z-10 border-b border-[#0b6b4f]/15 bg-[#f7f1df]/95 px-4 backdrop-blur md:px-10">
+      <nav aria-label={ui.eyebrow} className="sticky top-0 z-10 overflow-hidden border-b border-[#0b6b4f]/15 bg-[#f7f1df]/95 px-4 backdrop-blur md:px-10">
         <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto py-3">
           {POLICY_ORDER.map((s) => (
             <Link

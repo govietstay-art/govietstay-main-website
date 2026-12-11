@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["Фукуок впервые", "первый раз на Фукуоке", "Фукуок советы туристам", "Фукуок 2026 отдых"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/pervyy-raz",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/pervyy-raz" },
   },
   robots: {
     index: true,

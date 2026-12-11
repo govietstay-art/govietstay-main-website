@@ -161,6 +161,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
+      url: `${BASE_URL}/ru/morskaya-rybalka-danang-phu-quoc`,
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: BASE_URL,
       lastModified: new Date("2026-10-04T00:00:00.000Z"),
       changeFrequency: "weekly",

@@ -51,8 +51,11 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
   useEffect(() => {
     if (!open || !target) return;
     const el = document.getElementById(target);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
-    setTarget(null);
+    const id = requestAnimationFrame(() => {
+      el?.scrollIntoView({ block: "start" });
+      setTarget(null);
+    });
+    return () => cancelAnimationFrame(id);
   }, [open, target]);
 
   return (

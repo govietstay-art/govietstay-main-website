@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical },
+    alternates: { canonical, languages: { ru: canonical } },
     openGraph: {
       type: "article",
       locale: "ru_RU",

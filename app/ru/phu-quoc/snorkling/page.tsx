@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["снорклинг Фукуок", "снорклинг на Фукуоке", "3 острова Фукуок", "4 острова Фукуок"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/snorkling",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/snorkling" },
   },
   robots: {
     index: true,

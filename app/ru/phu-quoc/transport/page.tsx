@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["транспорт Фукуок", "такси Фукуок", "трансфер Фукуок", "частный автомобиль Фукуок"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/transport",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/transport" },
   },
   robots: {
     index: true,

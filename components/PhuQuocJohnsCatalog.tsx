@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { RuHeader, RuIco, ruExt, ruStyles as rs, ruTg } from "./ru/RuShell";
 import { FormEvent, useMemo, useState } from "react";
 import { PHU_QUOC_PUBLISHED_RATES } from "../lib/phuQuocPublishedRates";
@@ -169,7 +170,7 @@ export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language
       <section className={rs.hero} aria-labelledby="pq-tours-title">
         <div className={rs.heroInner}>
           <div>
-            <nav aria-label="Хлебные крошки" className={rs.crumbs}><a href="/ru">Главная</a><span aria-hidden="true">/</span><a href="/ru/phu-quoc">Фукуок</a><span aria-hidden="true">/</span><span aria-current="page">Экскурсии</span></nav>
+            <nav aria-label="Хлебные крошки" className={rs.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/phu-quoc">Фукуок</Link><span aria-hidden="true">/</span><span aria-current="page">Экскурсии</span></nav>
             <p className={rs.pill}>{t.eyebrow}</p>
             <h1 id="pq-tours-title">{t.title}</h1>
             <p className={rs.lead}>{t.lead}</p>

@@ -398,6 +398,9 @@ export function TravelKitApp({ lang, tool, initialCity, weather, rates }: Props)
                 copy.weatherUnavailable
               )}
             </p>
+            {lang === "ru" ? (
+              <Link className={styles.ruTours} href="/ru#catalog">Экскурсии и цены →</Link>
+            ) : null}
           </div>
         </header>
         <nav className={styles.rail} aria-label={copy.navLabel}>

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["индивидуальные экскурсии Фукуок", "частные экскурсии Фукуок", "русский гид Фукуок", "private tour Phu Quoc"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii" },
   },
   robots: {
     index: true,
