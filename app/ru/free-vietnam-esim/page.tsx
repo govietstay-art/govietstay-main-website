@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FreeEsimLanding from "../../../components/free-esim/FreeEsimLanding";
+import RuFreeEsim from "../../../components/ru/RuFreeEsim";
 const base="https://www.govietstay.com";
 export const metadata:Metadata={
  title:"Бесплатная eSIM во Вьетнаме для туристов | GoVietStay",description:"Впервые во Вьетнаме? Запросите подарочную eSIM через WhatsApp GoVietStay. Уточните условия, совместимость телефона и активацию.",
@@ -7,4 +7,4 @@ export const metadata:Metadata={
  robots:{index:true,follow:true},
  openGraph:{type:"website",title:"Бесплатная eSIM во Вьетнаме для туристов | GoVietStay",description:"Впервые во Вьетнаме? Запросите подарочную eSIM через WhatsApp GoVietStay. Уточните условия, совместимость телефона и активацию.",url:base+"/ru/free-vietnam-esim",siteName:"GoVietStay",images:[{url:base+"/travel-kit/da-nang-lady-buddha.webp",alt:"GoVietStay Vietnam"}]}
 };
-export default function Page(){return <FreeEsimLanding locale="ru"/>;}
+export default function Page(){return <RuFreeEsim />;}
