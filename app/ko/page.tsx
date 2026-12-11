@@ -323,9 +323,9 @@ export default function KoreanHome() {
             {steps.map((s, i) => <li key={s.t}><b>{i + 1}</b><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
           <div className={styles.policy}>
-            <div><h3>예약금</h3><p>일반 투어는 총액의 30%, 잔금 70%. 호텔·항공·크루즈 등은 조건이 다를 수 있으며 예약 전에 안내합니다.</p><Link href="/payment-policy">결제 규정 (영문) →</Link></div>
-            <div><h3>취소</h3><p>당일 투어는 출발 24시간 전까지 무료 취소, 12~24시간 전 50%, 12시간 이내 100%.</p><Link href="/cancellation-policy">취소 규정 (영문) →</Link></div>
-            <div><h3>결제 방법</h3><p>VietQR·Wise·Revolut 계좌이체, 가능한 예약은 PayPal·카드(수수료 최대 4.4%, 결제 전 표시).</p><Link href="/booking-policy">예약 규정 (영문) →</Link></div>
+            <div><h3>예약금</h3><p>일반 투어는 총액의 30%, 잔금 70%. 호텔·항공·크루즈 등은 조건이 다를 수 있으며 예약 전에 안내합니다.</p><Link href="/ko/payment-policy">결제 규정 →</Link></div>
+            <div><h3>취소</h3><p>당일 투어는 출발 24시간 전까지 무료 취소, 12~24시간 전 50%, 12시간 이내 100%.</p><Link href="/ko/cancellation-policy">취소 규정 →</Link></div>
+            <div><h3>결제 방법</h3><p>VietQR·Wise·Revolut 계좌이체, 가능한 예약은 PayPal·카드(수수료 최대 4.4%, 결제 전 표시).</p><Link href="/ko/booking-policy">예약 규정 →</Link></div>
           </div>
         </div>
       </section>
@@ -414,7 +414,7 @@ export default function KoreanHome() {
             <Link href="/ko">한국어 홈</Link><Link href="/ko/phu-quoc">푸꾸옥 가이드</Link><Link href="/ko/cham-island-tour">참섬 투어</Link><Link href="/social">GoVietStay Connect</Link>
           </p>
           <p className={styles.footerLinks}>
-            <Link href="/booking-policy">Booking Policy</Link><Link href="/payment-policy">Payment Policy</Link><Link href="/cancellation-policy">Cancellation Policy</Link><Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/ko/booking-policy">예약 규정</Link><Link href="/ko/payment-policy">결제 규정</Link><Link href="/ko/cancellation-policy">취소·환불</Link><Link href="/ko/privacy-policy">개인정보</Link>
           </p>
           <p className={styles.footerLang}>다른 언어: <Link href="/">English</Link><Link href="/ru">Русский</Link><Link href="/ja">日本語</Link><Link href="/tw">繁體中文</Link></p>
         </div>
