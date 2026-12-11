@@ -165,3 +165,36 @@
 @media (prefers-reduced-motion:reduce){.page *{transition:none!important}}
 /* layout's old dark internal-links block duplicates the new footer */
 .page+aside{display:none}
+
+/* tour page: content + sticky booking card */
+.tourGrid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+.tourMain{display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips span{border:1px solid var(--hair);background:rgba(255,253,249,.85);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--green)}
+.bookCard{position:sticky;top:84px;padding:24px}
+.bookCard h2{font-size:22px;margin:0 0 10px}
+.price{margin:0;font-size:15px;color:#3e4b44}
+.price b{font-family:Georgia,serif;font-size:28px;color:var(--green);font-weight:600}
+.priceNote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.fields{display:grid;gap:10px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--hair)}
+.fields label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--green)}
+.fields input,.fields select{font:inherit;font-weight:400;padding:11px 12px;border-radius:12px;border:1px solid var(--hair);background:#fbf7ef;color:var(--ink)}
+.fields2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bookBtns{display:grid;gap:10px;margin-top:18px}
+.bookBtns a{width:100%}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos figure{margin:0;background:#fff;padding:8px 8px 12px;border-radius:6px;box-shadow:0 22px 40px -26px rgba(60,40,10,.55)}
+.photos figure:nth-child(odd){transform:rotate(-1deg)}
+.photos figure:nth-child(even){transform:rotate(1deg)}
+.photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;display:block}
+.photos figcaption{text-align:center;font-family:Georgia,serif;font-style:italic;color:#6b5a3e;margin-top:8px;font-size:14px}
+.addPrice{font-family:Georgia,serif;font-size:26px;color:var(--green);margin:4px 0 0!important}
+.quote{font-family:Georgia,"Noto Serif",serif;font-size:18px;line-height:1.5;color:var(--green);margin:0 0 12px}
+.quoteMeta{font-size:13px;color:var(--muted);margin:0}
+.quoteMeta a{color:var(--green2);text-decoration:underline!important}
+@media (max-width:1000px){.tourGrid{grid-template-columns:1fr}.bookCard{position:static}}
+@media (max-width:640px){.photos{grid-template-columns:1fr}.bookCard{padding:20px}}
+.tourGrid>*,.grid2>*,.grid3>*,.answerGrid>*,.stepsGrid>*,.heroInner>*{min-width:0}
+.fields input,.fields select{width:100%;min-width:0}
+.page :is(p,li,h1,h2,h3,span,b){overflow-wrap:anywhere}
