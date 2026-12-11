@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Third-party photos used on /ru pages are fetched once by GoVietStay's own
+  // image optimizer and served from govietstay.com (guests' browsers never call
+  // Wikimedia or Unsplash directly). Exact paths only.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/thumb/**" },
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" },
+    ],
+  },
   async headers() {
     return [
       { source: "/logo.png", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },

@@ -2117,7 +2117,7 @@ function PhuQuocTourDetail({ tour }: { tour: PhuQuocTour }) {
     <article className="overflow-hidden rounded-[2rem] bg-white text-[#06251b] shadow-2xl">
       <div className="relative aspect-[16/9] bg-[#e5ede8]">
         {/* Drive thumbnail URLs point to the specific supplier tour folder, not unrelated stock photos. */}
-        <img src={images[galleryIndex] || tour.image} alt={tour.title+" — фото "+(galleryIndex+1)} className="h-full w-full object-cover"
+        <img src={images[galleryIndex] || tour.image} alt={tour.title+" — фото "+(galleryIndex+1)} loading="lazy" decoding="async" className="h-full w-full object-cover"
           onError={(event)=>{if(event.currentTarget.src!==new URL(tour.image,window.location.origin).href)event.currentTarget.src=tour.image;}} />
       </div>
       {images.length>1 && <div className="grid grid-cols-3 gap-2 p-3">

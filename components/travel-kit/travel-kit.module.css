@@ -2073,7 +2073,7 @@
   position: absolute;
   inset: 0;
   z-index: -3;
-  background-image: linear-gradient(90deg, rgba(3,30,29,.93) 3%, rgba(4,39,36,.79) 60%, rgba(4,38,35,.54)), url('/travel-kit/opt/da-nang-golden-bridge-960.webp');
+  background-image: linear-gradient(90deg, rgba(3,30,29,.93) 3%, rgba(4,39,36,.79) 60%, rgba(4,38,35,.54)), url('/travel-kit/opt/da-nang-golden-bridge-640.webp');
   background-size: cover;
   background-position: center 36%;
   filter: saturate(.8);
@@ -2284,3 +2284,6 @@
   border: 1px solid rgba(176, 141, 75, .55); color: #1d5b43 !important; font-weight: 700; font-size: 14px;
   background: #fffdf9; white-space: nowrap;
 }
+
+/* Perf: below-the-fold intro sections render only when near the viewport. */
+.hybridStory, .hybridDestinations { content-visibility: auto; contain-intrinsic-size: auto 900px; }

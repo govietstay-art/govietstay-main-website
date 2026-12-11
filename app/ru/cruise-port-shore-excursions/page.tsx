@@ -206,7 +206,7 @@ function PlanGrid({ plans, photos }: { plans: { time: string; title: string; pla
     <div className={s.grid3}>
       {plans.map((x, i) => (
         <article key={x.time} className={s.card} style={{ overflow: "hidden", padding: 0, display: "flex", flexDirection: "column" }}>
-          <img src={photos[i]} alt={x.title} loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "16/10", objectFit: "cover", display: "block" }} />
+          <Image src={photos[i]} alt={x.title} width={1100} height={688} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "16/10", objectFit: "cover", display: "block" }} />
           <div className={s.block} style={{ flex: 1 }}>
             <p className={s.cond}>{x.time}</p>
             <h3>{x.title}</h3>
@@ -279,7 +279,7 @@ export default function Page() {
               { image: CRUISE_IMAGES.banahills, title: "Ba Na Hills", detail: "Золотой мост" },
             ].map((place) => (
               <a href="#itineraries" key={place.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
-                <img src={place.image} alt={place.detail} loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "4/3", objectFit: "cover", display: "block" }} />
+                <Image src={place.image} alt={place.detail} width={1100} height={825} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "4/3", objectFit: "cover", display: "block" }} />
                 <div className={s.block} style={{ padding: "14px 18px" }}><b>{place.title}</b><p style={{ margin: 0 }}>{place.detail}</p></div>
               </a>
             ))}
@@ -294,7 +294,7 @@ export default function Page() {
           <div className={s.grid2}>
             {portCards.map((p, i) => (
               <article key={p.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
-                <img src={i === 0 ? CRUISE_IMAGES.haivan : CRUISE_IMAGES.mykhe} alt={i === 0 ? "Виды перевала Хайван недалеко от порта Чан Май" : "Побережье Дананга недалеко от порта Тьен Са"} loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
+                <Image src={i === 0 ? CRUISE_IMAGES.haivan : CRUISE_IMAGES.mykhe} alt={i === 0 ? "Виды перевала Хайван недалеко от порта Чан Май" : "Побережье Дананга недалеко от порта Тьен Са"} width={1100} height={619} sizes="(max-width: 700px) 100vw, 560px" style={{ width: "100%", height: "auto", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
                 <div className={s.block}>
                   <h3>{p.title}</h3>
                   <p>{p.subtitle}</p>

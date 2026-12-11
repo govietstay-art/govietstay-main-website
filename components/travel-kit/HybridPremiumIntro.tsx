@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import type { CityId, Lang } from "@/lib/travel-kit/types";
 import styles from "./travel-kit.module.css";
 
@@ -110,6 +111,10 @@ const DESTINATIONS: { city: CityId; label: string; slug: string; image: string; 
 
 export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId }) {
   const t = INTRO[lang];
+  // The hero backdrop is a CSS background (found late by the browser) and is
+  // the LCP element on phones: start fetching it with the HTML.
+  preload("/travel-kit/opt/da-nang-golden-bridge-640.webp", { as: "image", fetchPriority: "high", media: "(max-width: 959px)" });
+  preload("/travel-kit/opt/da-nang-golden-bridge-960.webp", { as: "image", fetchPriority: "high", media: "(min-width: 960px)" });
   const prefix = `/${lang}/travel-kit`;
 
   const featureLinks = [
@@ -144,7 +149,7 @@ export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId })
           <div className={styles.hybridArtStage} aria-hidden="true">
             <div className={styles.hybridArtHalo} />
             <div className={styles.hybridOrbit} />
-            <Image className={styles.hybridArtwork} src="/travel-kit/hybrid-premium/3d-travel-companion.webp" alt={t.imageAlt} width={1200} height={800} sizes="(max-width: 767px) 96vw, 520px" priority unoptimized />
+            <Image className={styles.hybridArtwork} src="/travel-kit/hybrid-premium/3d-travel-companion.webp" alt={t.imageAlt} width={1200} height={800} sizes="(max-width: 767px) 96vw, 520px" />
             <div className={styles.hybridFloatTicket}><span>✦  FREE TRAVEL KIT</span><small>MADE FOR YOUR ADVENTURE</small></div>
             <div className={styles.hybridFloatSeal}>✳ <small>GO<br />VIET<br />STAY</small></div>
           </div>

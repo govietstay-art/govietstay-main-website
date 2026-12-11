@@ -1,5 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
+import { createHash } from "node:crypto";
 import PublicInquiryForm from "../PublicInquiryForm";
 import { signaturePath, signatureSlugs, findSignature, type SignatureExperience } from "../../lib/daNangSignatureExperiences";
 import { nightCopy, nightPath, priceReference } from "../../lib/nightBitesCityLights";
@@ -8,7 +9,15 @@ import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "./
 // RU 2027 design for /ru/local-experiences/* (3 signature city tours + Night Bites).
 // Copy comes unchanged from lib/daNangSignatureExperiences + lib/nightBitesCityLights.
 // Photos are credited Wikimedia Commons destination illustrations (not guest photos).
-const commons = (file: string, width: number) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
+// Direct upload.wikimedia.org thumbnail (standard 1280px step), served through
+// GoVietStay's own image optimizer (next/image), so the guest's browser only
+// talks to govietstay.com: no Wikimedia redirect hop, WebP/AVIF, cached at the edge.
+const commons = (file: string, _width?: number) => {
+  const name = file.replaceAll(" ", "_");
+  const h = createHash("md5").update(name).digest("hex");
+  const enc = encodeURIComponent(name);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enc}/1280px-${enc}`;
+};
 const GUIDE = "Язык гида: стандартно английский. Русскоязычный или италоязычный гид не включён по умолчанию. Свяжитесь с нами заранее: проверим наличие и возможную доплату.";
 const imgStyle = { width: "100%", aspectRatio: "4/3", objectFit: "cover", display: "block", borderRadius: 14 } as const;
 
@@ -28,7 +37,7 @@ function Hero({ id, crumb, pill, h1, lead, wa, src, img, alt, chips }: { id: str
           </div>
         </div>
         <div className={s.heroVisual}>
-          <img className={s.heroImg} src={img} alt={alt} width={1400} height={933} fetchPriority="high" />
+          <Image className={s.heroImg} src={img} alt={alt} width={1280} height={853} preload sizes="(max-width: 1000px) 100vw, 560px" />
         </div>
       </div>
     </section>
@@ -83,7 +92,7 @@ export function RuSignaturePage({ experience }: { experience: SignatureExperienc
         <div className={s.wrap}>
           <div className={s.grid2} style={{ alignItems: "center" }}>
             <div className={s.head}><p className={s.eyebrow}>01 · {c.h1}</p><h2 id="exp-story" className={s.orn}>{c.storyQuestion}</h2><p>{c.story}</p></div>
-            <figure style={{ margin: 0 }}><img src={commons(ph[1].file, 1080)} alt={c.photoAlt[1]} loading="lazy" style={imgStyle} /><figcaption className={s.fine}>{c.sourceNote}</figcaption></figure>
+            <figure style={{ margin: 0 }}><Image src={commons(ph[1].file, 1080)} alt={c.photoAlt[1]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} /><figcaption className={s.fine}>{c.sourceNote}</figcaption></figure>
           </div>
           <div className={s.head} style={{ marginTop: 34 }}><h2>{c.whoHeading}</h2></div>
           <ul className={s.check} style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>{c.who.map((w) => <li key={w}>{w}</li>)}</ul>
@@ -95,8 +104,8 @@ export function RuSignaturePage({ experience }: { experience: SignatureExperienc
           <div className={s.head}><p className={s.eyebrow}>Маршрут</p><h2 id="exp-route" className={s.orn}>{c.routeHeading}</h2><p>{c.routeNote}</p></div>
           <ol className={s.steps}>{c.stops.map((st) => <li key={st.time} className={s.card}><b style={{ minWidth: 64, fontSize: 14 }}>{st.time}</b><span><strong>{st.title}.</strong> {st.body}</span></li>)}</ol>
           <div className={s.grid2} style={{ marginTop: 18 }}>
-            <img src={commons(ph[2].file, 900)} alt={c.photoAlt[2]} loading="lazy" style={imgStyle} />
-            <img src={commons(ph[3].file, 900)} alt={c.photoAlt[3]} loading="lazy" style={imgStyle} />
+            <Image src={commons(ph[2].file, 900)} alt={c.photoAlt[2]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} />
+            <Image src={commons(ph[3].file, 900)} alt={c.photoAlt[3]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} />
           </div>
         </div>
       </section>
@@ -172,7 +181,7 @@ export function RuNightBitesPage() {
         <div className={s.wrap}>
           <div className={s.grid2} style={{ alignItems: "center" }}>
             <div className={s.head}><p className={s.eyebrow}>01 · {c.h1}</p><h2 id="night-story" className={s.orn}>{c.introTitle}</h2><p>{c.intro}</p></div>
-            <figure style={{ margin: 0 }}><img src={commons(NIGHT_PHOTOS[2].file, 1080)} alt={c.photoAlt[2]} loading="lazy" style={imgStyle} /><figcaption className={s.fine}>{c.sourcePhoto}</figcaption></figure>
+            <figure style={{ margin: 0 }}><Image src={commons(NIGHT_PHOTOS[2].file, 1080)} alt={c.photoAlt[2]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} /><figcaption className={s.fine}>{c.sourcePhoto}</figcaption></figure>
           </div>
           <div className={s.head} style={{ marginTop: 34 }}><h2>{c.whoTitle}</h2></div>
           <ul className={s.check} style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>{c.who.map((w) => <li key={w}>{w}</li>)}</ul>
@@ -184,8 +193,8 @@ export function RuNightBitesPage() {
           <div className={s.head}><p className={s.eyebrow}>Маршрут</p><h2 id="night-route" className={s.orn}>{c.journeyTitle}</h2><p>{c.journeyIntro}</p></div>
           <ol className={s.steps}>{c.itinerary.map((st) => <li key={st.time} className={s.card}><b style={{ minWidth: 64, fontSize: 14 }}>{st.time}</b><span><strong>{st.title}.</strong> {st.detail}</span></li>)}</ol>
           <div className={s.grid2} style={{ marginTop: 18 }}>
-            <img src={commons(NIGHT_PHOTOS[1].file, 900)} alt={c.photoAlt[1]} loading="lazy" style={imgStyle} />
-            <img src={commons(NIGHT_PHOTOS[3].file, 900)} alt={c.photoAlt[3]} loading="lazy" style={imgStyle} />
+            <Image src={commons(NIGHT_PHOTOS[1].file, 900)} alt={c.photoAlt[1]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} />
+            <Image src={commons(NIGHT_PHOTOS[3].file, 900)} alt={c.photoAlt[3]} width={1280} height={960} sizes="(max-width: 700px) 100vw, 540px" style={imgStyle} />
           </div>
         </div>
       </section>

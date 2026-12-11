@@ -460,3 +460,7 @@
   .signature{font-size:26px}
   .head h2::after{margin-top:14px}
 }
+
+/* Perf: skip style/layout/paint of below-the-fold sections until they near the
+   viewport (no visual change; anchors still resolve). */
+.section:not(#help),.sectionIvory,.assistant,.final{content-visibility:auto;contain-intrinsic-size:auto 900px}
