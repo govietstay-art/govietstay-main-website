@@ -3,11 +3,15 @@
  * canonical source: when its wording changes, update these versions in the
  * same commit and keep the same section ids, order and version number.
  *
- * Owner asked (2026-12-11) for the Booking Policy in Russian, Italian and
- * Traditional Chinese. The other policies link to their English pages.
+ * Owner asked (2026-12-11) for all four policies in Russian, Italian and
+ * Traditional Chinese. Booking is below; the other three are in
+ * lib/policyTranslations/. A policy missing for a locale links to English.
  */
 
 import type { Policy, PolicyBlock, PolicySlug } from "./policies";
+import { CANCELLATION_RU, PAYMENT_RU, PRIVACY_RU } from "./policyTranslations/ru";
+import { CANCELLATION_IT, PAYMENT_IT, PRIVACY_IT } from "./policyTranslations/it";
+import { CANCELLATION_ZH_TW, PAYMENT_ZH_TW, PRIVACY_ZH_TW } from "./policyTranslations/zhTW";
 
 export type PolicyLocale = "en" | "ru" | "it" | "zh-TW";
 
@@ -78,8 +82,8 @@ export const POLICY_UI: Record<PolicyLocale, PolicyUi> = {
     responsibleNote: "К Вашему бронированию применяются условия, действовавшие на момент его подтверждения. Изменения этих правил не распространяются на уже подтверждённые бронирования.",
     contactLabel: "Написать в WhatsApp",
     contactShort: "WhatsApp",
-    navLabels: { "booking-policy": "Бронирование", "payment-policy": "Оплата (EN)", "cancellation-policy": "Отмена (EN)", "privacy-policy": "Данные (EN)" },
-    englishOnly: "Правила оплаты, отмены и конфиденциальности пока доступны на английском языке.",
+    navLabels: { "booking-policy": "Бронирование", "payment-policy": "Оплата", "cancellation-policy": "Отмена и возврат", "privacy-policy": "Конфиденциальность" },
+    englishOnly: "",
     languages: "Язык",
   },
   it: {
@@ -99,8 +103,8 @@ export const POLICY_UI: Record<PolicyLocale, PolicyUi> = {
     responsibleNote: "Alla tua prenotazione si applicano le condizioni in vigore al momento della conferma. Le modifiche a questa policy non valgono per le prenotazioni già confermate.",
     contactLabel: "Scrivici su WhatsApp",
     contactShort: "WhatsApp",
-    navLabels: { "booking-policy": "Prenotazione", "payment-policy": "Pagamento (EN)", "cancellation-policy": "Cancellazione (EN)", "privacy-policy": "Privacy (EN)" },
-    englishOnly: "Le condizioni di pagamento, cancellazione e privacy sono per ora disponibili in inglese.",
+    navLabels: { "booking-policy": "Prenotazione", "payment-policy": "Pagamento", "cancellation-policy": "Cancellazione", "privacy-policy": "Privacy" },
+    englishOnly: "",
     languages: "Lingua",
   },
   "zh-TW": {
@@ -121,8 +125,8 @@ export const POLICY_UI: Record<PolicyLocale, PolicyUi> = {
     contactLabel: "LINE 聯絡我們",
     contactShort: "LINE",
     contactUrl: "https://line.me/ti/p/VWxCn8-3Tz",
-    navLabels: { "booking-policy": "預訂須知", "payment-policy": "付款（英文）", "cancellation-policy": "取消（英文）", "privacy-policy": "隱私（英文）" },
-    englishOnly: "付款、取消與隱私政策目前僅提供英文版。",
+    navLabels: { "booking-policy": "預訂須知", "payment-policy": "付款須知", "cancellation-policy": "取消與退款", "privacy-policy": "隱私權" },
+    englishOnly: "",
     languages: "語言",
   },
 };
@@ -486,6 +490,9 @@ const BOOKING_ZH_TW: Policy = {
 /** Translated policies. A slug missing here is English-only for that locale. */
 export const POLICY_TRANSLATIONS: Partial<Record<PolicySlug, Partial<Record<Exclude<PolicyLocale, "en">, Policy>>>> = {
   "booking-policy": { ru: BOOKING_RU, it: BOOKING_IT, "zh-TW": BOOKING_ZH_TW },
+  "payment-policy": { ru: PAYMENT_RU, it: PAYMENT_IT, "zh-TW": PAYMENT_ZH_TW },
+  "cancellation-policy": { ru: CANCELLATION_RU, it: CANCELLATION_IT, "zh-TW": CANCELLATION_ZH_TW },
+  "privacy-policy": { ru: PRIVACY_RU, it: PRIVACY_IT, "zh-TW": PRIVACY_ZH_TW },
 };
 
 export function policyLocales(slug: PolicySlug): PolicyLocale[] {
