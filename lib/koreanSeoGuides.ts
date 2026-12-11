@@ -1,3 +1,5 @@
+import { KO_NEW_GUIDES } from "./korea/koNewGuides";
+
 export type KoreanSeoGuide = {
   slug: string;
   title: string;
@@ -16,7 +18,7 @@ export type KoreanSeoGuide = {
   updated: string;
 };
 
-export const koreanSeoGuides: KoreanSeoGuide[] = [
+const baseKoreanSeoGuides: KoreanSeoGuide[] = [
   {
     "slug": "danang-free-travel",
     "title": "다낭 자유여행 2026–2027 | 동선·투어·교통 가이드 | GoVietStay",
@@ -922,6 +924,9 @@ export const koreanSeoGuides: KoreanSeoGuide[] = [
   ...guide,
   updated: "2026-08-26",
 }));
+
+/** Original 10 Da Nang guides + batch 3b pages (lib/korea/koNewGuides.ts). */
+export const koreanSeoGuides: KoreanSeoGuide[] = [...baseKoreanSeoGuides, ...KO_NEW_GUIDES];
 
 export function getKoreanSeoGuide(slug: string) {
   return koreanSeoGuides.find((guide) => guide.slug === slug);

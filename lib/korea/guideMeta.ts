@@ -45,6 +45,7 @@ const SRC = {
   visa: { label: "Tuoi Tre News · 한국 45일 무비자 (2028년 3월 14일까지)", href: "https://news.tuoitre.vn/vietnam-to-extend-visa-exemption-for-citizens-of-12-countries-until-2028-10385082.htm" },
   evisa: { label: "베트남 e-Visa 공식 사이트", href: "https://evisa.gov.vn/" },
   pqArrival: { label: "Dan Tri · 푸꾸옥 사전 입국 신고 의무화 (2026.6.1)", href: "https://dtinews.dantri.com.vn/print/20260602133753615.htm" },
+  vnatVisa: { label: "베트남 관광청 · 비자 요건 (무비자 45일, e-비자 90일)", href: "https://www.vietnam.travel/kr/plan-your-trip/visa-requirements" },
   preArrival: { label: "베트남 사전 입국 신고 공식 사이트", href: "https://prearrival.immigration.gov.vn/" },
 } satisfies Record<string, KoSource>;
 
@@ -62,6 +63,11 @@ export const KO_GUIDE_META: Record<string, Meta> = {
   "danang-3n4d-itinerary": { hero: IMG.lanternRiver, inline: [IMG.hue, IMG.cham], sources: [SRC.danangWeather] },
   "danang-with-kids": { hero: IMG.sup, inline: [IMG.beach, IMG.miQuang] },
   "korean-travel-support": { hero: IMG.street, inline: [IMG.airport, IMG.food], sources: [SRC.visa, SRC.evisa] },
+  "vietnam-entry-visa": { hero: IMG.airport, inline: [IMG.van, IMG.street], sources: [SRC.visa, SRC.vnatVisa, SRC.evisa, SRC.pqArrival, SRC.preArrival] },
+  "danang-weather-by-month": { hero: IMG.beach, inline: [IMG.cham, IMG.bana], sources: [SRC.danangWeather] },
+  "danang-to-hoi-an": { hero: IMG.lanternRiver, inline: [IMG.coconutBoat, IMG.yellowAlley] },
+  "danang-parents-trip": { hero: IMG.van, inline: [IMG.goldenHands, IMG.massage], sources: [SRC.danangWeather] },
+  "vietnam-esim": { hero: IMG.street, inline: [IMG.airport] },
   "phu-quoc/weather": { hero: IMG.pqSunset, inline: [IMG.pqBeach, IMG.pqSnorkel], sources: [SRC.pqWeather] },
   "phu-quoc/where-to-stay": { hero: IMG.pqAerial, inline: [IMG.pqLongBeach, IMG.pqSunsetTown] },
   "phu-quoc/free-travel": { hero: IMG.pqIsland, inline: [IMG.pqCable, IMG.pqSunsetTown], sources: [SRC.pqArrival, SRC.preArrival, SRC.visa] },
