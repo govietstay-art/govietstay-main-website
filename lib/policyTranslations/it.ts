@@ -50,7 +50,7 @@ export const PAYMENT_IT: Policy = {
         ul(
           "Bonifico bancario vietnamita in VND, tramite VietQR o le coordinate indicate nella pagina di pagamento.",
           "Bonifico internazionale con Wise, Revolut o la tua banca, sul conto indicato nella pagina di pagamento.",
-          "PayPal o una carta Visa / Mastercard idonea, se l'opzione è attiva per la tua prenotazione. I pagamenti con PayPal e carta hanno una commissione del 4,4%.",
+          "PayPal o una carta Visa / Mastercard idonea, se l'opzione è attiva per la tua prenotazione. Per PayPal e carta può essere applicata una commissione fino al 4,4%: se si applica, la vedi nella pagina di pagamento prima di pagare.",
         ),
         p("La disponibilità dipende dal tuo Paese, dalla tua banca e dal fornitore di pagamento. Annunciamo nuovi metodi solo dopo aver verificato che funzionano davvero."),
       ],
@@ -67,7 +67,7 @@ export const PAYMENT_IT: Policy = {
       id: "fees",
       heading: "Commissioni di pagamento",
       blocks: [
-        p("I pagamenti con PayPal e carta hanno una commissione del 4,4%. Sui bonifici (VietQR, Wise, Revolut o la tua banca) GoVietStay non applica commissioni, ma la tua banca o il fornitore possono applicare una propria commissione o un margine sul cambio."),
+        p("Per PayPal e carta può essere applicata una commissione fino al 4,4%. Si concorda per ogni prenotazione: se si applica, la pagina di pagamento mostra la commissione e il totale prima che tu paghi; altrimenti la copre GoVietStay. Sui bonifici (VietQR, Wise, Revolut o la tua banca) GoVietStay non applica commissioni, ma la tua banca o il fornitore possono applicare una propria commissione o un margine sul cambio."),
         p("Ti informiamo prima del pagamento di ogni commissione a tuo carico. In alcuni casi GoVietStay copre la commissione in parte o del tutto."),
         p("Non applichiamo costi nascosti e non ti chiediamo mai di pagare importi non concordati."),
       ],
@@ -88,7 +88,7 @@ export const PAYMENT_IT: Policy = {
   ],
   faq: [
     { q: "Quanto devo versare come acconto?", a: "Il 30% del valore della prenotazione per tour e servizi standard; il saldo del 70% si paga come concordato. Alcuni servizi, come hotel, crociere o voli, possono avere condizioni diverse, che ti spieghiamo prima della conferma." },
-    { q: "Posso pagare con carta o PayPal?", a: "Sì, se l'opzione è attiva per la tua prenotazione. PayPal e carta hanno una commissione del 4,4%. Sui bonifici con VietQR, Wise o Revolut GoVietStay non applica commissioni." },
+    { q: "Posso pagare con carta o PayPal?", a: "Sì, se l'opzione è attiva per la tua prenotazione. Per PayPal e carta può essere applicata una commissione fino al 4,4%, che concordiamo con te e mostriamo nella pagina di pagamento prima del pagamento. Sui bonifici con VietQR, Wise o Revolut GoVietStay non applica commissioni." },
     { q: "Come capisco se una richiesta di pagamento è autentica?", a: "I link ufficiali iniziano con https://www.govietstay.com/pay/ e ti vengono inviati personalmente dopo che abbiamo confermato i dettagli della prenotazione. Se qualcosa ti sembra strano, scrivici su WhatsApp prima di pagare." },
   ],
 };

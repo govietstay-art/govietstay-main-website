@@ -38,6 +38,7 @@
                 ],
     "exclude":  [
                     "node_modules",
+                    "supabase/functions/**/*",
                     "GOVIETSTAY-CRUISE-LANDING-EN-RU-V*/**/*"
                 ]
 }

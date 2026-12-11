@@ -121,6 +121,8 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
   const [paymentViewsByBooking, setPaymentViewsByBooking] = useState<Record<string, PaymentMethodView>>({});
+  /** PayPal/card fee % per active link (payment_links.paypal_fee_percent); missing = 0, absorbed by GoVietStay. */
+  const [linkFees, setLinkFees] = useState<Record<string, number>>({});
   const [bookingView, setBookingView] = useState<"active"|"archive"|"receivable"|"all">("active");
   const [data, setData] = useState<LoadData>({
     staff: null,
@@ -188,6 +190,8 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
         payments: result.payments || [],
         links: result.links || [],
       });
+      const fees = await supabase.rpc("admin_payment_link_fees");
+      if (!fees.error) setLinkFees(Object.fromEntries((fees.data || []).map((x: { link_id: string; paypal_fee_percent: number }) => [x.link_id, Number(x.paypal_fee_percent) || 0])));
     } catch (e: any) {
       setError(e.message || "Không tải được Payment Center.");
     } finally {
@@ -322,6 +326,20 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
       const url = paymentUrl({...link, booking_id: b.id});
       await navigator.clipboard?.writeText(url).catch(() => {});
       setMessage(`Đã tạo và copy payment link: ${url}`);
+    });
+  }
+
+  function togglePaypalFee(link: PaymentLink) {
+    const enable = !(linkFees[link.id] > 0);
+    const extra = Math.round(Number(link.amount_vnd || 0) * 0.044);
+    const question = enable
+      ? `Bật phí PayPal/thẻ 4,4% cho link này?\n\nKhách trả qua PayPal/thẻ sẽ trả thêm ${money(extra)}. Booking vẫn chỉ ghi nhận ${money(link.amount_vnd)}. Chỉ bật khi khách đã đồng ý.`
+      : "Tắt phí PayPal/thẻ cho link này? GoVietStay sẽ tự chịu phí.";
+    if (!window.confirm(question)) return;
+    void runAction(async () => {
+      const { data: pct, error: rpcError } = await supabase.rpc("admin_set_payment_link_paypal_fee", { p_link_id: link.id, p_enabled: enable });
+      if (rpcError) throw new Error(rpcError.message);
+      setMessage(Number(pct) > 0 ? "Đã bật phí PayPal/thẻ 4,4% cho link này." : "Đã tắt phí PayPal/thẻ. GoVietStay tự chịu phí.");
     });
   }
 
@@ -484,6 +502,9 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
               <button className="gpay-btn light" type="button" onClick={() => void copyLink(link)}>Copy link</button>
               <button className="gpay-btn light" type="button" onClick={() => shareWhatsApp(b, link)}>WhatsApp</button>
               <a className="gpay-btn light" href={paymentUrl(link)} target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <button className={`gpay-btn ${linkFees[link.id] > 0 ? "gold" : "light"}`} type="button" aria-pressed={linkFees[link.id] > 0} onClick={() => togglePaypalFee(link)} title="Phí PayPal/thẻ do khách trả (chỉ bật khi khách đã đồng ý)">
+                PayPal +4,4%: {linkFees[link.id] > 0 ? "BẬT" : "TẮT"}
+              </button>
               <button className="gpay-btn danger" type="button" onClick={() => cancelLink(b, link)}>Cancel</button>
             </div>
           </div>}
