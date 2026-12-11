@@ -11,9 +11,15 @@ import { useState } from "react";
 const WA_NUMBER = "84937762607";
 // Official GoVietStay bot (lib/ecosystemRegistry.ts "telegram-bot"). The Mini App opens from the
 // bot menu; there is no public startapp link. Never the personal-type @GoVietStay account.
+// The bot (govietstay-telegram-miniapp api/telegram.js) accepts `/start <source>` matching
+// [A-Za-z0-9_-]{1,64}; a ru_/en_ prefix sets the reply language. The payload marks the
+// Google Maps handoff; the bot keeps it in conversation context only (not persisted yet).
 const TELEGRAM_BOT = "https://t.me/govietstay_travel_bot";
+const telegramFromMaps = (lang: "ru" | "en") => `${TELEGRAM_BOT}?start=${lang}_google_maps`;
 const LINE_CONTACT = "https://line.me/ti/p/VWxCn8-3Tz";
 const LINE_COMMUNITY = "https://line.me/ti/g/RSdhNFnsh3";
+
+const PRIMARY_COLOR: Record<string, string> = { whatsapp: "#25D366", line: "#06C755", telegram_bot: "#229ED9" };
 
 type Cta = { channel: string; label: string; href: string; primary?: boolean; external?: boolean };
 type Copy = { lang: string; title: string; body: string; dismiss: string; ctas: Cta[] };
@@ -28,7 +34,7 @@ const COPY: Record<string, Copy> = {
     dismiss: "Close",
     ctas: [
       { channel: "whatsapp", label: "WhatsApp a local expert", href: wa("Hi GoVietStay! I found you on Google Maps and would like help planning a private tour."), primary: true, external: true },
-      { channel: "telegram_bot", label: "Telegram assistant", href: TELEGRAM_BOT, external: true },
+      { channel: "telegram_bot", label: "Telegram assistant", href: telegramFromMaps("en"), external: true },
       { channel: "website_cruise", label: "Cruise shore excursions", href: "/en/cruise-port-shore-excursions" },
     ],
   },
@@ -38,8 +44,9 @@ const COPY: Record<string, Copy> = {
     body: "Местная команда в Дананге: индивидуальные туры, отдых с детьми, круизные экскурсии.",
     dismiss: "Закрыть",
     ctas: [
-      { channel: "whatsapp", label: "Написать в WhatsApp", href: wa("Здравствуйте, GoVietStay! Нашёл(ла) вас в Google Картах, хочу подобрать индивидуальный тур."), primary: true, external: true },
-      { channel: "telegram_bot", label: "Telegram-помощник", href: TELEGRAM_BOT, external: true },
+      // Telegram First for Russian-speaking guests; WhatsApp is the secondary channel.
+      { channel: "telegram_bot", label: "Написать в Telegram", href: telegramFromMaps("ru"), primary: true, external: true },
+      { channel: "whatsapp", label: "WhatsApp", href: wa("Здравствуйте, GoVietStay! Нашёл(ла) вас в Google Картах, хочу подобрать индивидуальный тур."), external: true },
       { channel: "website_cruise", label: "Круизные экскурсии", href: "/ru/cruise-port-shore-excursions" },
     ],
   },
@@ -113,7 +120,7 @@ export default function MapsWelcome({ locale }: { locale: string }) {
                 fontWeight: 800,
                 fontSize: 13,
                 textDecoration: "none",
-                background: cta.primary ? (cta.channel === "line" ? "#06C755" : "#25D366") : "rgba(255,255,255,0.12)",
+                background: cta.primary ? PRIMARY_COLOR[cta.channel] || "#25D366" : "rgba(255,255,255,0.12)",
                 color: "#fff",
                 border: cta.primary ? "none" : "1px solid rgba(255,255,255,0.35)",
               }}
