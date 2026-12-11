@@ -614,7 +614,7 @@ export default function AdminV5() {
         const {error:leadError}=await supabase.from("leads").update({status:"won"}).eq("id",vals.lead_id);
         if(leadError) console.warn("Lead status update skipped",leadError.message);
         // Website-inquiry leads are created without a contact; attach the one just saved.
-        await supabase.from("leads").update({contact_id:contactId}).eq("id",vals.lead_id).is("contact_id",null);
+        if(contactId) await supabase.from("leads").update({contact_id:contactId}).eq("id",vals.lead_id).is("contact_id",null);
       }
       if(vals.inquiry_id){
         const {error:inqError}=await supabase.from("gvs_public_inquiries").update({status:"converted",updated_at:new Date().toISOString()}).eq("id",vals.inquiry_id).in("status",["pending","contacted"]);
