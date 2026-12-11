@@ -103,8 +103,8 @@ export function connectMetadata(locale: ConnectLocale): Metadata {
 function SectionHead({ eyebrow, title, lead, id }: { eyebrow: string; title: string; lead?: string; id: string }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-xs font-bold uppercase tracking-[3px] text-[#c4621f]">{eyebrow}</p>
-      <h2 id={id} className="mt-3 text-3xl font-bold leading-tight text-[#06251b] md:text-4xl">{title}</h2>
+      <p className="text-xs font-bold uppercase tracking-[3px] text-[#a87c3f]">{eyebrow}</p>
+      <h2 id={id} className="gvs-display mt-3 text-3xl font-semibold leading-tight text-[#06251b] md:text-[42px]">{title}</h2>
       {lead && <p className="mt-4 text-lg leading-relaxed text-[#06251b]/75">{lead}</p>}
     </div>
   );
@@ -226,14 +226,15 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const btn = "inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full px-6 text-base font-semibold transition";
 
   return (
-    <main lang={locale} className="min-h-screen bg-[#fbf8f1] text-[#06251b]">
+    <main lang={locale} className="gvs-connect min-h-screen bg-[#f7f3ea] text-[#06251b]">
+      <style>{`.gvs-connect .gvs-display{font-family:${tw ? "\"Noto Serif TC\",\"PMingLiU\",serif" : "Georgia,\"Times New Roman\",serif"};letter-spacing:-0.01em}`}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">
         {c.skip}
       </a>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-[#06251b]/10 bg-[#fbf8f1]/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-[#d9c7a0]/60 bg-[#f7f3ea]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-8">
           <Link href={LOCAL_HOME[locale] ?? "/"} className="flex items-center gap-3">
             <img src="/ar-assets/logo.webp" alt="GoVietStay" width={40} height={40} className="h-10 w-10 rounded-full bg-white object-contain p-1 shadow-sm" />
@@ -266,22 +267,22 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
         </nav>
       </header>
 
-      <div id="main">
+      <div id="main" className="bg-[radial-gradient(1200px_600px_at_85%_-10%,#efdfbd_0%,rgba(247,243,234,0)_60%)]">
         {/* 1. Hero */}
-        <section aria-labelledby="hero-title" className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:pt-16">
+        <section aria-labelledby="hero-title" className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:pt-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[3px] text-[#c4621f]">{c.hero.eyebrow}</p>
-            <h1 id="hero-title" className="mt-4 text-4xl font-bold leading-[1.1] md:text-6xl">{c.hero.title}</h1>
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-[#a87c3f]"><span aria-hidden="true" className="h-px w-8 bg-[#a87c3f]" />{c.hero.eyebrow}</p>
+            <h1 id="hero-title" className="gvs-display mt-4 text-4xl font-semibold leading-[1.08] md:text-[64px]">{c.hero.title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#06251b]/75">{c.hero.lead}</p>
             <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
               {heroPrimary && (
-                <a href={heroPrimary.url} {...ext} data-track={heroPrimary.trackingKey} className={`${btn} border border-[#06251b]/15 bg-white text-[#06251b] shadow-sm hover:shadow-md`}>
+                <a href={heroPrimary.url} {...ext} data-track={heroPrimary.trackingKey} className={`${btn} border border-[#d9c7a0] bg-white text-[#06251b] shadow-[0_8px_24px_-12px_rgba(6,37,27,0.25)] hover:border-[#a87c3f]`}>
                   <BrandIcon icon={heroPrimary.icon} size={24} />
                   {tw ? "LINE" : "WhatsApp"}
                 </a>
               )}
               {heroSecondary && (
-                <a href={heroSecondary.url} {...ext} data-track={heroSecondary.trackingKey} className={`${btn} border border-[#06251b]/15 bg-white text-[#06251b] shadow-sm hover:shadow-md`}>
+                <a href={heroSecondary.url} {...ext} data-track={heroSecondary.trackingKey} className={`${btn} border border-[#d9c7a0] bg-white text-[#06251b] shadow-[0_8px_24px_-12px_rgba(6,37,27,0.25)] hover:border-[#a87c3f]`}>
                   <BrandIcon icon={heroSecondary.icon} size={24} />
                   {tw ? "WhatsApp" : "Telegram"}
                 </a>
@@ -317,12 +318,12 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
         </section>
 
         {/* 2. Stats */}
-        <section aria-label="GoVietStay in numbers" className="border-y border-[#06251b]/10 bg-white">
+        <section aria-label="GoVietStay in numbers" className="border-y border-[#d9c7a0]/70 bg-[#fffdf8]">
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-6 px-4 py-8 md:grid-cols-4 md:px-8">
             {c.stats.map((s) => (
               <div key={s.label} className="text-center">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-bold text-[#0b6b4f] md:text-4xl">{s.value}</dd>
+                <dd className="gvs-display text-3xl font-semibold text-[#06251b] md:text-[40px]">{s.value}</dd>
                 <dd className="mt-1 text-sm text-[#06251b]/65">{s.label}</dd>
               </div>
             ))}
@@ -335,9 +336,9 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map(({ e, title, handle, text, human }) => (
               <li key={e.id}>
-                <a href={e.url} {...(e.url.startsWith("mailto:") ? {} : ext)} data-track={e.trackingKey} className="group flex h-full flex-col rounded-2xl border border-[#06251b]/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <a href={e.url} {...(e.url.startsWith("mailto:") ? {} : ext)} data-track={e.trackingKey} className="group flex h-full flex-col rounded-2xl border border-[#e6dcc6] bg-white p-5 shadow-[0_10px_30px_-18px_rgba(6,37,27,0.35)] transition hover:-translate-y-0.5 hover:border-[#c9ad78]">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fbf8f1]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7f3ea] ring-1 ring-[#e6dcc6]">
                       <BrandIcon icon={e.icon} />
                     </span>
                     <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${human ? "bg-[#e6f4ee] text-[#0b6b4f]" : "bg-[#fff1e3] text-[#c4621f]"}`}>
@@ -355,12 +356,12 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
         </section>
 
         {/* 4. Happy travellers */}
-        <section id="travellers" aria-labelledby="travellers-title" className="scroll-mt-28 bg-[#f3ecdc] py-16 md:py-20">
+        <section id="travellers" aria-labelledby="travellers-title" className="scroll-mt-28 border-y border-[#d9c7a0]/60 bg-gradient-to-b from-[#efe5cf] via-[#f4ecdb] to-[#f7f3ea] py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <SectionHead id="travellers-title" eyebrow={c.travellers.eyebrow} title={c.travellers.title} lead={c.travellers.lead} />
             <div className="mt-10 columns-2 gap-3 md:columns-3 md:gap-4">
               {PHOTOS.map((p) => (
-                <figure key={p.id} className="mb-3 break-inside-avoid overflow-hidden rounded-2xl bg-white shadow-sm md:mb-4">
+                <figure key={p.id} className="mb-3 break-inside-avoid overflow-hidden rounded-2xl bg-white shadow-[0_12px_30px_-18px_rgba(6,37,27,0.4)] ring-1 ring-[#e6dcc6] md:mb-4">
                   <Image
                     src={`/social/${p.id}.webp`}
                     alt={c.travellers.captions[p.id]}
@@ -392,20 +393,20 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
             <p className="mt-6 text-xs font-bold uppercase tracking-[2px] text-[#06251b]/55">{c.founder.employersLabel}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {EMPLOYERS.map((n) => (
-                <li key={n} className="rounded-full border border-[#06251b]/15 bg-white px-4 py-1.5 text-sm font-medium">{n}</li>
+                <li key={n} className="rounded-full border border-[#d9c7a0] bg-[#fffdf8] px-4 py-1.5 text-sm font-medium">{n}</li>
               ))}
             </ul>
           </div>
         </section>
 
         {/* 6. Social */}
-        <section aria-labelledby="follow-title" className="border-t border-[#06251b]/10 bg-white py-16 md:py-20">
+        <section aria-labelledby="follow-title" className="border-t border-[#d9c7a0]/60 bg-[#fffdf8] py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <SectionHead id="follow-title" eyebrow={c.follow.eyebrow} title={c.follow.title} lead={c.follow.lead} />
             <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {socials.map((e) => (
                 <li key={e.id}>
-                  <a href={e.url} {...ext} data-track={e.trackingKey} className="flex items-center gap-4 rounded-2xl border border-[#06251b]/10 bg-[#fbf8f1] p-4 transition hover:border-[#06251b]/30">
+                  <a href={e.url} {...ext} data-track={e.trackingKey} className="flex items-center gap-4 rounded-2xl border border-[#e6dcc6] bg-[#f7f3ea] p-4 transition hover:border-[#c9ad78]">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
                       <BrandIcon icon={e.icon} size={24} />
                     </span>
@@ -421,10 +422,10 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
         </section>
 
         {/* 7. Verify */}
-        <section id="verify" aria-labelledby="verify-title" className="scroll-mt-28 bg-[#06251b] py-16 text-white md:py-20">
+        <section id="verify" aria-labelledby="verify-title" className="scroll-mt-28 bg-[radial-gradient(ellipse_at_top,#0f3d30_0%,#06251b_60%)] py-16 text-white md:py-20">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <p className="text-xs font-bold uppercase tracking-[3px] text-[#f0b35a]">{c.verify.eyebrow}</p>
-            <h2 id="verify-title" className="mt-3 text-3xl font-bold leading-tight md:text-4xl">{c.verify.title}</h2>
+            <h2 id="verify-title" className="gvs-display mt-3 text-3xl font-semibold leading-tight md:text-4xl">{c.verify.title}</h2>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/75">{c.verify.lead}</p>
             <ol className="mt-10 grid gap-4 md:grid-cols-3">
               {c.verify.steps.map((s, i) => (
@@ -468,7 +469,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {ECO_ORDER.filter((id) => ecoUrl[id]).map((id) => (
               <li key={id}>
-                <a href={ecoUrl[id]} className="flex h-full flex-col rounded-2xl border border-[#06251b]/10 bg-white p-5 transition hover:border-[#06251b]/30 hover:shadow-sm">
+                <a href={ecoUrl[id]} className="flex h-full flex-col rounded-2xl border border-[#e6dcc6] bg-white p-5 transition hover:border-[#c9ad78] hover:shadow-[0_10px_30px_-18px_rgba(6,37,27,0.35)]">
                   <b>{c.ecosystem.items[id].name}</b>
                   <p className="mt-1 flex-1 text-sm leading-relaxed text-[#06251b]/70">{c.ecosystem.items[id].text}</p>
                   <span className="mt-3 text-sm font-semibold text-[#0b6b4f]">→</span>
@@ -482,7 +483,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {sites.map(({ k, e }) => (
                   <li key={k}>
-                    <a href={e.url} {...ext} className="inline-flex rounded-full border border-[#06251b]/15 bg-white px-4 py-2 text-sm font-medium hover:border-[#06251b]/40">
+                    <a href={e.url} {...ext} className="inline-flex rounded-full border border-[#d9c7a0] bg-white px-4 py-2 text-sm font-medium hover:border-[#a87c3f]">
                       {c.ecosystem.websites[k]} ↗
                     </a>
                   </li>
@@ -493,14 +494,14 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
         </section>
 
         {/* 9. Save contact */}
-        <section aria-labelledby="save-title" className="bg-[#f3ecdc] py-14">
+        <section aria-labelledby="save-title" className="border-y border-[#d9c7a0]/60 bg-gradient-to-r from-[#efe5cf] to-[#f6eedd] py-14">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 md:flex-row md:justify-between md:px-8">
             <div className="max-w-xl">
-              <h2 id="save-title" className="text-2xl font-bold md:text-3xl">{c.save.title}</h2>
+              <h2 id="save-title" className="gvs-display text-2xl font-semibold md:text-3xl">{c.save.title}</h2>
               <p className="mt-3 leading-relaxed text-[#06251b]/75">{c.save.lead}</p>
               <a href="/govietstay.vcf" download className={`${btn} mt-6 bg-[#06251b] text-white hover:bg-[#0b3a2c]`}>{c.save.vcard}</a>
             </div>
-            <figure className="rounded-2xl bg-white p-4 text-center shadow-sm">
+            <figure className="rounded-2xl bg-white p-4 text-center shadow-[0_12px_30px_-18px_rgba(6,37,27,0.4)] ring-1 ring-[#e6dcc6]">
               <QRCodeSVG value={pageUrl} size={148} level="M" title={c.save.qrAlt} />
               <figcaption className="mt-2 text-xs text-[#06251b]/60">{c.save.scan}</figcaption>
             </figure>
@@ -509,8 +510,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
 
         {/* 10. FAQ */}
         <section aria-labelledby="faq-title" className="mx-auto max-w-3xl px-4 py-16 md:py-20">
-          <h2 id="faq-title" className="text-3xl font-bold">{c.faq.title}</h2>
-          <div className="mt-8 divide-y divide-[#06251b]/10 rounded-2xl border border-[#06251b]/10 bg-white">
+          <h2 id="faq-title" className="gvs-display text-3xl font-semibold">{c.faq.title}</h2>
+          <div className="mt-8 divide-y divide-[#e6dcc6] rounded-2xl border border-[#e6dcc6] bg-white">
             {c.faq.items.map((f) => (
               <details key={f.q} className="group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
@@ -525,12 +526,12 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
 
         {/* 11. Final CTA */}
         <section aria-labelledby="final-title" className="px-4 pb-20">
-          <div className="mx-auto max-w-4xl rounded-[28px] bg-[#0b6b4f] px-6 py-12 text-center text-white md:px-12">
-            <h2 id="final-title" className="text-3xl font-bold md:text-4xl">{c.final.title}</h2>
+          <div className="mx-auto max-w-4xl rounded-[28px] bg-[radial-gradient(ellipse_at_top,#0f3d30_0%,#06251b_70%)] px-6 py-12 text-center text-white ring-1 ring-[#a87c3f]/50 md:px-12">
+            <h2 id="final-title" className="gvs-display text-3xl font-semibold md:text-4xl">{c.final.title}</h2>
             <p className="mx-auto mt-3 max-w-xl text-lg text-white/85">{c.final.text}</p>
             <div className="mx-auto mt-8 grid max-w-md gap-3 sm:grid-cols-2">
               {[heroPrimary, heroSecondary].filter((e): e is RegistryEntry => !!e).map((e) => (
-                <a key={e.id} href={e.url} {...ext} data-track={e.trackingKey} className={`${btn} bg-white text-[#06251b] hover:bg-[#fbf8f1]`}>
+                <a key={e.id} href={e.url} {...ext} data-track={e.trackingKey} className={`${btn} bg-white text-[#06251b] hover:bg-[#f7f3ea]`}>
                   <BrandIcon icon={e.icon} size={22} />
                   {e.icon === "line" ? "LINE" : e.icon === "whatsapp" ? "WhatsApp" : "Telegram"}
                 </a>
