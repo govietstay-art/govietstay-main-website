@@ -60,7 +60,7 @@ const TG_BAR = ruTelegram("ru_home_bar");
 const TG_HELP = ruTelegram("ru_home_help");
 const WA = RU_CONTACT.whatsapp;
 
-type Icon = "telegram" | "whatsapp" | "youtube" | "instagram" | "odnoklassniki";
+type Icon = "telegram" | "whatsapp" | "youtube" | "instagram" | "odnoklassniki" | "dzen";
 function Ico({ name, size = 20, color }: { name: Icon; size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill={color ?? "currentColor"}>
@@ -72,7 +72,7 @@ function Ico({ name, size = 20, color }: { name: Icon; size?: number; color?: st
 const help = [
   { tag: "До вылета", t: "Виза и въезд", d: "Сроки без визы для России и Казахстана, e-visa до 90 дней, предварительная декларация для Фукуока.", href: "/ru/visa-vietnam" },
   { tag: "Деньги", t: "Обмен и оплата", d: "Как платить на месте, где менять рубли, доллары и донги, чем оплатить наши услуги.", href: "/ru/travel-kit/money" },
-  { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты и бесплатная eSIM для первой поездки во Вьетнам.", href: "/ru/free-vietnam-esim" },
+  { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты. Бесплатная eSIM на 7 дней для групп в первой поездке.", href: "/ru/free-vietnam-esim" },
   { tag: "Трансфер", t: "Встреча и машина", d: "Аэропорт, отель, межгород. Частная машина с водителем по согласованной цене.", href: "/ru/transfer-danang" },
   { tag: "Маршрут", t: "Программа поездки", d: "Сколько дней, где жить, что успеть с детьми или родителями — без лишних переездов.", href: "#knowledge" },
   { tag: "Экскурсии", t: "Частные туры", d: "Индивидуальные программы под ваш темп. Групповые — только там, где это удобно.", href: "#tours" },
@@ -83,10 +83,10 @@ const help = [
 ] as const;
 
 const destinations = [
-  { img: "/taiwan/phu-quoc-aerial-720.webp", w: 720, h: 540, alt: "Белый песок и бирюзовое море Фукуока с высоты", tag: "P0 · Остров", t: "Фукуок", d: "Море, острова и закаты. 17 программ на острове, трансферы и гид по районам.", cta: "Гид по Фукуоку", href: "/ru/phu-quoc" },
-  { img: "/ko/hub/golden-bridge-hands.webp", w: 900, h: 1200, alt: "Золотой мост на Ba Na Hills в Дананге", tag: "P0 · Центр", t: "Дананг", d: "Город у моря: Ba Na Hills, остров Чам, Мраморные горы. Отсюда удобно в Хойан и Хюэ.", cta: "Экскурсии в Дананге", href: "/ru/danang" },
-  { img: null, alt: "", tag: "P0 · Побережье", t: "Нячанг", d: "Отдыхаете в Нячанге? Готовые поездки в Дананг на 1–3 дня: VIP-автобус, встреча и экскурсии.", cta: "Поездки из Нячанга", href: "#nha-trang-packages" },
-  { img: "/taiwan/mui-ne-white-dunes.webp", w: 1200, h: 803, alt: "Белые дюны Муйне на рассвете", tag: "P0 · Юг", t: "Муйне", d: "Дюны, ветер и кайтсёрфинг. Климат, дорога из Сайгона и советы для долгого отдыха.", cta: "Муйне на русском", href: "https://muine.govietstay.com/ru", external: true },
+  { img: "/taiwan/phu-quoc-aerial-720.webp", w: 720, h: 540, alt: "Белый песок и бирюзовое море Фукуока с высоты", tag: "Остров", t: "Фукуок", d: "Море, острова и закаты. 17 программ на острове, трансферы и гид по районам.", cta: "Гид по Фукуоку", href: "/ru/phu-quoc" },
+  { img: "/ko/hub/golden-bridge-hands.webp", w: 900, h: 1200, alt: "Золотой мост на Ba Na Hills в Дананге", tag: "Центр", t: "Дананг", d: "Город у моря: Ba Na Hills, остров Чам, Мраморные горы. Отсюда удобно в Хойан и Хюэ.", cta: "Экскурсии в Дананге", href: "/ru/danang" },
+  { img: "/ru/nha-trang-aerial-coast.webp", w: 800, h: 600, alt: "Набережная и городской пляж Нячанга с высоты", credit: "Фото: Kevin King, CC BY 2.0", tag: "Побережье", t: "Нячанг", d: "Отдыхаете в Нячанге? Готовые поездки в Дананг на 1–3 дня: VIP-автобус, встреча и экскурсии.", cta: "Поездки из Нячанга", href: "#nha-trang-packages" },
+  { img: "/taiwan/mui-ne-white-dunes.webp", w: 1200, h: 803, alt: "Белые дюны Муйне на рассвете", tag: "Юг", t: "Муйне", d: "Дюны, ветер и кайтсёрфинг. Климат, дорога из Сайгона и советы для долгого отдыха.", cta: "Муйне на русском", href: "https://muine.govietstay.com/ru", external: true },
 ] as const;
 
 const quickAnswers: { q: string; a: string; src?: { label: string; href: string }[]; href?: string }[] = [
@@ -173,7 +173,7 @@ const faqs = [
   { q: "Можно ли отменить экскурсию?", a: "Однодневные экскурсии: бесплатно — за 24 часа и раньше, 50% — за 12–24 часа, 100% — менее чем за 12 часов или при неявке. Если выход в море отменён из-за погоды, предложим другую дату или замену." },
   { q: "Что выбрать: Фукуок, Нячанг, Муйне или Дананг?", a: "Фукуок — для пляжного отдыха и островов. Дананг — море плюс насыщенные экскурсии: Хойан, Хюэ, Ba Na Hills. Нячанг — большой курорт с городской жизнью. Муйне — тихий ветреный берег для кайта и долгой зимовки. Учитывайте сезон: в центре страны дожди чаще с сентября по декабрь." },
   { q: "Помогаете ли вы самостоятельным путешественникам?", a: "Да. Вы можете путешествовать сами и обращаться к нам с вопросами: маршрут, транспорт, район для жилья, что делать в дождь. Консультация бесплатная, бронировать у нас ничего не обязательно." },
-  { q: "Как получить бесплатную eSIM?", a: "Напишите нам до прилёта: дату, город и модель телефона. Мы проверим, поддерживает ли телефон eSIM, и подтвердим наличие и условия. Отзыв в Google для получения подарка не нужен." },
+  { q: "Как получить бесплатную eSIM?", a: "Подарок для групп, которые впервые путешествуют во Вьетнам: eSIM на 7 дней, 5 ГБ интернета в день. Напишите нам до прилёта дату, город и модель телефона — мы проверим поддержку eSIM и подтвердим наличие. Отзыв в Google для получения подарка не нужен." },
   { q: "Будет ли русскоговорящий гид?", a: "Переписка и поддержка — на русском. Русскоговорящий гид доступен на части маршрутов и по запросу; если его нет, мы заранее скажем об этом и предложим вариант с англоязычным гидом и нашей поддержкой на русском." },
   { q: "Как вы помогаете круизным туристам?", a: "Мы встречаем у порта, планируем программу под время стоянки и закладываем запас на дорогу. Возврат на лайнер вовремя — главный приоритет, поэтому программа может быть короче, но спокойнее." },
 ];
@@ -327,7 +327,10 @@ export default function RussianHome() {
           <div className={styles.destGrid}>
             {destinations.map((d) => (
               <Out key={d.t} href={d.href} external={"external" in d} className={styles.dest}>
-                {d.img ? <img src={d.img} alt={d.alt} width={d.w} height={d.h} loading="lazy" /> : <div className={styles.destNoImg} aria-hidden="true">Нячанг → Дананг</div>}
+                <span className={styles.destMedia}>
+                  <img src={d.img} alt={d.alt} width={d.w} height={d.h} loading="lazy" />
+                  {"credit" in d ? <small className={styles.credit}>{d.credit}</small> : null}
+                </span>
                 <div>
                   <small>{d.tag}</small>
                   <h3>{d.t}</h3>
@@ -434,7 +437,27 @@ export default function RussianHome() {
       <section className={styles.sectionIvory} id="esim" aria-labelledby="esim-title">
         <div className={styles.wrap}>
           <div className={styles.esim}>
-            <img className={styles.esimArt} src="/esim-vietnam-illustration.svg" alt="" width={420} height={320} loading="lazy" />
+            <div className={styles.esimVisual} aria-hidden="true">
+              <div className={styles.esimGlow} />
+              <div className={styles.phone}>
+                <div className={styles.phoneNotch} />
+                <div className={styles.phoneScreen}>
+                  <div className={styles.statusBar}><span>09:41</span><span className={styles.signal}><i /><i /><i /><i /> VN 5G</span></div>
+                  <div className={styles.toast}>
+                    <b>Добро пожаловать во Вьетнам</b>
+                    <span>eSIM активна · интернет подключён</span>
+                  </div>
+                  <div className={styles.simCard}>
+                    <div className={styles.simTop}><span className={styles.chip} /><span>eSIM</span></div>
+                    <QRCodeSVG value="https://www.govietstay.com/ru/free-vietnam-esim" size={104} bgColor="#ffffff" fgColor="#0f3d30" />
+                    <p>7 дней · 5 ГБ в день<br /><small>подарок GoVietStay</small></p>
+                  </div>
+                  <div className={styles.miniMap}><span>Аэропорт → отель</span><b>Связь с первой минуты</b></div>
+                </div>
+              </div>
+              <div className={styles.giftTag}><b>Бесплатно</b><span>от Дэвида Трана</span></div>
+              <div className={styles.planeTag}>Прилёт → Дананг · Фукуок · Хошимин</div>
+            </div>
             <div>
               <p className={styles.eyebrow}>Подарок от Дэвида</p>
               <h2 id="esim-title">Бесплатная eSIM для вашей первой поездки во Вьетнам</h2>
@@ -442,9 +465,10 @@ export default function RussianHome() {
               <div className={styles.esimCard}>
                 <h3>Как получить</h3>
                 <ul className={styles.check}>
-                  <li>Для гостей, которые едут во Вьетнам впервые.</li>
+                  <li>Для групп, которые впервые путешествуют во Вьетнам.</li>
+                  <li>eSIM на 7 дней, 5 ГБ интернета в день.</li>
                   <li>Напишите до прилёта: дату, город и модель телефона — проверим поддержку eSIM.</li>
-                  <li>Наличие, объём интернета и срок действия подтверждаем заранее.</li>
+                  <li>Наличие и активацию подтверждаем заранее.</li>
                   <li>Отзыв в Google для получения подарка не нужен.</li>
                 </ul>
                 <div className={styles.heroActions}>
@@ -480,7 +504,9 @@ export default function RussianHome() {
           </div>
         </div>
       </section>
-      <RussianTourCatalog />
+      <div className={styles.catalog}>
+        <RussianTourCatalog />
+      </div>
 
       {/* 09 Cruise */}
       <section className={styles.sectionIvory} id="cruise" aria-labelledby="cruise-title">
@@ -575,6 +601,7 @@ export default function RussianHome() {
             <a href={WA} {...ext}><Ico name="whatsapp" size={28} color="#1f9d55" /><span><b>WhatsApp</b><small>+84 937 762 607</small></span></a>
             <a href={RU_CONTACT.youtube} {...ext}><Ico name="youtube" size={28} color="#ff0000" /><span><b>YouTube</b><small>GoVietStay | Вьетнам на русском</small></span></a>
             <a href={RU_CONTACT.instagram} {...ext}><Ico name="instagram" size={28} color="#c13584" /><span><b>Instagram</b><small>@govietstay</small></span></a>
+            <a href={RU_CONTACT.dzen} {...ext}><Ico name="dzen" size={28} color="#000000" /><span><b>Дзен</b><small>Статьи о Вьетнаме на русском</small></span></a>
             <a href={RU_CONTACT.ok} {...ext}><Ico name="odnoklassniki" size={28} color="#ee8208" /><span><b>Одноклассники</b><small>Группа GoVietStay</small></span></a>
           </div>
         </div>
@@ -638,6 +665,7 @@ export default function RussianHome() {
       <footer className={styles.footer}>
         <div className={styles.wrap}>
           <p className={styles.footerBrand}>GoVietStay · Trusted Local Support в Дананге, с 2024 года</p>
+          <p className={styles.footerCredit}>Фото Нячанга: Kevin King, <a href="https://commons.wikimedia.org/wiki/File:Nha_Trang_from_under_canopy.jpg" {...ext}>Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/" {...ext}>CC BY 2.0</a>; цвет скорректирован.</p>
           <p className={styles.footerLinks}>
             <Link href="/ru/booking-policy">Бронирование</Link>
             <Link href="/ru/payment-policy">Оплата</Link>

@@ -1,7 +1,7 @@
 // Contact and community channels for the Russian (/ru) pages.
 //
 // RULE: only links that are "active" in lib/ecosystemRegistry.ts or already live
-// on /ru. Never add guessed URLs (Dzen and VK stay hidden until verified).
+// on /ru. Never add guessed URLs (VK stays hidden until the owner sends it).
 
 const RU_PREFILL =
   "Здравствуйте! Я с сайта GoVietStay (/ru). Даты поездки: … Город/отель: … Сколько взрослых и детей: … Вопрос: …";
@@ -31,4 +31,6 @@ export const RU_CONTACT = {
   youtube: "https://www.youtube.com/@govietstay",
   instagram: "https://www.instagram.com/govietstay/",
   ok: "https://ok.ru/group/70000058262645",
+  /** Owner confirmed 2026-12-11. */
+  dzen: "https://dzen.ru/govietstay",
 } as const;
