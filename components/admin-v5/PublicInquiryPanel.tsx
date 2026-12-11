@@ -6,10 +6,11 @@ type Inquiry={
  full_name:string;whatsapp:string;email:string|null;tour_date:string|null;
  adults:number;children:number;language:string;hotel:string|null;details:string|null;status:string;
  // Present only after migration 20261211120000 (select("*") keeps the panel working before it).
- utm_source?:string|null;utm_campaign?:string|null;utm_content?:string|null;landing_path?:string|null;ref_code?:string|null;
+ utm_source?:string|null;utm_campaign?:string|null;utm_content?:string|null;landing_path?:string|null;ref_code?:string|null;lead_id?:string|null;
 };
 const SOURCE_LABEL:Record<string,string>={google_maps:"Google Maps",google:"Google",threads:"Threads",instagram:"Instagram",facebook:"Facebook",telegram:"Telegram",x:"X",tiktok:"TikTok",zalo:"Zalo"};
-export default function PublicInquiryPanel({supabase}:{supabase:any}){
+type BookingStart={lead_id?:string|null;inquiry_id?:string|null;label?:string;full_name?:string;whatsapp?:string;tour_date?:string|null;adults?:number;children?:number;hotel?:string|null;source?:string|null;preferred_language?:string|null};
+export default function PublicInquiryPanel({supabase,onCreateBooking,refreshKey=0}:{supabase:any;onCreateBooking?:(prefill:BookingStart)=>void;refreshKey?:number}){
  const [items,setItems]=useState<Inquiry[]>([]);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
@@ -23,7 +24,7 @@ export default function PublicInquiryPanel({supabase}:{supabase:any}){
   else setItems((data||[]) as Inquiry[]);
   setLoading(false);
  },[supabase]);
- useEffect(()=>{void load();},[load]);
+ useEffect(()=>{void load();},[load,refreshKey]);
  const pending=items.filter(x=>x.status==="pending");
  async function change(id:string,status:"contacted"|"rejected"){
   setSaving(id);setError("");
@@ -60,6 +61,7 @@ export default function PublicInquiryPanel({supabase}:{supabase:any}){
      <div className="gvs-request-actions">
       {x.language==="vi"&&<a className="gva-btn" href={zalo} target="_blank" rel="noreferrer">Zalo</a>}
       <a className="gva-btn secondary" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
+      {onCreateBooking&&<button type="button" className="gva-btn" onClick={()=>onCreateBooking({inquiry_id:x.id,lead_id:x.lead_id||null,label:x.inquiry_code,full_name:x.full_name,whatsapp:x.whatsapp,tour_date:x.tour_date,adults:x.adults,children:x.children,hotel:x.hotel,source:x.ref_code?"partner_qr":x.utm_source||"website",preferred_language:x.language})}>Tạo Booking</button>}
       <button type="button" className="gva-btn secondary" disabled={saving===x.id} onClick={()=>void change(x.id,"contacted")}>Đã liên hệ</button>
       <button type="button" className="gvs-danger" disabled={saving===x.id} onClick={()=>void change(x.id,"rejected")}>Bỏ qua</button>
      </div>

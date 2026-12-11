@@ -76,7 +76,7 @@ t("Migration 1: attribution stored; old payloads, bad types and validation still
 t("Migration 2: inquiry -> lead -> booking -> payment -> Marketing Dashboard revenue by google_maps", async () => {
   const db = await freshDb(); await db.exec(M1); await db.exec(M2); await asService(db);
   const r = await submit(db, { ...base, attribution: maps });
-  await submit(db, { ...base, attribution: { utm_source: "google", utm_medium: "organic" } }, "s", "t");
+  await submit(db, { ...base, whatsapp: "+886900000099", attribution: { utm_source: "google", utm_medium: "organic" } }, "s", "t");
   const lead = (await db.query(`select l.* from gvs_public_inquiries i join leads l on l.id=i.lead_id where i.inquiry_code=$1`, [r.inquiry_code])).rows[0];
   assert.equal(lead.utm_source, "google_maps");
   assert.equal(lead.utm_campaign, "gbp_profile");
@@ -104,4 +104,50 @@ t("Migration 2: inquiry -> lead -> booking -> payment -> Marketing Dashboard rev
   const paid = (await db.query(`select sum(p.amount_vnd)::bigint s from payments p join bookings b on b.id=p.booking_id join leads l on l.id=b.lead_id where l.utm_source='google_maps' and p.status='received'`)).rows[0].s;
   assert.equal(Number(paid), 2000000);
   console.log("dashboard google_maps rows:", JSON.stringify(content), "\nfunnel google_maps:", JSON.stringify(funnel.google_maps), "\ncash received from google_maps leads:", Number(paid));
+});
+
+t("Migration 2: duplicate phone within 30 days reuses the open lead; closed lead or new phone gets a new one", async () => {
+  const db = await freshDb(); await db.exec(M1); await db.exec(M2); await asService(db);
+  const a = await submit(db, { ...base, whatsapp: "+886 900-000-001", attribution: maps }, "d1", "p1");
+  const b = await submit(db, { ...base, whatsapp: "886900000001" }, "d2", "p1");
+  const c = await submit(db, { ...base, whatsapp: "+886900000002", attribution: maps }, "d3", "p2");
+  const lead = async (code) => (await db.query("select lead_id from gvs_public_inquiries where inquiry_code=$1", [code])).rows[0].lead_id;
+  assert.ok(await lead(a.inquiry_code));
+  assert.equal(await lead(b.inquiry_code), await lead(a.inquiry_code), "same phone -> same lead");
+  assert.notEqual(await lead(c.inquiry_code), await lead(a.inquiry_code));
+  await db.query("update leads set status='won' where id=$1", [await lead(a.inquiry_code)]);
+  const d = await submit(db, { ...base, whatsapp: "+886900000001" }, "d4", "p1");
+  assert.notEqual(await lead(d.inquiry_code), await lead(a.inquiry_code), "won lead is not reused");
+  assert.equal(Number((await db.query("select count(*) n from leads")).rows[0].n), 3);
+});
+
+t("Migration 2: a lead failure never blocks the inquiry; rollback and re-run are safe", async () => {
+  const db = await freshDb(); await db.exec(M1); await db.exec(M2);
+  await db.exec("alter table public.leads add constraint test_force_fail check (source <> 'google_maps')");
+  await asService(db);
+  const r = await submit(db, { ...base, attribution: maps }, "f1", "q1");
+  assert.equal(r.ok, true);
+  const row = (await db.query("select lead_id, utm_source from gvs_public_inquiries where inquiry_code=$1", [r.inquiry_code])).rows[0];
+  assert.equal(row.lead_id, null);
+  assert.equal(row.utm_source, "google_maps", "inquiry and attribution still saved");
+  await db.exec("alter table public.leads drop constraint test_force_fail");
+  // Idempotent re-run of both migrations.
+  await db.exec(M1); await db.exec(M2);
+  // Documented rollback: drop trigger + function; inquiries keep working.
+  await db.exec("drop trigger gvs_public_inquiries_create_lead on public.gvs_public_inquiries; drop function public.gvs_public_inquiry_create_lead();");
+  await asService(db);
+  const r2 = await submit(db, { ...base, attribution: maps }, "f2", "q2");
+  assert.equal(r2.ok, true);
+});
+
+t("Grants: trigger function not executable by anon/authenticated; RPC grants preserved by CREATE OR REPLACE", async () => {
+  const db = await freshDb();
+  await db.exec("revoke all on function public.gvs_submit_public_inquiry(text,text,jsonb) from public; grant execute on function public.gvs_submit_public_inquiry(text,text,jsonb) to service_role;");
+  await db.exec(M1); await db.exec(M2);
+  const q = async (role, fn) => (await db.query(`select has_function_privilege('${role}', '${fn}', 'execute') ok`)).rows[0].ok;
+  assert.equal(await q("anon", "public.gvs_public_inquiry_create_lead()"), false);
+  assert.equal(await q("authenticated", "public.gvs_public_inquiry_create_lead()"), false);
+  assert.equal(await q("anon", "public.gvs_submit_public_inquiry(text,text,jsonb)"), false);
+  assert.equal(await q("authenticated", "public.gvs_submit_public_inquiry(text,text,jsonb)"), false);
+  assert.equal(await q("service_role", "public.gvs_submit_public_inquiry(text,text,jsonb)"), true);
 });
