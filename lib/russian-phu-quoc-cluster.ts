@@ -967,7 +967,7 @@ export const russianPhuQuocPages: RussianPhuQuocPage[] = [
       },
       {
         "href": "/ru/tours/phu-quoc",
-        "label": "Private tours",
+        "label": "Частные экскурсии",
         "text": "Смотреть варианты организации."
       },
       {

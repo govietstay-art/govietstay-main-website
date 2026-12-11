@@ -79,7 +79,7 @@ export default function PublicInquiryForm({productCode,productName,sourcePage,lo
   <label className="mt-3 block text-sm font-medium">{ru?"Пожелания":it?"Richieste particolari":th?"คำขอเพิ่มเติม / อายุเด็ก / ภาษาไกด์":"Special requests"}
    <textarea className={input} rows={2} maxLength={2000} value={details} onChange={e=>setDetails(e.target.value)}/>
   </label>
-  <label className="absolute -left-[9999px]" aria-hidden="true">Leave blank
+  <label className="absolute -left-[9999px]" aria-hidden="true">{ru?"Оставьте пустым":"Leave blank"}
    <input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/>
   </label>
   {error&&<div role="alert" className="mt-3 text-sm text-red-700">{error} <a href="https://wa.me/84937762607" target="_blank" rel="noreferrer" className="underline">WhatsApp</a></div>}

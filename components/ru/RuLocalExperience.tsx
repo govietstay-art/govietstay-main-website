@@ -64,7 +64,7 @@ function Others({ current }: { current?: string }) {
   return (
     <div className={s.related}>
       {signatureSlugs.filter((x) => x !== current).map((slug) => { const e = findSignature(slug); return e ? <Link key={slug} className={s.card} href={signaturePath("ru", slug)}><b>{e.name} →</b><span>{e.copies.ru.duration}</span></Link> : null; })}
-      {current ? <Link className={s.card} href={nightPath("ru")}><b>Night Bites & City Lights →</b><span>Вечерний Дананг</span></Link> : null}
+      {current ? <Link className={s.card} href={nightPath("ru")}><b>Night Bites & City Lights: вечерний тур →</b><span>Вечерний Дананг</span></Link> : null}
     </div>
   );
 }

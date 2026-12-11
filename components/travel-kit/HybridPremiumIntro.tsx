@@ -109,6 +109,13 @@ const DESTINATIONS: { city: CityId; label: string; slug: string; image: string; 
   { city: "phuquoc", label: "PHU QUOC", slug: "phu-quoc", image: "/travel-kit/hybrid-premium/destination-v2-3.webp", caption: "04 / ISLAND ESCAPE" },
 ];
 
+const RU_CAPTIONS: Partial<Record<CityId, string>> = {
+  danang: "01 / ПОБЕРЕЖЬЕ И ГОРЫ",
+  hoian: "02 / НОЧИ ФОНАРЕЙ",
+  hue: "03 / ИМПЕРАТОРСКОЕ НАСЛЕДИЕ",
+  phuquoc: "04 / ОСТРОВНОЙ ОТДЫХ",
+};
+
 export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId }) {
   const t = INTRO[lang];
   // The hero backdrop is a CSS background (found late by the browser) and is
@@ -150,7 +157,7 @@ export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId })
             <div className={styles.hybridArtHalo} />
             <div className={styles.hybridOrbit} />
             <Image className={styles.hybridArtwork} src="/travel-kit/hybrid-premium/3d-travel-companion.webp" alt={t.imageAlt} width={1200} height={800} sizes="(max-width: 767px) 96vw, 520px" />
-            <div className={styles.hybridFloatTicket}><span>✦  FREE TRAVEL KIT</span><small>MADE FOR YOUR ADVENTURE</small></div>
+            <div className={styles.hybridFloatTicket}><span>✦  {lang === "ru" ? "БЕСПЛАТНЫЙ TRAVEL KIT" : "FREE TRAVEL KIT"}</span><small>{lang === "ru" ? "СОЗДАН ДЛЯ ВАШЕГО ПУТЕШЕСТВИЯ" : "MADE FOR YOUR ADVENTURE"}</small></div>
             <div className={styles.hybridFloatSeal}>✳ <small>GO<br />VIET<br />STAY</small></div>
           </div>
         </div>
@@ -166,7 +173,7 @@ export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId })
       </div>
 
       <section className={styles.hybridStory} aria-labelledby="hybrid-story-title">
-        <div className={styles.hybridSectionTop}><span>✳ {t.storyTop}</span><span>01 / THE EXPERIENCE</span></div>
+        <div className={styles.hybridSectionTop}><span>✳ {t.storyTop}</span><span>{lang === "ru" ? "01 / ВПЕЧАТЛЕНИЯ" : "01 / THE EXPERIENCE"}</span></div>
         <h2 className={styles.hybridStatement} id="hybrid-story-title"><span>{t.storyBig}</span><em>{t.storyAccent}</em></h2>
         <p className={styles.hybridStatementBody}>{t.storyText}</p>
         <div className={styles.hybridFeatureGrid}>
@@ -189,7 +196,7 @@ export function HybridPremiumIntro({ lang, city }: { lang: Lang; city: CityId })
         <div className={styles.hybridDestinationGrid}>
           {DESTINATIONS.map((place) => <Link key={place.city} className={styles.hybridDestinationCard} href={`${prefix}/${place.slug}?city=${place.city}`}>
             <Image src={place.image} alt={place.label} width={480} height={560} sizes="(max-width: 540px) 75vw, (max-width: 960px) 42vw, 21vw" unoptimized />
-            <span className={styles.hybridDestinationOverlay}><small>{place.caption}</small><strong>{place.label}</strong><span>{t.discover} <span aria-hidden="true">↗</span></span></span>
+            <span className={styles.hybridDestinationOverlay}><small>{lang === "ru" ? RU_CAPTIONS[place.city] : place.caption}</small><strong>{place.label}</strong><span>{t.discover} <span aria-hidden="true">↗</span></span></span>
           </Link>)}
         </div>
         <p className={styles.hybridArtNote}>{t.artNote}</p>
