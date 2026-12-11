@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;GoVietStay;;;
+FN:GoVietStay
+ORG:GoVietStay
+TITLE:Trusted Local Support in Vietnam
+TEL;TYPE=CELL,VOICE:+84937762607
+EMAIL;TYPE=INTERNET:govietstay@gmail.com
+URL:https://www.govietstay.com/social
+X-SOCIALPROFILE;TYPE=telegram:https://t.me/GoVietStay
+X-SOCIALPROFILE;TYPE=whatsapp:https://wa.me/84937762607
+ADR;TYPE=WORK:;;;Da Nang;;;Vietnam
+NOTE:WhatsApp / Telegram / LINE. Official channels: https://www.govietstay.com/social
+END:VCARD
