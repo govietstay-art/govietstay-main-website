@@ -2821,3 +2821,23 @@ export default function RussianPage() {
     </main>
   );
 }
+
+/**
+ * Tour catalogue and booking modal used by the 2027 /ru home (app/ru/page.tsx).
+ * Same sections, prices and booking flow as the previous home; only the page
+ * around them changed. RussianPage above stays as the rollback version.
+ */
+export function RussianTourCatalog() {
+  const [bookingPackage, setBookingPackage] = useState<SignaturePackage | null>(
+    null,
+  );
+  return (
+    <div className="bg-[#f7f1df] text-[#06251b]">
+      <SignaturePackagesSection onBook={setBookingPackage} />
+      <CoreToursSection />
+      <PhuQuocToursSection />
+      <NhaTrangPackagesSection onBook={setBookingPackage} />
+      <BookingModal pkg={bookingPackage} onClose={() => setBookingPackage(null)} />
+    </div>
+  );
+}
