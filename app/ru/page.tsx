@@ -76,7 +76,7 @@ const help = [
   { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты. Бесплатная eSIM на 7 дней — одна на группу в первой поездке.", href: "/ru/free-vietnam-esim" },
   { tag: "Трансфер", t: "Встреча и машина", d: "Аэропорт, отель, межгород. Частная машина с водителем по согласованной цене.", href: "/ru/transfer-danang" },
   { tag: "Маршрут", t: "Программа поездки", d: "Сколько дней, где жить, что успеть с детьми или родителями — без лишних переездов.", href: "#knowledge" },
-  { tag: "Экскурсии", t: "Частные туры", d: "Индивидуальные программы под ваш темп. Групповые — только там, где это удобно.", href: "#tours" },
+  { tag: "Экскурсии", t: "Экскурсии и цены", d: "Готовые программы с ценами и бронированием, а также индивидуальные маршруты.", href: "#catalog" },
   { tag: "Жильё", t: "Отели и районы", d: "Подскажем район под ваш отдых: море, семья, тишина или вечерняя жизнь.", href: "/ru/phu-quoc/gde-ostanovitsya" },
   { tag: "На месте", t: "Местная помощь", d: "Подскажем, куда обратиться на месте: аптека, врач, сервис, транспорт.", href: "/ru/local-point" },
   { tag: "Круизы", t: "Береговые экскурсии", d: "Порты Чан Мэй, Тьен Са, Фу Ми, Фуок Ан и Халонг. Возврат на лайнер вовремя.", href: "#cruise" },
@@ -247,7 +247,7 @@ export default function RussianHome() {
             <a href="#help">Помощь</a>
             <a href="#destinations">Куда поехать</a>
             <a href="#knowledge">Вьетнам без забот</a>
-            <a href="#tours">Экскурсии</a>
+            <a href="#catalog">Экскурсии и цены</a>
             <a href="#about">О нас</a>
           </nav>
           <div className={styles.lang} aria-label="Язык">
@@ -264,14 +264,14 @@ export default function RussianHome() {
         <div className={styles.heroInner}>
           <div>
             <p className={styles.heroEyebrow}>Местная команда в Дананге · по-русски</p>
-            <h1 id="hero-title">Вьетнам с уверенностью</h1>
+            <h1 id="hero-title">Вьетнам <em>с уверенностью</em></h1>
             <p className={styles.heroSub}>Местная поддержка, которой можно доверять.</p>
             <p className={styles.heroLead}>
               Мы не просто организуем экскурсии. Мы помогаем вам чувствовать себя уверенно во Вьетнаме — до поездки, во время отдыха и в любой непредвиденной ситуации.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.btnTg} href={TG_HERO} {...ext}><Ico name="telegram" size={22} />Получить помощь в Telegram</a>
-              <a className={styles.btnGhost} href="#destinations">Исследовать Вьетнам</a>
+              <a className={styles.btnGhost} href="#catalog">Экскурсии и цены</a>
             </div>
             <ul className={styles.heroAssure}>
               <li>Спросить — бесплатно и без обязательств</li>
@@ -419,6 +419,7 @@ export default function RussianHome() {
               <h2 id="about-title">За сайтом — живой человек, а не анонимная турплатформа</h2>
               <p>Меня зовут Дэвид. Больше 15 лет я работаю в гостиничном бизнесе и туризме Вьетнама — в том числе в MGM Grand, Nikko, InterContinental и Novaland. В 2024 году я основал GoVietStay, потому что видел, как часто иностранные гости теряются: язык, деньги, транспорт, неожиданные ситуации.</p>
               <p>Наш принцип — Customer First. Сначала мы честно отвечаем на вопросы и помогаем, а уже потом, если нужно, организуем поездку. Когда что-то идёт не так, у вас есть конкретный человек, который за это отвечает.</p>
+              <p className={styles.signature} aria-hidden="true">Дэвид Тран</p>
               <ul className={styles.facts}>
                 <li><b>15+ лет</b><span>в отелях и туризме</span></li>
                 <li><b>2024</b><span>основан GoVietStay</span></li>
@@ -687,8 +688,9 @@ export default function RussianHome() {
       </footer>
 
       <div className={styles.mobileBar} aria-label="Связаться с GoVietStay">
-        <a className={styles.mobileTg} href={TG_BAR} {...ext}><Ico name="telegram" size={18} />Telegram 24/7</a>
-        <a className={styles.mobileWa} href={WA} {...ext}><Ico name="whatsapp" size={18} color="#1f9d55" />WhatsApp</a>
+        <a className={styles.mobileTours} href="#catalog">Экскурсии</a>
+        <a className={styles.mobileTg} href={TG_BAR} {...ext}><Ico name="telegram" size={18} />Telegram</a>
+        <a className={styles.mobileWa} href={WA} {...ext} aria-label="WhatsApp"><Ico name="whatsapp" size={18} color="#1f9d55" /><span>WhatsApp</span></a>
       </div>
     </main>
   );

@@ -29,9 +29,23 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
         setTarget(id);
       }
     };
+    // Same-page links (hero, bottom bar, Nha Trang card) may point here even
+    // when the hash is already set, so listen to clicks as well as hashchange.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='#']");
+      const id = a?.getAttribute("href")?.slice(1);
+      if (id && (id === "catalog" || ids.includes(id))) {
+        setOpen(true);
+        setTarget(id);
+      }
+    };
     check();
     window.addEventListener("hashchange", check);
-    return () => window.removeEventListener("hashchange", check);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", check);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,27 +59,24 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
     <div id="catalog" className={styles.catalogBox}>
       <div className={styles.catalogTeaser}>
         <p className={styles.catalogLead}>
-          <b>Готовые программы с ценами</b>
-          Цена указана заранее, программу и итоговую сумму подтверждаем письменно до оплаты.
+          <b>Забронировать экскурсию</b>
+          Выберите направление — откроются программы, цены и кнопка бронирования. Итоговую сумму подтверждаем письменно до оплаты.
         </p>
         <ul className={styles.catalogGroups}>
           {groups.map((g) => (
             <li key={g.id}>
               <a
                 href={`#${g.id}`}
-                onClick={() => {
-                  setOpen(true);
-                  setTarget(g.id);
-                }}
               >
                 <b>{g.t}</b>
                 <span>{g.d}</span>
+                <em>Цены и бронирование →</em>
               </a>
             </li>
           ))}
         </ul>
         <button type="button" className={styles.catalogToggle} aria-expanded={open} aria-controls="ru-catalog-body" onClick={() => setOpen((v) => !v)}>
-          {open ? "Свернуть программы" : "Показать все программы и цены"}
+          {open ? "Свернуть программы" : "Все экскурсии и цены"}
         </button>
       </div>
       <div id="ru-catalog-body" className={styles.catalog} data-open={open ? "true" : "false"}>
