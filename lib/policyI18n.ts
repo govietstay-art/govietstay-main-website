@@ -39,6 +39,8 @@ export type PolicyUi = {
   contactLabel: string;
   contactShort: string;
   contactUrl?: string;
+  /** Official channels shown side by side (Korea standard: KakaoTalk + WhatsApp + Telegram always together). */
+  channels?: { label: string; href: string }[];
   navLabels: Record<PolicySlug, string>;
   englishOnly: string;
   languages: string;
@@ -148,6 +150,11 @@ export const POLICY_UI: Record<PolicyLocale, PolicyUi> = {
     contactLabel: "카카오톡으로 문의",
     contactShort: "카카오톡",
     contactUrl: "https://invite.kakao.com/tc/dr58xzejiG",
+    channels: [
+      { label: "카카오톡", href: "https://invite.kakao.com/tc/dr58xzejiG" },
+      { label: "WhatsApp", href: "https://wa.me/84937762607" },
+      { label: "Telegram", href: "https://t.me/govietstay_travel_bot" },
+    ],
     navLabels: { "booking-policy": "예약 규정", "payment-policy": "결제 규정", "cancellation-policy": "취소·환불", "privacy-policy": "개인정보" },
     englishOnly: "",
     languages: "언어",
