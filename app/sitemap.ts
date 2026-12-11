@@ -14,6 +14,8 @@ import { koreanSeoGuides } from "../lib/koreanSeoGuides";
 import { aktualnoArticles } from "../lib/aktualnoArticles";
 import { russianSeoIndexableLandings } from "../lib/russian-seo-landings";
 import { secretGems } from "./secret/data";
+import { POLICY_META, POLICY_ORDER } from "../lib/policies";
+import { policyLocales, policyPath } from "../lib/policyI18n";
 
 import { germanSeoPages } from "./de/seo";
 import { getGermanForEnglish, getEnglishForGerman } from "../lib/seo/germanPairs";
@@ -572,8 +574,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.35,
   }));
 
+  // Customer policies (lib/policies.ts). Never list /pay/[token] payment pages here.
+  const policyPages: MetadataRoute.Sitemap =
+    POLICY_META.status === "published"
+      ? POLICY_ORDER.flatMap((slug) => {
+          const locales = policyLocales(slug);
+          const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${BASE_URL}${policyPath(slug, l)}`]));
+          languages["x-default"] = `${BASE_URL}${policyPath(slug, "en")}`;
+          return locales.map((l) => ({
+            url: `${BASE_URL}${policyPath(slug, l)}`,
+            lastModified: new Date(`${POLICY_META.updatedDate}T00:00:00Z`),
+            changeFrequency: "monthly" as const,
+            priority: 0.5,
+            ...(locales.length > 1 ? { alternates: { languages } } : {}),
+          }));
+        })
+      : [];
+
   return [
     ...corePages,
+    ...policyPages,
     ...vietnamGuidePages,
     ...israelPages,
     ...italyPages,

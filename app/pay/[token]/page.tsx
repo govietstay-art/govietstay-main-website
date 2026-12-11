@@ -80,7 +80,7 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
   const choices = [
     { id: "vnd", title: "VietQR / MB Bank", subtitle: "Vietnamese bank apps · VND" },
     { id: "rub", title: "Оплата в рублях (RUB)", subtitle: "СберБанк · Т-Банк · ВТБ · по согласованию" },
-    { id: "transfer", title: "International bank transfer", subtitle: "Revolut · VND to MB Bank" },
+    { id: "transfer", title: "International bank transfer", subtitle: "Wise · Revolut · VND to MB Bank" },
     ...(data.payment.paypal_url ? [{ id: "paypal", title: "PayPal / International card", subtitle: "PayPal · eligible Visa / Mastercard" }] : []),
   ];
   const selected = choices.find(option => option.id === rawMethod)?.id || "";
@@ -153,11 +153,11 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
           </div>}
           {selected === "transfer" && <div className="method">
             <div className="methodTop">
-              <div><b>Revolut &bull; International bank transfer</b><span>For European and other eligible Revolut customers</span></div>
+              <div><b>Wise / Revolut &bull; International bank transfer</b><span>For Wise, Revolut and other international bank transfer customers</span></div>
               <div className="pill">VND to MB Bank</div>
             </div>
             <ol className="revolutSteps">
-              <li>Open your Revolut app and select a bank transfer to Vietnam (if available for your account).</li>
+              <li>Open your Wise or Revolut app (or your bank) and select a bank transfer to Vietnam (if available for your account).</li>
               <li>Enter the recipient details below and select VND when offered.</li>
               <li>Send exactly <strong>{money(data.link.amount_vnd)}</strong> to the recipient. Review any exchange rate and sending fees before confirming.</li>
               <li>Use the booking reference exactly as shown, then send your transfer confirmation to GoVietStay.</li>
@@ -181,7 +181,7 @@ export default async function BookingPaymentPage({ params, searchParams }: Props
               amountVnd={data.link.amount_vnd}
               reference={data.payment.transfer_reference}
             />
-            <p className="hint">Revolut transfer availability, fees, exchange rates and delivery time vary by sender and route. This is a bank transfer, not a Revolut checkout. Sending a receipt does not automatically confirm payment; GoVietStay verifies funds received before updating your booking.</p>
+            <p className="hint">Wise and Revolut transfer availability, fees, exchange rates and delivery time vary by sender and route. This is a bank transfer, not a Wise or Revolut checkout. Sending a receipt does not automatically confirm payment; GoVietStay verifies funds received before updating your booking.</p>
           </div>}
 
           {ru && <div className="method" lang="ru">
