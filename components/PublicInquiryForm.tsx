@@ -34,7 +34,7 @@ export default function PublicInquiryForm({productCode,productName,sourcePage,lo
      language:locale,website
    });
    setCode(result.inquiry_code);
-  }catch(e:any){setError(e?.message||"Unable to send request.");}
+  }catch{setError(ru?"Заявка не сохранилась (нет связи или сбой). Напишите нам в WhatsApp или Telegram, мы ответим.":it?"Richiesta non salvata. Scrivici su WhatsApp.":th?"ส่งคำขอไม่สำเร็จ กรุณาติดต่อทาง WhatsApp":"Request not saved. Please contact GoVietStay on WhatsApp.");}
   finally{setSaving(false);}
  }
  const wa="https://wa.me/84937762607?text="+encodeURIComponent(
