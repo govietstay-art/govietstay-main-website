@@ -1,293 +1,236 @@
-import styles from "./KoreanChamIslandLandingPage.module.css";
+import Link from "next/link";
+import { KOREA_CONTACT } from "../../../lib/korea/channels";
+import { KO_GUIDE_VERIFIED } from "../../../lib/korea/guideMeta";
+import { SOCIAL_ICON_PATHS } from "../../../lib/socialHubIcons";
+import styles from "../KoreaHome.module.css";
 
-const WHATSAPP_NUMBER = "84937762607";
-const WHATSAPP_TEXT = encodeURIComponent(
-  "안녕하세요. GoVietStay 다낭 참섬 투어와 무료 30분 마사지 혜택을 문의하고 싶어요."
-);
-
-// KakaoTalk 링크를 받으면 아래 빈 문자열만 실제 링크로 교체하면 됩니다.
-// 예: https://open.kakao.com/o/xxxxxxx 또는 https://pf.kakao.com/_xxxx/chat
-const KAKAO_URL = "";
-const kakaoReady = KAKAO_URL.startsWith("http");
+const BASE = "https://www.govietstay.com";
+const CANONICAL = `${BASE}/ko/cham-island-tour`;
+const { kakao: KAKAO, telegram: TG } = KOREA_CONTACT;
+const WA = "https://wa.me/84937762607?text=" + encodeURIComponent("안녕하세요. GoVietStay 다낭 참섬 투어와 30분 마사지 혜택을 문의하고 싶어요. 날짜 / 인원 / 다낭 호텔:");
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const faqItems = [
-  {
-    question: "참섬 투어는 다낭에서 출발하나요?",
-    answer:
-      "네. 다낭 호텔 위치와 예약 조건에 따라 픽업 가능 여부와 시간을 확인해 드립니다. 예약 전에 호텔 이름을 보내 주세요.",
-  },
-  {
-    question: "마사지 바우처는 어떻게 받을 수 있나요?",
-    answer:
-      "이 한국어 프로모션 페이지를 통해 참섬 투어 예약이 확정된 고객에게 1인 1장의 30분 마사지 바우처를 제공합니다. 발 마사지 또는 바디 마사지 중 선택할 수 있으며, 다낭 선짜 야시장에서 이용합니다.",
-  },
-  {
-    question: "한국어로 문의해도 되나요?",
-    answer:
-      "네. 한국어 메시지를 보내셔도 됩니다. GoVietStay 현지 팀이 번역 도구를 활용해 일정, 픽업, 날씨와 예약 정보를 최대한 명확하게 안내합니다.",
-  },
-  {
-    question: "날씨가 좋지 않으면 어떻게 되나요?",
-    answer:
-      "참섬은 해상 상황에 영향을 받습니다. 출항 가능 여부는 당일 기상과 관계 당국의 운영 승인에 따라 최종 확인되며, 변경이 필요하면 가능한 대안을 안내해 드립니다.",
-  },
+  { q: "참섬 투어는 다낭에서 출발하나요?", a: "네. 다낭 호텔 위치와 예약 조건에 따라 픽업 가능 여부와 시간을 확인해 드립니다. 예약 전에 호텔 이름을 보내 주세요." },
+  { q: "마사지 바우처는 어떻게 받나요?", a: "이 한국어 페이지로 참섬 투어 예약이 확정된 고객에게 1인 1장의 30분 마사지 바우처를 드립니다. 발 마사지 또는 바디 마사지 중 선택할 수 있고, 다낭 선짜 야시장 근처에서 이용합니다." },
+  { q: "한국어로 문의해도 되나요?", a: "네. 한국어 메시지로 문의하실 수 있습니다. 현지팀이 일정·픽업·날씨·예약 정보를 안내하며, 한국인 전용 가이드가 동행한다는 뜻은 아닙니다." },
+  { q: "날씨가 나쁘면 어떻게 되나요?", a: "참섬은 해상 상태와 관계 당국의 운항 승인에 따라 출항이 결정됩니다. 출항이 취소되면 날짜 변경이나 대체 일정을 안내합니다." },
+  { q: "예약금과 취소 규정은요?", a: "예약 확정 시 총액의 30%를 예약금으로 받습니다. 출발 24시간 전까지는 무료 취소, 12~24시간 전은 50%, 12시간 이내나 노쇼는 100%가 부과됩니다." },
+  { q: "아이와 함께 가도 되나요?", a: "가능합니다. 아이의 나이와 키를 알려주시면 요금과 스노클링 장비, 구명조끼 크기를 미리 확인해 드립니다." },
 ];
 
-const touristTripSchema = {
+const steps = [
+  { t: "다낭 호텔 픽업", d: "호텔 이름과 인원을 보내주시면 픽업 가능 여부와 시간을 확인합니다." },
+  { t: "선착장 · 스피드보트", d: "호이안 인근 선착장에서 스피드보트로 참섬까지 이동합니다." },
+  { t: "스노클링 · 섬 체험", d: "맑은 바다에서 스노클링을 즐기고 섬의 해변을 둘러봅니다." },
+  { t: "섬에서 점심 · 휴식", d: "식사는 배 위가 아니라 섬에서 합니다. 휴식 후 다낭으로 돌아옵니다." },
+  { t: "마사지로 마무리", d: "선짜 야시장 근처에서 30분 발 또는 바디 마사지로 피로를 풀어보세요." },
+];
+
+const schema = {
   "@context": "https://schema.org",
-  "@type": "TouristTrip",
-  name: "다낭 출발 참섬 스노클링 투어",
-  description:
-    "다낭에서 출발하는 참섬 스피드보트 여행. 스노클링, 섬 체험과 점심을 즐기고 한국어 프로모션 예약 고객은 30분 마사지 바우처 혜택을 받을 수 있습니다.",
-  touristType: ["한국인 여행객", "스노클링 여행객", "다낭 자유여행객"],
-  provider: {
-    "@type": "TravelAgency",
-    name: "GoVietStay",
-    url: "https://www.govietstay.com/",
-    telephone: "+84 937 762 607",
-    areaServed: ["Da Nang", "Hoi An", "Hue", "Phu Quoc"],
-  },
-  itinerary: {
-    "@type": "ItemList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "다낭 픽업 및 항구 이동" },
-      { "@type": "ListItem", position: 2, name: "스피드보트로 참섬 이동" },
-      { "@type": "ListItem", position: 3, name: "스노클링 및 바다 체험" },
-      { "@type": "ListItem", position: 4, name: "섬에서 점심 및 휴식" },
-      { "@type": "ListItem", position: 5, name: "다낭 복귀" },
-    ],
-  },
+  "@graph": [
+    {
+      "@type": "TouristTrip",
+      "@id": `${CANONICAL}#trip`,
+      name: "다낭 출발 참섬 스노클링 투어",
+      description: "다낭에서 출발하는 참섬 스피드보트 투어. 스노클링, 섬 체험과 점심, 한국어 페이지 예약 고객 30분 마사지 바우처.",
+      inLanguage: "ko-KR",
+      touristType: ["한국인 여행객", "스노클링 여행객", "다낭 자유여행객"],
+      image: `${BASE}/taiwan/cham-islands-snorkel.webp`,
+      provider: { "@id": `${BASE}/#organization` },
+      offers: { "@type": "Offer", price: 950000, priceCurrency: "VND", description: "성인 1인 기준 시작가", url: CANONICAL },
+      itinerary: { "@type": "ItemList", itemListElement: steps.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.t })) },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "GoVietStay", item: `${BASE}/` },
+        { "@type": "ListItem", position: 2, name: "한국어 여행 지원", item: `${BASE}/ko` },
+        { "@type": "ListItem", position: 3, name: "다낭 참섬 투어", item: CANONICAL },
+      ],
+    },
+    { "@type": "FAQPage", mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ],
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqItems.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
+function Icon({ name, size = 20, color }: { name: "kakaotalk" | "whatsapp" | "telegram"; size?: number; color?: string }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill={color ?? "currentColor"} focusable="false"><path d={SOCIAL_ICON_PATHS[name]} /></svg>;
+}
 
 export default function KoreanChamIslandLandingPage() {
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
-
   return (
     <main className={styles.page} lang="ko">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(touristTripSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <Link href="/ko" className={styles.brand}>
+            <img src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
+            <span><b>GoVietStay</b><small>TRUSTED LOCAL SUPPORT · 다낭 현지팀</small></span>
+          </Link>
+          <nav aria-label="한국어 메뉴">
+            <Link href="/ko">한국어 홈</Link>
+            <a href="#benefit">마사지 혜택</a>
+            <a href="#plan-steps">투어 흐름</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <a className={styles.headerKakao} href={KAKAO} {...ext}><Icon name="kakaotalk" size={18} />카카오톡</a>
+        </div>
+      </header>
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <div className={styles.brandRow}>
-              <span className={styles.brandDot}>G</span>
-              <span>GoVietStay · Trusted Local Support</span>
+          <div className={styles.heroText}>
+            <p className={styles.heroEyebrow}>한국 여행객 전용 혜택 · 다낭 출발</p>
+            <h1><i>참섬 스노클링</i> <i>투어,</i><br /><span>30분 마사지까지</span></h1>
+            <p className={styles.heroLead}>스피드보트로 참섬(꾸라오참)에 들어가 맑은 바다에서 스노클링하고, 섬에서 점심을 먹은 뒤 다낭으로 돌아옵니다. 이 페이지로 예약이 확정되면 1인 1장 30분 마사지 바우처를 드립니다.</p>
+            <div className={styles.heroActions}>
+              <a className={styles.kakaoBtn} href={KAKAO} {...ext}><Icon name="kakaotalk" size={22} />카카오톡으로 문의하기</a>
+              <a className={styles.ghostBtn} href={WA} {...ext}>날짜·인원 보내기</a>
             </div>
-
-            <p className={styles.eyebrow}>🇰🇷 한국인 여행객을 위한 다낭 특별 혜택</p>
-            <h1>
-              참섬에서 <span>스노클링</span>하고
-              <br />
-              다낭에서 <span>마사지 30분 무료</span>
-            </h1>
-            <p className={styles.heroLead}>
-              다낭 출발 참섬(꾸라오참) 스피드보트 투어를 예약하고 아름다운 바다와 산호를 즐겨보세요.
-              예약 확정 고객에게 30분 마사지 바우처를 제공합니다.
-            </p>
-
-            <div className={styles.heroBadges}>
-              <span>🚤 스피드보트</span>
-              <span>🤿 스노클링</span>
-              <span>🍽️ 점심</span>
-              <span>💆 30분 마사지</span>
-            </div>
-
-            <div className={styles.ctaRow}>
-              <a className={styles.primaryButton} href={whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp으로 예약 문의
-              </a>
-              {kakaoReady ? (
-                <a className={styles.kakaoButton} href={KAKAO_URL} target="_blank" rel="noreferrer">
-                  KakaoTalk 상담
-                </a>
-              ) : (
-                <span className={`${styles.kakaoButton} ${styles.disabledButton}`} title="KakaoTalk 링크 준비 중">
-                  KakaoTalk 링크 준비 중
-                </span>
-              )}
-            </div>
-            <p className={styles.microCopy}>한국어 메시지 가능 · 현지 운영팀이 번역 지원 · 예약 전 최종 일정 확인</p>
+            <p className={styles.heroAlt}>1:1 메시지: <a href={WA} {...ext}>WhatsApp</a> · <a href={TG} {...ext}>Telegram</a></p>
+            <ul className={styles.heroTrust}>
+              <li>성인 950,000 VND부터</li>
+              <li>섬에서 점심</li>
+              <li>예약 전 총액 안내</li>
+              <li>30분 마사지 바우처</li>
+            </ul>
           </div>
-
           <div className={styles.heroVisual}>
-            <img
-              src="/ko/cham-island-tour/cham-island-hero.svg"
-              alt="다낭 참섬 스노클링과 무료 마사지 혜택"
-              width="1200"
-              height="630"
-            />
+            <img className={styles.heroImg} src="/taiwan/cham-islands-snorkel.webp" alt="참섬 앞바다에서 스노클링하는 여행객" width={950} height={650} fetchPriority="high" />
+            <figure className={styles.heroCard}>
+              <img src="/social/boat-trip.webp" alt="스피드보트에 탄 GoVietStay 여행객" width={1280} height={960} loading="lazy" />
+              <figcaption><b>스피드보트</b><span>참섬 이동</span></figcaption>
+            </figure>
+            <p className={styles.heroTag}>다낭 · 호이안 · 참섬</p>
           </div>
         </div>
       </section>
 
-      <section className={styles.promoStrip} aria-label="마사지 프로모션">
-        <div className={styles.sectionInner}>
-          <div className={styles.promoGrid}>
+      <section className={styles.benefitStrip} id="benefit" aria-labelledby="benefit-title">
+        <div className={styles.wrap}>
+          <div className={styles.benefitInner}>
             <div>
-              <p className={styles.sectionKicker}>SPECIAL BENEFIT</p>
-              <h2>참섬 투어 예약 → 마사지 바우처 1인 1장</h2>
-              <p>
-                여행 후 피로까지 편하게 마무리하세요. 발 마사지 30분 또는 바디 마사지 30분 중 원하는 옵션을 선택할 수 있습니다.
-              </p>
+              <p className={styles.eyebrow}>KOREAN TRAVELER BENEFIT</p>
+              <h2 id="benefit-title">참섬 투어 예약 → 마사지 바우처 1인 1장</h2>
             </div>
-            <img
-              className={styles.voucherImage}
-              src="/ko/cham-island-tour/massage-voucher.svg"
-              alt="GoVietStay 30분 무료 마사지 바우처"
-              width="760"
-              height="480"
-            />
-          </div>
-          <div className={styles.promoNotes}>
-            <span>✓ 예약이 확정된 고객 대상</span>
-            <span>✓ 고객 1인당 바우처 1장</span>
-            <span>✓ 발 또는 바디 마사지 30분</span>
-            <span>✓ 다낭 선짜 야시장 이용</span>
+            <ul>
+              <li><b>30분 발 또는 바디 마사지</b><span>원하는 옵션 선택 · 선짜 야시장 근처</span></li>
+              <li><b>예약 확정 고객 대상</b><span>고객 1인당 바우처 1장</span></li>
+            </ul>
+            <p className={styles.benefitNote}>혜택은 이 한국어 페이지를 통한 예약에 적용되며, 이용 방법은 예약 확정 후 안내합니다.</p>
           </div>
         </div>
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <p className={styles.sectionKicker}>WHY THIS TOUR</p>
-          <h2 className={styles.sectionTitle}>다낭에서 하루, 바다를 제대로 즐기는 방법</h2>
-          <div className={styles.cards}>
-            <article className={styles.card}>
-              <div className={styles.cardIcon}>🤿</div>
-              <h3>산호 스노클링</h3>
-              <p>맑은 바다에서 마스크와 스노클을 착용하고 참섬의 수중 풍경을 가까이에서 즐겨보세요.</p>
+      <section className={styles.section} id="plan-steps">
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>TOUR FLOW</p>
+            <h2>참섬 투어, 하루는 이렇게 흘러갑니다</h2>
+            <p>오전에 출발해 오후에 다낭으로 돌아오는 일정입니다. 정확한 시간은 호텔 위치와 당일 운항에 따라 확정됩니다.</p>
+          </div>
+          <ol className={styles.steps}>
+            {steps.map((s, i) => <li key={s.t}><b>{i + 1}</b><h3>{s.t}</h3><p>{s.d}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className={styles.sectionCream}>
+        <div className={styles.wrap}>
+          <div className={styles.tourGrid}>
+            <article className={styles.tour}>
+              <img src="/taiwan/guides/beach.webp" alt="맑은 날의 다낭 해변" width={900} height={1200} loading="lazy" />
+              <div>
+                <small>요금</small>
+                <h3>성인 950,000 VND부터</h3>
+                <p>날짜, 인원, 픽업 위치에 따라 정확한 요금을 예약 전에 글로 안내합니다. 아이는 나이와 키를 알려주세요.</p>
+                <p className={styles.tourNote}>예약금 30% · 출발 24시간 전까지 무료 취소</p>
+                <Link href="/cancellation-policy">취소 규정 (영문) →</Link>
+              </div>
             </article>
-            <article className={styles.card}>
-              <div className={styles.cardIcon}>🚤</div>
-              <h3>스피드보트 이동</h3>
-              <p>다낭에서 항구로 이동한 뒤 스피드보트로 섬까지 빠르게 이동해 여행 시간을 효율적으로 사용합니다.</p>
+            <article className={styles.tour}>
+              <img src="/social/boat-trip.webp" alt="스피드보트로 이동하는 여행객" width={1280} height={960} loading="lazy" />
+              <div>
+                <small>포함 사항</small>
+                <h3>스피드보트 · 스노클링 · 섬 점심</h3>
+                <p>스피드보트 왕복, 스노클링 체험, 섬에서 점심, 현지 운영 지원, 그리고 한국어 페이지 예약 고객 30분 마사지 바우처.</p>
+                <p className={styles.tourNote}>호텔 픽업 가능 여부는 위치에 따라 확인합니다.</p>
+                <a href={WA} {...ext}>포함 사항 문의하기 →</a>
+              </div>
             </article>
-            <article className={styles.card}>
-              <div className={styles.cardIcon}>💬</div>
-              <h3>언어 걱정 줄이기</h3>
-              <p>한국어로 메시지를 보내면 번역 도구를 활용해 픽업, 준비물, 날씨, 예약 정보를 명확하게 안내합니다.</p>
+            <article className={styles.tour}>
+              <img src="/taiwan/guides/massage.webp" alt="다낭 마사지숍의 발마사지 좌석" width={900} height={1200} loading="lazy" />
+              <div>
+                <small>꼭 확인하세요</small>
+                <h3>바다 상태와 운항 승인</h3>
+                <p>참섬은 기상과 해상 상태, 관계 당국의 운항 승인에 따라 출항이 결정됩니다. 다낭 우기(대체로 9~12월)에는 취소될 수 있습니다.</p>
+                <p className={styles.tourNote}>최종 확인일 {KO_GUIDE_VERIFIED} · <a href="https://www.vietnamairlines.com/go/en/wcag/useful-information/travel-guide/best-time-to-visit-da-nang-vietnam" {...ext}>출처: Vietnam Airlines ↗</a></p>
+                <Link href="/ko/cham-island-packing">참섬 준비물 가이드 →</Link>
+              </div>
             </article>
-            <article className={styles.card}>
-              <div className={styles.cardIcon}>💆</div>
-              <h3>여행 후 무료 마사지</h3>
-              <p>섬 여행을 마친 뒤 다낭 선짜 야시장에서 30분 마사지 바우처로 하루를 편안하게 마무리하세요.</p>
-            </article>
           </div>
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.softSection}`}>
-        <div className={styles.sectionInner}>
-          <div className={styles.split}>
-            <div>
-              <p className={styles.sectionKicker}>SIMPLE PLAN</p>
-              <h2 className={styles.sectionTitle}>참섬 투어 기본 흐름</h2>
-              <ol className={styles.timeline}>
-                <li><strong>01</strong><div><h3>다낭 픽업</h3><p>호텔 이름과 인원 정보를 보내면 픽업 가능 여부와 시간을 확인합니다.</p></div></li>
-                <li><strong>02</strong><div><h3>항구 & 스피드보트</h3><p>항구에서 참섬으로 이동합니다. 해상 상황에 따라 운영 시간이 조정될 수 있습니다.</p></div></li>
-                <li><strong>03</strong><div><h3>스노클링 & 섬 체험</h3><p>바다에서 스노클링을 즐기고 섬의 자연을 경험합니다.</p></div></li>
-                <li><strong>04</strong><div><h3>점심 & 휴식</h3><p>섬에서 식사와 휴식 시간을 가진 뒤 다낭으로 돌아옵니다.</p></div></li>
-                <li><strong>05</strong><div><h3>마사지 바우처 사용</h3><p>선짜 야시장에서 30분 발 또는 바디 마사지로 여행의 피로를 풀어보세요.</p></div></li>
-              </ol>
-            </div>
-
-            <aside className={styles.bookingCard}>
-              <span className={styles.bookingTag}>한국어 프로모션</span>
-              <h3>Cham Island Tour</h3>
-              <p className={styles.priceLabel}>성인 기준</p>
-              <div className={styles.price}>950,000 VND<span>부터</span></div>
-              <p className={styles.priceNote}>정확한 요금은 날짜, 인원, 픽업 위치에 따라 예약 전 확인합니다.</p>
-              <ul>
-                <li>스피드보트 이동</li>
-                <li>스노클링 체험</li>
-                <li>섬에서 점심</li>
-                <li>현지 운영 지원</li>
-                <li><strong>30분 마사지 바우처</strong></li>
-              </ul>
-              <a className={styles.primaryButton} href={whatsappHref} target="_blank" rel="noreferrer">
-                날짜와 인원 보내기
-              </a>
-            </aside>
+      <section className={styles.section} id="faq">
+        <div className={styles.wrapNarrow}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>FAQ</p>
+            <h2>참섬 투어 자주 묻는 질문</h2>
+          </div>
+          <div className={styles.faq}>
+            {faqItems.map((f) => <details key={f.q}><summary>{f.q}<span aria-hidden="true">＋</span></summary><p>{f.a}</p></details>)}
           </div>
         </div>
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <p className={styles.sectionKicker}>BEFORE YOU GO</p>
-          <h2 className={styles.sectionTitle}>예약 전에 꼭 확인하세요</h2>
-          <div className={styles.infoGrid}>
-            <div><strong>🌊 바다 상태</strong><p>참섬 투어는 기상과 해상 상태에 따라 운항 여부가 달라질 수 있습니다.</p></div>
-            <div><strong>🏨 호텔 정보</strong><p>다낭 호텔 이름을 보내주시면 픽업 가능 여부와 예상 시간을 확인합니다.</p></div>
-            <div><strong>👶 어린이</strong><p>어린이가 있다면 나이와 키를 함께 보내주세요. 정확한 요금 확인에 필요합니다.</p></div>
-            <div><strong>🗣️ 한국어 메시지</strong><p>한국어 문의가 가능합니다. 다만 한국인 전용 가이드가 포함된다는 의미는 아니며, 예약 및 일정 안내를 번역 지원합니다.</p></div>
+      <section className={styles.sectionCream}>
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>RELATED GUIDES</p>
+            <h2>같이 보면 좋은 가이드</h2>
+          </div>
+          <div className={styles.guideGrid}>
+            <Link href="/ko/cham-island-packing"><small>CHAM ISLAND CHECKLIST</small><h3>참섬 투어 준비물, 이것만 챙기면 당일이 훨씬 편합니다</h3><span>읽기 →</span></Link>
+            <Link href="/ko/danang-free-travel"><small>DA NANG FREE TRAVEL</small><h3>다낭 자유여행, 처음부터 동선만 잘 잡으면 훨씬 편합니다</h3><span>읽기 →</span></Link>
+            <Link href="/ko/danang-massage-guide"><small>DA NANG MASSAGE</small><h3>다낭 마사지, 유명한 곳보다 ‘내 일정에 맞는 곳’을 고르세요</h3><span>읽기 →</span></Link>
           </div>
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.faqSection}`}>
-        <div className={styles.sectionInner}>
-          <p className={styles.sectionKicker}>FAQ</p>
-          <h2 className={styles.sectionTitle}>자주 묻는 질문</h2>
-          <div className={styles.faqList}>
-            {faqItems.map((item) => (
-              <details key={item.question} className={styles.faqItem}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.finalCta}>
-        <div className={styles.sectionInner}>
-          <div className={styles.finalCtaBox}>
-            <div>
-              <p className={styles.sectionKicker}>GOVIETSTAY · DA NANG</p>
-              <h2>참섬 + 스노클링 + 마사지, 한 번에 편하게 준비하세요.</h2>
-              <p>여행 날짜, 인원, 다낭 호텔 이름만 보내주시면 확인을 시작할 수 있습니다.</p>
-            </div>
-            <div className={styles.finalButtons}>
-              <a className={styles.primaryButton} href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp 문의</a>
-              {kakaoReady ? (
-                <a className={styles.kakaoButton} href={KAKAO_URL} target="_blank" rel="noreferrer">KakaoTalk 문의</a>
-              ) : (
-                <span className={`${styles.kakaoButton} ${styles.disabledButton}`}>KakaoTalk 링크 준비 중</span>
-              )}
+      <section className={styles.plan}>
+        <div className={styles.wrap}>
+          <div className={styles.planSide}>
+            <p className={styles.eyebrow}>BOOK WITH LOCAL SUPPORT</p>
+            <h2>날짜 · 인원 · 다낭 호텔,<br />세 가지만 보내주세요.</h2>
+            <p>예약 가능 여부와 총액을 먼저 안내하고, 확인하신 뒤에 예약합니다. 결제는 GoVietStay 공식 결제 링크로만 진행합니다.</p>
+            <div className={styles.heroActions}>
+              <a className={styles.kakaoBtn} href={KAKAO} {...ext}><Icon name="kakaotalk" size={22} />카카오톡으로 문의하기</a>
+              <a className={styles.ghostBtn} href={WA} {...ext}><Icon name="whatsapp" color="#25D366" />&nbsp;WhatsApp</a>
+              <a className={styles.ghostBtn} href={TG} {...ext}><Icon name="telegram" color="#26A5E4" />&nbsp;Telegram</a>
             </div>
           </div>
-          <p className={styles.footerLine}>GoVietStay · Trusted Local Support · Da Nang • Hoi An • Hue • Phu Quoc</p>
         </div>
       </section>
+
+      <footer className={styles.footer}>
+        <div className={styles.wrap}>
+          <p className={styles.footerBrand}>GoVietStay · Trusted Local Support in Vietnam · 다낭 현지 여행지원팀</p>
+          <p className={styles.footerLinks}>
+            <Link href="/ko">한국어 홈</Link><Link href="/ko/phu-quoc">푸꾸옥 가이드</Link><Link href="/social">GoVietStay Connect</Link>
+            <Link href="/booking-policy">Booking Policy</Link><Link href="/payment-policy">Payment Policy</Link><Link href="/cancellation-policy">Cancellation Policy</Link><Link href="/privacy-policy">Privacy Policy</Link>
+          </p>
+        </div>
+      </footer>
 
       <div className={styles.mobileBar}>
-        <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp 예약</a>
-        {kakaoReady ? (
-          <a className={styles.mobileKakao} href={KAKAO_URL} target="_blank" rel="noreferrer">KakaoTalk</a>
-        ) : (
-          <span className={`${styles.mobileKakao} ${styles.mobileDisabled}`}>Kakao 준비 중</span>
-        )}
+        <a className={styles.mobileKakao} href={KAKAO} {...ext}><Icon name="kakaotalk" size={18} />카카오톡</a>
+        <a href={WA} {...ext}><Icon name="whatsapp" size={18} color="#25D366" />WhatsApp</a>
+        <a href={TG} {...ext}><Icon name="telegram" size={18} color="#26A5E4" />Telegram</a>
       </div>
     </main>
   );
