@@ -599,6 +599,12 @@ export default function AdminV5() {
       const customTourName=String(vals.custom_tour_name||"").trim();
       if(isCustom&&!customTourName) throw new Error("Vui lòng nhập tên Custom Tour.");
       if(!isCustom&&!vals.tour_id) throw new Error("Vui lòng chọn tour hoặc chọn Custom Tour.");
+      // Duplicate guard: a retry or double submit from the same lead must not create a second booking.
+      if(vals.lead_id){
+        const {data:existing,error:dupError}=await supabase.from("bookings").select("booking_code").eq("lead_id",vals.lead_id).neq("status","cancelled").limit(1);
+        if(dupError) throw dupError;
+        if(existing&&existing.length) throw new Error(`Lead này đã có Booking ${existing[0].booking_code||""}. Hãy mở Booking đó để sửa, không tạo Booking mới.`);
+      }
       const contactId=await createContact({...vals,ref_code:partner?.ref_code||""});
       const {data:createdBooking,error}=await supabase.from("bookings").insert({
         booking_code:code(), contact_id:contactId, tour_id:isCustom?null:vals.tour_id||null, partner_id:vals.partner_id||null,
