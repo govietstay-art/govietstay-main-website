@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { SOCIAL_ICON_PATHS } from "../../lib/socialHubIcons";
@@ -238,7 +239,7 @@ export default function RussianHome() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/ru" className={styles.brand}>
-            <img src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
+            <Image src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
             <span><b>GoVietStay</b><small>TRUSTED LOCAL SUPPORT</small></span>
           </Link>
           <nav aria-label="Разделы страницы">
@@ -273,7 +274,7 @@ export default function RussianHome() {
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
-            <img className={styles.heroImg} src="/taiwan/phu-quoc-palm-sunset.webp" alt="Пальмы и закат над морем на Фукуоке" width={1200} height={675} fetchPriority="high" />
+            <Image className={styles.heroImg} src="/taiwan/phu-quoc-palm-sunset.webp" alt="Пальмы и закат над морем на Фукуоке" width={1200} height={675} priority sizes="(max-width: 1000px) 100vw, 640px" quality={75} />
             <figure className={styles.heroCard}>
               <img src="/social/airport-welcome.webp" alt="Команда GoVietStay встречает гостей в аэропорту" width={1280} height={761} loading="lazy" />
               <figcaption><b>Встречаем в аэропорту</b>Реальные гости GoVietStay</figcaption>
@@ -416,7 +417,7 @@ export default function RussianHome() {
             </div>
             <div className={styles.chat} aria-hidden="true">
               <div className={styles.chatHead}>
-                <img src="/taiwan/logo-96.webp" alt="" width={38} height={38} />
+                <Image src="/taiwan/logo-96.webp" alt="" width={38} height={38} />
                 <span><b>GoVietStay · Вьетнам</b><small>советы и поддержка</small></span>
               </div>
               <p className={styles.bubbleOut}>Здравствуйте! Летим на Фукуок в феврале с ребёнком 5 лет. Где лучше жить?</p>
