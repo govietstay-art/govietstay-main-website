@@ -176,7 +176,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/ko/cham-island-tour`,
-      lastModified: new Date("2026-08-26T00:00:00.000Z"),
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
       changeFrequency: "weekly",
       priority: 0.95,
       alternates: {

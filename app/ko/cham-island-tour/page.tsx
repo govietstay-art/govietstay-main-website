@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: canonicalUrl,
+    languages: { "ko-KR": canonicalUrl },
   },
   openGraph: {
     type: "website",

@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hub: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/ko/phu-quoc`,
-      lastModified: new Date("2026-09-15T00:00:00.000Z"),
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
       changeFrequency: "weekly",
       priority: 1,
       alternates: {
