@@ -1,3 +1,4 @@
+import KoreanSerifFont from "./_components/KoreanSerifFont";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
@@ -53,6 +54,7 @@ const quickAnswers: { q: string; a: string; src?: Source[]; href?: string }[] = 
     q: "베트남 여행에 비자가 필요한가요?",
     a: "한국 여권 소지자는 최대 45일까지 무비자로 입국할 수 있습니다(베트남 정부 결의 제44호, 2025년 3월 15일부터 2028년 3월 14일까지 적용). 45일보다 오래 머문다면 출발 전에 e-Visa(최대 90일)를 받으세요. 여권 유효기간은 입국일 기준 6개월 이상 남아 있어야 합니다. 규정은 바뀔 수 있으니 출발 전 공식 사이트를 확인하세요.",
     src: [{ label: "Tuoi Tre News", href: "https://news.tuoitre.vn/vietnam-to-extend-visa-exemption-for-citizens-of-12-countries-until-2028-10385082.htm" }, { label: "베트남 e-Visa 공식", href: "https://evisa.gov.vn/" }],
+    href: "/ko/vietnam-entry-visa",
   },
   {
     q: "푸꾸옥으로 바로 들어가면 따로 준비할 게 있나요?",
@@ -63,11 +65,12 @@ const quickAnswers: { q: string; a: string; src?: Source[]; href?: string }[] = 
     q: "다낭 여행은 몇 월이 가장 좋나요?",
     a: "다낭은 대체로 1~8월이 건기, 9~12월이 우기입니다. 맑은 바다와 참섬 일정은 5~8월이 가장 안정적이고, 덜 덥고 붐비지 않는 시기를 원하면 2~5월이 무난합니다. 우기에는 비가 잦고 해상 투어가 취소될 수 있습니다.",
     src: [{ label: "Vietnam Airlines 여행 가이드", href: "https://www.vietnamairlines.com/go/en/wcag/useful-information/travel-guide/best-time-to-visit-da-nang-vietnam" }],
+    href: "/ko/danang-weather-by-month",
   },
   {
     q: "다낭에서 호이안까지 어떻게 가나요?",
     a: "다낭 시내에서 호이안 올드타운까지는 차로 약 40~50분입니다. 그랩 같은 차량 호출 앱이나 단독 차량을 많이 이용하고, 오후에 출발해 야경까지 보고 돌아오는 일정이 가장 효율적입니다.",
-    href: "/ko/hoi-an-basket-boat",
+    href: "/ko/danang-to-hoi-an",
   },
   {
     q: "한국과 시차는 얼마나 되나요?",
@@ -76,7 +79,7 @@ const quickAnswers: { q: string; a: string; src?: Source[]; href?: string }[] = 
   {
     q: "베트남에서 무료 eSIM을 받을 수 있나요?",
     a: "베트남을 처음 방문하는 여행객 중 조건에 맞는 분께 eSIM을 무료로 드리는 혜택이 있습니다. 제공 가능 여부와 데이터 용량은 상담 시 먼저 확인해 드립니다. 유료 eSIM은 출국 전에 온라인으로 구매할 수 있습니다.",
-    href: "/esim",
+    href: "/ko/vietnam-esim",
   },
 ];
 
@@ -147,8 +150,7 @@ export default function KoreanHome() {
   const pqGuides = koreanPhuQuocGuides;
   return (
     <main className={styles.page} lang="ko">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <KoreanSerifFont />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>
@@ -323,9 +325,9 @@ export default function KoreanHome() {
             {steps.map((s, i) => <li key={s.t}><b>{i + 1}</b><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
           <div className={styles.policy}>
-            <div><h3>예약금</h3><p>일반 투어는 총액의 30%, 잔금 70%. 호텔·항공·크루즈 등은 조건이 다를 수 있으며 예약 전에 안내합니다.</p><Link href="/payment-policy">결제 규정 (영문) →</Link></div>
-            <div><h3>취소</h3><p>당일 투어는 출발 24시간 전까지 무료 취소, 12~24시간 전 50%, 12시간 이내 100%.</p><Link href="/cancellation-policy">취소 규정 (영문) →</Link></div>
-            <div><h3>결제 방법</h3><p>VietQR·Wise·Revolut 계좌이체, 가능한 예약은 PayPal·카드(수수료 최대 4.4%, 결제 전 표시).</p><Link href="/booking-policy">예약 규정 (영문) →</Link></div>
+            <div><h3>예약금</h3><p>일반 투어는 총액의 30%, 잔금 70%. 호텔·항공·크루즈 등은 조건이 다를 수 있으며 예약 전에 안내합니다.</p><Link href="/ko/payment-policy">결제 규정 →</Link></div>
+            <div><h3>취소</h3><p>당일 투어는 출발 24시간 전까지 무료 취소, 12~24시간 전 50%, 12시간 이내 100%.</p><Link href="/ko/cancellation-policy">취소 규정 →</Link></div>
+            <div><h3>결제 방법</h3><p>VietQR·Wise·Revolut 계좌이체, 가능한 예약은 PayPal·카드(수수료 최대 4.4%, 결제 전 표시).</p><Link href="/ko/booking-policy">예약 규정 →</Link></div>
           </div>
         </div>
       </section>
@@ -414,7 +416,7 @@ export default function KoreanHome() {
             <Link href="/ko">한국어 홈</Link><Link href="/ko/phu-quoc">푸꾸옥 가이드</Link><Link href="/ko/cham-island-tour">참섬 투어</Link><Link href="/social">GoVietStay Connect</Link>
           </p>
           <p className={styles.footerLinks}>
-            <Link href="/booking-policy">Booking Policy</Link><Link href="/payment-policy">Payment Policy</Link><Link href="/cancellation-policy">Cancellation Policy</Link><Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/ko/booking-policy">예약 규정</Link><Link href="/ko/payment-policy">결제 규정</Link><Link href="/ko/cancellation-policy">취소·환불</Link><Link href="/ko/privacy-policy">개인정보</Link>
           </p>
           <p className={styles.footerLang}>다른 언어: <Link href="/">English</Link><Link href="/ru">Русский</Link><Link href="/ja">日本語</Link><Link href="/tw">繁體中文</Link></p>
         </div>

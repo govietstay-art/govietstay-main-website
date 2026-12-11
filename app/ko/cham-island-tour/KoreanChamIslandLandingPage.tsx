@@ -1,3 +1,4 @@
+import KoreanSerifFont from "../_components/KoreanSerifFont";
 import Link from "next/link";
 import { KOREA_CONTACT } from "../../../lib/korea/channels";
 import { KO_GUIDE_VERIFIED } from "../../../lib/korea/guideMeta";
@@ -61,8 +62,7 @@ function Icon({ name, size = 20, color }: { name: "kakaotalk" | "whatsapp" | "te
 export default function KoreanChamIslandLandingPage() {
   return (
     <main className={styles.page} lang="ko">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <KoreanSerifFont />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>
@@ -149,7 +149,7 @@ export default function KoreanChamIslandLandingPage() {
                 <h3>성인 950,000 VND부터</h3>
                 <p>날짜, 인원, 픽업 위치에 따라 정확한 요금을 예약 전에 글로 안내합니다. 아이는 나이와 키를 알려주세요.</p>
                 <p className={styles.tourNote}>예약금 30% · 출발 24시간 전까지 무료 취소</p>
-                <Link href="/cancellation-policy">취소 규정 (영문) →</Link>
+                <Link href="/ko/cancellation-policy">취소 규정 →</Link>
               </div>
             </article>
             <article className={styles.tour}>
@@ -222,7 +222,7 @@ export default function KoreanChamIslandLandingPage() {
           <p className={styles.footerBrand}>GoVietStay · Trusted Local Support in Vietnam · 다낭 현지 여행지원팀</p>
           <p className={styles.footerLinks}>
             <Link href="/ko">한국어 홈</Link><Link href="/ko/phu-quoc">푸꾸옥 가이드</Link><Link href="/social">GoVietStay Connect</Link>
-            <Link href="/booking-policy">Booking Policy</Link><Link href="/payment-policy">Payment Policy</Link><Link href="/cancellation-policy">Cancellation Policy</Link><Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/ko/booking-policy">예약 규정</Link><Link href="/ko/payment-policy">결제 규정</Link><Link href="/ko/cancellation-policy">취소·환불</Link><Link href="/ko/privacy-policy">개인정보</Link>
           </p>
         </div>
       </footer>

@@ -172,6 +172,13 @@ export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; 
             <div><dt className="inline">{ui.effective} </dt><dd className="inline font-semibold text-white">{POLICY_META.effectiveDate ? formatDate(POLICY_META.effectiveDate, ui.dateLocale) : ui.onApproval}</dd></div>
             <div><dt className="inline">{ui.updated} </dt><dd className="inline font-semibold text-white">{formatDate(POLICY_META.updatedDate, ui.dateLocale)}</dd></div>
           </dl>
+          {ui.channels && (
+            <div className="mt-6 flex flex-wrap gap-2 text-sm">
+              {ui.channels.map((c) => (
+                <a key={c.href} href={c.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/40 px-4 py-2 font-semibold text-white transition hover:border-yellow-400 hover:text-yellow-300">{c.label}</a>
+              ))}
+            </div>
+          )}
           {locales.length > 1 && (
             <nav aria-label={ui.languages} className="mt-6 flex flex-wrap items-center gap-2 text-sm">
               {locales.map((l) => (
@@ -245,6 +252,13 @@ export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; 
             <p className="mt-3 text-sm leading-6 text-white/60">
               {ui.responsibleNote}
             </p>
+            {ui.channels && (
+              <div className="mt-6 flex flex-wrap gap-2 text-sm">
+                {ui.channels.map((c) => (
+                  <a key={c.href} href={c.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/40 px-4 py-2 font-semibold text-white transition hover:border-yellow-400 hover:text-yellow-300">{c.label}</a>
+                ))}
+              </div>
+            )}
             {ui.englishOnly && <p className="mt-3 text-sm leading-6 text-white/60">{ui.englishOnly}</p>}
           </section>
         </article>
