@@ -1,3 +1,4 @@
+import KoreanSerifFont from "./KoreanSerifFont";
 import Link from "next/link";
 import { KOREA_CONTACT } from "../../../lib/korea/channels";
 import { KO_GUIDE_VERIFIED, koGuideMeta } from "../../../lib/korea/guideMeta";
@@ -84,8 +85,7 @@ export default function KoreanGuideArticle({ guide, path, related, cluster, date
 
   return (
     <main className={styles.page} lang="ko">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" precedence="default" />
+      <KoreanSerifFont />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <header className={styles.header}>
