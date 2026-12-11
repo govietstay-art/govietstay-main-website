@@ -16,9 +16,9 @@ export type PolicySlug = "booking-policy" | "payment-policy" | "cancellation-pol
 
 export const POLICY_META = {
   version: "1.0",
-  status: "draft" as "draft" | "published",
+  status: "published" as "draft" | "published",
   /** ISO date; set on approval. */
-  effectiveDate: null as string | null,
+  effectiveDate: "2026-12-11" as string | null,
   updatedDate: "2026-12-11",
   business: "GoVietStay",
   founded: "2024",

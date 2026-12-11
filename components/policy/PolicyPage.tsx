@@ -1,21 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { POLICIES, POLICY_META, POLICY_ORDER, type PolicyBlock, type PolicySlug } from "../../lib/policies";
+import { POLICIES, POLICY_META, POLICY_ORDER, type Policy, type PolicyBlock, type PolicySlug } from "../../lib/policies";
+import {
+  POLICY_LOCALE_NAME,
+  POLICY_TRANSLATIONS,
+  POLICY_UI,
+  policyLocales,
+  policyPath,
+  type PolicyLocale,
+} from "../../lib/policyI18n";
 
 const BASE = POLICY_META.website;
 
-export function policyMetadata(slug: PolicySlug): Metadata {
-  const policy = POLICIES[slug];
-  const url = `${BASE}/${slug}`;
+function getPolicy(slug: PolicySlug, locale: PolicyLocale): Policy {
+  if (locale === "en") return POLICIES[slug];
+  const t = POLICY_TRANSLATIONS[slug]?.[locale];
+  if (!t) throw new Error(`No ${locale} translation for ${slug}`);
+  return t;
+}
+
+/** hreflang map for every language this policy exists in. */
+function policyAlternates(slug: PolicySlug): Record<string, string> {
+  const langs: Record<string, string> = {};
+  for (const l of policyLocales(slug)) langs[l] = `${BASE}${policyPath(slug, l)}`;
+  langs["x-default"] = `${BASE}${policyPath(slug, "en")}`;
+  return langs;
+}
+
+export function policyMetadata(slug: PolicySlug, locale: PolicyLocale = "en"): Metadata {
+  const policy = getPolicy(slug, locale);
+  const url = `${BASE}${policyPath(slug, locale)}`;
   const draft = POLICY_META.status === "draft";
   return {
     title: { absolute: policy.metaTitle },
     description: policy.metaDescription,
-    alternates: { canonical: url, languages: { en: url, "x-default": url } },
+    alternates: { canonical: url, languages: policyAlternates(slug) },
     openGraph: {
       type: "website",
       url,
       siteName: "GoVietStay",
+      locale: POLICY_UI[locale].ogLocale,
       title: policy.metaTitle,
       description: policy.metaDescription,
       images: [{ url: `${BASE}/og/hoi-an-lanterns.jpg`, width: 1200, height: 630, alt: "GoVietStay" }],
@@ -78,14 +102,19 @@ function Block({ block }: { block: PolicyBlock }) {
   }
 }
 
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+function formatDate(iso: string, dateLocale: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-export default function PolicyPage({ slug }: { slug: PolicySlug }) {
-  const policy = POLICIES[slug];
-  const url = `${BASE}/${slug}`;
+export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; locale?: PolicyLocale }) {
+  const policy = getPolicy(slug, locale);
+  const ui = POLICY_UI[locale];
+  const url = `${BASE}${policyPath(slug, locale)}`;
   const draft = POLICY_META.status === "draft";
+  const locales = policyLocales(slug);
+  const contactUrl = ui.contactUrl ?? POLICY_META.whatsappUrl;
+  /** A policy without a version in this language links to its English page. */
+  const navHref = (s: PolicySlug) => (POLICY_TRANSLATIONS[s]?.[locale as Exclude<PolicyLocale, "en">] ? policyPath(s, locale) : policyPath(s, "en"));
 
   const jsonLd = [
     {
@@ -95,7 +124,7 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
       url,
       name: policy.title,
       description: policy.metaDescription,
-      inLanguage: "en",
+      inLanguage: locale,
       isPartOf: { "@id": `${BASE}/#website` },
       publisher: { "@id": `${BASE}/#organization` },
       dateModified: POLICY_META.updatedDate,
@@ -111,12 +140,12 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f7f1df] text-[#06251b]" lang="en">
+    <main className="min-h-screen bg-[#f7f1df] text-[#06251b]" lang={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {draft && (
         <div role="status" className="bg-[#d9762d] px-4 py-2 text-center text-sm font-semibold text-white">
-          Draft for owner review. Not yet in effect.
+          {ui.draftBanner}
         </div>
       )}
 
@@ -129,32 +158,49 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
               <small className="hidden text-[10px] font-semibold tracking-[3px] text-white/60 sm:block">TRUSTED LOCAL SUPPORT</small>
             </span>
           </Link>
-          <a href={POLICY_META.whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700">
-            <span className="hidden sm:inline">Ask on </span>WhatsApp
+          <a href={contactUrl} target="_blank" rel="noopener noreferrer" aria-label={ui.contactLabel} className="rounded-full bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700">
+            <span className="hidden sm:inline">{ui.contactLabel}</span>
+            <span className="sm:hidden">{ui.contactShort}</span>
           </a>
         </div>
         <div className="mx-auto mt-12 max-w-5xl">
-          <p className="text-xs font-semibold uppercase tracking-[4px] text-yellow-400">Customer policies</p>
+          <p className="text-xs font-semibold uppercase tracking-[4px] text-yellow-400">{ui.eyebrow}</p>
           <h1 className="mt-3 text-4xl font-bold leading-tight md:text-6xl">{policy.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/80">{policy.summary}</p>
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/60">
-            <div><dt className="inline">Version </dt><dd className="inline font-semibold text-white">{POLICY_META.version}</dd></div>
-            <div><dt className="inline">Effective </dt><dd className="inline font-semibold text-white">{POLICY_META.effectiveDate ? formatDate(POLICY_META.effectiveDate) : "on approval"}</dd></div>
-            <div><dt className="inline">Updated </dt><dd className="inline font-semibold text-white">{formatDate(POLICY_META.updatedDate)}</dd></div>
+            <div><dt className="inline">{ui.version} </dt><dd className="inline font-semibold text-white">{POLICY_META.version}</dd></div>
+            <div><dt className="inline">{ui.effective} </dt><dd className="inline font-semibold text-white">{POLICY_META.effectiveDate ? formatDate(POLICY_META.effectiveDate, ui.dateLocale) : ui.onApproval}</dd></div>
+            <div><dt className="inline">{ui.updated} </dt><dd className="inline font-semibold text-white">{formatDate(POLICY_META.updatedDate, ui.dateLocale)}</dd></div>
           </dl>
+          {locales.length > 1 && (
+            <nav aria-label={ui.languages} className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+              {locales.map((l) => (
+                <Link
+                  key={l}
+                  href={policyPath(slug, l)}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={l === locale ? "page" : undefined}
+                  className={`rounded-full border px-3 py-1 font-semibold transition ${l === locale ? "border-yellow-400 bg-yellow-400 text-[#06251b]" : "border-white/30 text-white/80 hover:border-white hover:text-white"}`}
+                >
+                  {POLICY_LOCALE_NAME[l]}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </header>
 
-      <nav aria-label="Customer policies" className="sticky top-0 z-10 border-b border-[#0b6b4f]/15 bg-[#f7f1df]/95 px-4 backdrop-blur md:px-10">
+      <nav aria-label={ui.eyebrow} className="sticky top-0 z-10 border-b border-[#0b6b4f]/15 bg-[#f7f1df]/95 px-4 backdrop-blur md:px-10">
         <div className="mx-auto flex max-w-5xl gap-2 overflow-x-auto py-3">
           {POLICY_ORDER.map((s) => (
             <Link
               key={s}
-              href={`/${s}`}
+              href={navHref(s)}
               aria-current={s === slug ? "page" : undefined}
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${s === slug ? "bg-[#06251b] text-white" : "bg-white text-[#06251b] hover:bg-[#0b6b4f]/10"}`}
             >
-              {POLICIES[s].navLabel}
+              {ui.navLabels[s]}
             </Link>
           ))}
         </div>
@@ -162,12 +208,12 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
 
       <div className="px-4 md:px-10"><div className="mx-auto grid max-w-5xl gap-10 py-12 md:grid-cols-[200px_1fr]">
         <aside className="hidden md:block">
-          <p className="text-xs font-semibold uppercase tracking-[3px] text-[#0b6b4f]">On this page</p>
+          <p className="text-xs font-semibold uppercase tracking-[3px] text-[#0b6b4f]">{ui.onThisPage}</p>
           <ul className="mt-3 space-y-2 text-sm">
             {policy.sections.map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="text-[#06251b]/70 hover:text-[#06251b]">{s.heading}</a></li>
             ))}
-            <li><a href="#faq" className="text-[#06251b]/70 hover:text-[#06251b]">Questions</a></li>
+            <li><a href="#faq" className="text-[#06251b]/70 hover:text-[#06251b]">{ui.questions}</a></li>
           </ul>
         </aside>
 
@@ -180,7 +226,7 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
           ))}
 
           <section id="faq" className="scroll-mt-24 pt-10">
-            <h2 className="text-2xl font-bold md:text-3xl">Questions</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">{ui.questions}</h2>
             <div className="mt-5 space-y-3">
               {policy.faq.map((f) => (
                 <details key={f.q} className="group rounded-2xl border border-[#0b6b4f]/15 bg-white px-5 py-4">
@@ -192,13 +238,14 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
           </section>
 
           <section className="mt-12 rounded-3xl bg-[#06251b] p-6 text-white md:p-8">
-            <h2 className="text-xl font-bold">Who is responsible</h2>
+            <h2 className="text-xl font-bold">{ui.responsibleHeading}</h2>
             <p className="mt-3 leading-7 text-white/80">
-              {POLICY_META.business}, local travel support based in {POLICY_META.baseCity}, founded in {POLICY_META.founded}. Questions about these terms: <a className="underline" href={`mailto:${POLICY_META.email}`}>{POLICY_META.email}</a> or WhatsApp <a className="underline" href={POLICY_META.whatsappUrl} target="_blank" rel="noopener noreferrer">{POLICY_META.whatsapp}</a>.
+              {ui.responsibleText(POLICY_META.business, POLICY_META.baseCity, POLICY_META.founded)} <a className="underline" href={`mailto:${POLICY_META.email}`}>{POLICY_META.email}</a> {ui.responsibleOr} <a className="underline" href={POLICY_META.whatsappUrl} target="_blank" rel="noopener noreferrer">{POLICY_META.whatsapp}</a>{locale === "zh-TW" ? "。" : "."}
             </p>
             <p className="mt-3 text-sm leading-6 text-white/60">
-              The terms in force when your booking was confirmed keep applying to that booking. Changes to this policy do not apply to bookings already confirmed.
+              {ui.responsibleNote}
             </p>
+            {ui.englishOnly && <p className="mt-3 text-sm leading-6 text-white/60">{ui.englishOnly}</p>}
           </section>
         </article>
       </div></div>
