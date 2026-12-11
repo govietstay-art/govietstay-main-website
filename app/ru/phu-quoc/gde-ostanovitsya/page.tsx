@@ -122,5 +122,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_gde_ostanovitsya" image={{ src: "/taiwan/phu-quoc-aerial-1200.webp", alt: "Белый пляж и пальмы Фукуока с высоты" }} />;
 }

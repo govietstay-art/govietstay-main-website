@@ -1,4 +1,9 @@
-import styles from "./landing.module.css";
+import Image from "next/image";
+import Link from "next/link";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../../components/ru/RuShell";
+
+// Shared Phu Quoc satellite landing (/ru/phu-quoc/hon-thom, snorkling, transport, …).
+// 2027 design, same family as the /ru home. Content comes unchanged from each page's config.
 
 export type Fact = { label: string; value: string };
 export type Section = {
@@ -26,14 +31,14 @@ export type LandingConfig = {
   whatsappText?: string;
 };
 
-const SITE = "https://www.govietstay.com";
 const WHATSAPP = "84937762607";
 
-export default function PhuQuocLanding({ config }: { config: LandingConfig }) {
+export default function PhuQuocLanding({ config, image, source = "pq_page" }: { config: LandingConfig; image?: { src: string; alt: string }; source?: string }) {
   const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
     config.whatsappText ||
       "Здравствуйте! Планирую поездку на Фукуок. Даты поездки: ____. Отель: ____. Гостей: ____. Помогите, пожалуйста, составить план отдыха."
   )}`;
+  const hero = image ?? { src: "/phu-quoc/ru-cluster/hero-islands.png", alt: "Острова Фукуока и бирюзовое море" };
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -46,118 +51,90 @@ export default function PhuQuocLanding({ config }: { config: LandingConfig }) {
   };
 
   return (
-    <main className={styles.page}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
+    <main className={s.page} lang="ru">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <RuHeader source={source} />
 
-      <section className={styles.hero}>
-        <div className={styles.heroGlow} />
-        <div className={styles.container}>
-          <a className={styles.back} href="/ru/phu-quoc">← Фукуок на русском</a>
-          <div className={styles.eyebrow}>{config.eyebrow}</div>
-          <h1>{config.title}</h1>
-          <p className={styles.lead}>{config.lead}</p>
-
-          <div className={styles.chips}>
-            {config.chips.map((chip) => <span key={chip}>{chip}</span>)}
+      <section className={s.hero} aria-labelledby="pql-title">
+        <div className={s.heroInner}>
+          <div>
+            <nav aria-label="Хлебные крошки" className={s.crumbs}>
+              <Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/phu-quoc">Фукуок</Link><span aria-hidden="true">/</span><span aria-current="page">{config.eyebrow}</span>
+            </nav>
+            <p className={s.pill}>{config.eyebrow}</p>
+            <h1 id="pql-title">{config.title}</h1>
+            <p className={s.lead}>{config.lead}</p>
+            <div className={s.chips}>{config.chips.map((chip) => <span key={chip}>{chip}</span>)}</div>
+            <div className={s.actions}>
+              <a className={s.btnTg} href={ruTg(source, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Бесплатный план в Telegram</a>
+              <Link className={s.btnGhost} href="/ru/tours/phu-quoc">Посмотреть экскурсии</Link>
+            </div>
+            <p className={s.alt}>Удобнее WhatsApp? <a href={whatsapp} {...ruExt}>Получить бесплатный план в WhatsApp</a></p>
+            <p className={s.alt}>Отправьте даты поездки, отель, количество гостей и возраст детей — GoVietStay подскажет подходящий маршрут без обязательства бронировать.</p>
           </div>
-
-          <div className={styles.heroActions}>
-            <a className={styles.primary} href={whatsapp} target="_blank" rel="noreferrer">
-              Получить бесплатный план в WhatsApp
-            </a>
-            <a className={styles.secondary} href="/ru/tours/phu-quoc">
-              Посмотреть экскурсии
-            </a>
+          <div className={s.heroVisual}>
+            <Image className={s.heroImg} src={hero.src} alt={hero.alt} width={1600} height={1400} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
           </div>
+        </div>
+      </section>
 
-          <p className={styles.microcopy}>
-            Отправьте даты поездки, отель, количество гостей и возраст детей — GoVietStay подскажет подходящий маршрут без обязательства бронировать.
-          </p>
+      <section className={s.section} aria-label="Коротко">
+        <div className={s.wrap}>
+          <div className={s.facts} style={{ gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))" }}>
+            {config.facts.map((fact) => <div className={s.fact} key={fact.label}><small>{fact.label}</small><b>{fact.value}</b></div>)}
+          </div>
+          <p className={s.small}>Обновлено: {config.updated || "сентябрь 2026"} · GoVietStay Phu Quoc</p>
+        </div>
+      </section>
 
-          <div className={styles.facts}>
-            {config.facts.map((fact) => (
-              <div className={styles.fact} key={fact.label}>
-                <span>{fact.label}</span>
-                <strong>{fact.value}</strong>
-              </div>
+      <section className={s.sectionIvory} aria-label="Подробно">
+        <div className={s.wrap}>
+          <div className={s.grid2}>
+            {config.sections.map((section, i) => (
+              <article className={`${s.card} ${s.block}`} key={`${section.title}-${i}`}>
+                {section.kicker && <p className={s.eyebrow}>{section.kicker}</p>}
+                <h2>{section.title}</h2>
+                {section.body && <p>{section.body}</p>}
+                {section.bullets && <ul className={s.check}>{section.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+                {section.note && <p className={s.warn}>{section.note}</p>}
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={styles.content}>
-        <div className={styles.container}>
-          <div className={styles.updated}>Обновлено: {config.updated || "сентябрь 2026"} · GoVietStay Phu Quoc</div>
-
-          {config.sections.map((section, i) => (
-            <article className={styles.section} key={`${section.title}-${i}`}>
-              {section.kicker && <div className={styles.kicker}>{section.kicker}</div>}
-              <h2>{section.title}</h2>
-              {section.body && <p>{section.body}</p>}
-              {section.bullets && (
-                <ul>
-                  {section.bullets.map((b) => <li key={b}>{b}</li>)}
-                </ul>
-              )}
-              {section.note && <div className={styles.note}>{section.note}</div>}
-            </article>
-          ))}
-
-          <section className={styles.cta}>
-            <div>
-              <div className={styles.kicker}>Бесплатная помощь до поездки</div>
-              <h2>{config.ctaTitle || "Не знаете, как собрать дни на Фукуоке?"}</h2>
-              <p>
-                {config.ctaText ||
-                  "Напишите даты поездки и название отеля — мы бесплатно поможем составить план отдыха на Фукуоке."}
-              </p>
-            </div>
-            <a className={styles.primary} href={whatsapp} target="_blank" rel="noreferrer">
-              Написать GoVietStay
-            </a>
-          </section>
-
-          <section className={styles.relatedWrap}>
-            <div className={styles.kicker}>Продолжить планирование</div>
-            <h2>Полезные страницы по Фукуоку</h2>
-            <div className={styles.relatedGrid}>
-              {config.related.map((item) => (
-                <a className={styles.related} href={item.href} key={item.href}>
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
-                  <b>Открыть →</b>
-                </a>
-              ))}
-            </div>
-          </section>
-
-          <section className={styles.faq}>
-            <div className={styles.kicker}>FAQ</div>
-            <h2>Частые вопросы</h2>
-            <div className={styles.faqList}>
-              {config.faqs.map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-
-          <footer className={styles.footer}>
-            <strong>GoVietStay · Trusted Local Support</strong>
-            <span>Фукуок · Дананг · Хойан · Хюэ</span>
-            <a href={SITE}>GoVietStay.com</a>
-          </footer>
+      <section className={s.section} aria-labelledby="pql-faq">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>FAQ</p><h2 id="pql-faq" className={s.orn}>Частые вопросы</h2></div>
+          <div className={s.faq}>
+            {config.faqs.map((item, i) => <details key={item.q} open={i === 0}><summary>{item.q}</summary><p>{item.a}</p></details>)}
+          </div>
         </div>
       </section>
 
-      <a className={styles.mobileCta} href={whatsapp} target="_blank" rel="noreferrer">
-        План поездки в WhatsApp
-      </a>
+      <section className={s.sectionIvory} aria-labelledby="pql-related">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Продолжить планирование</p><h2 id="pql-related">Полезные страницы по Фукуоку</h2></div>
+          <div className={s.related}>
+            {config.related.map((item) => <Link className={s.card} href={item.href} key={item.href}><b>{item.title} →</b><span>{item.text}</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <section className={s.final} aria-labelledby="pql-cta">
+        <div className={s.wrap}>
+          <p className={s.eyebrow} style={{ justifyContent: "center" }}>Бесплатная помощь до поездки</p>
+          <h2 id="pql-cta" className={s.orn}>{config.ctaTitle || "Не знаете, как собрать дни на Фукуоке?"}</h2>
+          <p>{config.ctaText || "Напишите даты поездки и название отеля — мы бесплатно поможем составить план отдыха на Фукуоке."}</p>
+          <div className={s.finalActions}>
+            <a className={s.btnTg} href={ruTg(source, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
+            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Написать GoVietStay</a>
+          </div>
+        </div>
+      </section>
+
+      <RuFooter />
+      <RuBar source={source} whatsapp={whatsapp} />
     </main>
   );
 }

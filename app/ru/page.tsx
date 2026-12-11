@@ -193,7 +193,7 @@ const schema = {
       isPartOf: { "@id": `${BASE}/#website` },
       about: { "@id": `${BASE}/#organization` },
       breadcrumb: { "@id": `${CANONICAL}#breadcrumb` },
-      primaryImageOfPage: `${BASE}/taiwan/phu-quoc-palm-sunset.webp`,
+      primaryImageOfPage: `${BASE}/ru/phu-quoc-island-bay.webp`,
     },
     {
       "@type": "BreadcrumbList",
@@ -281,7 +281,7 @@ export default function RussianHome() {
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
-            <Image className={styles.heroImg} src="/taiwan/phu-quoc-palm-sunset.webp" alt="Пальмы и закат над морем на Фукуоке" width={1200} height={675} priority sizes="(max-width: 1000px) 100vw, 640px" quality={75} />
+            <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} priority sizes="(max-width: 1000px) 100vw, 640px" quality={75} />
             <figure className={styles.heroCard}>
               <img src="/social/airport-welcome.webp" alt="Команда GoVietStay встречает гостей в аэропорту" width={1280} height={761} loading="lazy" />
               <figcaption><b>Встречаем в аэропорту</b>Реальные гости GoVietStay</figcaption>

@@ -111,5 +111,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_transport" image={{ src: "/phu-quoc/ru-cluster/hero-sunset.png", alt: "Закат на Фукуоке" }} />;
 }

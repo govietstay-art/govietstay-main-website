@@ -166,5 +166,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_hon_thom" image={{ src: "/tour/phuquoc/johns/cable-car-trip.jpg", alt: "Гостья на скалах у бирюзового моря Фукуока" }} />;
 }

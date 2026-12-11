@@ -144,5 +144,5 @@ const config = {
 }
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_individualnye_ekskursii" image={{ src: "/tour/phuquoc/johns/luxury-speedboat.jpg", alt: "Скоростной катер у островов Фукуока" }} />;
 }

@@ -115,5 +115,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_snorkling" image={{ src: "/tour/phuquoc/johns/trip3-snorkeling.jpg", alt: "Снорклинг над рифом у островов Фукуока" }} />;
 }
