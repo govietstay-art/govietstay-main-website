@@ -31,7 +31,7 @@ export default function RuStayPage({ topic }: { topic: Topic }) {
             <p className={s.lead}>{p.intro}</p>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />{p.cta}</a>
-              <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+              <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
             <ul className={s.assure}><li>Индивидуальный темп</li><li>Наличие и цены подтверждаем до оплаты</li><li>Ответ на русском</li></ul>
           </div>
@@ -78,7 +78,7 @@ export default function RuStayPage({ topic }: { topic: Topic }) {
           <p>{p.ctaDescription}</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
       </section>

@@ -126,7 +126,7 @@ return <main className={s.page} lang="ru">
     <p className={s.lead}>Рейсы, правила въезда, лучшие районы, честные советы по расходам и идеи отдыха. Бесплатный путеводитель от местной команды GoVietStay — даже если вы всё бронируете самостоятельно.</p>
     <div className={s.actions}>
      <a className={s.btnTg} href={ruTg(src,"hero")} {...ruExt}><RuIco name="telegram" size={22}/>Спросить в Telegram</a>
-     <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55"/>WhatsApp</a>
+     <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049"/>WhatsApp</a>
     </div>
     <ul className={s.assure}><li>Без обязательной покупки тура</li><li>Помощь на русском</li><li><Link href="/be/phu-quoc">Беларуская версія</Link></li></ul>
    </div>
@@ -233,7 +233,7 @@ return <main className={s.page} lang="ru">
    <p>Напишите даты, отель, количество взрослых и возраст детей. Мы поможем подобрать трансфер, отдельную экскурсию или спокойный маршрут для всей семьи. Можно задать один вопрос — покупать ничего не обязательно.</p>
    <div className={s.finalActions}>
     <a className={s.btnTg} href={ruTg(src,"final")} {...ruExt}><RuIco name="telegram" size={22}/>Telegram</a>
-    <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55"/>WhatsApp</a>
+    <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049"/>WhatsApp</a>
    </div>
   </div>
  </section>

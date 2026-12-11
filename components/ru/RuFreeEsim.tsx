@@ -33,7 +33,7 @@ export default function RuFreeEsim() {
             <div className={s.chips}><span>7 дней</span><span>5 ГБ в день</span><span>1 eSIM на группу</span></div>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Запросить eSIM в Telegram</a>
-              <a className={s.btnWa} href={WA} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+              <a className={s.btnWa} href={WA} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
             <ul className={s.assure}><li>Покупать экскурсию не нужно</li><li>Отзыв в Google не нужен</li><li>Наличие и активацию подтверждаем заранее</li></ul>
           </div>
@@ -94,7 +94,7 @@ export default function RuFreeEsim() {
           <p>Напишите дату прилёта, город и модель телефона. Ответим на русском.</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={WA} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={WA} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
       </section>

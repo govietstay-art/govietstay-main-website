@@ -128,7 +128,7 @@ export default function PhuQuocLanding({ config, image, source = "pq_page" }: { 
           <p>{config.ctaText || "Напишите даты поездки и название отеля — мы бесплатно поможем составить план отдыха на Фукуоке."}</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(source, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Написать GoVietStay</a>
+            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />Написать GoVietStay</a>
           </div>
         </div>
       </section>

@@ -157,7 +157,7 @@ export default async function AktualnoArticlePage({ params }: Props) {
           <p>Дата, отель, количество взрослых и детей — этого достаточно, чтобы начать.</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Написать в WhatsApp</a>
+            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />Написать в WhatsApp</a>
           </div>
         </div>
       </section>

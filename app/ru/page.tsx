@@ -240,7 +240,7 @@ export default function RussianHome() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/ru" className={styles.brand}>
-            <Image src="/taiwan/logo-96.webp" alt="GoVietStay" width={40} height={40} />
+            <Image src="/taiwan/logo-96.webp" alt="" width={40} height={40} />
             <span><b>GoVietStay</b><small>TRUSTED LOCAL SUPPORT</small></span>
           </Link>
           <nav aria-label="Разделы страницы">
@@ -335,7 +335,7 @@ export default function RussianHome() {
             {destinations.map((d) => (
               <Out key={d.t} href={d.href} external={"external" in d} className={styles.dest}>
                 <span className={styles.destMedia}>
-                  <img src={d.img} alt={d.alt} width={d.w} height={d.h} loading="lazy" />
+                  <Image src={d.img} alt={d.alt} width={d.w} height={d.h} sizes="(max-width: 700px) 80vw, 320px" quality={70} />
                   {"credit" in d ? <small className={styles.credit}>{d.credit}</small> : null}
                 </span>
                 <div>
@@ -627,9 +627,9 @@ export default function RussianHome() {
             <p>Только проверенные аккаунты. Все каналы и контакты собраны в <Link href="/ru/social">GoVietStay Connect</Link>.</p>
           </div>
           <div className={styles.channelGrid}>
-            <a className={styles.channelPrimary} href={ruTelegram("ru_home_community")} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram-помощник</b><small>@govietstay_travel_bot · 24/7</small></span></a>
-            <a href={RU_CONTACT.telegramContact} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram GoVietStay</b><small>Личные сообщения команде</small></span></a>
-            <a href={WA} {...ext}><Ico name="whatsapp" size={28} color="#1f9d55" /><span><b>WhatsApp</b><small>+84 937 762 607</small></span></a>
+            <a className={styles.channelPrimary} href={ruTelegram("ru_home_community")} {...ext}><Ico name="telegram" size={28} color="#16699a" /><span><b>Telegram-помощник</b><small>@govietstay_travel_bot · 24/7</small></span></a>
+            <a href={RU_CONTACT.telegramContact} {...ext}><Ico name="telegram" size={28} color="#16699a" /><span><b>Telegram GoVietStay</b><small>Личные сообщения команде</small></span></a>
+            <a href={WA} {...ext}><Ico name="whatsapp" size={28} color="#178049" /><span><b>WhatsApp</b><small>+84 937 762 607</small></span></a>
             <a href={RU_CONTACT.youtube} {...ext}><Ico name="youtube" size={28} color="#ff0000" /><span><b>YouTube</b><small>GoVietStay | Вьетнам на русском</small></span></a>
             <a href={RU_CONTACT.instagram} {...ext}><Ico name="instagram" size={28} color="#c13584" /><span><b>Instagram</b><small>@govietstay</small></span></a>
             <a href={RU_CONTACT.dzen} {...ext}><Ico name="dzen" size={28} color="#000000" /><span><b>Дзен</b><small>Статьи о Вьетнаме на русском</small></span></a>
@@ -690,7 +690,7 @@ export default function RussianHome() {
       <div className={styles.mobileBar} aria-label="Связаться с GoVietStay">
         <a className={styles.mobileTours} href="#catalog">Экскурсии</a>
         <a className={styles.mobileTg} href={TG_BAR} {...ext}><Ico name="telegram" size={18} />Telegram</a>
-        <a className={styles.mobileWa} href={WA} {...ext} aria-label="WhatsApp"><Ico name="whatsapp" size={18} color="#1f9d55" /><span>WhatsApp</span></a>
+        <a className={styles.mobileWa} href={WA} {...ext} aria-label="WhatsApp"><Ico name="whatsapp" size={18} color="#178049" /><span>WhatsApp</span></a>
       </div>
     </main>
   );

@@ -24,7 +24,7 @@ function Hero({ id, crumb, pill, h1, lead, wa, src, img, alt, chips }: { id: str
           <div className={s.chips}>{chips.map((c) => <span key={c}>{c}</span>)}</div>
           <div className={s.actions}>
             <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Запросить расчёт в Telegram</a>
-            <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
         <div className={s.heroVisual}>
@@ -44,7 +44,7 @@ function Final({ title, text, wa, src }: { title: string; text: string; wa: stri
         <p>{text}</p>
         <div className={s.finalActions}>
           <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-          <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+          <a className={s.btnWa} href={wa} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
         </div>
       </div>
     </section>

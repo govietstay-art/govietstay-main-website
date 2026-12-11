@@ -235,7 +235,7 @@ export default function PhuQuocHelpPage() {
             <p className={s.lead}>Напишите название отеля, сколько дней вы будете на острове и с кем путешествуете. Мы бесплатно подскажем, что удобно именно из вашего района, где не стоит терять время и что лучше оставить на другой день.</p>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
-              <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+              <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
             <ul className={s.assure}><li>Совет бесплатный</li><li>Не нужно выбирать тур заранее</li><li>Отель · даты · сколько человек · возраст детей</li></ul>
           </div>
@@ -406,7 +406,7 @@ export default function PhuQuocHelpPage() {
           <p>Не нужно заранее знать названия экскурсий. Скажите, где вы живёте, кто с вами и что вам нравится — мы поможем собрать нормальный маршрут по Фукуоку на русском языке.</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
       </section>

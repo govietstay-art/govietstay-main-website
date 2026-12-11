@@ -258,7 +258,7 @@ export default function Page() {
             <p className={s.lead}>Индивидуальные экскурсии в Хюэ, Дананг и Хойан. Встреча у порта, комфортный транспорт и маршрут с учётом времени возвращения на лайнер.</p>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Маршрут и цена в Telegram</a>
-              <a className={s.btnWa} href={WHATSAPP_CRUISE} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+              <a className={s.btnWa} href={WHATSAPP_CRUISE} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
             <ul className={s.assure}><li>Частные поездки, без чужой группы</li><li>Время all aboard — в приоритете</li><li>Русскоязычная поддержка по запросу</li></ul>
             <p className={s.fine} style={{ textAlign: "left" }}><Link href="/cn/cruise-port-shore-excursions" lang="zh-CN">简体中文</Link> · <Link href="/tw/cruise-port-shore-excursions" lang="zh-TW">繁體中文</Link></p>
@@ -397,7 +397,7 @@ export default function Page() {
           <p>Не обязательно сначала выбирать экскурсию. Отправьте данные захода в порт, и мы предложим безопасный и реалистичный маршрут.</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={WHATSAPP_CRUISE} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={WHATSAPP_CRUISE} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
       </section>

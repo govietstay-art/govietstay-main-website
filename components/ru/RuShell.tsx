@@ -27,7 +27,7 @@ export function RuHeader({ source }: { source: string }) {
     <header className={s.header}>
       <div className={s.headerInner}>
         <Link href="/ru" className={s.brand}>
-          <Image src="/taiwan/logo-96.webp" alt="GoVietStay" width={38} height={38} />
+          <Image src="/taiwan/logo-96.webp" alt="" width={38} height={38} />
           <span><b>GoVietStay</b><small>TRUSTED LOCAL SUPPORT</small></span>
         </Link>
         <nav className={s.nav} aria-label="Основные разделы">
@@ -76,7 +76,7 @@ export function RuBar({ source, whatsapp = RU_CONTACT.whatsapp }: { source: stri
     <div className={s.bar} aria-label="Связаться с GoVietStay">
       <Link className={s.barTours} href="/ru#catalog">Экскурсии</Link>
       <a className={s.barTg} href={ruTg(source, "bar")} {...ruExt}><RuIco name="telegram" size={18} />Telegram</a>
-      <a className={s.barWa} href={whatsapp} {...ruExt} aria-label="WhatsApp"><RuIco name="whatsapp" size={18} color="#1f9d55" /><span>WhatsApp</span></a>
+      <a className={s.barWa} href={whatsapp} {...ruExt} aria-label="WhatsApp"><RuIco name="whatsapp" size={18} color="#178049" /><span>WhatsApp</span></a>
     </div>
   );
 }

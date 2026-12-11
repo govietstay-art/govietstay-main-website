@@ -1,6 +1,6 @@
 /* Shared 2027 design for /ru sub-pages: same family as the /ru home
    (bright champagne paper, deep green serif, gold hairlines, arched photos). */
-.page{--ink:#14211a;--green:#0f3d30;--green2:#0f6b55;--gold:#a87c3f;--gold2:#c9a36a;--ivory:#f8f2e6;--line:#e6dfd0;--hair:rgba(201,163,106,.34);--muted:#5b675f;--tg:#229ed9;--wa:#1f9d55;
+.page{--ink:#14211a;--green:#0f3d30;--green2:#0f6b55;--gold:#85601f;--gold2:#c9a36a;--ivory:#f8f2e6;--line:#e6dfd0;--hair:rgba(201,163,106,.34);--muted:#5b675f;--tg:#16699a;--wa:#178049;
   --foil:linear-gradient(100deg,#8a6430 0%,#c9a36a 26%,#f0dbad 50%,#b98d4f 74%,#8a6430 100%);
   background:#fbf8f2;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.7;padding-bottom:76px}
 .page *{box-sizing:border-box}

@@ -57,7 +57,7 @@ export default function Page() {
             <p className={s.lead}>Профессиональные выходы для опытных рыболовов, дневная морская рыбалка и ночная ловля кальмара. Для профессионального формата навыки рыбалки обязательны. Цена и программа подтверждаются после уточнения деталей.</p>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Программа и цена в Telegram</a>
-              <a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+              <a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
             <ul className={s.assure}><li>Только Дананг и Фукуок</li><li>Точная цена после проверки деталей</li><li>Выход подтверждается по состоянию моря</li></ul>
           </div>
@@ -97,7 +97,7 @@ export default function Page() {
               <div className={s.head}><p className={s.eyebrow}>Не обычная экскурсия</p><h2 id="fish-pro" className={s.orn}>Профессиональная рыбалка — только для гостей с опытом</h2><p>Если вы хотите полноценный рыболовный выход, свяжитесь с нами заранее. Нам важно понять ваш реальный уровень, привычный способ ловли и ожидания. Только после этого мы проверяем доступное судно, район выхода, снасти, продолжительность и актуальную цену.</p></div>
               <p className={s.cond}>Что прислать:</p>
               <ul className={s.check} style={{ gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>{requestItems.map((x) => <li key={x}>{x}</li>)}</ul>
-              <div className={s.actions}><a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />Отправить данные в WhatsApp</a></div>
+              <div className={s.actions}><a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />Отправить данные в WhatsApp</a></div>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function Page() {
           <p>Напишите локацию, дату, количество гостей и ваш опыт. Для профессиональной морской рыбалки навыки обязательны. Мы проверим подходящий формат и сообщим точную цену.</p>
           <div className={s.finalActions}>
             <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
-            <a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+            <a className={s.btnWa} href={WHATSAPP} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
         </div>
       </section>

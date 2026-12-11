@@ -2256,7 +2256,7 @@
    design. Scoped to :lang(ru); EN and IT keep the Hybrid Premium skin above. */
 .ruTg {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-  width: 42px; height: 42px; border-radius: 50%; background: #229ed9; color: #fff !important;
+  width: 42px; height: 42px; border-radius: 50%; background: #16699a; color: #fff !important;
   box-shadow: 0 6px 16px -8px rgba(34, 158, 217, .8); margin-left: 8px;
 }
 .canvas:lang(ru) {

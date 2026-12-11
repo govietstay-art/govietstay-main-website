@@ -238,7 +238,7 @@ export default function HeritageTrainRussianPage() {
               <p className={ruStyles.lead}>Там, где горы встречаются с морем, сама дорога становится частью путешествия. Проедьте вдоль побережья через перевал Хайван, откройте для себя императорский Хюэ и вернитесь в Дананг в тот же день.</p>
               <div className={ruStyles.actions}>
                 <a className={ruStyles.btnTg} href={ruTg("train", "hero")} {...ruExt}><RuIco name="telegram" size={22} />Маршрут и цена в Telegram</a>
-                <a className={ruStyles.btnWa} href={directWhatsApp} {...ruExt}><RuIco name="whatsapp" size={20} color="#1f9d55" />WhatsApp</a>
+                <a className={ruStyles.btnWa} href={directWhatsApp} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
               </div>
               <ul className={ruStyles.assure}><li>Индивидуальный подход</li><li>Цена до бронирования</li><li><a href="#film">Смотреть видео из окна поезда</a></li></ul>
               <p className={ruStyles.fine} style={{ textAlign: "left" }}><a href={EN} lang="en" hrefLang="en">English version</a></p>
