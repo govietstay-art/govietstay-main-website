@@ -5,6 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { SOCIAL_ICON_PATHS } from "../../lib/socialHubIcons";
 import { RU_CONTACT, ruTelegram } from "../../lib/russia/channels";
 import { RussianTourCatalog } from "./RussianHomeClient";
+import RuCatalogDisclosure from "./RuCatalogDisclosure";
 import styles from "./RussianHome.module.css";
 
 // /ru home, 2027 design (Russia & CIS master order, Phase 01).
@@ -72,7 +73,7 @@ function Ico({ name, size = 20, color }: { name: Icon; size?: number; color?: st
 const help = [
   { tag: "До вылета", t: "Виза и въезд", d: "Сроки без визы для России и Казахстана, e-visa до 90 дней, предварительная декларация для Фукуока.", href: "/ru/visa-vietnam" },
   { tag: "Деньги", t: "Обмен и оплата", d: "Как платить на месте, где менять рубли, доллары и донги, чем оплатить наши услуги.", href: "/ru/travel-kit/money" },
-  { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты. Бесплатная eSIM на 7 дней для групп в первой поездке.", href: "/ru/free-vietnam-esim" },
+  { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты. Бесплатная eSIM на 7 дней — одна на группу в первой поездке.", href: "/ru/free-vietnam-esim" },
   { tag: "Трансфер", t: "Встреча и машина", d: "Аэропорт, отель, межгород. Частная машина с водителем по согласованной цене.", href: "/ru/transfer-danang" },
   { tag: "Маршрут", t: "Программа поездки", d: "Сколько дней, где жить, что успеть с детьми или родителями — без лишних переездов.", href: "#knowledge" },
   { tag: "Экскурсии", t: "Частные туры", d: "Индивидуальные программы под ваш темп. Групповые — только там, где это удобно.", href: "#tours" },
@@ -173,7 +174,7 @@ const faqs = [
   { q: "Можно ли отменить экскурсию?", a: "Однодневные экскурсии: бесплатно — за 24 часа и раньше, 50% — за 12–24 часа, 100% — менее чем за 12 часов или при неявке. Если выход в море отменён из-за погоды, предложим другую дату или замену." },
   { q: "Что выбрать: Фукуок, Нячанг, Муйне или Дананг?", a: "Фукуок — для пляжного отдыха и островов. Дананг — море плюс насыщенные экскурсии: Хойан, Хюэ, Ba Na Hills. Нячанг — большой курорт с городской жизнью. Муйне — тихий ветреный берег для кайта и долгой зимовки. Учитывайте сезон: в центре страны дожди чаще с сентября по декабрь." },
   { q: "Помогаете ли вы самостоятельным путешественникам?", a: "Да. Вы можете путешествовать сами и обращаться к нам с вопросами: маршрут, транспорт, район для жилья, что делать в дождь. Консультация бесплатная, бронировать у нас ничего не обязательно." },
-  { q: "Как получить бесплатную eSIM?", a: "Подарок для групп, которые впервые путешествуют во Вьетнам: eSIM на 7 дней, 5 ГБ интернета в день. Напишите нам до прилёта дату, город и модель телефона — мы проверим поддержку eSIM и подтвердим наличие. Отзыв в Google для получения подарка не нужен." },
+  { q: "Как получить бесплатную eSIM?", a: "Подарок для групп, которые впервые путешествуют во Вьетнам: одна eSIM на группу, 7 дней, 5 ГБ интернета в день. Напишите нам до прилёта дату, город и модель телефона — мы проверим поддержку eSIM и подтвердим наличие. Отзыв в Google для получения подарка не нужен." },
   { q: "Будет ли русскоговорящий гид?", a: "Переписка и поддержка — на русском. Русскоговорящий гид доступен на части маршрутов и по запросу; если его нет, мы заранее скажем об этом и предложим вариант с англоязычным гидом и нашей поддержкой на русском." },
   { q: "Как вы помогаете круизным туристам?", a: "Мы встречаем у порта, планируем программу под время стоянки и закладываем запас на дорогу. Возврат на лайнер вовремя — главный приоритет, поэтому программа может быть короче, но спокойнее." },
 ];
@@ -254,6 +255,7 @@ export default function RussianHome() {
             <span aria-current="page">RU</span>
           </div>
           <a className={`${styles.btnTg} ${styles.headerTg}`} href={TG_HERO} {...ext}><Ico name="telegram" size={16} />Telegram</a>
+          <a className={styles.headerTgIcon} href={ruTelegram("ru_home_header")} aria-label="Написать в Telegram" {...ext}><Ico name="telegram" size={20} /></a>
         </div>
       </header>
 
@@ -261,7 +263,7 @@ export default function RussianHome() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroInner}>
           <div>
-            <p className={styles.heroEyebrow}>Местная команда во Вьетнаме · на русском</p>
+            <p className={styles.heroEyebrow}>Местная команда в Дананге · по-русски</p>
             <h1 id="hero-title">Вьетнам с уверенностью</h1>
             <p className={styles.heroSub}>Местная поддержка, которой можно доверять.</p>
             <p className={styles.heroLead}>
@@ -271,6 +273,11 @@ export default function RussianHome() {
               <a className={styles.btnTg} href={TG_HERO} {...ext}><Ico name="telegram" size={22} />Получить помощь в Telegram</a>
               <a className={styles.btnGhost} href="#destinations">Исследовать Вьетнам</a>
             </div>
+            <ul className={styles.heroAssure}>
+              <li>Спросить — бесплатно и без обязательств</li>
+              <li>Цена и условия — письменно, до оплаты</li>
+              <li>Удобный способ оплаты подберём заранее</li>
+            </ul>
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
@@ -362,171 +369,6 @@ export default function RussianHome() {
         </div>
       </section>
 
-      {/* 05 Knowledge center */}
-      <section className={styles.section} id="knowledge" aria-labelledby="knowledge-title">
-        <div className={styles.wrap}>
-          <div className={styles.head}>
-            <p className={styles.eyebrow}>База знаний</p>
-            <h2 id="knowledge-title">Вьетнам без забот</h2>
-            <p>Короткие ответы на главные вопросы перед поездкой. Правила въезда меняются — перед вылетом сверяйтесь с официальными источниками.</p>
-          </div>
-          <dl className={styles.quick}>
-            {quickAnswers.map((x) => (
-              <div key={x.q}>
-                <dt>{x.q}</dt>
-                <dd>
-                  {x.a}
-                  {x.src || x.href ? (
-                    <span className={styles.sources}>
-                      {x.src ? <>Источник: {x.src.map((s) => <a key={s.href} href={s.href} {...ext}>{s.label} ↗</a>)}</> : null}
-                      {x.href ? <Link href={x.href}>Подробнее →</Link> : null}
-                    </span>
-                  ) : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.verified}>Проверено: <time dateTime={UPDATED}>11 декабря 2026</time> · команда GoVietStay, Дананг.</p>
-          <div className={styles.topicGrid}>
-            {topics.map((t) => (
-              <Out key={t.t} href={t.href} external={"external" in t} className={styles.topic}>
-                <b>{t.t}</b>
-                <span>{t.d}</span>
-              </Out>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 06 Telegram assistant */}
-      <section className={styles.assistant} id="assistant" aria-labelledby="assistant-title">
-        <div className={styles.wrap}>
-          <div className={styles.assistantGrid}>
-            <div>
-              <p className={styles.eyebrow}>Telegram</p>
-              <h2 id="assistant-title">Ваш помощник во Вьетнаме</h2>
-              <p>Спросите в Telegram — без регистрации, без бронирования и без анкет. Помощник GoVietStay отвечает на русском круглосуточно. Если нужен человек или бронирование, подключается наша команда в Дананге. В меню бота есть мини-приложение GoVietStay.</p>
-              <ul className={styles.askList}>
-                <li>Какая погода на Фукуоке в марте?</li>
-                <li>Как доехать из аэропорта Дананга?</li>
-                <li>Где поменять доллары?</li>
-                <li>Что посмотреть с детьми?</li>
-              </ul>
-              <a className={styles.btnTg} href={TG_ASSIST} {...ext}><Ico name="telegram" size={22} />Открыть помощника в Telegram</a>
-              <div className={styles.qrRow}>
-                <QRCodeSVG value={TG_ASSIST} size={112} includeMargin bgColor="#ffffff" fgColor="#0f3d30" />
-                <span><b>Откройте с телефона</b>Наведите камеру на QR-код — бот откроется на русском.</span>
-              </div>
-            </div>
-            <div className={styles.chat} aria-hidden="true">
-              <div className={styles.chatHead}>
-                <Image src="/taiwan/logo-96.webp" alt="" width={38} height={38} />
-                <span><b>GoVietStay · Вьетнам</b><small>советы и поддержка</small></span>
-              </div>
-              <p className={styles.bubbleOut}>Здравствуйте! Летим на Фукуок в феврале с ребёнком 5 лет. Где лучше жить?</p>
-              <p className={styles.bubbleIn}>Для спокойного отдыха с ребёнком чаще выбирают север или юг острова — расскажу, чем они отличаются, и что удобнее по дороге из аэропорта.</p>
-              <p className={styles.bubbleOut}>А трансфер можно заказать?</p>
-              <p className={styles.bubbleIn}>Да. Напишите дату, рейс и отель — команда GoVietStay подтвердит цену до оплаты.</p>
-              <p className={styles.chatNote}>Пример переписки. Ответы помощника — справочные; цены и бронирование подтверждает команда.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 07 eSIM */}
-      <section className={styles.sectionIvory} id="esim" aria-labelledby="esim-title">
-        <div className={styles.wrap}>
-          <div className={styles.esim}>
-            <div className={styles.esimVisual} aria-hidden="true">
-              <div className={styles.esimGlow} />
-              <div className={styles.phone}>
-                <div className={styles.phoneNotch} />
-                <div className={styles.phoneScreen}>
-                  <div className={styles.statusBar}><span>09:41</span><span className={styles.signal}><i /><i /><i /><i /> VN 5G</span></div>
-                  <div className={styles.toast}>
-                    <b>Добро пожаловать во Вьетнам</b>
-                    <span>eSIM активна · интернет подключён</span>
-                  </div>
-                  <div className={styles.simCard}>
-                    <div className={styles.simTop}><span className={styles.chip} /><span>eSIM</span></div>
-                    <QRCodeSVG value="https://www.govietstay.com/ru/free-vietnam-esim" size={104} bgColor="#ffffff" fgColor="#0f3d30" />
-                    <p>7 дней · 5 ГБ в день<br /><small>подарок GoVietStay</small></p>
-                  </div>
-                  <div className={styles.miniMap}><span>Аэропорт → отель</span><b>Связь с первой минуты</b></div>
-                </div>
-              </div>
-              <div className={styles.giftTag}><b>Бесплатно</b><span>от Дэвида Трана</span></div>
-              <div className={styles.planeTag}>Прилёт → Дананг · Фукуок · Хошимин</div>
-            </div>
-            <div>
-              <p className={styles.eyebrow}>Подарок от Дэвида</p>
-              <h2 id="esim-title">Бесплатная eSIM для вашей первой поездки во Вьетнам</h2>
-              <p className={styles.esimStory}>«Первые минуты в новой стране самые тревожные. Поэтому я сам покупаю eSIM и дарю её гостям, которые впервые летят во Вьетнам: чтобы интернет работал сразу после посадки.» — Дэвид Тран</p>
-              <div className={styles.esimCard}>
-                <h3>Как получить</h3>
-                <ul className={styles.check}>
-                  <li>Для групп, которые впервые путешествуют во Вьетнам.</li>
-                  <li>eSIM на 7 дней, 5 ГБ интернета в день.</li>
-                  <li>Напишите до прилёта: дату, город и модель телефона — проверим поддержку eSIM.</li>
-                  <li>Наличие и активацию подтверждаем заранее.</li>
-                  <li>Отзыв в Google для получения подарка не нужен.</li>
-                </ul>
-                <div className={styles.heroActions}>
-                  <a className={styles.btnTg} href={ruTelegram("ru_home_esim")} {...ext}><Ico name="telegram" size={20} />Запросить eSIM</a>
-                  <Link className={styles.btnGhost} href="/ru/free-vietnam-esim">Условия eSIM</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 08 Personalized + catalogue */}
-      <section className={styles.section} id="tours" aria-labelledby="tours-title">
-        <div className={styles.wrap}>
-          <div className={styles.head}>
-            <p className={styles.eyebrow}>Индивидуально</p>
-            <h2 id="tours-title">Индивидуальные путешествия по Вьетнаму</h2>
-            <p>Мы собираем поездку под вашу семью: возраст, здоровье, время и интересы. Вместо «всё за один день» — маршрут, после которого хочется вернуться.</p>
-          </div>
-          <div className={styles.personalGrid}>
-            {personal.map((p) => (
-              <div key={p.n} className={styles.personal}>
-                <b>{p.n}</b>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className={styles.catalogIntro}>
-            <p><b>Готовые программы и цены</b>Ниже — экскурсии в Дананге и на Фукуоке, комбо-маршруты и поездки из Нячанга. Цена указана заранее; программу подтверждаем до оплаты.</p>
-            <a href={WA} {...ext}>Собрать свой маршрут</a>
-          </div>
-        </div>
-      </section>
-      <div className={styles.catalog}>
-        <RussianTourCatalog />
-      </div>
-
-      {/* 09 Cruise */}
-      <section className={styles.sectionIvory} id="cruise" aria-labelledby="cruise-title">
-        <div className={styles.wrap}>
-          <div className={styles.cruise}>
-            <div>
-              <p className={styles.eyebrow}>Для круизных туристов</p>
-              <h2 id="cruise-title">Береговые экскурсии для круизных туристов</h2>
-              <p className={styles.promise}>Возвращение на круизный лайнер вовремя — наш главный приоритет.<small>Поэтому программа рассчитывается от времени стоянки, с запасом на дорогу.</small></p>
-              <ul className={styles.ports}>
-                {ports.map((p) => (
-                  <li key={p.t}><Out href={p.href} external={"external" in p}><b>{p.t}</b><span>{p.d} →</span></Out></li>
-                ))}
-              </ul>
-            </div>
-            <img className={styles.cruiseImg} src="/social/group-sea-view.webp" alt="Группа гостей GoVietStay на смотровой площадке у моря" width={1200} height={1600} loading="lazy" />
-          </div>
-        </div>
-      </section>
-
       {/* 10 Reviews */}
       <section className={styles.section} id="reviews" aria-labelledby="reviews-title">
         <div className={styles.wrap}>
@@ -587,25 +429,153 @@ export default function RussianHome() {
         </div>
       </section>
 
-      {/* 12 Community */}
-      <section className={styles.section} id="community" aria-labelledby="community-title">
+      {/* 07 eSIM */}
+      <section className={styles.section} id="esim" aria-labelledby="esim-title">
         <div className={styles.wrap}>
-          <div className={styles.head}>
-            <p className={styles.eyebrow}>Сообщество</p>
-            <h2 id="community-title">GoVietStay на русском — официальные каналы</h2>
-            <p>Только проверенные аккаунты. Все каналы и контакты собраны в <Link href="/ru/social">GoVietStay Connect</Link>.</p>
-          </div>
-          <div className={styles.channelGrid}>
-            <a className={styles.channelPrimary} href={ruTelegram("ru_home_community")} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram-помощник</b><small>@govietstay_travel_bot · 24/7</small></span></a>
-            <a href={RU_CONTACT.telegramContact} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram GoVietStay</b><small>Личные сообщения команде</small></span></a>
-            <a href={WA} {...ext}><Ico name="whatsapp" size={28} color="#1f9d55" /><span><b>WhatsApp</b><small>+84 937 762 607</small></span></a>
-            <a href={RU_CONTACT.youtube} {...ext}><Ico name="youtube" size={28} color="#ff0000" /><span><b>YouTube</b><small>GoVietStay | Вьетнам на русском</small></span></a>
-            <a href={RU_CONTACT.instagram} {...ext}><Ico name="instagram" size={28} color="#c13584" /><span><b>Instagram</b><small>@govietstay</small></span></a>
-            <a href={RU_CONTACT.dzen} {...ext}><Ico name="dzen" size={28} color="#000000" /><span><b>Дзен</b><small>Статьи о Вьетнаме на русском</small></span></a>
-            <a href={RU_CONTACT.ok} {...ext}><Ico name="odnoklassniki" size={28} color="#ee8208" /><span><b>Одноклассники</b><small>Группа GoVietStay</small></span></a>
+          <div className={styles.esim}>
+            <div className={styles.esimVisual} aria-hidden="true">
+              <div className={styles.esimGlow} />
+              <div className={styles.phone}>
+                <div className={styles.phoneNotch} />
+                <div className={styles.phoneScreen}>
+                  <div className={styles.statusBar}><span>09:41</span><span className={styles.signal}><i /><i /><i /><i /> VN 5G</span></div>
+                  <div className={styles.toast}>
+                    <b>Добро пожаловать во Вьетнам</b>
+                    <span>eSIM активна · интернет подключён</span>
+                  </div>
+                  <div className={styles.simCard}>
+                    <div className={styles.simTop}><span className={styles.chip} /><span>eSIM</span></div>
+                    <QRCodeSVG value="https://www.govietstay.com/ru/free-vietnam-esim" size={104} bgColor="#ffffff" fgColor="#0f3d30" />
+                    <p>7 дней · 5 ГБ в день<br /><small>подарок GoVietStay</small></p>
+                  </div>
+                  <div className={styles.miniMap}><span>Аэропорт → отель</span><b>Связь с первой минуты</b></div>
+                </div>
+              </div>
+              <div className={styles.giftTag}><b>Бесплатно</b><span>от Дэвида Трана</span></div>
+              <div className={styles.planeTag}>Прилёт → Дананг · Фукуок · Хошимин</div>
+            </div>
+            <div>
+              <p className={styles.eyebrow}>Подарок от Дэвида</p>
+              <h2 id="esim-title">Бесплатная eSIM для вашей первой поездки во Вьетнам</h2>
+              <p className={styles.esimStory}>«Первые минуты в новой стране самые тревожные. Поэтому я сам покупаю eSIM и дарю её гостям, которые впервые летят во Вьетнам: чтобы интернет работал сразу после посадки.» — Дэвид Тран</p>
+              <div className={styles.esimCard}>
+                <h3>Как получить</h3>
+                <ul className={styles.check}>
+                  <li>Для групп, которые впервые путешествуют во Вьетнам.</li>
+                  <li>Одна eSIM на группу: 7 дней, 5 ГБ интернета в день.</li>
+                  <li>Напишите до прилёта: дату, город и модель телефона — проверим поддержку eSIM.</li>
+                  <li>Наличие и активацию подтверждаем заранее.</li>
+                  <li>Отзыв в Google для получения подарка не нужен.</li>
+                </ul>
+                <div className={styles.heroActions}>
+                  <a className={styles.btnTg} href={ruTelegram("ru_home_esim")} {...ext}><Ico name="telegram" size={20} />Запросить eSIM</a>
+                  <Link className={styles.btnGhost} href="/ru/free-vietnam-esim">Условия eSIM</Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* 05 Knowledge center */}
+      <section className={styles.sectionIvory} id="knowledge" aria-labelledby="knowledge-title">
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>База знаний</p>
+            <h2 id="knowledge-title">Вьетнам без забот</h2>
+            <p>Короткие ответы на главные вопросы перед поездкой. Правила въезда меняются — перед вылетом сверяйтесь с официальными источниками.</p>
+          </div>
+          <div className={styles.quick}>
+            {quickAnswers.map((x, i) => (
+              <details key={x.q} open={i === 0}>
+                <summary>{x.q}</summary>
+                <div className={styles.quickBody}>
+                  {x.a}
+                  {x.src || x.href ? (
+                    <span className={styles.sources}>
+                      {x.src ? <>Источник: {x.src.map((s) => <a key={s.href} href={s.href} {...ext}>{s.label} ↗</a>)}</> : null}
+                      {x.href ? <Link href={x.href}>Подробнее →</Link> : null}
+                    </span>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+          </div>
+          <p className={styles.verified}>Проверено: <time dateTime={UPDATED}>11 декабря 2026</time> · команда GoVietStay, Дананг.</p>
+          <div className={styles.topicGrid}>
+            {topics.map((t) => (
+              <Out key={t.t} href={t.href} external={"external" in t} className={styles.topic}>
+                <b>{t.t}</b>
+                <span>{t.d}</span>
+              </Out>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 Telegram assistant */}
+      <section className={styles.assistant} id="assistant" aria-labelledby="assistant-title">
+        <div className={styles.wrap}>
+          <div className={styles.assistantGrid}>
+            <div>
+              <p className={styles.eyebrow}>Telegram</p>
+              <h2 id="assistant-title">Ваш помощник во Вьетнаме</h2>
+              <p>Спросите в Telegram — без регистрации, без бронирования и без анкет. Помощник GoVietStay отвечает на русском круглосуточно. Если нужен человек или бронирование, подключается наша команда в Дананге. В меню бота есть мини-приложение GoVietStay.</p>
+              <ul className={styles.askList}>
+                <li>Какая погода на Фукуоке в марте?</li>
+                <li>Как доехать из аэропорта Дананга?</li>
+                <li>Где поменять доллары?</li>
+                <li>Что посмотреть с детьми?</li>
+              </ul>
+              <a className={styles.btnTg} href={TG_ASSIST} {...ext}><Ico name="telegram" size={22} />Открыть помощника в Telegram</a>
+              <div className={styles.qrRow}>
+                <QRCodeSVG value={TG_ASSIST} size={112} includeMargin bgColor="#ffffff" fgColor="#0f3d30" />
+                <span><b>Откройте с телефона</b>Наведите камеру на QR-код — бот откроется на русском.</span>
+              </div>
+            </div>
+            <div className={styles.chat} aria-hidden="true">
+              <div className={styles.chatHead}>
+                <Image src="/taiwan/logo-96.webp" alt="" width={38} height={38} />
+                <span><b>GoVietStay · Вьетнам</b><small>советы и поддержка</small></span>
+              </div>
+              <p className={styles.bubbleOut}>Здравствуйте! Летим на Фукуок в феврале с ребёнком 5 лет. Где лучше жить?</p>
+              <p className={styles.bubbleIn}>Для спокойного отдыха с ребёнком чаще выбирают север или юг острова — расскажу, чем они отличаются, и что удобнее по дороге из аэропорта.</p>
+              <p className={styles.bubbleOut}>А трансфер можно заказать?</p>
+              <p className={styles.bubbleIn}>Да. Напишите дату, рейс и отель — команда GoVietStay подтвердит цену до оплаты.</p>
+              <p className={styles.chatNote}>Пример переписки. Ответы помощника — справочные; цены и бронирование подтверждает команда.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 08 Personalized + catalogue */}
+      <section className={styles.section} id="tours" aria-labelledby="tours-title">
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>Индивидуально</p>
+            <h2 id="tours-title">Индивидуальные путешествия по Вьетнаму</h2>
+            <p>Мы собираем поездку под вашу семью: возраст, здоровье, время и интересы. Вместо «всё за один день» — маршрут, после которого хочется вернуться.</p>
+          </div>
+          <div className={styles.personalGrid}>
+            {personal.map((p) => (
+              <div key={p.n} className={styles.personal}>
+                <b>{p.n}</b>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className={styles.catalogIntro}>
+            <p><b>Не нашли подходящую программу?</b>Напишите даты, город и состав семьи — соберём маршрут под вас. Это бесплатно и ни к чему не обязывает.</p>
+            <a href={ruTelegram("ru_home_custom")} {...ext}>Собрать свой маршрут</a>
+          </div>
+        </div>
+      </section>
+      <div className={styles.wrap}>
+        <RuCatalogDisclosure>
+          <RussianTourCatalog />
+        </RuCatalogDisclosure>
+      </div>
 
       {/* Booking & payment */}
       <section className={styles.sectionIvory} id="booking" aria-labelledby="booking-title">
@@ -624,6 +594,45 @@ export default function RussianHome() {
             <div><h3>Способы оплаты</h3><p>VietQR, Wise, Revolut — без комиссии GoVietStay. PayPal или карта — если доступны, комиссия до 4,4% видна заранее.</p><Link href="/ru/payment-policy">Правила оплаты →</Link></div>
             <div><h3>Если оплата не проходит</h3><p>Напишите нам — подберём другой способ. Исключения по предоплате возможны только после подтверждения Дэвида.</p><Link href="/ru/booking-policy">Правила бронирования →</Link></div>
             <div><h3>Отмена</h3><p>Однодневные экскурсии: бесплатно за 24 часа, 50% — за 12–24 часа, 100% — менее чем за 12 часов.</p><Link href="/ru/cancellation-policy">Условия отмены →</Link></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 09 Cruise */}
+      <section className={styles.section} id="cruise" aria-labelledby="cruise-title">
+        <div className={styles.wrap}>
+          <div className={styles.cruise}>
+            <div>
+              <p className={styles.eyebrow}>Для круизных туристов</p>
+              <h2 id="cruise-title">Береговые экскурсии для круизных туристов</h2>
+              <p className={styles.promise}>Возвращение на круизный лайнер вовремя — наш главный приоритет.<small>Поэтому программа рассчитывается от времени стоянки, с запасом на дорогу.</small></p>
+              <ul className={styles.ports}>
+                {ports.map((p) => (
+                  <li key={p.t}><Out href={p.href} external={"external" in p}><b>{p.t}</b><span>{p.d} →</span></Out></li>
+                ))}
+              </ul>
+            </div>
+            <img className={styles.cruiseImg} src="/social/group-sea-view.webp" alt="Группа гостей GoVietStay на смотровой площадке у моря" width={1200} height={1600} loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      {/* 12 Community */}
+      <section className={styles.sectionIvory} id="community" aria-labelledby="community-title">
+        <div className={styles.wrap}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow}>Сообщество</p>
+            <h2 id="community-title">GoVietStay на русском — официальные каналы</h2>
+            <p>Только проверенные аккаунты. Все каналы и контакты собраны в <Link href="/ru/social">GoVietStay Connect</Link>.</p>
+          </div>
+          <div className={styles.channelGrid}>
+            <a className={styles.channelPrimary} href={ruTelegram("ru_home_community")} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram-помощник</b><small>@govietstay_travel_bot · 24/7</small></span></a>
+            <a href={RU_CONTACT.telegramContact} {...ext}><Ico name="telegram" size={28} color="#229ed9" /><span><b>Telegram GoVietStay</b><small>Личные сообщения команде</small></span></a>
+            <a href={WA} {...ext}><Ico name="whatsapp" size={28} color="#1f9d55" /><span><b>WhatsApp</b><small>+84 937 762 607</small></span></a>
+            <a href={RU_CONTACT.youtube} {...ext}><Ico name="youtube" size={28} color="#ff0000" /><span><b>YouTube</b><small>GoVietStay | Вьетнам на русском</small></span></a>
+            <a href={RU_CONTACT.instagram} {...ext}><Ico name="instagram" size={28} color="#c13584" /><span><b>Instagram</b><small>@govietstay</small></span></a>
+            <a href={RU_CONTACT.dzen} {...ext}><Ico name="dzen" size={28} color="#000000" /><span><b>Дзен</b><small>Статьи о Вьетнаме на русском</small></span></a>
+            <a href={RU_CONTACT.ok} {...ext}><Ico name="odnoklassniki" size={28} color="#ee8208" /><span><b>Одноклассники</b><small>Группа GoVietStay</small></span></a>
           </div>
         </div>
       </section>
