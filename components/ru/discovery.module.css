@@ -14,3 +14,5 @@
 .h1{font-family:Georgia,"Noto Serif",serif;font-size:clamp(30px,4vw,48px);line-height:1.12;margin:0;color:#0f3d30}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
+.compare { scroll-margin-top: 92px; }
+.planLink { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; background: #103e35; color: #fff8e7; border-radius: 24px; margin: 8px 0 16px; font-weight: 600; }

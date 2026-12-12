@@ -9,6 +9,8 @@ export interface FxRate { vndPerUsd: number; asOf: string }
 
 export interface EngineOptions {
   catalog?: CatalogProvider;
+  /** Published programmes can overlap and have unknown transfer times. */
+  oneProgrammePerDay?: boolean;
   /** Quoting stays OFF until Phase C/D data is verified and the owner approves. */
   quotingEnabled?: boolean;
   /** Prices / FX older than this many days are treated as needing confirmation. */
@@ -120,7 +122,7 @@ export function buildPlan(req: PlannerRequest, o: EngineOptions = {}): PlannerRe
   const quotingEnabled = !!o.quotingEnabled;
   const fx = freshFx(o);
   const nights = nightsBetween(req.arrival, req.departure);
-  const slots = req.pace === "relaxed" ? 1 : req.pace === "active" ? 3 : 2;
+  const slots = o.oneProgrammePerDay || req.pace === "relaxed" ? 1 : req.pace === "active" ? 3 : 2;
   const party = req.adults + req.childAges.length;
   // Budget-aware selection uses prices, so it is only applied when quoting is on.
   // The budget is compared with TOUR prices only; hotel, flights, meals etc. are not in it.

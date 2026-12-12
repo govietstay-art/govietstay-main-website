@@ -1,4 +1,5 @@
 "use client";
+import { matchingTimes, plannerSelection } from "../../lib/planner/programmes";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -56,15 +57,35 @@ function Group<T extends string>({
   );
 }
 
-export default function RuTourDiscovery() {
-  const [q, setQ] = useState<Query>({});
+export default function RuTourDiscovery({
+  initialRegion,
+  plannerEnabled,
+}: {
+  initialRegion?: Region;
+  plannerEnabled: boolean;
+}) {
+  const [q, setQ] = useState<Query>({ region: initialRegion });
   const set =
     <K extends keyof Query>(k: K) =>
     (v?: Query[K]) =>
       setQ((p) => ({ ...p, [k]: v }));
   const [ids, compare] = useState<string[]>([]);
   const chosen = PRODUCTS.filter((p) => ids.includes(p.id));
-  const shown = discover(q);
+  const [hours, limit] = useState(0);
+  const shown = discover(q).filter(
+    (p) => !hours || matchingTimes(p, q.dayPart, hours).length,
+  );
+  const selected = chosen.map((p) => p.id).join(",");
+  const compatible =
+    plannerSelection(selected).length > 0 &&
+    chosen.every((p) => matchingTimes(p, q.dayPart, hours).length);
+  const params = new URLSearchParams({ tours: selected });
+  if (q.dayPart) params.set("part", q.dayPart);
+  if (hours) params.set("hours", String(hours));
+  const duration = (p: (typeof PRODUCTS)[number]) =>
+    matchingTimes(p, q.dayPart, hours)
+      .map((t) => t.text)
+      .join(" или ") || p.duration;
   const { unknown, ...dayParts } = LABEL.dayPart;
   void unknown;
   return (
@@ -87,6 +108,24 @@ export default function RuTourDiscovery() {
         value={q.dayPart}
         onPick={set("dayPart")}
       />
+      <fieldset className={ru.choiceSet}>
+        <legend className={s.legend}>Сколько времени есть на экскурсию?</legend>
+        {[0, 3, 5, 8].map((n) => (
+          <button
+            key={n}
+            type="button"
+            className={ru.choice + " " + (hours === n ? ru.choiceOn : "")}
+            aria-pressed={hours === n}
+            onClick={() => limit(n)}
+          >
+            {n ? "До " + n + " ч" : "Без ограничения"}
+          </button>
+        ))}
+      </fieldset>
+      <p className={s.count}>
+        Считаем время программы. Дорогу до места встречи и обратно уточняйте
+        отдельно.
+      </p>
       <Group<Format>
         legend="Формат"
         items={LABEL.format}
@@ -105,18 +144,36 @@ export default function RuTourDiscovery() {
           , подберём вручную.
         </div>
       )}
-      <section aria-label="Сравнение экскурсий">
+      <section
+        id="trip-comparison"
+        aria-label="Сравнение экскурсий"
+        className={s.compare}
+      >
         <h2>Сравнить экскурсии · {chosen.length} / 3</h2>
         {chosen.length > 0 && (
           <>
             <button className={ru.choice} onClick={() => compare([])}>
               Очистить
             </button>
+            {plannerEnabled &&
+              (compatible ? (
+                <Link
+                  className={s.planLink}
+                  href={"/ru/planner?" + params.toString()}
+                >
+                  Распределить по дням →
+                </Link>
+              ) : (
+                <p className={s.empty}>
+                  Для плана выберите экскурсии одного региона с указанным
+                  временем начала и окончания. Проверьте фильтры времени.
+                </p>
+              ))}
             <div className={s.grid}>
               {chosen.map((p) => (
                 <article key={p.id} className={ru.card + " " + s.item}>
                   <h3>{p.title}</h3>
-                  <p>{p.duration}</p>
+                  <p>{duration(p)}</p>
                   <p>
                     {p.formats.map((f) => LABEL.format[f]).join(" · ") ||
                       "Формат уточняется"}
@@ -134,15 +191,23 @@ export default function RuTourDiscovery() {
           </>
         )}
       </section>
+
       <ul className={s.grid}>
         {shown.map((p) => (
           <li key={p.id} className={`${ru.card} ${s.item}`}>
             <span className={s.tag}>
-              {LABEL.region[p.region]} · {LABEL.dayPart[p.dayPart]}
+              {LABEL.region[p.region]} ·{" "}
+              {
+                LABEL.dayPart[
+                  q.dayPart ??
+                    matchingTimes(p, undefined, hours)[0]?.part ??
+                    p.dayPart
+                ]
+              }
             </span>
             <h3>{p.title}</h3>
             <p className={s.meta}>
-              Время: {p.duration}. Формат:{" "}
+              Время: {duration(p)}. Формат:{" "}
               {p.formats.length
                 ? p.formats.map((f) => LABEL.format[f]).join(" · ")
                 : "уточняем при заявке"}
@@ -172,6 +237,11 @@ export default function RuTourDiscovery() {
             >
               {ids.includes(p.id) ? "В сравнении" : "Сравнить"}
             </button>
+            {ids.includes(p.id) && (
+              <a className={ru.more} href="#trip-comparison">
+                К сравнению · {ids.length} →
+              </a>
+            )}
             <div className={s.actions}>
               <Link className={ru.more} href={p.href}>
                 Подробнее и цена →

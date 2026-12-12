@@ -18,3 +18,11 @@
 .brief { white-space: pre-wrap; background: #fff; border-radius: 10px; padding: 12px; font: .9rem/1.5 inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .actions a, .actions button { background: #0f4a3a; color: #fff; text-decoration: none; border: 0; border-radius: 999px; padding: 12px 18px; font: inherit; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.shortlist, .day { background: #fff9ec; border: 1px solid #e7d5ae; border-radius: 16px; padding: 16px; margin: 12px 0; color: #103e35; }
+.shortlist h2, .day p { margin: 4px 0; }
+.shortlist button, .shortlist a { display: inline-flex; align-items: center; padding: 0 12px; min-height: 44px; background: #103e35; border: none; border-radius: 24px; font: inherit; color: white; cursor: pointer; margin: 3px; }
+.form, .form fieldset, .form label, .form input, .form select, .form textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.brief { overflow-wrap: anywhere; }
+.result h2 { font: 700 24px/1.2 Georgia, serif; margin: 0 0 12px; color: #103e35; }
+.result > p { margin: 10px 0; }
+.result { scroll-margin-top: 16px; }

@@ -1,16 +1,21 @@
-import { PRODUCTS } from "../russia/discovery";
+import { destinationFor, matchingTimes } from "./programmes";
+import { PRODUCTS, type DayPart } from "../russia/discovery";
 import { productIds } from "../discovery/registry.generated";
 import type { CatalogProvider, PlannerRequest, Interest } from "./contract";
 
 // A published time range is a programme window, never a confirmed departure.
 // Keep transfers unknown and reserve ship days and child suitability for review.
-export function discoveryCatalog(req: PlannerRequest): CatalogProvider {
+export function discoveryCatalog(
+  req: PlannerRequest,
+  selection?: { ids: string[]; part?: DayPart; hours: number },
+): CatalogProvider {
   return {
     listProducts(destination) {
       if (req.cruise || req.childAges.length || req.language !== "ru")
         return [];
       return PRODUCTS.flatMap((p) => {
-        const region = p.region === "danang" ? "da-nang" : "phu-quoc";
+        const region = destinationFor(p);
+        if (selection && !selection.ids.includes(p.id)) return [];
         if (region !== destination || !productIds[p.id]) return [];
         const privateTrip =
           req.transport === "private_car" ||
@@ -23,12 +28,10 @@ export function discoveryCatalog(req: PlannerRequest): CatalogProvider {
           !p.formats.includes(privateTrip ? "private" : "group")
         )
           return [];
-        const hours = Array.from(
-          p.duration.matchAll(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/g),
-          (m) =>
-            Number(m[3]) - Number(m[1]) + (Number(m[4]) - Number(m[2])) / 60,
+        const hours = matchingTimes(p, selection?.part, selection?.hours).map(
+          (t) => t.minutes / 60,
         );
-        if (!hours.length || hours.some((n) => n <= 0 || n > 24)) return [];
+        if (!hours.length) return [];
         const interests: Interest[] = ["sightseeing"];
         if (p.interests.includes("sea")) interests.push("beach");
         if (p.interests.includes("culture")) interests.push("culture");

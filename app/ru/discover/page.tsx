@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "ru_RU", url: URL, siteName: "GoVietStay", title: TITLE, description: DESC, images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "GoVietStay" }] },
 };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{region?:string|string[]}> }) {
+  const {region}=await searchParams;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -38,7 +39,7 @@ export default function Page() {
             <h1 className={s.h1}>Подберите экскурсию под вашу поездку</h1>
             <p className={ruStyles.lead}>Отметьте, что важно. Мы показываем только то, что указано в программах на сайте. Цены не придумываем: сумма и наличие мест подтверждаются до оплаты.</p>
           </div>
-          <RuTourDiscovery />
+          <RuTourDiscovery key={String(region==="danang"||region==="phuquoc"?region:"all")} initialRegion={region==="danang"||region==="phuquoc"?region:undefined} plannerEnabled={process.env.VERCEL_ENV==="preview"||process.env.NODE_ENV==="development"} />
         </div>
       </section>
       <RuFooter />

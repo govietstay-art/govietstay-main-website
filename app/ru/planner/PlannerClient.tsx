@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { destinationFor, matchingTimes, plannerSelection, programmeFilters } from "../../../lib/planner/programmes";
+import { PRODUCTS } from "../../../lib/russia/discovery";
+import { useMemo, useRef, useState } from "react";
 import { RU_CONTACT, ruTelegram } from "../../../lib/russia/channels";
 import { discoveryCatalog } from "../../../lib/planner/discovery-catalog";
 import { buildPlan } from "../../../lib/planner/engine";
@@ -30,24 +33,38 @@ const ISSUE_RU: Record<string, string> = {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export default function PlannerClient() {
+export default function PlannerClient({tours="",part="",hours=""}:{tours?:string;part?:string;hours?:string}) {
+  const [keep,setKeep]=useState(Boolean(tours));
+  const selected=useMemo(()=>plannerSelection(tours),[tours]);
+  const filters=useMemo(()=>programmeFilters(part,hours),[part,hours]);
+  const selection=useMemo(()=>keep?{...filters,ids:selected.map(p=>p.id)}:undefined,[keep,filters,selected]);
+  const schedule=(id:string)=>{
+    const p=PRODUCTS.find(x=>x.id===id);
+    return p?matchingTimes(p,selection?.part,selection?.hours).map(t=>t.text).join(" или "):"";
+  };
   const [r, setR] = useState<PlannerRequest>({
-    destination: "da-nang", arrival: "", departure: "", adults: 2, childAges: [], interests: [], pace: "balanced",
+    destination: selected.length ? destinationFor(selected[0]) : "da-nang", arrival: "", departure: "", adults: 2, childAges: [], interests: [], pace: "balanced",
     needsHotel: true, flightBooked: false, hotelBooked: false, transport: "undecided", language: "ru",
   });
+  const result = useRef<HTMLElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
-  const set = <K extends keyof PlannerRequest>(k: K, v: PlannerRequest[K]) => setR((p) => ({ ...p, [k]: v }));
+  const set = <K extends keyof PlannerRequest>(k: K, v: PlannerRequest[K]) => { setCopied(false); setR((p) => ({ ...p, [k]: v })); };
 
   const issues = useMemo(() => validateRequest(r, today()), [r]);
   const err = (f: keyof PlannerRequest) => issues.find((i) => i.field === f);
-  // Quoting is OFF in this foundation; the catalog is empty until Phase C.
-  const plan = useMemo(() => (submitted && !issues.length ? buildPlan(r, {catalog:discoveryCatalog(r),quotingEnabled:false}) : null), [submitted, issues, r]);
-
-  const wa = plan ? `https://wa.me/84937762607?text=${encodeURIComponent(plan.handoffText)}` : RU_CONTACT.whatsapp;
+  const plan = useMemo(() => (submitted && !issues.length && !(keep&&!selected.length) ?
+    buildPlan(r,{catalog:discoveryCatalog(r,selection),oneProgrammePerDay:true,quotingEnabled:false}) : null), [submitted,issues,r,selection,keep,selected]);
+  const requested=keep ? selected : [];
+  const remaining=requested.filter(p=>!plan?.days.some(day=>day.items.some(item=>item.slug===p.id)));
+  const brief=plan?[plan.handoffText,
+    ...plan.days.flatMap(day=>day.items.map(item=>"Желаемая дата: "+day.date+" · "+item.title+" · "+schedule(item.slug))),
+    ...remaining.map(p=>"Хочу уточнить: "+p.title+" · "+(schedule(p.id)||"время уточняется")),
+  ].join("\n"):"";
+  const wa = plan ? "https://wa.me/84937762607?text="+encodeURIComponent(brief) : RU_CONTACT.whatsapp;
   const copy = async () => {
     if (!plan) return;
-    try { await navigator.clipboard.writeText(plan.handoffText); setCopied(true); } catch { setCopied(false); }
+    try { await navigator.clipboard.writeText(brief); setCopied(true); } catch { setCopied(false); }
   };
 
   return (
@@ -55,15 +72,30 @@ export default function PlannerClient() {
       <h1>Планировщик поездки</h1>
       <p className={s.lead}>Расскажите о поездке. Команда GoVietStay подготовит программу, а цены, наличие и гида подтвердит лично — до оплаты.</p>
 
+      {keep && <section className={s.shortlist}>
+        <h2>Ваш выбор</h2>
+        {!selected.length && <p role="alert">Подборка недоступна. Вернитесь к сравнению или начните заново.</p>}
+        {selected.map(p=><p key={p.id}><b>{p.title}</b><br/>{schedule(p.id)||"Время нужно уточнить"}</p>)}
+        <Link href="/ru/discover">К экскурсиям</Link>
+        <button type="button" onClick={()=>{setKeep(false);setCopied(false);setSubmitted(false)}}>Снять выбор</button>
+      </section>}
       <ol className={s.stages} aria-label="Этапы">
         <li><b>1. Предложение маршрута</b><span>Идея программы. Не обязательство.</span></li>
         <li><b>2. Предварительный расчёт</b><span>Только из проверенных цен. Не бронь.</span></li>
         <li><b>3. Подтверждённая бронь</b><span>Только после подтверждения командой.</span></li>
       </ol>
 
-      <form className={s.form} onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} noValidate>
+      <form className={s.form} onSubmit={(e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        const form=e.currentTarget;
+        requestAnimationFrame(()=>{
+          if(!issues.length) result.current?.focus();
+          else form.querySelector<HTMLElement>("em")?.scrollIntoView({block:"center"});
+        });
+      }} noValidate>
         <label>Направление
-          <select value={r.destination} onChange={(e) => set("destination", e.target.value)}>
+          <select disabled={keep&&selected.length>0} value={r.destination} onChange={(e) => set("destination", e.target.value)}>
             {DEST.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
@@ -120,16 +152,24 @@ export default function PlannerClient() {
         <label>Особые пожелания (необязательно)
           <textarea maxLength={300} rows={3} value={r.specialNeeds ?? ""} onChange={(e) => set("specialNeeds", e.target.value)} />
           <small>Не указывайте паспортные данные, телефон и данные карт.</small></label>
-        <button type="submit" className={s.cta}>Подготовить заявку</button>
+        <button type="submit" disabled={keep&&!selected.length} className={s.cta}>Подготовить заявку</button>
       </form>
 
       {plan && (
-        <section className={s.result} aria-live="polite">
+        <section ref={result} tabIndex={-1} className={s.result} aria-live="polite">
           <h2>Ваша заявка готова</h2>
           <p><b>Статус: предложение маршрута.</b> Это не бронь и не цена. Расчёт стоимости пока недоступен — цены подтверждает команда.</p>
-          {plan.days.map(day=><p key={day.date}><b>{day.date}</b> · {day.items.map(i=>i.title).join(" / ")}</p>)}
+          {plan.days.length>0 && <p>Дни приезда и отъезда оставили свободными. Время программы указано без дороги до места встречи.</p>}
+          {plan.days.map(day=><article className={s.day} key={day.date}>
+            <b>{new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",weekday:"long",timeZone:"UTC"}).format(new Date(day.date))}</b>
+            {day.items.map(item=><p key={item.productId}>{item.title}<br/><strong>{schedule(item.slug)}</strong>
+              {item.longDay && <><br/>Длинный день для выбранного темпа.</>}</p>)}
+          </article>)}
+          {remaining.length>0 && <p>Отдельно уточним с вами, как включить в маршрут следующие экскурсии — {remaining.map(p=>p.title).join(" · ")}.</p>}
+          {r.cruise && <p>Для выхода с лайнера нужно сверить причал, время высадки и возвращения на борт.</p>}
+          {r.childAges.length>0 && <p>Проверим возрастные ограничения и условия для детей.</p>}
           {plan.days.length>0?<p>Время выезда, совместимость программ и дорогу проверит команда.</p>:<p>Для ваших условий маршрут подберём вручную.</p>}
-          <pre className={s.brief}>{plan.handoffText}</pre>
+          <pre className={s.brief}>{brief}</pre>
           <p>Нужно подтвердить: цены, наличие мест, гида и билеты{plan.needsConfirmation.includes("hotel") ? ", отель" : ""}{plan.needsConfirmation.includes("flights") ? ", перелёт" : ""}.</p>
           <div className={s.actions}>
             <a href={ruTelegram("ru_planner")} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>

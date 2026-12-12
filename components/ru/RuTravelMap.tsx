@@ -58,6 +58,12 @@ export default function RuTravelMap({
   const fav = useFavorites();
   const city = initial || params.get("d"),
     active = feed.destinations.find((d) => d.id === city);
+  const tourRegion =
+    city === "phu-quoc"
+      ? "phuquoc"
+      : ["da-nang", "hoi-an", "ba-na-hills"].includes(city ?? "")
+        ? "danang"
+        : "";
   const need = params.get("need") || "";
   function change(key: string, value: string) {
     if (value) params.set(key, value);
@@ -231,7 +237,15 @@ export default function RuTravelMap({
           {active && !initial && (
             <Link href={"/ru/map/" + active.id}>Путеводитель по району →</Link>
           )}
-          <Link href="/ru/discover">Сравнить экскурсии →</Link>
+          <Link
+            href={
+              tourRegion ? "/ru/discover?region=" + tourRegion : "/ru/discover"
+            }
+          >
+            {tourRegion
+              ? "Подобрать экскурсию по времени →"
+              : "Сравнить экскурсии по Вьетнаму →"}
+          </Link>
         </nav>
       )}
       {!shown.length && (
