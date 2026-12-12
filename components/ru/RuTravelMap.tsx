@@ -159,7 +159,7 @@ export default function RuTravelMap({
           )}
         </>
       )}
-      {(process.env.NEXT_PUBLIC_DISCOVERY_MAP === "on" || (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" && !process.env.NEXT_PUBLIC_DISCOVERY_MAP)) &&
+      {process.env.NEXT_PUBLIC_DISCOVERY_MAP !== "off" &&
         active?.bounds &&
         need !== "help-now" &&
         shown.some((p) => p.geo) && (

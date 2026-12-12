@@ -46,6 +46,7 @@ export default function LocalMap({
         m.once("load", () => {
           if (stopped) return;
           clearTimeout(timer);
+          container.dataset.mapState = "ready";
           for (const layer of m.getStyle().layers) {
             if (layer.type === "background")
               m.setPaintProperty(layer.id, "background-color", "#fbf8f2");

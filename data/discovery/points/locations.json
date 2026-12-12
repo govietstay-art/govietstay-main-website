@@ -30,5 +30,13 @@
     "ref": "Q10769129",
     "precision": "area",
     "verifiedAt": "2026-12-12"
+  },
+  "hoian": {
+    "lat": 15.877135,
+    "lon": 108.328631,
+    "source": "wikidata",
+    "ref": "Q5965459",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
   }
 }

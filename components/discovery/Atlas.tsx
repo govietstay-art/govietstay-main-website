@@ -1,30 +1,16 @@
-import vietnam from "@svg-maps/vietnam";
+import { atlasPosition, vietnamOutline } from "./atlas-outline";
 import Image from "next/image";
 import s from "../ru/travelmap.module.css";
 import type { Destination } from "../../lib/discovery/types";
 const photos: Record<string, [string, string]> = {
-  "hoi-an": ["hoi-an", "Лодки с фонариками в Хойане"],
-  hue: ["hue", "Ворота Нгомон в Хюэ"],
-  "da-nang": ["marble-mountains", "Мраморные горы"],
-  "ba-na-hills": ["ba-na-hills", "Золотой мост"],
-  "phu-quoc": ["phu-quoc-islands", "Острова у Фукуока"],
-};
-const areas: Record<string, string> = {
-  hanoi: "hanoi",
-  "ha-long": "quangninh",
-  "phong-nha": "quangbinh",
-  hue: "tthue",
-  "chan-may": "tthue",
-  "da-nang": "danang",
-  "ba-na-hills": "danang",
-  "hoi-an": "quangnam",
-  "nha-trang": "khanhhoa",
-  "mui-ne": "binhthuan",
-  "ho-tram": "baria",
-  "phu-my": "baria",
-  "long-thanh": "dongnai",
-  saigon: "hcm",
-  "phu-quoc": "kiengiang",
+  "hoi-an": ["/og/hoi-an.jpg", "Лодки с фонариками в Хойане"],
+  "nha-trang": ["/ru/nha-trang-aerial-coast.webp", "Побережье Нячанга"],
+  "mui-ne": ["/taiwan/mui-ne-white-dunes.webp", "Белые дюны Муйне"],
+  saigon: ["/taiwan/saigon-river-blue-hour.webp", "Сайгон у реки"],
+  hue: ["/og/hue.jpg", "Ворота Нгомон в Хюэ"],
+  "da-nang": ["/og/marble-mountains.jpg", "Мраморные горы"],
+  "ba-na-hills": ["/og/ba-na-hills.jpg", "Золотой мост"],
+  "phu-quoc": ["/og/phu-quoc-islands.jpg", "Острова у Фукуока"],
 };
 export function Atlas({
   destinations,
@@ -44,33 +30,24 @@ export function Atlas({
             fill
             priority
             sizes="(max-width:640px) 95vw, 490px"
-            src={"/og/" + photo[0] + ".jpg"}
+            src={photo[0]}
             alt={photo[1]}
           />
         )}
-        <svg
-          viewBox="0 0 812 900"
-          role="img"
-          aria-label="Вьетнам, включая архипелаги Хоангша и Чыонгша"
-        >
-          {vietnam.locations.map((l: { id: string; path: string }) => (
-            <path
-              key={l.id}
-              d={l.path}
-              fill={
-                current && areas[current.id] === l.id ? "#ffca68" : "#f6e6be"
-              }
-              stroke="#f6e6be"
-              strokeWidth={l.id.endsWith("sa") ? 3 : 1}
-            />
-          ))}
-          <g fill="white" fontSize="31">
-            <text x="505" y="345">
-              Hoàng Sa
-            </text>
-            <text x="475" y="632">
-              Trường Sa
-            </text>
+        <svg viewBox="0 0 650 725" role="img" aria-label="Обзорная карта Вьетнама">
+          <path d={vietnamOutline} fill="#f6e6be" stroke="#fff2d2" strokeWidth="2" />
+          {destinations.map((d) => {
+            if (!d.centre) return null;
+            const [x, y] = atlasPosition(d.centre.lon, d.centre.lat);
+            return <circle key={d.id} cx={x} cy={y} r="6" fill="#d4984d" stroke="#0f3d30" strokeWidth="2" />;
+          })}
+          {current?.centre && (() => {
+            const [x, y] = atlasPosition(current.centre.lon, current.centre.lat);
+            return <circle cx={x} cy={y} r="11" fill="#d4984d" stroke="white" strokeWidth="3" />;
+          })()}
+          <g fill="#fff8e7" fontSize="19">
+            <text x="436" y="357">Hoàng Sa</text>
+            <text x="444" y="629">Trường Sa</text>
           </g>
         </svg>
         <small>{photo?.[1] ?? current?.name.vi}</small>
@@ -93,11 +70,10 @@ export function Atlas({
           </div>
         ))}
         <a
-          href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/vietnam"
+          href="https://www.naturalearthdata.com/about/terms-of-use/"
           rel="noreferrer"
         >
-          SVG Maps · Вьетнам · StephenTruong110 · CC BY 4.0 · адаптация
-          GoVietStay
+          Контур · Natural Earth · обзорная схема
         </a>
       </div>
     </div>

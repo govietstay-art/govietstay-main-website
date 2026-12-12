@@ -318,8 +318,20 @@
       "legacy": "Quảng Nam",
       "checkedAt": "2026-12-12"
     },
-    "centre": null,
-    "bounds": null,
+    "centre": {
+      "lat": 15.877135,
+      "lon": 108.328631,
+      "source": "wikidata",
+      "ref": "Q5965459",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      108.008631,
+      15.557135,
+      108.648631,
+      16.197135
+    ],
     "coverage": "core",
     "hubs": [
       {
