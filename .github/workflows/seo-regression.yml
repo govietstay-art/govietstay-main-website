@@ -43,6 +43,7 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
+      - run: node scripts/test-opportunities.mjs
       - run: node --experimental-strip-types scripts/check-seo-route-langs.mjs
       - run: npx tsc --noEmit --pretty false
       - run: npm run build
