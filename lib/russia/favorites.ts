@@ -11,11 +11,21 @@ const MAX = 40;
 const EVENT = "gvs-ru-favorites";
 const EMPTY: Favorite[] = [];
 
-/** Only same-site /ru paths may be saved (blocks javascript:, external URLs, odd input). */
+/**
+ * Only same-site /ru/<slug>... paths may be saved. Each segment is strictly
+ * [A-Za-z0-9][A-Za-z0-9_-]*: no dots (so no "." / ".." / "%2e%2e"), no "%"
+ * (no encoded slashes or dots), no backslash, no empty segment, no scheme.
+ * The input is checked as given and also after one decode, and must not change.
+ */
 export function normalizeHref(raw: string): string | null {
-  if (typeof raw !== "string") return null;
+  if (typeof raw !== "string" || raw.length > 200) return null;
+  let decoded = raw;
+  try { decoded = decodeURIComponent(raw); } catch { return null; }
+  if (decoded !== raw) return null;
   const path = raw.split("#")[0].split("?")[0].replace(/\/+$/, "");
-  if (!/^\/ru(\/[A-Za-z0-9._~%-]+)*$/.test(path) || path === "/ru" || path.length > 160) return null;
+  const parts = path.split("/");
+  if (parts[0] !== "" || parts[1] !== "ru" || parts.length < 3 || parts.length > 6) return null;
+  for (const seg of parts.slice(2)) if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$/.test(seg)) return null;
   return path;
 }
 
