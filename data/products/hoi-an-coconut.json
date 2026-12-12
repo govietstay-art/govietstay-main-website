@@ -1,0 +1,121 @@
+{
+  "id": "hoi-an-coconut",
+  "familyId": null,
+  "opsSlug": "hoi-an-coconut",
+  "familyCode": null,
+  "aliases": [
+    "hoi-an-coconut",
+    "rung_dua_hoi_an",
+    "kz-coconut"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/hoi-an-coconut-forest",
+      "role": "canonical"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/hoi-an-coconut-forest",
+      "role": "canonical"
+    },
+    {
+      "locale": "ru",
+      "path": "/kz/hoi-an-coconut-forest",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "hoi-an",
+  "name": {
+    "en": "Hoi An + Coconut Forest"
+  },
+  "variants": [
+    {
+      "id": "hoi-an-coconut:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1250000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": true,
+        "conflictFields": [
+          "child"
+        ],
+        "candidates": [
+          {
+            "field": "child",
+            "value": null,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "child",
+            "value": 1000000,
+            "channel": "website-kz",
+            "source": "lib/kazakhstanPrices.ts coconut.standardChild"
+          },
+          {
+            "field": "child",
+            "value": 950000,
+            "channel": "miniapp",
+            "source": "govietstay-telegram-miniapp index.html tourDetails[hoian-night].child (same product unconfirmed)"
+          }
+        ],
+        "inSupabase": true,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    }
+  ]
+}

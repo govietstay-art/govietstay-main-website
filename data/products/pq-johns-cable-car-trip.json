@@ -1,0 +1,148 @@
+{
+  "id": "pq-johns-cable-car-trip",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-cable-car-trip",
+    "CABLE CAR TRIP",
+    "PQ-CABLE",
+    "cable-car-four-islands",
+    "cable-car-trip-4-islands-hon-thom",
+    "kz-pq-four-islands"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:30–17:30",
+      "ru": "08:30–17:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup and transfer to An Thoi Harbor.",
+      "Speedboat to Xuong or Buom Island for snorkeling.",
+      "Gam Ghi Island: additional snorkeling at a major coral area.",
+      "May Rut Trong Island: lunch and beach relaxation.",
+      "Hon Thom: Aquatopia Water Park.",
+      "Hon Thom cable car, approximately 25 minutes, with panoramic views over the islands and fishing villages.",
+      "Return to the hotel around 17:30."
+    ],
+    "ru": [
+      "Трансфер в порт Ан Тхой.",
+      "Скоростной катер к Хон Сыонг или Хон Бом для снорклинга.",
+      "Гам Ги: дополнительный снорклинг у крупного кораллового рифа.",
+      "Мэй Рут Trong: обед и пляжный отдых.",
+      "Хон Тхом: аквапарк Aquatopia.",
+      "Канатная дорога Хон Тхом, около 25 минут, с панорамным видом на острова и рыбацкие деревни.",
+      "Возвращение в отель примерно к 17:30."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer",
+      "Speedboat",
+      "Cable car and Aquatopia ticket",
+      "English-speaking guide",
+      "Lunch according to the confirmed program and drinking water",
+      "Snorkeling equipment and life jackets",
+      "Drone photo/video benefit when operating"
+    ],
+    "ru": [
+      "Трансфер туда/обратно",
+      "Скоростной катер",
+      "Канатная дорога и билет Aquatopia",
+      "Англоязычный гид",
+      "Обед по подтверждённой программе и вода",
+      "Снаряжение для снорклинга и спасательные жилеты",
+      "Съёмка дроном, когда услуга доступна"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/kz/phu-quoc-four-islands-hon-thom",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "4 Islands + Hon Thom Cable Car",
+    "ru": "CABLE CAR TRIP — 4 острова + канатная дорога Хон Тхом"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-cable-car-trip:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1700000,
+        "child": 1190000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CABLE CAR TRIP\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "The operator may reverse the cable-car and island sequence. Optional island services are extra."
+  ]
+}

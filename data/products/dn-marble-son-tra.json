@@ -1,0 +1,89 @@
+{
+  "id": "dn-marble-son-tra",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "dn-marble-son-tra",
+    "kz-marble"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/kz/son-tra-marble-mountains",
+      "role": "canonical"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "da-nang",
+  "name": {
+    "ru": "Сон Тра и Мраморные горы: увидеть Дананг за полдня"
+  },
+  "variants": [
+    {
+      "id": "dn-marble-son-tra:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 850000,
+        "child": 650000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/kazakhstanPrices.ts marble",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+      }
+    }
+  ]
+}

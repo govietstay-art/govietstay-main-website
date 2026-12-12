@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RussianInternalLinks from "../../components/RussianInternalLinks";
+import RuSavePage from "../../components/ru/RuSavePage";
 
 export const metadata: Metadata = {
   title: "Экскурсии во Вьетнаме с поддержкой на русском",
@@ -37,6 +38,7 @@ export default function RussianLayout({
     <div lang="ru" data-locale="ru">
       {children}
       <RussianInternalLinks />
+      <RuSavePage />
     </div>
   );
 }

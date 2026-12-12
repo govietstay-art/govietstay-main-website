@@ -1,0 +1,12 @@
+[
+ ["hanoi","han","transport-hub","Аэропорт Нойбай (HAN)","Noi Bai International Airport","Проверьте терминал на билете перед встречей с водителем.","https://ourairports.com/airports/VVNB/"],
+ ["ha-long","halong-port","cruise-port","Международный круизный порт Халонг","Ha Long International Cruise Port","Уточните у экипажа, где вы сойдёте на берег. Для заказа машины сообщите название причала.","https://halongport.vn/gioi-thieu/"],
+ ["phong-nha","phongnha-cave","attraction","Пещера Фонгня","Phong Nha Cave","Перед поездкой уточните, открыт ли водный маршрут в пещеру.","https://vietnam.travel/place-to-go/north-central-coast/phong-nha/"],
+ ["chan-may","chanmay-port","cruise-port","Порт Чан Мэй","Chan May Port","Выберите Хюэ или Дананг с учётом времени на обратную дорогу.","https://www.govietstay.com/ru/cruise-port-shore-excursions"],
+ ["da-nang","tien-sa","cruise-port","Порт Тьенша","Tien Sa Port Da Nang","Согласуйте место встречи у выхода из порта до прибытия лайнера.","https://phumy.govietstay.com/ru/tien-sa-port-shore-excursions"],
+ ["mui-ne","dunes","attraction","Песчаные дюны Муйне","Red Sand Dunes Mui Ne","При заказе поездки укажите, какие дюны хотите увидеть — красные или белые.","https://muine.govietstay.com/ru/sand-dunes"],
+ ["ho-tram","hotram-beach","beach","Пляж Хочам","Ho Tram Beach","Для поездки перед вылетом заранее согласуйте время отъезда с побережья.","https://longthanh.govietstay.com/ru/ho-tram-beach-before-flight"],
+ ["phu-my","phumy-port","cruise-port","Порт Фуми","Phu My Port Vietnam","Для встречи сообщите название лайнера и терминал. Фыокан — отдельный порт.","https://phumy.govietstay.com/ru"],
+ ["phu-my","phuoc-an","cruise-port","Порт Фыокан","Phuoc An Port Dong Nai","Порт находится в Донгнае. Уточните у экипажа точное место встречи.","https://phumy.govietstay.com/ru/phuoc-an-cruise-port"],
+ ["long-thanh","lth","transport-hub","Аэропорт Лонгтхань","Long Thanh International Airport","Сверьте код аэропорта в билете. LTH и SGN — разные аэропорты.","https://longthanh.govietstay.com/ru/airport-guide"]
+]

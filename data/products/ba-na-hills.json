@@ -1,0 +1,173 @@
+{
+  "id": "ba-na-hills",
+  "familyId": null,
+  "opsSlug": "ba-na-hills",
+  "familyCode": "dn-ba-na-rieng",
+  "aliases": [
+    "ba-na-hills",
+    "ba_na_hills",
+    "kz-bana"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {
+    "en": "Golden Bridge, cable car, French Village and buffet—with clear local support from booking to hotel drop-off.",
+    "ru": "Золотой мост, канатная дорога, Французская деревня и шведский стол — с местной поддержкой от бронирования до возвращения в отель."
+  },
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:00–17:00 or 11:30–19:00",
+      "ru": "08:00–17:00 или 11:30–19:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Hotel pickup in Da Nang",
+      "Cable car and panoramic mountain views",
+      "Golden Bridge, gardens and pagoda",
+      "Buffet meal according to selected option",
+      "French Village and Fantasy Park",
+      "Cable car down and hotel drop-off"
+    ],
+    "ru": [
+      "Выезд из отеля в Дананге",
+      "Подъём по канатной дороге",
+      "Золотой мост, сады и пагода",
+      "Питание по выбранному пакету",
+      "Французская деревня и Fantasy Park",
+      "Спуск и возвращение в отель"
+    ]
+  },
+  "included": {
+    "en": [
+      "Hotel transfer",
+      "English-speaking guide",
+      "Round-trip cable car",
+      "Golden Bridge admission",
+      "Meal according to package",
+      "Bottled water"
+    ],
+    "ru": [
+      "Трансфер из отеля",
+      "Англоязычный гид",
+      "Канатная дорога",
+      "Вход на Золотой мост",
+      "Питание по пакету",
+      "Питьевая вода"
+    ]
+  },
+  "excluded": {
+    "en": [
+      "Wax Museum and Wine Cellar",
+      "Prize games and selected paid activities",
+      "Personal expenses"
+    ],
+    "ru": [
+      "Музей восковых фигур и винный погреб",
+      "Платные игры и отдельные развлечения",
+      "Личные расходы"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/ba-na-hills",
+      "role": "canonical"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/ba-na-hills",
+      "role": "canonical"
+    },
+    {
+      "locale": "ru",
+      "path": "/kz/ba-na-hills-golden-bridge",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": "/tour/bana.jpg"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "da-nang",
+  "name": {
+    "en": "Ba Na Hills & Golden Bridge",
+    "ru": "Экскурсия в Ba Na Hills и на Золотой мост"
+  },
+  "variants": [
+    {
+      "id": "ba-na-hills:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1550000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": true,
+        "conflictFields": [
+          "child"
+        ],
+        "candidates": [
+          {
+            "field": "child",
+            "value": null,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "child",
+            "value": 1450000,
+            "channel": "website",
+            "source": "lib/tour-landing-data.ts ba-na-hills.childPrice"
+          },
+          {
+            "field": "child",
+            "value": 1450000,
+            "channel": "website-kz",
+            "source": "lib/kazakhstanPrices.ts bana.standardChild"
+          }
+        ],
+        "inSupabase": true,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const links = [
   ["Ba Na Hills", "/ru/tours/ba-na-hills"],
   ["Остров Чам", "/ru/tours/cham-island"],
   ["Круизные экскурсии", "/ru/cruise-port-shore-excursions"],
+  ["Подбор экскурсии", "/ru/discover"],
   ["Групповые экскурсии", "/ru/group-deals"],
   ["Актуально во Вьетнаме", "/ru/aktualno"],
   ["Local Point", "/ru/local-point"],

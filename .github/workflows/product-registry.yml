@@ -1,0 +1,27 @@
+name: Product registry
+on:
+  pull_request:
+    paths:
+      - "data/products/**"
+      - "lib/products/**"
+      - "scripts/build-product-registry.ts"
+      - "tests/products/**"
+      - "lib/phuQuocPublishedRates.ts"
+      - "lib/phuQuocSalesCatalog.ts"
+      - "lib/phuQuocBlueWaves.ts"
+      - "lib/tour-landing-data.ts"
+      - "lib/kazakhstanPrices.ts"
+      - ".github/workflows/product-registry.yml"
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx tsx --test tests/products/products.test.ts

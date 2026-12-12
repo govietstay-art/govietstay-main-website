@@ -1,0 +1,153 @@
+{
+  "id": "pq-bw-16",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-16",
+    "PQ-16",
+    "blue-waves-pq-16"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "05:30–14:00 или 14:00–19:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Частный трансфер и посадка на рыболовное судно.",
+      "Выход к местам лова; инструктаж от экипажа.",
+      "Рыбалка с профессиональными снастями и живой наживкой.",
+      "Закуски и приготовление улова по программе.",
+      "Возвращение в порт."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Частная лодка, капитан и экипаж",
+      "Снасти, наживка и жилеты",
+      "Трансфер, закуски и питание по программе",
+      "Напитки и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Личные расходы"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-16.jpg"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "Частная глубоководная рыбалка с местными рыбаками"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-16:private",
+      "mode": "private",
+      "pickupZone": null,
+      "minPax": 4,
+      "maxPax": 25,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": null,
+        "child": null,
+        "childRule": {
+          "en": "Same per-person rate for children (bwQuote private mode)"
+        },
+        "infant": null,
+        "groupTiers": [
+          {
+            "pax": 4,
+            "perPerson": 2950000
+          },
+          {
+            "pax": 5,
+            "perPerson": 2600000
+          },
+          {
+            "pax": 6,
+            "perPerson": 2350000
+          },
+          {
+            "pax": 8,
+            "perPerson": 2100000
+          },
+          {
+            "pax": 10,
+            "perPerson": 1900000
+          },
+          {
+            "pax": 12,
+            "perPerson": 1800000
+          },
+          {
+            "pax": 15,
+            "perPerson": 1750000
+          },
+          {
+            "pax": 20,
+            "perPerson": 1600000
+          },
+          {
+            "pax": 25,
+            "perPerson": 1500000
+          }
+        ],
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-16\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}

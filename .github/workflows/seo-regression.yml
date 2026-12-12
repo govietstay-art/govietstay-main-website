@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - "app/**"
+      - "data/discovery/**"
+      - "lib/discovery/**"
+      - "components/discovery/**"
+      - "components/ru/**"
+      - "lib/russia/**"
+      - "lib/planner/**"
+      - "scripts/build-discovery.ts"
       - "lib/seo/**"
       - "lib/israel*.ts"
       - "components/HtmlLanguageSync.tsx"
@@ -44,6 +51,8 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: node --experimental-strip-types scripts/check-seo-route-langs.mjs
+      - run: npm run discovery:build
+      - run: node --import tsx --test tests/ru/*.ts tests/planner/*.ts tests/russia-knowledge/*.ts
       - run: npx tsc --noEmit --pretty false
       - run: npm run build
       - run: node scripts/check-rendered-seo.mjs

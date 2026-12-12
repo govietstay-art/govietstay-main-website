@@ -1,0 +1,625 @@
+[
+  {
+    "id": "hanoi",
+    "kind": "city",
+    "region": "north",
+    "parent": null,
+    "name": {
+      "ru": "Ханой",
+      "en": "Hanoi",
+      "vi": "Hà Nội"
+    },
+    "aliases": [
+      "hanoi"
+    ],
+    "admin": {
+      "current": "Hà Nội",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 21.0245,
+      "lon": 105.84117,
+      "source": "wikidata",
+      "ref": "Q1858",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      105.52117,
+      20.7045,
+      106.16117,
+      21.3445
+    ],
+    "coverage": "growing",
+    "hubs": [],
+    "priorityOrder": 1
+  },
+  {
+    "id": "ha-long",
+    "kind": "resort-area",
+    "region": "north",
+    "parent": null,
+    "name": {
+      "ru": "Халонг",
+      "en": "Ha Long",
+      "vi": "Hạ Long"
+    },
+    "aliases": [
+      "ha-long"
+    ],
+    "admin": {
+      "current": "Quảng Ninh",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 20.9415594,
+      "lon": 107.1145427,
+      "source": "wikidata",
+      "ref": "Q141238874",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      106.794543,
+      20.621559,
+      107.434543,
+      21.261559
+    ],
+    "coverage": "growing",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://phumy.govietstay.com/ru/halong-international-cruise-port"
+      }
+    ],
+    "priorityOrder": 2,
+    "cruise": {
+      "portPointIds": [
+        "ha-long.halong-port"
+      ],
+      "note": {
+        "ru": "Сверьте причал и время возвращения с программой лайнера."
+      }
+    }
+  },
+  {
+    "id": "phong-nha",
+    "kind": "resort-area",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "ru": "Фонгня",
+      "en": "Phong Nha",
+      "vi": "Phong Nha"
+    },
+    "aliases": [
+      "phong-nha"
+    ],
+    "admin": {
+      "current": "Quảng Trị",
+      "legacy": "Quảng Bình",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 17.5823815,
+      "lon": 106.2824154,
+      "source": "wikidata",
+      "ref": "Q3395915",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      105.962415,
+      17.262382,
+      106.602415,
+      17.902382
+    ],
+    "coverage": "planned",
+    "hubs": [],
+    "priorityOrder": 3
+  },
+  {
+    "id": "hue",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "ru": "Хюэ",
+      "en": "Hue",
+      "vi": "Huế"
+    },
+    "aliases": [
+      "hue"
+    ],
+    "admin": {
+      "current": "Huế",
+      "legacy": "Thừa Thiên Huế",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 16.46388888888889,
+      "lon": 107.58666666666667,
+      "source": "wikidata",
+      "ref": "Q36399",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.266667,
+      16.143889,
+      107.906667,
+      16.783889
+    ],
+    "coverage": "active",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/hue"
+      }
+    ],
+    "priorityOrder": 4
+  },
+  {
+    "id": "chan-may",
+    "kind": "port-area",
+    "region": "central",
+    "parent": "hue",
+    "name": {
+      "ru": "Чан Мэй",
+      "en": "Chan May",
+      "vi": "Chân Mây"
+    },
+    "aliases": [
+      "chan-may"
+    ],
+    "admin": {
+      "current": "Huế",
+      "legacy": "Thừa Thiên Huế",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 16.266666666667,
+      "lon": 108.0,
+      "source": "wikidata",
+      "ref": "Q5070339",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.68,
+      15.946667,
+      108.32,
+      16.586667
+    ],
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/cruise-port-shore-excursions"
+      }
+    ],
+    "priorityOrder": 5,
+    "cruise": {
+      "portPointIds": [
+        "chan-may.chanmay-port"
+      ],
+      "note": {
+        "ru": "Сверьте причал и время возвращения с программой лайнера."
+      }
+    }
+  },
+  {
+    "id": "da-nang",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "ru": "Дананг",
+      "en": "Da Nang",
+      "vi": "Đà Nẵng"
+    },
+    "aliases": [
+      "da-nang"
+    ],
+    "admin": {
+      "current": "Đà Nẵng",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 16.069444444444443,
+      "lon": 108.20972222222223,
+      "source": "wikidata",
+      "ref": "Q25282",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.889722,
+      15.749444,
+      108.529722,
+      16.389444
+    ],
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/danang"
+      }
+    ],
+    "priorityOrder": 6,
+    "cruise": {
+      "portPointIds": [
+        "da-nang.tien-sa"
+      ],
+      "note": {
+        "ru": "Сверьте причал и время возвращения с программой лайнера."
+      }
+    }
+  },
+  {
+    "id": "ba-na-hills",
+    "kind": "attraction-complex",
+    "region": "central",
+    "parent": "da-nang",
+    "name": {
+      "ru": "Бана Хиллс",
+      "en": "Ba Na Hills",
+      "vi": "Bà Nà Hills"
+    },
+    "aliases": [
+      "ba-na-hills"
+    ],
+    "admin": {
+      "current": "Đà Nẵng",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 15.99555556,
+      "lon": 107.99416667,
+      "source": "wikidata",
+      "ref": "Q5004763",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.674167,
+      15.675556,
+      108.314167,
+      16.315556
+    ],
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/tours/ba-na-hills"
+      }
+    ],
+    "priorityOrder": 7
+  },
+  {
+    "id": "hoi-an",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "ru": "Хойан",
+      "en": "Hoi An",
+      "vi": "Hội An"
+    },
+    "aliases": [
+      "hoi-an"
+    ],
+    "admin": {
+      "current": "Đà Nẵng",
+      "legacy": "Quảng Nam",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/hoi-an"
+      }
+    ],
+    "priorityOrder": 8
+  },
+  {
+    "id": "nha-trang",
+    "kind": "city",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Нячанг",
+      "en": "Nha Trang",
+      "vi": "Nha Trang"
+    },
+    "aliases": [
+      "nha-trang"
+    ],
+    "admin": {
+      "current": "Khánh Hòa",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 12.24111111111111,
+      "lon": 109.19111111111111,
+      "source": "wikidata",
+      "ref": "Q138640987",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      108.871111,
+      11.921111,
+      109.511111,
+      12.561111
+    ],
+    "coverage": "active",
+    "hubs": [],
+    "priorityOrder": 9
+  },
+  {
+    "id": "mui-ne",
+    "kind": "resort-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Муйне",
+      "en": "Mui Ne",
+      "vi": "Mũi Né"
+    },
+    "aliases": [
+      "mui-ne"
+    ],
+    "admin": {
+      "current": "Lâm Đồng",
+      "legacy": "Bình Thuận",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.98199922600232,
+      "lon": 108.25118304681762,
+      "source": "wikidata",
+      "ref": "Q1317125",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.931183,
+      10.661999,
+      108.571183,
+      11.301999
+    ],
+    "coverage": "active",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://muine.govietstay.com/ru"
+      }
+    ],
+    "priorityOrder": 10
+  },
+  {
+    "id": "ho-tram",
+    "kind": "resort-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Хочам",
+      "en": "Ho Tram",
+      "vi": "Hồ Tràm"
+    },
+    "aliases": [
+      "ho-tram"
+    ],
+    "admin": {
+      "current": "Hồ Chí Minh",
+      "legacy": "Bà Rịa - Vũng Tàu",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.531666666667,
+      "lon": 107.41083333333,
+      "source": "wikidata",
+      "ref": "Q4428182",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      107.090833,
+      10.211667,
+      107.730833,
+      10.851667
+    ],
+    "coverage": "active",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://hotram.govietstay.com/ru"
+      }
+    ],
+    "priorityOrder": 11
+  },
+  {
+    "id": "phu-my",
+    "kind": "port-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Фуми",
+      "en": "Phu My",
+      "vi": "Phú Mỹ"
+    },
+    "aliases": [
+      "phu-my"
+    ],
+    "admin": {
+      "current": "Hồ Chí Minh",
+      "legacy": "Bà Rịa - Vũng Tàu",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.590555555556,
+      "lon": 107.04805555556,
+      "source": "wikidata",
+      "ref": "Q2332949",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      106.728056,
+      10.270556,
+      107.368056,
+      10.910556
+    ],
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://phumy.govietstay.com/ru"
+      }
+    ],
+    "priorityOrder": 12,
+    "cruise": {
+      "portPointIds": [
+        "phu-my.phumy-port",
+        "phu-my.phuoc-an"
+      ],
+      "note": {
+        "ru": "Сверьте причал и время возвращения с программой лайнера."
+      }
+    }
+  },
+  {
+    "id": "long-thanh",
+    "kind": "airport-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Лонгтхань",
+      "en": "Long Thanh",
+      "vi": "Long Thành"
+    },
+    "aliases": [
+      "long-thanh"
+    ],
+    "admin": {
+      "current": "Đồng Nai",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.7725,
+      "lon": 107.04527777777778,
+      "source": "wikidata",
+      "ref": "Q42840",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      106.725278,
+      10.4525,
+      107.365278,
+      11.0925
+    ],
+    "coverage": "active",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://longthanh.govietstay.com/ru"
+      }
+    ],
+    "priorityOrder": 13
+  },
+  {
+    "id": "saigon",
+    "kind": "city",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Хошимин",
+      "en": "Ho Chi Minh City",
+      "vi": "Sài Gòn"
+    },
+    "aliases": [
+      "saigon",
+      "Сайгон",
+      "Saigon"
+    ],
+    "admin": {
+      "current": "Hồ Chí Minh",
+      "legacy": null,
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.775555555555556,
+      "lon": 106.70194444444445,
+      "source": "wikidata",
+      "ref": "Q1854",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      106.381944,
+      10.455556,
+      107.021944,
+      11.095556
+    ],
+    "coverage": "active",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "https://saigon.govietstay.com/ru"
+      }
+    ],
+    "priorityOrder": 14
+  },
+  {
+    "id": "phu-quoc",
+    "kind": "island",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "ru": "Фукуок",
+      "en": "Phu Quoc",
+      "vi": "Phú Quốc"
+    },
+    "aliases": [
+      "phu-quoc"
+    ],
+    "admin": {
+      "current": "An Giang",
+      "legacy": "Kiên Giang",
+      "checkedAt": "2026-12-12"
+    },
+    "centre": {
+      "lat": 10.228888888889,
+      "lon": 103.95722222222,
+      "source": "wikidata",
+      "ref": "Q146695",
+      "precision": "area",
+      "verifiedAt": "2026-12-12"
+    },
+    "bounds": [
+      103.637222,
+      9.908889,
+      104.277222,
+      10.548889
+    ],
+    "coverage": "core",
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/phu-quoc"
+      }
+    ],
+    "priorityOrder": 15
+  }
+]

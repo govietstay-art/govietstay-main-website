@@ -1,0 +1,138 @@
+{
+  "id": "pq-johns-trip-4",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-trip-4",
+    "TRIP 4",
+    "PQ-TRIP4",
+    "trip-4-cable-car-three-islands",
+    "trip-4-3-islands-hon-thom-cable-car"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:30–17:30",
+      "ru": "08:30–17:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup and transfer to An Thoi area.",
+      "Snorkeling at Xuong Island or another suitable reef stop according to conditions.",
+      "May Rut Trong Island: relax, swim and enjoy the island atmosphere.",
+      "Continue to Hon Thom for Aquatopia Water Park.",
+      "Ride the Hon Thom cable car for panoramic views over the southern archipelago.",
+      "Return to the hotel around 17:30."
+    ],
+    "ru": [
+      "Трансфер в район Ан Тхой.",
+      "Снорклинг у Хон Сыонг или другого подходящего рифа по погодным условиям.",
+      "Мэй Рут Trong: отдых, купание и свободное время на острове.",
+      "Переезд на Хон Тхом и посещение Aquatopia.",
+      "Поездка по канатной дороге Хон Тхом с панорамным видом на южный архипелаг.",
+      "Возвращение в отель примерно к 17:30."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer",
+      "Boat",
+      "Cable car and Aquatopia admission under the confirmed program",
+      "English-speaking guide",
+      "Lunch and drinking water",
+      "Snorkeling equipment and life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно",
+      "Лодка",
+      "Билет на канатную дорогу и Aquatopia по подтверждённой программе",
+      "Англоязычный гид",
+      "Обед и питьевая вода",
+      "Снаряжение для снорклинга и спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "3 Islands + Hon Thom Cable Car",
+    "ru": "TRIP 4 — 3 острова + канатная дорога Хон Тхом"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-trip-4:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1600000,
+        "child": 1120000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 4\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "The cable-car/island sequence may be reversed without notice for operational or weather reasons."
+  ]
+}
