@@ -48,7 +48,7 @@ const russianTrustReviews = [
     quote:
       "Искренняя благодарность туристической компании, особенно Анне и Дэвиду, которые всё очень понятно объяснили. Они уделили нам время от всего сердца, как родным.",
     detail: "Отзыв на русском языке · Google Reviews",
-    tour: "Ba Na Hills · Золотой мост",
+    tour: "Бана Хиллс · Золотой мост",
     image: "/tour/ba-na-hills/reviews/russian-family-google.png",
   },
   {
@@ -56,7 +56,7 @@ const russianTrustReviews = [
     quote:
       "Прекрасный незабываемый отдых Хойан 👍💯 Спасибо Анне, Дэвид! За вкусный ужин, не ожидали 🥰 Это было вау! Всем предлагаю!",
     detail: "Русскоязычный отзыв · Google Reviews",
-    tour: "Хойан · Ba Na Hills",
+    tour: "Хойан · Бана Хиллс",
     image: "/tour/ba-na-hills/reviews/dariga-google.png",
   },
 ] as const;
@@ -97,7 +97,7 @@ const signaturePackages: SignaturePackage[] = [
     id: "combo-1-classic-danang",
     title: "Классический Дананг",
     image: "/tour/combo-1-ru-v2.png",
-    route: "Ba Na Hills • Золотой мост • Кокосовый лес • Хойан",
+    route: "Бана Хиллс • Золотой мост • Кокосовый лес • Хойан",
     duration: "2 экскурсионных дня",
     badge: "ХИТ ПРОДАЖ",
     intro:
@@ -105,7 +105,7 @@ const signaturePackages: SignaturePackage[] = [
     bestFor: ["Первый визит", "Семьи", "Пары", "Небольшие группы"],
     days: [
       {
-        title: "День 1 — Ba Na Hills и Золотой мост",
+        title: "День 1 — Бана Хиллс и Золотой мост",
         items: [
           "Канатная дорога",
           "Золотой мост",
@@ -180,7 +180,7 @@ const signaturePackages: SignaturePackage[] = [
     id: "combo-3-top-central-vietnam",
     title: "ТОП-3 Центрального Вьетнама",
     image: "/tour/combo-3-ru-v2.png",
-    route: "Ba Na Hills • Остров Чам • Кокосовый лес • Хойан",
+    route: "Бана Хиллс • Остров Чам • Кокосовый лес • Хойан",
     duration: "3 экскурсионных дня",
     badge: "САМЫЙ ПОПУЛЯРНЫЙ",
     intro:
@@ -188,7 +188,7 @@ const signaturePackages: SignaturePackage[] = [
     bestFor: ["Первый визит", "Семьи", "Пары", "Гости на 4–6 дней"],
     days: [
       {
-        title: "День 1 — Ba Na Hills и Золотой мост",
+        title: "День 1 — Бана Хиллс и Золотой мост",
         items: [
           "Канатная дорога",
           "Золотой мост",
@@ -226,7 +226,7 @@ const signaturePackages: SignaturePackage[] = [
     id: "combo-4-cultural-journey",
     title: "Культурное путешествие по Центральному Вьетнаму",
     image: "/tour/combo-4-ru-v2.png",
-    route: "Ba Na Hills • Хойан • Кокосовый лес • Императорский город Хюэ",
+    route: "Бана Хиллс • Хойан • Кокосовый лес • Императорский город Хюэ",
     duration: "3 экскурсионных дня",
     badge: "КУЛЬТУРНЫЙ МАРШРУТ",
     intro:
@@ -239,7 +239,7 @@ const signaturePackages: SignaturePackage[] = [
     ],
     days: [
       {
-        title: "День 1 — Ba Na Hills и Золотой мост",
+        title: "День 1 — Бана Хиллс и Золотой мост",
         items: [
           "Канатная дорога",
           "Золотой мост",
@@ -504,8 +504,8 @@ const ruTours: RuTour[] = [
   {
     id: "bana",
     landingHref: "/ru/tours/ba-na-hills",
-    title: "БА НА ХИЛЛЗ • ЗОЛОТОЙ МОСТ • КАНАТНАЯ ДОРОГА",
-    shortTitle: "Ba Na Hills",
+    title: "БАНА ХИЛЛС • ЗОЛОТОЙ МОСТ • КАНАТНАЯ ДОРОГА",
+    shortTitle: "Бана Хиллс",
     image: "/tour/bana.jpg",
     badge: "ТОП-ХИТ ДАНАНГА",
     duration: "На весь день",
@@ -516,11 +516,11 @@ const ruTours: RuTour[] = [
     ruPriceAdult: "от 2,200,000 VND (~$85)",
     ruPriceChild: "от 2,000,000 VND (~$77)",
     upgradeNote:
-      "Для групп от 4 гостей GoVietStay может помочь перевести тур в более комфортный private формат.",
+      "Для групп от 4 гостей GoVietStay может помочь перевести тур в более комфортный частный формат.",
     highlights: [
-      "Golden Bridge / Золотой мост",
-      "Канатная дорога Ba Na Hills",
-      "French Village",
+      "Золотой мост",
+      "Канатная дорога Бана Хиллс",
+      "Французская деревня",
       "Фото-стопы и помощь по маршруту",
     ],
     includes: [
@@ -538,14 +538,14 @@ const ruTours: RuTour[] = [
     details: [
       "Это один из самых популярных туров для гостей Дананга.",
       "Подходит тем, кто хочет увидеть Золотой мост без лишней суеты и с понятной логистикой.",
-      "Если вы едете семьёй или компанией, мы можем подсказать, какой формат лучше: стандартный, с русским гидом или private.",
+      "Если вы едете семьёй или компанией, мы можем подсказать, какой формат лучше: стандартный, с русским гидом или частный формат.",
     ],
   },
   {
     id: "cham",
     landingHref: "/ru/tours/cham-island",
     title: "ОСТРОВ ЧАМ • СКОРОСТНОЙ КАТЕР • МОРЕ И СНОРКЛИНГ",
-    shortTitle: "Cham Island",
+    shortTitle: "Остров Чам",
     image: "/tour/cham.jpg",
     badge: "МОРЕ • ОСТРОВ • ЛЕТО",
     duration: "На полдня / день",
@@ -556,7 +556,7 @@ const ruTours: RuTour[] = [
     ruPriceAdult: "от 1,800,000 VND (~$69) / чел.",
     ruPriceChild: "от 1,500,000 VND (~$58) / чел.",
     upgradeNote:
-      "Если вас 4 и больше, можно обсудить более удобный private формат с лучшей гибкостью по времени.",
+      "Если вас 4 и больше, можно обсудить более удобный частный формат с лучшей гибкостью по времени.",
     highlights: [
       "Скоростной катер",
       "Пляжный отдых",
@@ -573,14 +573,14 @@ const ruTours: RuTour[] = [
     details: [
       "Тур сильно зависит от погоды и состояния моря, поэтому мы заранее подскажем, стоит ли ехать в выбранный день.",
       "Подходит тем, кто хочет добавить к Данангу или Хойану морской день.",
-      "Если важен комфорт, можно обсудить private вариант.",
+      "Если важен комфорт, можно обсудить частный вариант.",
     ],
   },
   {
     id: "coconut",
     landingHref: "/ru/tours/hoi-an-coconut-forest",
     title: "ХОЙАН • КОРЗИННАЯ ЛОДКА • КОКОСОВЫЙ ЛЕС",
-    shortTitle: "Hoi An Basket Boat",
+    shortTitle: "Корзинная лодка в Хойане",
     image: "/tour/coconut.jpg",
     badge: "ХОЙАН • ЛОКАЛЬНЫЙ ОПЫТ",
     duration: "Полдня",
@@ -591,9 +591,9 @@ const ruTours: RuTour[] = [
     ruPriceAdult: "от 1,800,000 VND (~$69)",
     ruPriceChild: "от 1,600,000 VND (~$62)",
     upgradeNote:
-      "Для группы от 4 человек можно сделать более удобный private маршрут с гибким временем.",
+      "Для группы от 4 человек можно сделать более удобный частный маршрут с гибким временем.",
     highlights: [
-      "Basket Boat / корзинная лодка",
+      "Корзинная лодка",
       "Кокосовый лес Cam Thanh",
       "Хорошо сочетается с вечерним Хойаном",
       "Подходит для семей и детей",
@@ -618,8 +618,8 @@ const ruTours: RuTour[] = [
   {
     id: "memories",
     landingHref: "/ru/hoi-an",
-    title: "HOI AN MEMORIES SHOW • ВЕЧЕРНЕЕ ШОУ В ХОЙАНЕ",
-    shortTitle: "Hoi An Memories Show",
+    title: "ВЕЧЕРНЕЕ ШОУ В ХОЙАНЕ",
+    shortTitle: "Вечернее шоу в Хойане",
     image: "/tour/hoianmemories.jpg",
     badge: "ВЕЧЕР • КУЛЬТУРА • ШОУ",
     duration: "Вечер",
@@ -630,9 +630,9 @@ const ruTours: RuTour[] = [
     ruPriceAdult: "от 3,000,000 VND (~$115)",
     ruPriceChild: "от 2,800,000 VND (~$108)",
     upgradeNote:
-      "Для 4+ гостей можно организовать более комфортный private трансфер и вечерний маршрут.",
+      "Для 4+ гостей можно организовать более комфортный частный трансфер и вечерний маршрут.",
     highlights: [
-      "Hoi An Memories Show",
+      "Вечернее шоу в Хойане",
       "Вечерняя атмосфера Хойана",
       "Подходит для пар и семей",
       "Можно совместить с лодкой и ужином",
@@ -651,14 +651,14 @@ const ruTours: RuTour[] = [
     details: [
       "Хороший выбор для гостей, которые хотят красивый вечер в Хойане, а не только дневную прогулку.",
       "Можно выстроить мягкий маршрут: кокосовый лес → старый город → ужин → шоу.",
-      "Если едут родители или дети, private трансфер обычно удобнее.",
+      "Если едут родители или дети, частный трансфер обычно удобнее.",
     ],
   },
   {
     id: "hue",
     landingHref: "/ru/hue",
     title: "ХЮЭ • ИМПЕРАТОРСКИЙ ГОРОД • ГРОБНИЦЫ",
-    shortTitle: "Hue Imperial City",
+    shortTitle: "Цитадель Хюэ",
     image: "/tour/hue.jpg",
     badge: "ИСТОРИЯ • НАСЛЕДИЕ • ХЮЭ",
     duration: "На весь день",
@@ -669,9 +669,9 @@ const ruTours: RuTour[] = [
     ruPriceAdult: "от 1,950,000 VND (~$75)",
     ruPriceChild: "от 1,750,000 VND (~$67)",
     upgradeNote:
-      "Для 4 гостей и больше стоит рассматривать более комфортный private формат из-за длинной дороги и насыщенного дня.",
+      "Для 4 гостей и больше стоит рассматривать более комфортный частный формат из-за длинной дороги и насыщенного дня.",
     highlights: [
-      "Imperial City / Цитадель Хюэ",
+      "Цитадель Хюэ",
       "Императорские гробницы",
       "Культурный и исторический маршрут",
       "Удобно как 1-day trip из Дананга",
@@ -691,28 +691,28 @@ const ruTours: RuTour[] = [
     details: [
       "Хюэ лучше подходит тем, кто хочет не пляж, а историю, архитектуру и императорское наследие.",
       "Из Дананга это уже более длинный день, поэтому комфорт логистики очень важен.",
-      "Если с вами родители, дети или вы не любите спешку, private формат часто лучший выбор.",
+      "Если с вами родители, дети или вы не любите спешку, частный формат часто лучший выбор.",
     ],
   },
   {
     id: "marble",
     landingHref: "/ru/danang",
     title: "ПАГОДА ЛИНЬ УНГ • МРАМОРНЫЕ ГОРЫ",
-    shortTitle: "Linh Ung & Marble Mountains",
+    shortTitle: "Linh Ung & Мраморные горы",
     image: "/tour/marble.jpg",
     badge: "ДАНАНГ • ПАНОРАМЫ • ПОЛДНЯ",
     duration: "Полдня",
     intro:
-      "Красивый и лёгкий маршрут по Данангу: статуя Lady Buddha, виды с Son Tra и Мраморные горы.",
+      "Красивый и лёгкий маршрут по Данангу: статуя статуя Леди Будды, виды с Шонча и Мраморные горы.",
     groupPriceAdult: "от 850,000 VND (~$33)",
     groupPriceChild: "от 650,000 VND (~$25)",
     ruPriceAdult: "от 1,350,000 VND (~$52)",
     ruPriceChild: "от 1,150,000 VND (~$44)",
     upgradeNote:
-      "Если вас 4+, можно собрать более удобный private маршрут с гибким темпом и остановками.",
+      "Если вас 4+, можно собрать более удобный частный маршрут с гибким темпом и остановками.",
     highlights: [
-      "Linh Ung Pagoda / Lady Buddha",
-      "Marble Mountains",
+      "Пагода Линь Унг / статуя Леди Будды",
+      "Мраморные горы",
       "Красивые фото-точки Дананга",
       "Удобный маршрут на полдня",
     ],
@@ -1241,21 +1241,21 @@ function RussianAudienceAnnaPartnerSection() {
               Russian-speaking travelers
             </p>
             <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
-              For Russian-speaking travelers from Russia, Kazakhstan,
-              Uzbekistan, Mongolia…
+              Для русскоязычных гостей из России, Казахстана,
+              Узбекистана, Монголии…
             </h2>
             <p className="mt-5 text-base md:text-lg text-white/78 leading-relaxed">
               GoVietStay помогает русскоговорящим гостям в Центральном Вьетнаме:
-              Дананг, Хойан и Хюэ. Мы подбираем private-туры, трансферы, билеты
+              Дананг, Хойан и Хюэ. Мы подбираем частные туры, трансферы, билеты
               и multi-day packages с локальной координацией и поддержкой на
               русском.
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
-                "Russia / Казахстан / Uzbekistan / Mongolia",
-                "Da Nang • Hoi An • Hue",
-                "Private tours & multi-day packages",
+                "Россия / Казахстан / Узбекистан / Монголия",
+                "Дананг • Хойан • Хюэ",
+                "Частные туры и маршруты на несколько дней",
                 "Russian-speaking support",
               ].map((item) => (
                 <div
@@ -1284,7 +1284,7 @@ function RussianAudienceAnnaPartnerSection() {
                 </h3>
                 <p className="mt-2 text-[#06251b]/72 leading-relaxed text-sm md:text-base">
                   Anna помогает гостям на русском: консультация до поездки,
-                  подбор маршрута, airport transfer, private tours, билеты,
+                  подбор маршрута, трансфер из аэропорта, частный турs, билеты,
                   рекомендации и поддержка во время пребывания.
                 </p>
               </div>
@@ -1304,7 +1304,7 @@ function RussianAudienceAnnaPartnerSection() {
             </h3>
             <p className="mt-3 text-[#06251b]/75 leading-relaxed text-sm md:text-base">
               Если вы travel agency, consultant, KOL или partner по рынкам
-              Russia, Kazakhstan, Uzbekistan, Mongolia и CIS — напишите Anna,
+              России, Казахстана, Узбекистана, Монголии и других стран СНГ — напишите Anna,
               чтобы получить лучшую цену для агентства и прямую локальную
               поддержку GoVietStay во Вьетнаме.
             </p>
@@ -1538,8 +1538,8 @@ function LegacyRussianPage() {
               </h1>
 
               <p className="mt-4 text-base md:text-xl text-white/88 leading-relaxed max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-                Ms. Anna поможет гостям из Russia, Kazakhstan, Uzbekistan,
-                Mongolia и других CIS markets выбрать тур, private формат,
+                Анна поможет гостям из России, Казахстана, Узбекистана,
+                Монголии и других стран СНГ выбрать тур, частный формат,
                 трансфер и удобный маршрут.
               </p>
 
@@ -1556,7 +1556,7 @@ function LegacyRussianPage() {
                 {[
                   "Русский гид по запросу",
                   "Дананг • Хойан • Хюэ",
-                  "Private upgrade 4+ гостей",
+                  "Частный формат от 4 гостей",
                   "Поддержка Ms. Anna",
                 ].map((item) => (
                   <div
@@ -1603,12 +1603,12 @@ function LegacyRussianPage() {
               <div className="p-6">
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    "Ba Na Hills",
-                    "Cham Island",
+                    "Бана Хиллс",
+                    "Остров Чам",
                     "Hoi An",
                     "Hue",
                     "Airport Transfer",
-                    "Private Support",
+                    "Частная поддержка",
                   ].map((item) => (
                     <div
                       key={item}
@@ -1638,7 +1638,7 @@ function LegacyRussianPage() {
 
           <div className="mt-auto pt-6 lg:hidden">
             <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/12 px-4 py-3 text-white/88 text-sm leading-relaxed">
-              Для русскоговорящих гостей: туры • трансферы • билеты • private
+              Для русскоговорящих гостей: туры • трансферы • билеты • частные
               маршруты • поддержка в WhatsApp.
             </div>
           </div>
@@ -1674,7 +1674,7 @@ function LegacyRussianPage() {
                 text: "Можно заранее задать вопросы о туре, погоде, трансфере и темпе маршрута.",
               },
               {
-                title: "4+ гостей — private upgrade",
+                title: "4+ гостей — более комфортный формат",
                 text: "Если вас 4 и больше, обсудим более комфортный формат вместо обычной группы.",
               },
               {
@@ -1713,7 +1713,7 @@ function LegacyRussianPage() {
           </h2>
           <p className="mt-5 text-base md:text-lg text-[#06251b]/75 leading-relaxed max-w-4xl">
             Кто-то хочет классические места без риска. Кто-то ищет приключения и
-            скрытые локации. А кому-то нужен спокойный private / premium маршрут
+            скрытые локации. А кому-то нужен спокойный частный или более комфортный маршрут
             для семьи, пары или небольшой компании.
           </p>
 
@@ -1721,15 +1721,15 @@ function LegacyRussianPage() {
             {[
               {
                 title: "Classic Vietnam",
-                text: "Ba Na Hills, Golden Bridge, Hoi An, Hue — понятные маршруты для первого визита.",
+                text: "Бана Хиллс, Золотой мост, Hoi An, Hue — понятные маршруты для первого визита.",
               },
               {
                 title: "Adventure & Discovery",
-                text: "Cham Island, Hai Van Pass, hidden gems, локальная еда и маршруты не как у всех.",
+                text: "Остров Чам, перевал Хайван, менее известные места, локальная еда и маршруты не как у всех.",
               },
               {
-                title: "Private & Premium",
-                text: "Гибкий темп, private car, русский гид по запросу, комфорт для семьи и 4+ гостей.",
+                title: "Частный формат",
+                text: "Гибкий темп, частная машина, русский гид по запросу, комфорт для семьи и 4+ гостей.",
               },
             ].map((item) => (
               <div
@@ -1849,7 +1849,7 @@ function LegacyRussianPage() {
             <div className="relative min-h-[260px] lg:min-h-full">
               <Image
                 src="/tour/haivan.jpg"
-                alt="GoVietStay adventure luxury hidden gems"
+                alt="GoVietStay adventure luxury менее известные места"
                 fill
                 className="object-cover"
               />
@@ -1874,18 +1874,18 @@ function LegacyRussianPage() {
               </h2>
               <p className="mt-5 text-white/82 text-base md:text-lg leading-relaxed">
                 Если вы хотите не только стандартные экскурсии, а более сильные
-                впечатления — приключения, hidden gems, морские прогулки, food
+                впечатления — приключения, менее известные места, морские прогулки, food
                 experience, премиальные и luxury experiences — напишите нашему
                 русскоязычному менеджеру Ms. Anna.
               </p>
 
               <div className="mt-6 grid sm:grid-cols-2 gap-3">
                 {[
-                  "Приключенческие туры и Hai Van Pass",
+                  "Приключенческие туры и перевал Хайван",
                   "Hidden gems и локальные места",
                   "Luxury / premium experiences",
                   "Food tour и вечерние маршруты",
-                  "Private car + гибкий маршрут",
+                  "Частная машина + гибкий маршрут",
                   "Индивидуальный Omakase Experience",
                 ].map((item) => (
                   <div
@@ -1903,7 +1903,7 @@ function LegacyRussianPage() {
                 </h3>
                 <p className="mt-3 text-white/78 leading-relaxed">
                   Поэтому Ms. Anna поможет уточнить маршрут, язык гида, темп
-                  поездки, наличие private upgrade, комфорт для семьи, детей или
+                  поездки, наличие более комфортный формат, комфорт для семьи, детей или
                   родителей, а также подскажет, какой вариант лучше именно для
                   вашей компании.
                 </p>
@@ -1934,7 +1934,7 @@ function LegacyRussianPage() {
                 "Поддержка на русском языке через Ms. Anna",
                 "Русскоговорящий гид по запросу",
                 "Туры, трансфер и билеты в одном месте",
-                "От 4 гостей — можно обсудить upgrade в private tour",
+                "От 4 гостей — можно обсудить upgrade в частный тур",
                 "Проверенные партнёры и надёжная организация",
                 "WhatsApp-поддержка до и во время поездки",
               ].map((item) => (
@@ -1962,7 +1962,7 @@ function LegacyRussianPage() {
                 "Напишите Ms. Anna в WhatsApp.",
                 "Укажите дату, отель, количество взрослых и детей.",
                 "Мы предложим подходящий тур, трансфер или билеты.",
-                "Если вас 4+ гостей, обсудим private upgrade.",
+                "Если вас 4+ гостей, обсудим более комфортный формат.",
                 "Вы подтверждаете — мы организуем поездку.",
               ].map((item, index) => (
                 <div
@@ -1996,7 +1996,7 @@ function LegacyRussianPage() {
             </h2>
             <p className="mt-4 text-white/75 max-w-2xl text-base md:text-lg leading-relaxed">
               Напишите Ms. Anna на русском — она поможет выбрать тур, проверить
-              формат, трансфер, билеты и private upgrade для группы от 4 гостей.
+              формат, трансфер, билеты и более комфортный формат для группы от 4 гостей.
             </p>
           </div>
 
@@ -2047,7 +2047,7 @@ function LegacyRussianPage() {
             <p className="mt-4 text-white/75 leading-relaxed">
               Trusted Local Support
               <br />
-              Da Nang • Hoi An • Hue
+              Дананг • Хойан • Хюэ
               <br />
               Website: GoVietStay.com
             </p>
@@ -2058,7 +2058,7 @@ function LegacyRussianPage() {
       {/* SINGLE FIXED RU CONTACT BAR */}
       <a
         href={contactWa(
-          "Здравствуйте, Ms. Anna. Нужна помощь по GoVietStay: private tour / 3D2N или 4D3N package / airport transfer / B2B partner rates.",
+          "Здравствуйте, Ms. Anna. Нужна помощь по GoVietStay: частный тур / 3D2N или 4D3N package / трансфер из аэропорта / B2B partner rates.",
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -2595,7 +2595,7 @@ export default function RussianPage() {
               {
                 href: "#ru-tours",
                 title: "Экскурсии в Дананге",
-                text: "Ba Na Hills, остров Чам, Хойан, Хюэ и другие маршруты на выбор.",
+                text: "Бана Хиллс, остров Чам, Хойан, Хюэ и другие маршруты на выбор.",
               },
               {
                 href: "#phu-quoc-tours",

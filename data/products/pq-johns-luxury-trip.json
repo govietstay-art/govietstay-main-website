@@ -1,0 +1,142 @@
+{
+  "id": "pq-johns-luxury-trip",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-luxury-trip",
+    "LUXURY TRIP",
+    "PQ-LUXURY",
+    "luxury-trip-speedboat",
+    "luxury-trip-3-islands-speedboat"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:30–16:00",
+      "ru": "08:30–16:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup and transfer to An Thoi Harbor.",
+      "Speedboat departure with a small-group format of up to 15 guests.",
+      "Xuong Island: snorkeling.",
+      "Buom Island: additional coral exploration.",
+      "Gam Ghi Island: more snorkeling in clear shallow water.",
+      "May Rut Trong Island: welcome drink, lunch and free time for swimming, photos, kayaking or SUP when available.",
+      "Return to the hotel around 16:00."
+    ],
+    "ru": [
+      "Трансфер в порт Ан Тхой.",
+      "Отправление на скоростном катере в малой группе до 15 гостей.",
+      "Хон Сыонг: снорклинг.",
+      "Хон Бом: ещё одна коралловая локация.",
+      "Гам Ги: дополнительный снорклинг в прозрачной мелкой воде.",
+      "Мэй Рут Trong: welcome drink, обед и свободное время для купания, фото, каяка или SUP при доступности.",
+      "Возвращение в отель примерно к 16:00."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer",
+      "Small-group speedboat",
+      "English-speaking guide",
+      "Welcome drink",
+      "Lunch and water",
+      "Snorkeling equipment and life jackets",
+      "Drone benefit when operating"
+    ],
+    "ru": [
+      "Трансфер туда/обратно",
+      "Скоростной катер для небольшой группы",
+      "Англоязычный гид",
+      "Приветственный напиток",
+      "Обед и вода",
+      "Снаряжение для снорклинга и спасательные жилеты",
+      "Съёмка дроном, когда услуга доступна"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "Luxury 3 Islands by Speedboat",
+    "ru": "LUXURY TRIP — Премиум 3 острова на скоростном катере"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-luxury-trip:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1320000,
+        "child": 920000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LUXURY TRIP\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "The exact island sequence can change with sea conditions."
+  ]
+}

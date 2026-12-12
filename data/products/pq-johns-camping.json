@@ -1,0 +1,146 @@
+{
+  "id": "pq-johns-camping",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-camping",
+    "CAMPING",
+    "PQ-CAMPING",
+    "camping-2d1n",
+    "may-rut-trong-2d1n-camping"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "2 days / 1 night · Day 1 08:30 to Day 2 17:00",
+      "ru": "2 дня / 1 ночь · с 08:30 первого дня до 17:00 второго"
+    },
+    "overnight": true
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Day 1: pickup and transfer to An Thoi Harbor.",
+      "Xuong or Buom Island: snorkeling.",
+      "Gam Ghi Island: second snorkeling stop.",
+      "Lunch on board.",
+      "May Rut Trong Island: check in to the campsite, relax and enjoy optional island activities.",
+      "Sunset BBQ dinner, campfire atmosphere and overnight in a private tent.",
+      "Day 2: breakfast and free time on the island.",
+      "Lunch at the island restaurant around 12:00–13:00.",
+      "Around 15:00 board the boat; return to the hotel around 17:00."
+    ],
+    "ru": [
+      "День 1: трансфер и переезд в порт Ан Тхой.",
+      "Хон Сыонг или Хон Бом: снорклинг.",
+      "Гам Ги: вторая остановка для снорклинга.",
+      "Обед на борту.",
+      "Мэй Рут Trong: размещение в кемпинге, отдых и дополнительные островные активности.",
+      "BBQ на закате, атмосфера у костра и ночь в отдельной палатке.",
+      "День 2: завтрак и свободное время на острове.",
+      "Обед в островном ресторане примерно 12:00–13:00.",
+      "Около 15:00 посадка на лодку; возвращение в отель примерно к 17:00."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer and tourism boat",
+      "English-speaking guide",
+      "Tent for 2 people",
+      "1 breakfast + 2 lunches + 1 BBQ dinner",
+      "Water",
+      "Snorkeling equipment",
+      "Life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно и туристическая лодка",
+      "Англоязычный гид",
+      "Палатка на 2 человека",
+      "1 завтрак + 2 обеда + 1 BBQ-ужин",
+      "Вода",
+      "Снаряжение для снорклинга",
+      "Спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "May Rut Trong Camping 2D1N",
+    "ru": "CAMPING — Кемпинг Май Рут Чонг 2 дня / 1 ночь"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-camping:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1940000,
+        "child": 1360000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CAMPING\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Advance booking is required. The island plan can change in poor weather."
+  ]
+}

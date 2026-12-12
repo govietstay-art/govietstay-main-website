@@ -1,0 +1,140 @@
+{
+  "id": "pq-johns-land-tour-1",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-land-tour-1",
+    "LAND TOUR 1",
+    "PQ-LAND1",
+    "land-tour-1-south",
+    "land-tour-1-south-top-8"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "09:00–16:30",
+      "ru": "09:00–16:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pearl Farm: learn how pearls are cultivated and extracted.",
+      "Sim Wine Factory: learn about Phu Quoc rose-myrtle products and taste selected products.",
+      "Pepper Farm: see local pepper cultivation.",
+      "Fish Sauce Factory: visit a traditional barrel house and learn the production process.",
+      "Ho Quoc Pagoda: panoramic ocean and mountain views.",
+      "Sao Beach: lunch, swimming and beach time.",
+      "Coconut Prison historical site.",
+      "Sunset Town: walk through the Mediterranean-style area, Clock Tower and Kiss Bridge viewpoint.",
+      "Return to the hotel around 16:30."
+    ],
+    "ru": [
+      "Жемчужная ферма: как выращивают и извлекают жемчуг.",
+      "Фабрика сим-вина: знакомство с местными продуктами из мирта и дегустация отдельных продуктов.",
+      "Перечная ферма: традиционное выращивание перца Фукуока.",
+      "Фабрика рыбного соуса: посещение традиционного производства в деревянных бочках.",
+      "Пагода Хо Куок: панорамный вид на море и горы.",
+      "Пляж Бай Сао: обед, купание и отдых.",
+      "Исторический объект Coconut Prison.",
+      "Sunset Town: прогулка по средиземноморскому кварталу, Clock Tower и смотровая у Kiss Bridge.",
+      "Возвращение в отель примерно к 16:30."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip car",
+      "English-speaking guide",
+      "Lunch",
+      "1 bottle of water"
+    ],
+    "ru": [
+      "Автомобиль туда/обратно",
+      "Англоязычный гид",
+      "Обед",
+      "1 бутылка воды"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "South Phu Quoc — Top 8 Sightseeing",
+    "ru": "LAND TOUR 1 — Юг Фукуока: Top 8"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-land-tour-1:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 620000,
+        "child": 430000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LAND TOUR 1\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Guests who choose to remain at Sunset Town after the tour arrange their own later return and any extra tickets."
+  ]
+}

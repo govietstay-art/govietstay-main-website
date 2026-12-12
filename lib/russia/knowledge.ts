@@ -237,9 +237,8 @@ export function overdueFacts(today: string): Fact[] {
 }
 
 /** Lowercase, ё→е, strip punctuation. */
-export function norm(s: string): string {
-  return s.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-}
+import { norm } from "./norm";
+export { norm };
 
 /** Crude Russian stem: "виза/визы/визу" → "виз", "экскурсии/экскурсия" → "экску". */
 function stem(w: string): string {

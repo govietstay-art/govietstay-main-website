@@ -465,3 +465,18 @@
 /* Perf: skip style/layout/paint of below-the-fold sections until they near the
    viewport (no visual change; anchors still resolve). */
 .section:not(#help),.sectionIvory,.assistant,.final{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* The fixed contact bar must not cover primary actions. Extra bottom space
+   includes the home-indicator inset; a shorter hero photo on short screens
+   keeps both hero buttons above the bar. */
+@media (max-width:1000px){
+  .page{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px));scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+  .heroActions,.finalActions{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+}
+@media (max-width:1000px) and (max-height:940px){
+  .heroImg{max-height:148px;object-fit:cover}
+  .heroLead{margin:10px 0 14px}
+  .heroSub{margin-top:8px}
+  .hero h1{margin-top:8px}
+  .heroInner{padding-bottom:12px;gap:12px}
+}

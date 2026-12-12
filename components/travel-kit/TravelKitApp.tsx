@@ -163,6 +163,21 @@ function useClient() {
   return useSyncExternalStore(emptySubscribe, clientTrue, clientFalse);
 }
 
+function formatRateUpdated(value: string, lang: Lang): string {
+  if (lang !== "ru") return value;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(date);
+}
+
 function formatAmount(value: number, currency: Currency, lang: Lang) {
   const locale = lang === "ru" ? "ru-RU" : lang === "it" ? "it-IT" : "en-GB";
   const digits = currency === "VND" || Math.abs(value) >= 100 ? 0 : 2;
@@ -1243,7 +1258,7 @@ function Money({ copy, lang, rates }: { copy: KitCopy; lang: Lang; rates: RatesS
       <p className={styles.note}>{page.reference}</p>
       {live ? (
         <p className={styles.note}>
-          {savedOnly ? page.saved : live.updatedAt}{" "}
+          {savedOnly ? page.saved : formatRateUpdated(live.updatedAt, lang)}{" "}
           <a href="https://www.exchangerate-api.com">{page.sourceName}</a>
         </p>
       ) : (

@@ -1,0 +1,42 @@
+{
+  "marble": {
+    "lat": 16.0,
+    "lon": 108.26,
+    "source": "wikidata",
+    "ref": "Q6755207",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
+  },
+  "dragon": {
+    "lat": 16.06111111,
+    "lon": 108.22666667,
+    "source": "wikidata",
+    "ref": "Q5305270",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
+  },
+  "cham": {
+    "lat": 15.950555555556,
+    "lon": 108.68194444444,
+    "source": "wikidata",
+    "ref": "Q386184",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
+  },
+  "hue-citadel": {
+    "lat": 16.469444444444,
+    "lon": 107.57777777778,
+    "source": "wikidata",
+    "ref": "Q10769129",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
+  },
+  "hoian": {
+    "lat": 15.877135,
+    "lon": 108.328631,
+    "source": "wikidata",
+    "ref": "Q5965459",
+    "precision": "area",
+    "verifiedAt": "2026-12-12"
+  }
+}
