@@ -58,6 +58,7 @@ export function RuFooter() {
           <Link href="/ru/transfer-danang">Трансфер</Link>
           <Link href="/ru/visa-vietnam">Виза</Link>
           <Link href="/ru/aktualno">Актуально</Link>
+          <Link href="/ru/map">Карта</Link>
           <Link href="/ru/social">GoVietStay Connect</Link>
         </p>
         <p className={s.footerLinks}>
