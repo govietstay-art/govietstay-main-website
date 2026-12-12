@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { RussianSeoLanding } from "../lib/russian-seo-landings";
+import RuSources from "./ru/RuSources";
 import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "./ru/RuShell";
 
 // /ru/danang, /ru/hoi-an, /ru/hue, /ru/transfer-danang, /ru/visa-vietnam.
@@ -171,6 +172,8 @@ export default function RussianSeoLandingPage({ landing }: { landing: RussianSeo
           {landing.notice && <p className={s.notice}>{landing.notice}</p>}
         </div>
       </section>
+
+      {landing.sources && landing.verifiedAt ? <RuSources sources={landing.sources} verified={landing.verifiedAt} /> : null}
 
       <section className={landing.weatherScenarios ? s.section : s.sectionIvory} aria-labelledby="landing-related-title">
         <div className={s.wrap}>
