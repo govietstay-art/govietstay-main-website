@@ -190,7 +190,7 @@ function send(name,extra){
  catch(e){}
 }
 function capture(){var q=params();if(q.ref){saveAttr(q.ref);send("partner_visit",{ref_code:q.ref,metadata:{attribution:"url_ref"}})}}
-function view(){if(!allowed())return;var u=pageUrl();if(u===lastUrl)return;lastUrl=u;send("page_view",{ref_code:activeRef(),metadata:{route_change:"true"}})}
+function view(){if(!allowed())return;var u=pageUrl();if(u===lastUrl)return;lastUrl=u;send("page_view",{ref_code:activeRef(),metadata:{route_change:"true"}});setTimeout(trackProduct,600)}
 function isWA(h){h=String(h||"").toLowerCase();return h.indexOf("wa.me/")>=0||h.indexOf("api.whatsapp.com/send")>=0||h.indexOf("whatsapp.com/send")>=0}
 var lastWaKey="",lastWaAt=0;
 function ga4WhatsApp(meta){
@@ -210,6 +210,46 @@ function trackWA(h,linkText,clickMethod){
  send("whatsapp_click",{ref_code:r,metadata:{link_text:text,click_method:method}});
  if(r)send("partner_whatsapp_click",{ref_code:r,metadata:{link_text:text,click_method:method}});
  ga4WhatsApp({link_text:text,click_method:method});
+}
+// Phase B (RU 2027): Telegram / product / booking-start events. No PII: only the bot
+// start source, a product slug (tours.slug, the existing product ID) and the path.
+// The tracking_events CHECK constraint has no telegram_click/product_view/booking_start
+// values and no migration is allowed, so these go out as event_name "other" with
+// metadata.event holding the real name.
+var PRODUCT_BY_PATH={"/ru/tours/ba-na-hills":"ba-na-hills","/tours/ba-na-hills":"ba-na-hills","/ru/tours/cham-island":"cham-island","/ru/tours/hoi-an-coconut-forest":"hoi-an-coconut","/tours/hoi-an-coconut-forest":"hoi-an-coconut","/ru/tours/phu-quoc":"phu-quoc","/tours/phu-quoc":"phu-quoc","/ru/transfer-danang":"airport-transfer"};
+function productSlug(){
+ try{var m=document.querySelector('meta[name="gvs-product"]');if(m&&m.content)return s(m.content,80)}catch(e){}
+ var p=(location.pathname||"/").replace(/\/+$/,"")||"/";return PRODUCT_BY_PATH[p]||""
+}
+function isTG(h){h=String(h||"").toLowerCase();return h.indexOf("t.me/govietstay_travel_bot")>=0||h.indexOf("t.me/govietstay")>=0}
+function tgInfo(h){
+ var kind=String(h).toLowerCase().indexOf("t.me/govietstay_travel_bot")>=0?"bot":"contact",start="";
+ try{start=s(new URL(h,location.href).searchParams.get("start")||"",64)}catch(e){}
+ return{kind:kind,start:start}
+}
+var lastTgKey="",lastTgAt=0;
+function trackTG(h,linkText){
+ if(!allowed()||!isTG(h))return;
+ var now=Date.now(),key=s(location.pathname||"/",300)+"|"+s(String(h).split("#")[0],200);
+ if(key===lastTgKey&&now-lastTgAt<1200)return;lastTgKey=key;lastTgAt=now;
+ var i=tgInfo(h),pr=productSlug(),md={event:"telegram_click",telegram_kind:i.kind,start_param:i.start,link_text:s(linkText||"",120)};
+ if(pr)md.product=pr;
+ send("other",{ref_code:activeRef(),metadata:md})
+}
+var productSent="";
+function trackProduct(){
+ if(!allowed())return;var pr=productSlug();if(!pr)return;
+ var key=pr+"|"+(location.pathname||"/");if(key===productSent)return;productSent=key;
+ send("other",{ref_code:activeRef(),metadata:{event:"product_view",product:pr}})
+}
+var bookingSent="";
+function trackBookingStart(e){
+ if(!allowed())return;var t=e&&e.target;if(!t||!t.closest||!t.closest("form"))return;
+ var tag=(t.tagName||"").toLowerCase();if(tag!=="input"&&tag!=="select"&&tag!=="textarea")return;
+ if(t.type==="hidden"||t.tabIndex===-1||t.getAttribute("aria-hidden")==="true")return;
+ var key=(location.pathname||"/");if(key===bookingSent)return;bookingSent=key;
+ var md={event:"booking_start"},pr=productSlug();if(pr)md.product=pr;
+ send("other",{ref_code:activeRef(),metadata:md})
 }
 function hookWindowOpen(){
  try{
@@ -236,7 +276,9 @@ function nav(){
 }
 function init(){
  landing();returning();capture();patchAll(document);view();nav();hookWindowOpen();
- document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!isWA(a.href))return;patch(a);trackWA(a.href,a.textContent||a.getAttribute("aria-label")||"","anchor_click")},true);
+ document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a)return;if(isTG(a.href)){trackTG(a.href,a.textContent||a.getAttribute("aria-label")||"");return}if(!isWA(a.href))return;patch(a);trackWA(a.href,a.textContent||a.getAttribute("aria-label")||"","anchor_click")},true);
+ document.addEventListener("focusin",trackBookingStart,true);
+ setTimeout(trackProduct,600);
  if(window.MutationObserver)new MutationObserver(function(){patchAll(document)}).observe(document.documentElement,{childList:true,subtree:true});
  window.GoVietStayTracking={pageView:view,event:send,attribution:loadAttr};
  window.GoVietStayPartner={get:loadAttr,partner:function(){return partner(activeRef())}};
