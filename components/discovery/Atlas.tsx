@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { atlasPosition, vietnamOutline } from "./atlas-outline";
 import Image from "next/image";
 import s from "../ru/travelmap.module.css";
+import Link from "next/link";
+import { atlasClusters } from "../../lib/discovery/atlas-actions";
+import { feed } from "../../lib/discovery/registry.generated";
 import type { Destination } from "../../lib/discovery/types";
 const photos: Record<string, [string, string]> = {
   "hoi-an": ["/og/hoi-an.jpg", "Лодки с фонариками в Хойане"],
@@ -37,7 +40,7 @@ export function Atlas({
             alt={photo[1]}
           />
         )}
-        <Overview destinations={destinations} current={current} />
+        <Overview destinations={destinations} current={current} pick={pick} />
         <button
           type="button"
           className={s.expandAtlas}
@@ -77,7 +80,7 @@ export function Atlas({
                 <button
                   key={d.id}
                   aria-pressed={current?.id === d.id}
-                  onClick={() => pick(d.id)}
+                  onClick={() => pick(current?.id === d.id ? "" : d.id)}
                 >
                   {d.name.ru}
                 </button>
@@ -113,82 +116,195 @@ const groups = [
     ],
   },
 ] as const;
-type OverviewProps = { destinations: Destination[]; current?: Destination };
-function Overview({ destinations, current }: OverviewProps) {
+type OverviewProps = {
+  pick: (id: string) => void;
+  destinations: Destination[];
+  current?: Destination;
+};
+function Overview({ destinations, current, pick }: OverviewProps) {
+  const [selected, select] = useState<(typeof atlasClusters)[number]>();
+  const panel = useRef<HTMLDialogElement>(null);
+  function open(cluster: (typeof atlasClusters)[number]) {
+    select(cluster);
+    panel.current?.showModal();
+    if (panel.current) panel.current.scrollTop = 0;
+  }
+  function choose(id: string) {
+    panel.current?.close();
+    pick(id);
+  }
   return (
-    <svg
-      viewBox="25 0 610 740"
-      role="img"
-      aria-label="Обзорная карта Вьетнама · Hoàng Sa · Trường Sa"
-    >
-      <path
-        d={vietnamOutline}
-        fill="#f6e6be"
-        stroke="#fff2d2"
-        strokeWidth="2"
-      />
-      {destinations.map((d) => {
-        if (!d.centre) return null;
-        const [x, y] = atlasPosition(d.centre.lon, d.centre.lat);
-        return (
-          <circle
-            key={d.id}
-            cx={x}
-            cy={y}
-            r="6"
-            fill="#d4984d"
-            stroke="#0f3d30"
-            strokeWidth="2"
-          />
-        );
-      })}
-      {current?.centre &&
-        (() => {
-          const [x, y] = atlasPosition(current.centre.lon, current.centre.lat);
-          return (
-            <circle
-              cx={x}
-              cy={y}
-              r="11"
-              fill="#d4984d"
-              stroke="white"
-              strokeWidth="3"
-            />
-          );
-        })()}
-
-      <g
-        fill="#fff9e6"
-        fontSize="27"
-        fontWeight="600"
-        textAnchor="middle"
-        paintOrder="stroke"
-        stroke="#063b33"
-        strokeWidth="5"
-        strokeLinejoin="round"
+    <>
+      <svg
+        viewBox="25 0 610 740"
+        role="group"
+        aria-label="Обзорная карта Вьетнама · Hoàng Sa · Trường Sa"
       >
-        {groups.map(({ name, x, y, islands }) => (
-          <g key={name}>
-            <text x={x} y={y} lang="vi">
-              {name}
-            </text>
-            {islands.map(([lon, lat]) => {
-              const [cx, cy] = atlasPosition(lon, lat);
-              return (
-                <circle
-                  key={lon}
-                  cx={cx}
-                  cy={cy}
-                  r="5.5"
-                  strokeWidth="3"
-                  fill="#ffdf9c"
-                />
-              );
-            })}
-          </g>
-        ))}
-      </g>
-    </svg>
+        <path
+          d={vietnamOutline}
+          fill="#f6e6be"
+          stroke="#fff2d2"
+          strokeWidth="2"
+        />
+        {atlasClusters.map((cluster) => {
+          const { ids, x, y } = cluster;
+          const members = ids.flatMap((id) =>
+            destinations.filter((d) => d.id === id),
+          );
+          const active = members.find((d) => d.id === current?.id);
+          const anchor = members[0];
+          if (!anchor?.centre) return null;
+          const [ax, ay] = atlasPosition(anchor.centre.lon, anchor.centre.lat);
+          const label = (active ?? anchor).name.ru;
+          return (
+            <g
+              key={anchor.id}
+              className={s.cluster}
+              tabIndex={0}
+              role="button"
+              aria-haspopup="dialog"
+              aria-label={members.map((d) => d.name.ru).join(", ")}
+              onClick={() => open(cluster)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  open(cluster);
+                }
+              }}
+            >
+              <path
+                d={`M${x} ${y} L${ax} ${ay}`}
+                stroke="#ffda94"
+                strokeWidth="3"
+              />
+              {members.map((d) => {
+                if (!d.centre) return null;
+                const [cx, cy] = atlasPosition(d.centre.lon, d.centre.lat);
+                return (
+                  <circle
+                    key={d.id}
+                    cx={cx}
+                    cy={cy}
+                    r={d === active ? 12 : 7}
+                    fill="#eaae59"
+                    stroke="#103e35"
+                    strokeWidth="2"
+                  />
+                );
+              })}
+              <rect
+                x={x - 100}
+                y={y - 48}
+                width="200"
+                height="96"
+                fill="transparent"
+              />
+              <rect
+                x={x - 98}
+                y={y - 32}
+                rx="32"
+                width="196"
+                height="64"
+                fill={active ? "#ffe1a3" : "#103e35"}
+                stroke="#ffe1a3"
+                strokeWidth="2"
+              />
+              <text
+                x={x}
+                y={y + 9}
+                fontSize={String(label).length > 8 ? 23 : 26}
+                textAnchor="middle"
+                fontWeight="600"
+                fill={active ? "#103e35" : "#fff9e6"}
+              >
+                {label}
+                {members.length > 1 ? " +" + (members.length - 1) : ""}
+              </text>
+            </g>
+          );
+        })}
+        <g
+          fill="#fff9e6"
+          fontSize="27"
+          fontWeight="600"
+          textAnchor="middle"
+          paintOrder="stroke"
+          stroke="#063b33"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        >
+          {groups.map(({ name, x, y, islands }) => (
+            <g key={name}>
+              <text x={x} y={y} lang="vi">
+                {name}
+              </text>
+              {islands.map(([lon, lat]) => {
+                const [cx, cy] = atlasPosition(lon, lat);
+                return (
+                  <circle
+                    key={lon}
+                    cx={cx}
+                    cy={cy}
+                    r="5.5"
+                    strokeWidth="3"
+                    fill="#ffdf9c"
+                  />
+                );
+              })}
+            </g>
+          ))}
+        </g>
+      </svg>
+      <dialog
+        ref={panel}
+        className={s.picker}
+        aria-label="Места на карте"
+        onClose={() => select(undefined)}
+      >
+        <div className={s.pickerTop}>
+          <strong>Куда поедем?</strong>
+          <button type="button" onClick={() => panel.current?.close()}>
+            Назад
+          </button>
+        </div>
+        <div className={s.quickCities}>
+          {selected?.ids.map((id) => {
+            const d = destinations.find((d) => d.id === id);
+            return (
+              d && (
+                <button key={id} type="button" onClick={() => choose(id)}>
+                  {d.name.ru} →
+                </button>
+              )
+            );
+          })}
+        </div>
+        {selected?.ids.map((id) => {
+          const d = destinations.find((d) => d.id === id);
+          if (!d) return null;
+          return (
+            <section key={id}>
+              <h3>
+                {d.name.ru} · <span lang="vi">{d.name.vi}</span>
+              </h3>
+              {feed.points
+                .filter(
+                  (p) => p.destination === id && p.category !== "emergency",
+                )
+                .map((p) => (
+                  <Link
+                    key={p.id}
+                    prefetch={false}
+                    href={`/ru/map/${id}/${p.slug}`}
+                  >
+                    {p.title.ru}
+                  </Link>
+                ))}
+            </section>
+          );
+        })}
+      </dialog>
+    </>
   );
 }
 
@@ -196,6 +312,7 @@ export function AtlasDialog({
   destinations,
   current,
   close,
+  pick,
 }: OverviewProps & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -247,7 +364,7 @@ export function AtlasDialog({
       </div>
       <div className={s.atlasViewport} ref={viewport}>
         <div style={{ width: zoom * 100 + "%", height: zoom * 100 + "%" }}>
-          <Overview destinations={destinations} current={current} />
+          <Overview destinations={destinations} current={current} pick={pick} />
         </div>
       </div>
       <small>Вьетнам · Natural Earth</small>

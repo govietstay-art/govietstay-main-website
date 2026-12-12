@@ -1,4 +1,6 @@
 "use client";
+import { directionsFor } from "../../lib/discovery/atlas-actions";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState, useMemo, useRef, useSyncExternalStore } from "react";
@@ -40,6 +42,7 @@ export default function RuTravelMap({
   initial?: string;
   point?: string;
 }) {
+  const router = useRouter();
   const params = new URLSearchParams(
     useSyncExternalStore(
       subscribe,
@@ -76,6 +79,18 @@ export default function RuTravelMap({
     if (window.matchMedia("(max-width: 700px)").matches) {
       requestAnimationFrame(() => results.current?.focus());
     }
+  }
+  function fromAtlas(id: string) {
+    setExpanded(false);
+    if (initial) {
+      router.push("/ru/map/" + id);
+      return;
+    }
+    change("d", id);
+    requestAnimationFrame(() => {
+      results.current?.focus({ preventScroll: true });
+      results.current?.scrollIntoView({ block: "start" });
+    });
   }
   const shown = useMemo(
     () =>
@@ -155,6 +170,7 @@ export default function RuTravelMap({
       )}
       {expanded && (
         <AtlasDialog
+          pick={fromAtlas}
           close={() => setExpanded(false)}
           destinations={feed.destinations}
           current={active}
@@ -165,7 +181,7 @@ export default function RuTravelMap({
           expand={expand}
           destinations={feed.destinations}
           current={active}
-          pick={(id) => pickDestination(city === id ? "" : id)}
+          pick={fromAtlas}
         />
       )}
       {!point && (
@@ -271,6 +287,7 @@ export default function RuTravelMap({
             });
             const href = "/ru/map/" + p.destination + "/" + p.slug,
               title = p.title.ru!;
+            const directions = directionsFor(p);
             const source = p.verification.sources[0];
             const more =
               MAP_POINTS.find((x) => x.id === p.slug)?.href ??
@@ -300,6 +317,14 @@ export default function RuTravelMap({
                       OpenStreetMap
                     </a>
                   </p>
+                )}
+                {directions && (
+                  <div className={s.route}>
+                    <a href={directions} {...ext}>
+                      Построить маршрут ↗
+                    </a>
+                    <small>Google Maps · Проверьте точку прибытия.</small>
+                  </div>
                 )}
                 {more && (
                   <a className={ru.more} href={more}>

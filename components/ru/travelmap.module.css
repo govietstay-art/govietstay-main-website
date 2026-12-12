@@ -411,3 +411,49 @@
 @media (max-width: 700px) {
   .map { height: clamp(360px, 66svh, 650px); }
 }
+.cluster { cursor: pointer; outline: none; }
+.cluster:hover rect:last-of-type, .cluster:focus-visible rect:last-of-type {
+  stroke: white;
+  stroke-width: 6px;
+}
+.picker {
+  box-sizing: border-box;
+  padding: 0 16px 18px;
+  width: min(440px, 94vw);
+  max-height: 78dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #103e35;
+  background: #fffdf6;
+  border: none;
+  border-radius: 22px;
+  text-align: left;
+}
+.picker::backdrop { background: #031d19a6; }
+.pickerTop {
+  position: sticky;
+  top: 0;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffdf6;
+  font: 21px Georgia, serif;
+}
+.picker button, .picker a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 12px;
+  font: 600 15px/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+.picker a { color: inherit; border-bottom: 1px solid #dddace; }
+.picker a:hover { text-decoration: underline; }
+.picker button { border: none; border-radius: 14px; color: white; background: #103e35; }
+.quickCities { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker h3 { font: 600 16px system-ui, sans-serif; margin: 18px 0 3px; color: #775515; }
+.picker h3 span { font-weight: 400; }
+.route { display: grid; gap: 5px; color: #47584c; }
+.route a { display: flex; align-items: center; justify-content: center; min-height: 46px; color: white; background: #103e35; border-radius: 14px; font-weight: 600; }
