@@ -1,12 +1,191 @@
 [
- ["hanoi","han","transport-hub","Аэропорт Нойбай (HAN)","Noi Bai International Airport","Проверьте терминал на билете перед встречей с водителем.","https://ourairports.com/airports/VVNB/"],
- ["ha-long","halong-port","cruise-port","Международный круизный порт Халонг","Ha Long International Cruise Port","Уточните у экипажа, где вы сойдёте на берег. Для заказа машины сообщите название причала.","https://halongport.vn/gioi-thieu/"],
- ["phong-nha","phongnha-cave","attraction","Пещера Фонгня","Phong Nha Cave","Перед поездкой уточните, открыт ли водный маршрут в пещеру.","https://vietnam.travel/place-to-go/north-central-coast/phong-nha/"],
- ["chan-may","chanmay-port","cruise-port","Порт Чан Мэй","Chan May Port","Выберите Хюэ или Дананг с учётом времени на обратную дорогу.","https://www.govietstay.com/ru/cruise-port-shore-excursions"],
- ["da-nang","tien-sa","cruise-port","Порт Тьенша","Tien Sa Port Da Nang","Согласуйте место встречи у выхода из порта до прибытия лайнера.","https://phumy.govietstay.com/ru/tien-sa-port-shore-excursions"],
- ["mui-ne","dunes","attraction","Песчаные дюны Муйне","Red Sand Dunes Mui Ne","При заказе поездки укажите, какие дюны хотите увидеть — красные или белые.","https://muine.govietstay.com/ru/sand-dunes"],
- ["ho-tram","hotram-beach","beach","Пляж Хочам","Ho Tram Beach","Для поездки перед вылетом заранее согласуйте время отъезда с побережья.","https://longthanh.govietstay.com/ru/ho-tram-beach-before-flight"],
- ["phu-my","phumy-port","cruise-port","Порт Фуми","Phu My Port Vietnam","Для встречи сообщите название лайнера и терминал. Фыокан — отдельный порт.","https://phumy.govietstay.com/ru"],
- ["phu-my","phuoc-an","cruise-port","Порт Фыокан","Phuoc An Port Dong Nai","Порт находится в Донгнае. Уточните у экипажа точное место встречи.","https://phumy.govietstay.com/ru/phuoc-an-cruise-port"],
- ["long-thanh","lth","transport-hub","Аэропорт Лонгтхань","Long Thanh International Airport","Сверьте код аэропорта в билете. LTH и SGN — разные аэропорты.","https://longthanh.govietstay.com/ru/airport-guide"]
+  [
+    "hanoi",
+    "han",
+    "transport-hub",
+    "Аэропорт Нойбай (HAN)",
+    "Noi Bai International Airport",
+    "Проверьте терминал на билете перед встречей с водителем.",
+    "https://ourairports.com/airports/VVNB/"
+  ],
+  [
+    "ha-long",
+    "halong-port",
+    "cruise-port",
+    "Международный круизный порт Халонг",
+    "Ha Long International Cruise Port",
+    "Уточните у экипажа, где вы сойдёте на берег. Для заказа машины сообщите название причала.",
+    "https://halongport.vn/gioi-thieu/"
+  ],
+  [
+    "phong-nha",
+    "phongnha-cave",
+    "attraction",
+    "Пещера Фонгня",
+    "Phong Nha Cave",
+    "Перед поездкой уточните, открыт ли водный маршрут в пещеру.",
+    "https://vietnam.travel/place-to-go/north-central-coast/phong-nha/"
+  ],
+  [
+    "chan-may",
+    "chanmay-port",
+    "cruise-port",
+    "Порт Чан Мэй",
+    "Chan May Port",
+    "Выберите Хюэ или Дананг с учётом времени на обратную дорогу.",
+    "https://www.govietstay.com/ru/cruise-port-shore-excursions"
+  ],
+  [
+    "da-nang",
+    "tien-sa",
+    "cruise-port",
+    "Порт Тьенша",
+    "Tien Sa Port Da Nang",
+    "Согласуйте место встречи у выхода из порта до прибытия лайнера.",
+    "https://phumy.govietstay.com/ru/tien-sa-port-shore-excursions"
+  ],
+  [
+    "mui-ne",
+    "dunes",
+    "attraction",
+    "Песчаные дюны Муйне",
+    "Red Sand Dunes Mui Ne",
+    "При заказе поездки укажите, какие дюны хотите увидеть — красные или белые.",
+    "https://muine.govietstay.com/ru/sand-dunes"
+  ],
+  [
+    "ho-tram",
+    "hotram-beach",
+    "beach",
+    "Пляж Хочам",
+    "Ho Tram Beach",
+    "Для поездки перед вылетом заранее согласуйте время отъезда с побережья.",
+    "https://longthanh.govietstay.com/ru/ho-tram-beach-before-flight"
+  ],
+  [
+    "phu-my",
+    "phumy-port",
+    "cruise-port",
+    "Порт Фуми",
+    "Phu My Port Vietnam",
+    "Для встречи сообщите название лайнера и терминал. Фыокан — отдельный порт.",
+    "https://phumy.govietstay.com/ru"
+  ],
+  [
+    "phu-my",
+    "phuoc-an",
+    "cruise-port",
+    "Порт Фыокан",
+    "Phuoc An Port Dong Nai",
+    "Порт находится в Донгнае. Уточните у экипажа точное место встречи.",
+    "https://phumy.govietstay.com/ru/phuoc-an-cruise-port"
+  ],
+  [
+    "long-thanh",
+    "lth",
+    "transport-hub",
+    "Аэропорт Лонгтхань",
+    "Long Thanh International Airport",
+    "Сверьте код аэропорта в билете. LTH и SGN — разные аэропорты.",
+    "https://longthanh.govietstay.com/ru/airport-guide"
+  ],
+  [
+    "hanoi",
+    "hoan-kiem",
+    "attraction",
+    "Озеро Хоан Кием",
+    "Hoan Kiem Lake Hanoi",
+    "Прогуляйтесь вокруг озера. Красный мост Хук ведёт к храму Нгокшон; отсюда удобно продолжить прогулку по Старому кварталу.",
+    "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/"
+  ],
+  [
+    "hanoi",
+    "old-quarter",
+    "attraction",
+    "Старый квартал Ханоя",
+    "Hanoi Old Quarter",
+    "Начните прогулку от северной части озера Хоан Кием и загляните в торговые улицы Старого квартала.",
+    "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/"
+  ],
+  [
+    "hanoi",
+    "temple-of-literature",
+    "attraction",
+    "Храм литературы",
+    "Temple of Literature Hanoi",
+    "Исторический комплекс Ванмьеу. Дворы и павильоны удобно осматривать в своём темпе, отдельным пунктом от прогулки вокруг озера.",
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/"
+  ],
+  [
+    "ha-long",
+    "bay",
+    "attraction",
+    "Бухта Халонг",
+    "Ha Long Bay Vietnam",
+    "Поездка по бухте знакомит с известняковыми островами. Перед бронированием уточните порт отправления и время возвращения.",
+    "https://vietnam.travel/plan-your-trip/recommended-trip/heritage-sites-northern-vietnam/"
+  ],
+  [
+    "phong-nha",
+    "paradise-cave",
+    "attraction",
+    "Пещера Тхьендыонг",
+    "Paradise Cave Thien Duong Phong Nha",
+    "Для посещения пещеры Тхьендыонг уточните маршрут от входа и подготовьте удобную обувь для спуска и подъёма.",
+    "https://vietnam.travel/things-to-do/cave-country-phong-nha/"
+  ],
+  [
+    "nha-trang",
+    "po-nagar",
+    "attraction",
+    "Чамские башни По Нагар",
+    "Po Nagar Cham Towers Nha Trang",
+    "Исторический храмовый комплекс над рекой Кай. Уточните правила посещения храмовых залов при входе.",
+    "https://vietnam.travel/things-to-do/experience-nha-trang-like-a-local/"
+  ],
+  [
+    "nha-trang",
+    "long-son",
+    "attraction",
+    "Пагода Лонгшон",
+    "Long Son Pagoda Nha Trang",
+    "Пагода в Нячанге. Если хотите подняться к статуе на холме, учитывайте лестницу при планировании прогулки.",
+    "https://vietnam.travel/things-to-do/experience-nha-trang-like-a-local/"
+  ],
+  [
+    "mui-ne",
+    "fairy-stream",
+    "attraction",
+    "Ручей Суойтьен",
+    "Fairy Stream Suoi Tien Mui Ne",
+    "Прогулка вдоль ручья между светлыми и охристыми склонами. После дождя уточните состояние тропы.",
+    "https://vietnam.travel/things-to-do/7-ways-have-fun-mui-ne/"
+  ],
+  [
+    "saigon",
+    "ben-thanh",
+    "attraction",
+    "Рынок Бен Тхань",
+    "Ben Thanh Market Ho Chi Minh City",
+    "Крытый рынок в центре города. Бен Тхань можно включить в короткую прогулку по первому району.",
+    "https://vietnam.travel/plan-your-trip/recommended-trip/deltas-beaches-and-plateaus/"
+  ],
+  [
+    "saigon",
+    "central-post-office",
+    "attraction",
+    "Центральный почтамт Сайгона",
+    "Saigon Central Post Office Ho Chi Minh City",
+    "Историческое здание рядом с собором. Удобный ориентир для прогулки от улицы Донгкхой.",
+    "https://vietnam.travel/plan-your-trip/recommended-trip/deltas-beaches-and-plateaus/"
+  ],
+  [
+    "da-nang",
+    "cham-museum",
+    "attraction",
+    "Музей чамской скульптуры",
+    "Da Nang Museum of Cham Sculpture",
+    "Музей с крытыми залами и коллекцией чамской скульптуры. Подходит для прогулки по городу в дождливый день.",
+    "https://vietnam.travel/things-to-do/best-museums-vietnam/"
+  ]
 ]

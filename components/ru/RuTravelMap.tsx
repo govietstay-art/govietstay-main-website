@@ -16,6 +16,7 @@ const needs = {
   arrival: "Прилёт и порты",
   "cruise-day": "С лайнера",
   explore: "Достопримечательности",
+  "rainy-day": "В дождь",
   relax: "Пляжи",
   independent: "Самостоятельно",
   "help-now": "Нужна помощь",

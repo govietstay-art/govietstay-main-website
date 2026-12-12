@@ -87,7 +87,8 @@ function add(
     port = category === "cruise-port",
     help = category === "emergency",
     beach = category === "beach",
-    transport = category === "transport-hub";
+    transport = category === "transport-hub",
+    isIndoorMuseum = slug === "cham-museum";
   assert(
     byId.has(destination) &&
       !ids.has(id) &&
@@ -121,14 +122,16 @@ function add(
           ? ["arrival"]
           : beach
             ? ["relax", "independent"]
-            : ["explore", "independent"],
+            : isIndoorMuseum
+              ? ["rainy-day", "explore", "independent"]
+              : ["explore", "independent"],
     bestFor: port ? ["cruise-guests"] : [],
     title: { ru: title },
     summary: { ru: note },
     aliases: query ? [query] : [],
     whyVisit: {},
     practical: {},
-    rainyDay: "unknown",
+    rainyDay: isIndoorMuseum ? "yes" : "unknown",
     familyFriendly: "unknown",
     timeNeeded: null,
     nearbyTransport: [],
