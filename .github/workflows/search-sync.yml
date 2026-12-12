@@ -24,9 +24,13 @@ concurrency:
 
 permissions:
   contents: read
+  actions: none
+  id-token: none
 
 jobs:
   sync:
+    # Protected-branch only: manual runs from any other ref are skipped; secrets never reach feature branches.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

@@ -48,7 +48,7 @@ async function callSync(jwt, path) {
   const r = await fetch(`${APP}${path}`, { method: "POST", headers: { Authorization: `Bearer ${jwt}`, "Content-Type": "application/json" },
     body: JSON.stringify({ days: DAYS }), signal: AbortSignal.timeout(280000) });
   const b = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${String(b.error || "").slice(0, 200)}`); e.fatal = r.status >= 400 && r.status < 500; throw e; }
+  if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${String(b.error || "").slice(0, 200)}`); e.fatal = r.status >= 400 && r.status < 500; e.busy = r.status === 409; throw e; }
   return b;
 }
 
@@ -85,7 +85,7 @@ try {
         result = b.waiting ? `waiting (${String(b.warning || "").slice(0, 80)})` : "ok";
         rows = String(b.rows_upserted ?? ((b.webmaster_rows ?? 0) + (b.query_rows ?? 0)));
       }
-    } catch (e) { result = `FAILED: ${String(e.message).slice(0, 120)}`; failed = true; }
+    } catch (e) { if (e.busy) result = "skipped (run in progress, 409)"; else { result = `FAILED: ${String(e.message).slice(0, 120)}`; failed = true; } }
     let n = null; try { n = await newest(jwt, p.daily); } catch { /* reported as stale below */ }
     const l = lag(n); const stale = l === null || l > p.max;
     if (stale && !DRY) failed = true;
