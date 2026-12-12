@@ -7,15 +7,11 @@
 // GVS-BOOKING-PAYMENT-V4-UI
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase, ensureAdminSession, friendlyAdminError } from "../../lib/adminSupabase";
 import "./admin-v5.css";
 import "./operations-v1.css";
 
-const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-});
+const supabase = adminSupabase;
 
 type Staff = { id: string; display_name: string; role: string; active: boolean; auth_user_id: string | null };
 type Tour = { id: string; name: string; destination: string | null; adult_price_vnd: number | null; active: boolean };
@@ -873,6 +869,7 @@ export default function OperationsCenter({embedded=false}:{embedded?:boolean} = 
   }
 
   async function createContact(values: any) {
+    await ensureAdminSession();
     const { data, error: insertError } = await supabase.from("contacts").insert({
       full_name: String(values.full_name || "").trim(),
       whatsapp: String(values.whatsapp || "").trim() || null,
@@ -933,7 +930,7 @@ export default function OperationsCenter({embedded=false}:{embedded?:boolean} = 
       await loadAll();
       setShareBookingId(createdBooking.id);
       setMessage("Đã lưu booking thành công.");
-    } catch (e: any) { setError(e.message); } finally { setSaving(false); }
+    } catch (e: any) { setError(friendlyAdminError(e)); } finally { setSaving(false); }
   }
 
   function suggestedFee(guide: Guide, booking: Booking) {

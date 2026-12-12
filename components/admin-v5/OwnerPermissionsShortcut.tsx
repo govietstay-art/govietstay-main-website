@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase } from "../../lib/adminSupabase";
 import UnifiedSeoCenter from "./UnifiedSeoCenter";
 
-export const db=createClient("https://vscffgnxaexestnayvae.supabase.co","sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+export const db = adminSupabase;
 
 /** Mounts a single unified SEO tab into the existing Admin V7 chrome without replacing
  * its booking, finance or partner components. The original SEO / Yandex screens

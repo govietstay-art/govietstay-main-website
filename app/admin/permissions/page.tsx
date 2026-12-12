@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@supabase/supabase-js";
+import { adminSupabase } from "../../../lib/adminSupabase";
 import "../../../components/admin-v5/admin-v5.css";
 
-const db = createClient("https://vscffgnxaexestnayvae.supabase.co", "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV", {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db = adminSupabase;
 type Role = "owner"|"admin"|"desk"|"sales"|"finance"|"partner_manager"|"guide"|"viewer";
 type Staff = {id:string;display_name:string;role:Role;active:boolean;auth_user_id:string|null;sales_code:string|null;allow_booking_portal:boolean};
 type Permission = {role:Role;module:string;action:string;scope:"none"|"own"|"all"};
