@@ -11,6 +11,7 @@ const HERO_FIX: Record<string, string> = {
   "/tour/cham.jpg": "/tour/cham-island/guest-on-island.jpg",
   "/tour/combo-1-ru-v2.png": "/tour/coconut.jpg",
 };
+import RuSources from "../../../../components/ru/RuSources";
 import JsonLd from "../../../../components/JsonLd";
 import { aktualnoArticles, getAktualnoArticle } from "../../../../lib/aktualnoArticles";
 
@@ -141,10 +142,13 @@ export default async function AktualnoArticlePage({ params }: Props) {
         )}
       </article>
 
+      {article.sources && article.verifiedAt ? <RuSources sources={article.sources} verified={article.verifiedAt} /> : null}
+
       <section className={s.sectionIvory} aria-labelledby="akt-related">
         <div className={s.wrap}>
           <div className={s.head}><p className={s.eyebrow}>Читать дальше</p><h2 id="akt-related">Полезно перед поездкой</h2><p><Link className={s.more} href="/ru/aktualno">Все материалы →</Link></p></div>
           <div className={s.related}>
+            {article.links?.map((l) => <Link href={l.href} key={l.href} className={s.card}><b>{l.label} →</b><span>{l.text}</span></Link>)}
             {related.map((item) => <Link href={`/ru/aktualno/${item.slug}`} key={item.slug} className={s.card}><b>{item.title} →</b><span>{item.categoryLabel}</span></Link>)}
           </div>
         </div>
