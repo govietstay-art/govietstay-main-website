@@ -9,8 +9,8 @@ import styles from "./RussianHome.module.css";
 // to one of its sections (e.g. #nha-trang-packages).
 
 const groups = [
-  { id: "signature-packages", t: "Маршруты на 2–4 дня", d: "Дананг, Хойан, Хюэ, Ba Na Hills" },
-  { id: "ru-tours", t: "Экскурсии в Дананге", d: "Ba Na Hills, остров Чам, Хойан, Хюэ" },
+  { id: "signature-packages", t: "Маршруты на 2–4 дня", d: "Дананг, Хойан, Хюэ, Бана Хиллс" },
+  { id: "ru-tours", t: "Экскурсии в Дананге", d: "Бана Хиллс, остров Чам, Хойан, Хюэ" },
   { id: "phu-quoc-tours", t: "Фукуок", d: "Острова, рыбалка, закат, север и юг" },
   { id: "nha-trang-packages", t: "Из Нячанга в Дананг", d: "Поездки на 1–3 дня" },
 ] as const;

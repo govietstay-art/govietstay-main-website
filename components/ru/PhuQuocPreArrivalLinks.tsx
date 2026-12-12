@@ -15,7 +15,7 @@ const experienceLinks = [
   { href: "/ru/phu-quoc/snorkling", title: "Снорклинг", desc: "Когда имеет смысл ехать и чего реально ожидать." },
   { href: "/ru/phu-quoc/hon-thom", title: "Хон Тхом", desc: "Канатная дорога, юг острова и как собрать день." },
   { href: "/ru/phu-quoc/sunset-town", title: "Sunset Town", desc: "Что посмотреть и как совместить с югом Фукуока." },
-  { href: "/ru/phu-quoc/individualnye-ekskursii", title: "Индивидуальные экскурсии", desc: "Когда private формат действительно экономит время." },
+  { href: "/ru/phu-quoc/individualnye-ekskursii", title: "Индивидуальные экскурсии", desc: "Когда частный формат действительно экономит время." },
   { href: "/ru/phu-quoc/russkiy-gid", title: "Русскоговорящий гид", desc: "Что уточнить до бронирования гида и частной программы." },
   { href: "/ru/tours/phu-quoc", title: "Все экскурсии и цены", desc: "Сравните актуальные программы GoVietStay на одной странице." },
 ];

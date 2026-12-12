@@ -160,6 +160,16 @@
   .section,.sectionIvory,.final{padding:54px 0}
   .finalActions a{width:100%}
 }
+@media (max-width:1000px){
+  .page{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px));scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+  .actions,.finalActions{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+}
+@media (max-width:1000px) and (max-height:940px){
+  .heroImg{max-height:100px;object-fit:cover}
+  .heroInner{padding-bottom:12px;gap:12px}
+  .lead{margin-bottom:12px}
+  .chips{margin-bottom:12px}
+}
 @media (max-width:420px){.bar a{font-size:14px;gap:6px}}
 @media (max-width:380px){.barWa span{display:none}}
 @media (prefers-reduced-motion:reduce){.page *{transition:none!important}}
