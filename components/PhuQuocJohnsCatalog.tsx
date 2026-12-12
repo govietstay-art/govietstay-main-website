@@ -244,7 +244,7 @@ export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language
 
     <section id="phuquoc-booking-form" className="scroll-mt-5 bg-[#062f2c] text-white"><div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20"><div className="grid gap-8 lg:grid-cols-[1.08fr_.92fr]">
       <div><p className="text-xs font-black uppercase tracking-[.2em] text-amber-300">{t.formEyebrow}</p><h2 className="mt-3 text-3xl font-black sm:text-5xl">{t.formTitle}</h2><p className="mt-4 max-w-3xl text-lg leading-8 text-white/72">{t.formText}</p>
-        {bookingOpen && <form onSubmit={submit} className="mt-8 grid gap-4 rounded-[1.8rem] bg-white p-5 text-[#082f2b] md:p-7">
+        {bookingOpen && <form data-gvs-booking-form="1" onSubmit={submit} className="mt-8 grid gap-4 rounded-[1.8rem] bg-white p-5 text-[#082f2b] md:p-7">
           <div className="rounded-2xl bg-[#eef7f3] p-4"><p className="text-xs font-black uppercase tracking-[.12em] text-emerald-700">{selected?.code}</p><p className="mt-1 text-xl font-black">{selected ? tourName(selected,language) : "Phu Quoc"}</p></div>
           {error && <div className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700">{error}</div>}
           {success && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">

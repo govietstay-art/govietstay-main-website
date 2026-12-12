@@ -190,7 +190,7 @@ function send(name,extra){
  catch(e){}
 }
 function capture(){var q=params();if(q.ref){saveAttr(q.ref);send("partner_visit",{ref_code:q.ref,metadata:{attribution:"url_ref"}})}}
-function view(){if(!allowed())return;var u=pageUrl();if(u===lastUrl)return;lastUrl=u;send("page_view",{ref_code:activeRef(),metadata:{route_change:"true"}})}
+function view(){if(!allowed())return;var u=pageUrl();if(u===lastUrl)return;lastUrl=u;send("page_view",{ref_code:activeRef(),metadata:{route_change:"true"}});setTimeout(trackProduct,600)}
 function isWA(h){h=String(h||"").toLowerCase();return h.indexOf("wa.me/")>=0||h.indexOf("api.whatsapp.com/send")>=0||h.indexOf("whatsapp.com/send")>=0}
 var lastWaKey="",lastWaAt=0;
 function ga4WhatsApp(meta){
@@ -210,6 +210,80 @@ function trackWA(h,linkText,clickMethod){
  send("whatsapp_click",{ref_code:r,metadata:{link_text:text,click_method:method}});
  if(r)send("partner_whatsapp_click",{ref_code:r,metadata:{link_text:text,click_method:method}});
  ga4WhatsApp({link_text:text,click_method:method});
+}
+// ---- Phase B (RU 2027): telegram_click / product_view / booking_start -------------------
+// Stored as event_name "other" + metadata.event (tracking_events has a CHECK constraint and
+// no migration is allowed). Admin/analytics separate them with metadata->>'event'.
+// Rules: no PII, no text typed by the guest, no query strings except the sanitised bot
+// start source; skipped when the browser sends Do-Not-Track / Global Privacy Control or the
+// guest set localStorage gvs_analytics_optout=1. Existing events are unchanged.
+var EVENT_VERSION="b1";
+// Product ID = tours.slug. Only these URLs are covered; every other page sends no product_view.
+// A page can also declare <meta name="gvs-product" content="slug">.
+var PRODUCT_BY_PATH={"/ru/tours/ba-na-hills":"ba-na-hills","/tours/ba-na-hills":"ba-na-hills","/ru/tours/cham-island":"cham-island","/ru/tours/hoi-an-coconut-forest":"hoi-an-coconut","/tours/hoi-an-coconut-forest":"hoi-an-coconut","/ru/tours/phu-quoc":"phu-quoc","/tours/phu-quoc":"phu-quoc","/ru/transfer-danang":"airport-transfer"};
+var KNOWN_SLUGS={"ba-na-hills":1,"cham-island":1,"hoi-an-coconut":1,"hoi-an-memory":1,"hue-day-tour":1,"linh-ung-marble-hoi-an":1,"airport-transfer":1,"phu-quoc":1,"phu-quoc-3-islands":1,"phu-quoc-3-islands-cable-car":1,"phu-quoc-4-islands":1,"phu-quoc-airport-private-car":1,"phu-quoc-north-island":1,"phu-quoc-safari":1,"phu-quoc-south-island":1,"phu-quoc-sunset-squid-fishing":1,"phu-quoc-vinwonders":1,"phu-quoc-vinwonders-safari":1};
+function newEventsAllowed(){
+ try{
+   if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true)return false;
+   if(localStorage.getItem("gvs_analytics_optout")==="1")return false
+ }catch(e){}
+ return allowed()
+}
+function productSlug(){
+ var v="";
+ try{var m=document.querySelector('meta[name="gvs-product"]');if(m&&m.content)v=s(m.content,80).toLowerCase()}catch(e){}
+ if(!v){var p=(location.pathname||"/").replace(/\/+$/,"")||"/";v=PRODUCT_BY_PATH[p]||""}
+ return KNOWN_SLUGS[v]?v:""
+}
+// Official Telegram only: https, host t.me / telegram.me, first path segment exactly the
+// official bot or the team contact account. Look-alikes (t.me.evil.com, /GoVietStay_x) fail.
+var TG_OFFICIAL={"govietstay_travel_bot":"bot","govietstay":"contact"};
+function tgParse(h){
+ try{
+   var u=new URL(h,location.href);
+   if(u.protocol!=="https:")return null;
+   var host=u.hostname.toLowerCase();if(host!=="t.me"&&host!=="telegram.me")return null;
+   var seg=u.pathname.replace(/^\/+/,"").split("/")[0].toLowerCase();
+   var kind=TG_OFFICIAL.hasOwnProperty(seg)?TG_OFFICIAL[seg]:"";if(!kind)return null;
+   var start=s(u.searchParams.get("start")||"",64);
+   if(!/^[A-Za-z0-9_-]{1,64}$/.test(start)||/\d{4,}/.test(start))start="";
+   return{kind:kind,start:start}
+ }catch(e){return null}
+}
+function sendNew(name,md){
+ md.event=name;md.event_version=EVENT_VERSION;
+ send("other",{ref_code:activeRef(),metadata:md})
+}
+var lastTgKey="",lastTgAt=0;
+function trackTG(h,linkText){
+ if(!newEventsAllowed())return;var i=tgParse(h);if(!i)return;
+ var now=Date.now(),key=(location.pathname||"/")+"|"+i.kind+"|"+i.start;
+ if(key===lastTgKey&&now-lastTgAt<1500)return;lastTgKey=key;lastTgAt=now;
+ var md={telegram_kind:i.kind},pr=productSlug();
+ if(i.start)md.start_param=i.start.toLowerCase();if(pr)md.product=pr;
+ sendNew("telegram_click",md)
+}
+var productSent={};
+function trackProduct(){
+ if(!newEventsAllowed())return;var pr=productSlug();if(!pr)return;
+ var path=location.pathname||"/",k="gvs_pv_"+pr+"_"+path;
+ if(productSent[k])return;productSent[k]=1;
+ try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
+ sendNew("product_view",{product:pr})
+}
+// booking_start: only for forms that opt in with data-gvs-booking-form (real booking / tour
+// request forms). Fires once per form per page view, on the first interaction with a visible
+// field. Field values and names are never read.
+var bookingSent=[];
+function trackBookingStart(e){
+ var t=e&&e.target;if(!t||!t.closest||!newEventsAllowed())return;
+ var f=t.closest("form[data-gvs-booking-form]");if(!f)return;
+ var tag=(t.tagName||"").toLowerCase();if(tag!=="input"&&tag!=="select"&&tag!=="textarea")return;
+ if(t.type==="hidden"||t.tabIndex===-1||t.getAttribute("aria-hidden")==="true")return;
+ if(bookingSent.indexOf(f)>=0)return;bookingSent.push(f);
+ var md={},pr=productSlug();if(pr)md.product=pr;
+ var code=s(f.getAttribute("data-gvs-form-code")||"",60);if(/^[A-Za-z0-9_-]{1,60}$/.test(code))md.form_code=code;
+ sendNew("booking_start",md)
 }
 function hookWindowOpen(){
  try{
@@ -236,7 +310,9 @@ function nav(){
 }
 function init(){
  landing();returning();capture();patchAll(document);view();nav();hookWindowOpen();
- document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a||!isWA(a.href))return;patch(a);trackWA(a.href,a.textContent||a.getAttribute("aria-label")||"","anchor_click")},true);
+ document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(!a)return;if(tgParse(a.href)){trackTG(a.href,a.textContent||a.getAttribute("aria-label")||"");return}if(!isWA(a.href))return;patch(a);trackWA(a.href,a.textContent||a.getAttribute("aria-label")||"","anchor_click")},true);
+ document.addEventListener("focusin",trackBookingStart,true);
+ setTimeout(trackProduct,600);
  if(window.MutationObserver)new MutationObserver(function(){patchAll(document)}).observe(document.documentElement,{childList:true,subtree:true});
  window.GoVietStayTracking={pageView:view,event:send,attribution:loadAttr};
  window.GoVietStayPartner={get:loadAttr,partner:function(){return partner(activeRef())}};

@@ -279,7 +279,7 @@ export default async function RootLayout({
             <a href="/ja" hrefLang="ja-JP" style={{ color: "#315c51" }}>日本語</a>
           </nav>
         </footer>}
-        {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261211-google-maps-source" defer></script>}
+        {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261212-phase-b-privacy" defer></script>}
       </body>
     </html>
   );
