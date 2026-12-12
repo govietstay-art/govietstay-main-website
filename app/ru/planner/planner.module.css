@@ -1,0 +1,20 @@
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; color: #1d2b24; }
+.wrap h1 { font-size: 1.8rem; color: #0f4a3a; margin: 0 0 8px; }
+.lead { color: #3b4a43; margin: 0 0 20px; }
+.stages { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.stages li { background: #f6f1e4; border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; }
+.stages span { font-size: .9rem; color: #5a6a62; }
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+.form input[type=date], .form input[type=number], .form select, .form textarea {
+  font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #c9d3cd; border-radius: 10px; background: #fff; min-height: 44px; }
+.form fieldset { border: 1px solid #c9d3cd; border-radius: 12px; padding: 10px 14px; display: grid; gap: 6px; }
+.form em { color: #b3261e; font-style: normal; font-size: .85rem; font-weight: 400; }
+.form small { color: #5a6a62; font-weight: 400; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.chk { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; min-height: 32px; }
+.cta { background: #f08a24; color: #fff; border: 0; border-radius: 999px; padding: 14px 24px; font: inherit; font-weight: 700; cursor: pointer; min-height: 48px; }
+.result { margin-top: 28px; padding: 18px; border-radius: 14px; background: #eaf4ef; border: 1px solid #b7d6c8; }
+.brief { white-space: pre-wrap; background: #fff; border-radius: 10px; padding: 12px; font: .9rem/1.5 inherit; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions a, .actions button { background: #0f4a3a; color: #fff; text-decoration: none; border: 0; border-radius: 999px; padding: 12px 18px; font: inherit; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }

@@ -1,0 +1,131 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { RU_CONTACT, ruTelegram } from "../../../lib/russia/channels";
+import { buildPlan } from "../../../lib/planner/engine";
+import { ALL_INTERESTS, validateRequest } from "../../../lib/planner/validate";
+import type { Interest, PlannerRequest, Transport, Pace } from "../../../lib/planner/contract";
+import s from "./planner.module.css";
+
+const INTEREST_RU: Record<Interest, string> = {
+  beach: "Пляж", sightseeing: "Достопримечательности", culture: "Культура и история", food: "Еда",
+  nature: "Природа", family_fun: "Семейные развлечения", relax: "Спокойный отдых",
+  adventure: "Активный отдых", shopping: "Шопинг", cruise_port: "Заход круизного лайнера",
+};
+const DEST = [
+  ["da-nang", "Дананг / Хойан / Хюэ"], ["phu-quoc", "Фукуок"], ["nha-trang", "Нячанг"],
+  ["mui-ne", "Муйне"], ["saigon", "Хошимин"], ["other", "Другое"],
+] as const;
+const TRANSPORT_RU: Record<Transport, string> = {
+  undecided: "Пока не решил(а)", private_car: "Частный автомобиль", shared_tour: "Групповые экскурсии",
+  taxi_grab: "Такси / Grab", own_motorbike: "Свой мотобайк",
+};
+const ISSUE_RU: Record<string, string> = {
+  destination_required: "Выберите направление", date_invalid: "Укажите дату", date_order: "Выезд должен быть позже приезда",
+  date_past: "Дата приезда уже прошла", stay_too_long: "Не более 60 ночей", adults_range: "От 1 до 20 взрослых",
+  children_range: "Слишком много детей", child_age_range: "Возраст ребёнка: 0–17", budget_range: "Проверьте бюджет",
+  interest_unknown: "Неизвестный интерес", special_needs_too_long: "Не более 300 символов",
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+export default function PlannerClient() {
+  const [r, setR] = useState<PlannerRequest>({
+    destination: "da-nang", arrival: "", departure: "", adults: 2, childAges: [], interests: [], pace: "balanced",
+    needsHotel: true, flightBooked: false, hotelBooked: false, transport: "undecided", language: "ru",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const set = <K extends keyof PlannerRequest>(k: K, v: PlannerRequest[K]) => setR((p) => ({ ...p, [k]: v }));
+
+  const issues = useMemo(() => validateRequest(r, today()), [r]);
+  const err = (f: keyof PlannerRequest) => issues.find((i) => i.field === f);
+  // Quoting is OFF in this foundation; the catalog is empty until Phase C.
+  const plan = useMemo(() => (submitted && !issues.length ? buildPlan(r) : null), [submitted, issues, r]);
+
+  const wa = plan ? `https://wa.me/84937762607?text=${encodeURIComponent(plan.handoffText)}` : RU_CONTACT.whatsapp;
+  const copy = async () => {
+    if (!plan) return;
+    try { await navigator.clipboard.writeText(plan.handoffText); setCopied(true); } catch { setCopied(false); }
+  };
+
+  return (
+    <main className={s.wrap}>
+      <h1>Планировщик поездки</h1>
+      <p className={s.lead}>Расскажите о поездке. Команда GoVietStay подготовит программу, а цены, наличие и гида подтвердит лично — до оплаты.</p>
+
+      <ol className={s.stages} aria-label="Этапы">
+        <li><b>1. Предложение маршрута</b><span>Идея программы. Не обязательство.</span></li>
+        <li><b>2. Предварительный расчёт</b><span>Только из проверенных цен. Не бронь.</span></li>
+        <li><b>3. Подтверждённая бронь</b><span>Только после подтверждения командой.</span></li>
+      </ol>
+
+      <form className={s.form} onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} noValidate>
+        <label>Направление
+          <select value={r.destination} onChange={(e) => set("destination", e.target.value)}>
+            {DEST.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </label>
+        <div className={s.row}>
+          <label>Приезд<input type="date" min={today()} value={r.arrival} onChange={(e) => set("arrival", e.target.value)} />
+            {submitted && err("arrival") && <em>{ISSUE_RU[err("arrival")!.code]}</em>}</label>
+          <label>Выезд<input type="date" min={r.arrival || today()} value={r.departure} onChange={(e) => set("departure", e.target.value)} />
+            {submitted && err("departure") && <em>{ISSUE_RU[err("departure")!.code]}</em>}</label>
+        </div>
+        <div className={s.row}>
+          <label>Взрослые<input type="number" min={1} max={20} value={r.adults} onChange={(e) => set("adults", Number(e.target.value))} />
+            {submitted && err("adults") && <em>{ISSUE_RU.adults_range}</em>}</label>
+          <label>Дети (кол-во)<input type="number" min={0} max={10} value={r.childAges.length}
+            onChange={(e) => { const n = Math.max(0, Math.min(10, Number(e.target.value) || 0)); set("childAges", Array.from({ length: n }, (_, i) => r.childAges[i] ?? 5)); }} /></label>
+        </div>
+        {r.childAges.length > 0 && (
+          <div className={s.row}>
+            {r.childAges.map((a, i) => (
+              <label key={i}>Возраст ребёнка {i + 1}
+                <input type="number" min={0} max={17} value={a}
+                  onChange={(e) => set("childAges", r.childAges.map((x, j) => (j === i ? Number(e.target.value) : x)))} /></label>
+            ))}
+          </div>
+        )}
+        {submitted && err("childAges") && <em>{ISSUE_RU[err("childAges")!.code]}</em>}
+        <label>Бюджет на человека, USD (необязательно)
+          <input type="number" min={0} value={r.budgetUsdPerPerson ?? ""} onChange={(e) => set("budgetUsdPerPerson", e.target.value === "" ? undefined : Number(e.target.value))} /></label>
+        <fieldset><legend>Интересы</legend>
+          {ALL_INTERESTS.map((i) => (
+            <label key={i} className={s.chk}><input type="checkbox" checked={r.interests.includes(i)}
+              onChange={(e) => set("interests", e.target.checked ? [...r.interests, i] : r.interests.filter((x) => x !== i))} />{INTEREST_RU[i]}</label>
+          ))}
+        </fieldset>
+        <label>Темп поездки
+          <select value={r.pace} onChange={(e) => set("pace", e.target.value as Pace)}>
+            <option value="relaxed">Спокойный</option><option value="balanced">Умеренный</option><option value="active">Насыщенный</option>
+          </select></label>
+        <label>Транспорт
+          <select value={r.transport} onChange={(e) => set("transport", e.target.value as Transport)}>
+            {Object.entries(TRANSPORT_RU).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select></label>
+        <label className={s.chk}><input type="checkbox" checked={r.needsHotel} onChange={(e) => set("needsHotel", e.target.checked)} />Нужна помощь с отелем</label>
+        <label className={s.chk}><input type="checkbox" checked={r.hotelBooked} onChange={(e) => set("hotelBooked", e.target.checked)} />Отель уже забронирован</label>
+        <label className={s.chk}><input type="checkbox" checked={r.flightBooked} onChange={(e) => set("flightBooked", e.target.checked)} />Авиабилеты уже куплены</label>
+        <label>Особые пожелания (необязательно)
+          <textarea maxLength={300} rows={3} value={r.specialNeeds ?? ""} onChange={(e) => set("specialNeeds", e.target.value)} />
+          <small>Не указывайте паспортные данные, телефон и данные карт.</small></label>
+        <button type="submit" className={s.cta}>Подготовить заявку</button>
+      </form>
+
+      {plan && (
+        <section className={s.result} aria-live="polite">
+          <h2>Ваша заявка готова</h2>
+          <p><b>Статус: предложение маршрута.</b> Это не бронь и не цена. Расчёт стоимости пока недоступен — цены подтверждает команда.</p>
+          <pre className={s.brief}>{plan.handoffText}</pre>
+          <p>Нужно подтвердить: цены, наличие мест, гида и билеты{plan.needsConfirmation.includes("hotel") ? ", отель" : ""}{plan.needsConfirmation.includes("flights") ? ", перелёт" : ""}.</p>
+          <div className={s.actions}>
+            <a href={ruTelegram("ru_planner")} target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            <a href={wa} target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
+            <button type="button" onClick={copy}>{copied ? "Скопировано" : "Скопировать заявку"}</button>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
