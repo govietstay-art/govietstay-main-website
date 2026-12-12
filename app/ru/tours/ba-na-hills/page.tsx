@@ -7,9 +7,9 @@ import JsonLd from "../../../../components/JsonLd";
 const canonical = "https://www.govietstay.com/ru/tours/ba-na-hills";
 
 export const metadata: Metadata = {
-  title: "Ba Na Hills утром или вечером",
+  title: "Бана Хиллс утром или вечером",
   description:
-    "Утренняя или дневная-вечерняя экскурсия в Ba Na Hills с англоговорящим гидом, Золотым мостом и поддержкой GoVietStay.",
+    "Утренняя или дневная-вечерняя экскурсия в Бана Хиллс с англоговорящим гидом, Золотым мостом и поддержкой GoVietStay.",
   alternates: {
     canonical,
     languages: {
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ba Na Hills утром или вечером | GoVietStay",
+    title: "Бана Хиллс утром или вечером | GoVietStay",
     description:
       "Золотой мост, канатная дорога и поддержка GoVietStay на русском языке.",
     url: "https://www.govietstay.com/ru/tours/ba-na-hills",
     locale: "ru_RU",
-    images: [{ url: "/og/ba-na-hills.jpg", alt: "Ba Na Hills и Золотой мост" }],
+    images: [{ url: "/og/ba-na-hills.jpg", alt: "Бана Хиллс и Золотой мост" }],
   },
 };
 
@@ -40,12 +40,12 @@ export default function Page() {
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "GoVietStay на русском", item: "https://www.govietstay.com/ru" },
                 { "@type": "ListItem", position: 2, name: "Экскурсии в Дананге", item: "https://www.govietstay.com/ru/danang" },
-                { "@type": "ListItem", position: 3, name: "Ba Na Hills", item: canonical },
+                { "@type": "ListItem", position: 3, name: "Бана Хиллс", item: canonical },
               ],
             },
             {
               "@type": "TouristTrip",
-              name: "Экскурсия в Ba Na Hills и на Золотой мост",
+              name: "Экскурсия в Бана Хиллс и на Золотой мост",
               description: metadata.description,
               url: canonical,
               image: "https://www.govietstay.com/tour/bana.jpg",

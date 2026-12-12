@@ -11,7 +11,7 @@ const PHONE = "84937762607";
 
 const morning = [
   ["07:30–08:00", "Трансфер из отеля", "Встреча в выбранных отелях Дананга."],
-  ["09:00", "Канатная дорога", "Прибытие в Sun World Ba Na Hills и подъём на гору."],
+  ["09:00", "Канатная дорога", "Прибытие в Sun World Бана Хиллс и подъём на гору."],
   ["09:30–11:30", "Золотой мост и сады", "Золотой мост, Le Jardin D’Amour и пагода Linh Ung."],
   ["11:30–12:45", "Обед «шведский стол»", "Обед согласно подтверждённому пакету экскурсии."],
   ["13:00–15:30", "Французская деревня и Fantasy Park", "Свободное время для посещения объектов стандартной программы."],
@@ -32,7 +32,7 @@ const included = [
   "Трансфер из отеля и обратно в подтверждённой зоне",
   "Англоговорящий гид",
   "Билет на канатную дорогу туда и обратно",
-  "Вход в Ba Na Hills и на Золотой мост",
+  "Вход в Бана Хиллс и на Золотой мост",
   "Обед или ужин «шведский стол» по выбранной программе",
   "Бутилированная вода",
   "НДС (VAT)",
@@ -58,7 +58,7 @@ const reviews = [
   {
     name: "Ryan",
     quote: "Потрясающая поездка! Наше первое путешествие в Дананг с GoVietStay. Отличный сервис и очень полезная поддержка. Рекомендуем!",
-    detail: "Отзыв Google с настоящими фотографиями гостей Ba Na Hills",
+    detail: "Отзыв Google с настоящими фотографиями гостей Бана Хиллс",
     image: "/tour/ba-na-hills/reviews/ryan-google.png",
   },
   {
@@ -82,7 +82,7 @@ export default function Home() {
   const optionName = option === "morning" ? "Утренняя классическая экскурсия" : "Дневная и вечерняя экскурсия";
 
   const whatsapp = useMemo(() => {
-    const message = `Здравствуйте, GoVietStay! Я хочу проверить наличие мест на экскурсию Ba Na Hills: ${optionName}.
+    const message = `Здравствуйте, GoVietStay! Я хочу проверить наличие мест на экскурсию Бана Хиллс: ${optionName}.
 
 Дата: ${booking.date || "не указана"}
 Взрослые: ${booking.adults || "не указано"}
@@ -91,7 +91,7 @@ export default function Home() {
 Отель: ${booking.hotel || "не указан"}
 Язык гида: английский
 
-Я понимаю, что в Ba Na Hills может быть очень многолюдно и невозможно гарантировать количество посетителей, очереди, погоду, видимость и фактическую ситуацию. Пожалуйста, подтвердите наличие мест, трансфер, питание и точную стоимость до оплаты.`;
+Я понимаю, что в Бана Хиллс может быть очень многолюдно и невозможно гарантировать количество посетителей, очереди, погоду, видимость и фактическую ситуацию. Пожалуйста, подтвердите наличие мест, трансфер, питание и точную стоимость до оплаты.`;
     return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
   }, [booking, optionName]);
 
@@ -106,9 +106,9 @@ export default function Home() {
         <div className={s.heroInner}>
           <div id="top">
             <nav aria-label="Хлебные крошки" className={s.crumbs}>
-              <Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/danang">Дананг</Link><span aria-hidden="true">/</span><span aria-current="page">Ba Na Hills</span>
+              <Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/danang">Дананг</Link><span aria-hidden="true">/</span><span aria-current="page">Бана Хиллс</span>
             </nav>
-            <p className={s.pill}>Два варианта поездки в Ba Na Hills</p>
+            <p className={s.pill}>Два варианта поездки в Бана Хиллс</p>
             <h1 id="bana-title">Золотой мост утром или вечером</h1>
             <p className={s.lead}>Выберите классическую дневную программу или более поздний выезд с ужином и вечерней Французской деревней.</p>
             <div className={s.chips}><span>Англоговорящий гид</span><span>От 1 550 000 VND</span><span>Дананг и Хойан</span></div>
@@ -119,7 +119,7 @@ export default function Home() {
             <ul className={s.assure}><li>Проверка мест бесплатна</li><li>Трансфер, питание и итоговая сумма — до оплаты</li></ul>
           </div>
           <div className={s.heroVisual}>
-            <Image className={s.heroImg} src="/social/golden-bridge-group.webp" alt="Гости GoVietStay из Казахстана на Золотом мосту Ba Na Hills" width={1260} height={1400} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
+            <Image className={s.heroImg} src="/social/golden-bridge-group.webp" alt="Гости GoVietStay из Казахстана на Золотом мосту Бана Хиллс" width={1260} height={1400} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
           </div>
         </div>
       </section>
@@ -127,8 +127,8 @@ export default function Home() {
       <section className={s.section} aria-labelledby="bana-alert">
         <div className={s.wrap}>
           <div className={`${s.card} ${s.block}`} style={{ borderLeft: "3px solid #c9a36a" }}>
-            <h2 id="bana-alert">Важная информация перед бронированием Ba Na Hills</h2>
-            <p>Ba Na Hills — одна из самых посещаемых достопримечательностей Центрального Вьетнама, особенно утром, в выходные, праздники и высокий сезон. GoVietStay не может гарантировать количество посетителей, время ожидания, видимость, погоду, работу канатной дороги или фактическую ситуацию на горе.</p>
+            <h2 id="bana-alert">Важная информация перед бронированием Бана Хиллс</h2>
+            <p>Бана Хиллс — одна из самых посещаемых достопримечательностей Центрального Вьетнама, особенно утром, в выходные, праздники и высокий сезон. GoVietStay не может гарантировать количество посетителей, время ожидания, видимость, погоду, работу канатной дороги или фактическую ситуацию на горе.</p>
           </div>
         </div>
       </section>
@@ -205,7 +205,7 @@ export default function Home() {
                 <div className={s.fact}><small>Ребёнок</small><b>1 400 000 VND</b></div>
               </div>
               <p style={{ marginTop: 16, color: "#3e4b44" }}>Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно. Предоплата 30% — после подтверждения.</p>
-              <div style={{ marginTop: 18 }}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Ba Na Hills & Golden Bridge" sourcePage="/ru/tours/ba-na-hills" locale="ru" /></div>
+              <div style={{ marginTop: 18 }}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Бана Хиллс и Золотой мост" sourcePage="/ru/tours/ba-na-hills" locale="ru" /></div>
             </div>
             <aside className={`${s.card} ${s.bookCard}`}>
               <p className={s.price}>Выбрано: <strong>{optionName}</strong></p>

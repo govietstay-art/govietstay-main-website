@@ -6,7 +6,7 @@ import { CATEGORIES, ENTRIES, FACTS, NEEDS, buildIndex, searchKnowledge, type En
 import { RuIco, ruExt, ruStyles as s, ruTg } from "./RuShell";
 import k from "./knowledge.module.css";
 
-const KIND: Record<Entry["kind"], string> = { guide: "Гид", aktualno: "Актуально", "travel-kit": "Travel Kit", tour: "Программа", policy: "Условия", south: "Гид по югу" };
+const KIND: Record<Entry["kind"], string> = { guide: "Гид", aktualno: "Актуально", "travel-kit": "Дорожный набор", tour: "Программа", policy: "Условия", south: "Гид по югу" };
 const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 const ruDate = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const SUGGEST = ["виза", "eSIM", "дождь", "трансфер", "с детьми", "обмен денег", "круиз", "Муйне"];
