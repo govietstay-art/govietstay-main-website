@@ -246,7 +246,7 @@ function tgParse(h){
    var seg=u.pathname.replace(/^\/+/,"").split("/")[0].toLowerCase();
    var kind=TG_OFFICIAL.hasOwnProperty(seg)?TG_OFFICIAL[seg]:"";if(!kind)return null;
    var start=s(u.searchParams.get("start")||"",64);
-   if(!/^[A-Za-z0-9_-]{1,64}$/.test(start)||/\d{7,}/.test(start))start="";
+   if(!/^[A-Za-z0-9_-]{1,64}$/.test(start)||/\d{4,}/.test(start))start="";
    return{kind:kind,start:start}
  }catch(e){return null}
 }
@@ -259,8 +259,8 @@ function trackTG(h,linkText){
  if(!newEventsAllowed())return;var i=tgParse(h);if(!i)return;
  var now=Date.now(),key=(location.pathname||"/")+"|"+i.kind+"|"+i.start;
  if(key===lastTgKey&&now-lastTgAt<1500)return;lastTgKey=key;lastTgAt=now;
- var md={telegram_kind:i.kind,link_text:s(linkText||"",60).replace(/\s+/g," ")},pr=productSlug();
- if(i.start)md.start_param=i.start;if(pr)md.product=pr;
+ var md={telegram_kind:i.kind},pr=productSlug();
+ if(i.start)md.start_param=i.start.toLowerCase();if(pr)md.product=pr;
  sendNew("telegram_click",md)
 }
 var productSent={};
