@@ -1,0 +1,58 @@
+name: Search Intelligence daily sync
+
+# STATUS: INACTIVE BY DESIGN. Only manual runs (workflow_dispatch) work until David approves:
+#   1) the dedicated non-owner staff account "seo-automation" (role admin) in Supabase Auth + staff_profiles
+#   2) the GitHub Actions secrets SEO_BOT_EMAIL / SEO_BOT_PASSWORD
+# To activate: remove the leading "#" on the two schedule lines below (05:00 Vietnam time = 22:00 UTC the previous day).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Login + status only, no sync"
+        type: boolean
+        default: true
+      days:
+        description: "Overlap window in days (7-30)"
+        default: "14"
+#  schedule:
+#    - cron: "0 22 * * *"
+
+# Never two runs at once; a new trigger waits instead of racing the previous sync.
+concurrency:
+  group: search-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_URL: https://govietstay.com
+      SUPABASE_URL: https://vscffgnxaexestnayvae.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      SEO_BOT_EMAIL: ${{ secrets.SEO_BOT_EMAIL }}
+      SEO_BOT_PASSWORD: ${{ secrets.SEO_BOT_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sync Google + Yandex (existing Admin routes)
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+          SYNC_DAYS: ${{ inputs.days || '14' }}
+        run: node scripts/search-sync.mjs
+      - name: SEO opportunity report (read-only)
+        if: ${{ always() && env.SEO_BOT_EMAIL != '' }}
+        run: node scripts/seo-opportunities.mjs
+      - name: Upload report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-opportunities
+          path: seo-report/
+          if-no-files-found: ignore
+          retention-days: 30
