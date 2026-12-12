@@ -78,3 +78,9 @@ test("no invented numbers: every ruble/dollar/dong price in the index is absent"
   const text = JSON.stringify([ENTRIES, FACTS]);
   assert.ok(!/(\d[\d\s.,]*)\s?(₽|руб|\$|usd|vnd|донг|дон\b)/i.test(text.replace(/60 000|50 000|20 000/g, "")), "price-like text found in the index");
 });
+
+test("Phu Quoc pre-arrival declaration is described as voluntary, never mandatory", () => {
+  const f = FACTS.find((x) => x.id === "pq-declaration")!;
+  assert.match(f.text, /добровольн/);
+  assert.doesNotMatch(f.text, /обязательн(ая|о)\b(?! )|должны|необходимо/);
+});
