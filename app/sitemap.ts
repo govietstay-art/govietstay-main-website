@@ -167,6 +167,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/ru/vietnam-bez-zabot`,
+      lastModified: new Date("2026-12-12T00:00:00.000Z"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: BASE_URL,
       lastModified: new Date("2026-10-04T00:00:00.000Z"),
       changeFrequency: "weekly",

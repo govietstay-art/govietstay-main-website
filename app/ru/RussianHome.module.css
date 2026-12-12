@@ -139,6 +139,7 @@
 .topic b{font-size:15.5px;color:var(--green)}
 .topic span{font-size:13.5px;color:var(--muted);line-height:1.5}
 .verified{font-size:13px;color:var(--muted);margin:16px 0 0}
+.moreLink{display:inline-flex;align-items:center;min-height:44px;color:var(--green2);text-decoration:underline!important;text-underline-offset:4px}
 
 /* assistant */
 .assistant{padding:104px 0;background:linear-gradient(180deg,#eef7fb 0%,#f7fbfd 100%)}

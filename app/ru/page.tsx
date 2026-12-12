@@ -507,6 +507,7 @@ export default function RussianHome() {
             ))}
           </div>
           <p className={styles.verified}>Проверено: <time dateTime={UPDATED}>11 декабря 2026</time> · команда GoVietStay, Дананг.</p>
+          <p style={{ margin: "0 0 18px" }}><Link href="/ru/vietnam-bez-zabot" className={styles.moreLink}><b>Открыть центр знаний «Вьетнам без забот» →</b></Link></p>
           <div className={styles.topicGrid}>
             {topics.map((t) => (
               <Out key={t.t} href={t.href} external={"external" in t} className={styles.topic}>
