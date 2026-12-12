@@ -36,6 +36,7 @@ export function RuHeader({ source }: { source: string }) {
           <Link href="/ru/visa-vietnam">Виза</Link>
           <Link href="/ru#catalog">Экскурсии и цены</Link>
           <Link href="/ru#about">О нас</Link>
+          <Link href="/ru/favorites">Избранное</Link>
         </nav>
         <a className={`${s.btnTg} ${s.headerTg}`} href={ruTg(source, "header")} {...ruExt}><RuIco name="telegram" size={16} />Telegram</a>
         <a className={s.headerTgIcon} href={ruTg(source, "header")} aria-label="Написать в Telegram" {...ruExt}><RuIco name="telegram" size={20} /></a>
