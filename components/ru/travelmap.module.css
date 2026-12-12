@@ -100,7 +100,7 @@
 }
 .art {
   position: relative;
-  min-height: 320px;
+  min-height: 460px;
   isolation: isolate;
   background: radial-gradient(at top left, #26705b, #0f3d30);
 }
@@ -112,20 +112,23 @@
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(120deg, #072d27bf, #04282048 62%, #062820c4);
+  background: linear-gradient(175deg, #052c26a6, #052c2666 60%, #052c26ed);
   z-index: -1;
 }
-.art svg {
+.art > svg {
   position: absolute;
-  inset: 6% 4% 12%;
-  width: 92%;
-  height: 82%;
+  inset: 8px 0 56px;
+  width: 100%;
+  height: calc(100% - 64px);
   filter: drop-shadow(1px 2px 4px #11352c);
 }
 .art small {
   position: absolute;
   bottom: 12px;
-  left: 20px;
+  right: 14px;
+  left: 14px;
+  font-size: 12px;
+  line-height: 1.35;
   color: white;
   text-shadow: 0 1px 4px #000;
 }
@@ -319,7 +322,7 @@
     grid-template-columns: 1fr;
   }
   .art {
-    min-height: 166px;
+    min-height: clamp(430px, 119vw, 650px);
   }
   .places {
     display: none;
@@ -360,4 +363,51 @@
 
 @media (max-width: 700px) {
   section.mapSection { padding-top: 32px; }
+}
+.expandAtlas, .country, .atlasTools button {
+  color: #fff9e6;
+  background: #103e35;
+  border: 1px solid #ffedc880;
+  border-radius: 24px;
+  font-size: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.expandAtlas {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+}
+.expandAtlas span { font-size: 19px; vertical-align: middle; }
+.country { width: 100%; margin-bottom: 9px; }
+.atlasDialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  padding: max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));
+  border: none;
+  color: #fff9e6;
+  background: radial-gradient(at top left, #26705b, #082f28);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+.atlasDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.atlasTools {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px;
+}
+.atlasTools button:last-child { margin-left: auto; }
+.atlasTools button:disabled { opacity: .55; cursor: default; }
+.atlasViewport { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.atlasViewport svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 700px) {
+  .map { height: clamp(360px, 66svh, 650px); }
 }

@@ -7,7 +7,7 @@ import { norm } from "../../lib/russia/norm";
 import { feed } from "../../lib/discovery/registry.generated";
 import { useFavorites } from "../../lib/russia/favorites";
 import { ruTelegram } from "../../lib/russia/channels";
-import { Atlas } from "../discovery/Atlas";
+import { Atlas, AtlasDialog } from "../discovery/Atlas";
 import ru from "./ru2027.module.css";
 import s from "./travelmap.module.css";
 const LocalMap = dynamic(() => import("../discovery/LocalMap"), { ssr: false });
@@ -49,6 +49,8 @@ export default function RuTravelMap({
   );
   const [q, search] = useState(""),
     [map, show] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const expand = () => setExpanded(true);
   const results = useRef<HTMLHeadingElement>(null);
   const fav = useFavorites();
   const city = initial || params.get("d"),
@@ -151,8 +153,16 @@ export default function RuTravelMap({
           </Link>
         </div>
       )}
+      {expanded && (
+        <AtlasDialog
+          close={() => setExpanded(false)}
+          destinations={feed.destinations}
+          current={active}
+        />
+      )}
       {!initial && (
         <Atlas
+          expand={expand}
           destinations={feed.destinations}
           current={active}
           pick={(id) => pickDestination(city === id ? "" : id)}
@@ -237,6 +247,14 @@ export default function RuTravelMap({
             id="discovery-local-map"
             aria-label="Карта района"
           >
+            <button
+              type="button"
+              className={s.country}
+              onClick={expand}
+              aria-haspopup="dialog"
+            >
+              Весь Вьетнам · Hoàng Sa и Trường Sa
+            </button>
             <LocalMap key={active.id} destination={active} points={shown} />
             <p className={s.mapNote}>
               Метки показывают районы. Точное место встречи согласуйте перед

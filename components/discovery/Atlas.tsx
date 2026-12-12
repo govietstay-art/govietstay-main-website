@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { atlasPosition, vietnamOutline } from "./atlas-outline";
 import Image from "next/image";
 import s from "../ru/travelmap.module.css";
@@ -16,9 +17,11 @@ export function Atlas({
   destinations,
   current,
   pick,
+  expand,
 }: {
   destinations: Destination[];
   current?: Destination;
+  expand: () => void;
   pick: (id: string) => void;
 }) {
   const photo = current ? photos[current.id] : photos["hoi-an"];
@@ -34,58 +37,15 @@ export function Atlas({
             alt={photo[1]}
           />
         )}
-        <svg
-          viewBox="0 0 650 725"
-          role="img"
-          aria-label="Обзорная карта Вьетнама"
+        <Overview destinations={destinations} current={current} />
+        <button
+          type="button"
+          className={s.expandAtlas}
+          onClick={expand}
+          aria-haspopup="dialog"
         >
-          <path
-            d={vietnamOutline}
-            fill="#f6e6be"
-            stroke="#fff2d2"
-            strokeWidth="2"
-          />
-          {destinations.map((d) => {
-            if (!d.centre) return null;
-            const [x, y] = atlasPosition(d.centre.lon, d.centre.lat);
-            return (
-              <circle
-                key={d.id}
-                cx={x}
-                cy={y}
-                r="6"
-                fill="#d4984d"
-                stroke="#0f3d30"
-                strokeWidth="2"
-              />
-            );
-          })}
-          {current?.centre &&
-            (() => {
-              const [x, y] = atlasPosition(
-                current.centre.lon,
-                current.centre.lat,
-              );
-              return (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="11"
-                  fill="#d4984d"
-                  stroke="white"
-                  strokeWidth="3"
-                />
-              );
-            })()}
-          <g fill="#fff8e7" fontSize="19">
-            <text x="436" y="357">
-              Hoàng Sa
-            </text>
-            <text x="444" y="629">
-              Trường Sa
-            </text>
-          </g>
-        </svg>
+          <span aria-hidden="true">⤢</span> На весь экран
+        </button>
         <small>
           {photo?.[1] ?? current?.name.vi}
           {current?.id === "nha-trang" && (
@@ -126,5 +86,171 @@ export function Atlas({
         ))}
       </div>
     </div>
+  );
+}
+
+// Representative islands only, in longitude/latitude order. Sources in docs/discovery/atlas-sources.md.
+const groups = [
+  {
+    name: "Hoàng Sa",
+    x: 487,
+    y: 280,
+    islands: [
+      [111.197, 15.787],
+      [111.612, 16.533],
+      [112.333, 16.837],
+    ],
+  },
+  {
+    name: "Trường Sa",
+    x: 514,
+    y: 531,
+    islands: [
+      [111.932, 8.642],
+      [112.348, 8.935],
+      [114.562, 9.905],
+      [114.332, 11.429],
+    ],
+  },
+] as const;
+type OverviewProps = { destinations: Destination[]; current?: Destination };
+function Overview({ destinations, current }: OverviewProps) {
+  return (
+    <svg
+      viewBox="25 0 610 740"
+      role="img"
+      aria-label="Обзорная карта Вьетнама · Hoàng Sa · Trường Sa"
+    >
+      <path
+        d={vietnamOutline}
+        fill="#f6e6be"
+        stroke="#fff2d2"
+        strokeWidth="2"
+      />
+      {destinations.map((d) => {
+        if (!d.centre) return null;
+        const [x, y] = atlasPosition(d.centre.lon, d.centre.lat);
+        return (
+          <circle
+            key={d.id}
+            cx={x}
+            cy={y}
+            r="6"
+            fill="#d4984d"
+            stroke="#0f3d30"
+            strokeWidth="2"
+          />
+        );
+      })}
+      {current?.centre &&
+        (() => {
+          const [x, y] = atlasPosition(current.centre.lon, current.centre.lat);
+          return (
+            <circle
+              cx={x}
+              cy={y}
+              r="11"
+              fill="#d4984d"
+              stroke="white"
+              strokeWidth="3"
+            />
+          );
+        })()}
+
+      <g
+        fill="#fff9e6"
+        fontSize="27"
+        fontWeight="600"
+        textAnchor="middle"
+        paintOrder="stroke"
+        stroke="#063b33"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      >
+        {groups.map(({ name, x, y, islands }) => (
+          <g key={name}>
+            <text x={x} y={y} lang="vi">
+              {name}
+            </text>
+            {islands.map(([lon, lat]) => {
+              const [cx, cy] = atlasPosition(lon, lat);
+              return (
+                <circle
+                  key={lon}
+                  cx={cx}
+                  cy={cy}
+                  r="5.5"
+                  strokeWidth="3"
+                  fill="#ffdf9c"
+                />
+              );
+            })}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export function AtlasDialog({
+  destinations,
+  current,
+  close,
+}: OverviewProps & { close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  function resize(next: number) {
+    const box = viewport.current;
+    if (!box) return;
+    const x = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth;
+    const y = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+    setZoom(next);
+    requestAnimationFrame(() => {
+      box.scrollLeft = box.scrollWidth * x - box.clientWidth / 2;
+      box.scrollTop = box.scrollHeight * y - box.clientHeight / 2;
+    });
+  }
+  return (
+    <dialog
+      className={s.atlasDialog}
+      ref={dialog}
+      aria-label="Вьетнам"
+      onClose={close}
+    >
+      <div className={s.atlasTools}>
+        <button
+          type="button"
+          disabled={zoom === 1}
+          onClick={() => resize(zoom - 0.5)}
+          aria-label="Уменьшить"
+        >
+          −
+        </button>
+        <button type="button" onClick={() => resize(1)} aria-label="Вся карта">
+          {zoom * 100}%
+        </button>
+        <button
+          type="button"
+          disabled={zoom === 3}
+          onClick={() => resize(zoom + 0.5)}
+          aria-label="Увеличить"
+        >
+          +
+        </button>
+        <button type="button" onClick={() => dialog.current?.close()}>
+          Закрыть
+        </button>
+      </div>
+      <div className={s.atlasViewport} ref={viewport}>
+        <div style={{ width: zoom * 100 + "%", height: zoom * 100 + "%" }}>
+          <Overview destinations={destinations} current={current} />
+        </div>
+      </div>
+      <small>Вьетнам · Natural Earth</small>
+    </dialog>
   );
 }
