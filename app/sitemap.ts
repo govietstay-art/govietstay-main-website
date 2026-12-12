@@ -344,6 +344,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     },
     {
+      url: `${BASE_URL}/ru/discover`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/ru/local-point`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
