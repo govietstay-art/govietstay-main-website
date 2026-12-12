@@ -112,18 +112,23 @@ export function buildPlan(req: PlannerRequest, o: EngineOptions = {}): PlannerRe
   };
 }
 
+const L_DEST: Record<string, string> = { "da-nang": "Дананг / Хойан / Хюэ", "phu-quoc": "Фукуок", "nha-trang": "Нячанг", "mui-ne": "Муйне", saigon: "Хошимин", other: "Другое" };
+const L_INT: Record<string, string> = { beach: "пляж", sightseeing: "достопримечательности", culture: "культура и история", food: "еда", nature: "природа", family_fun: "семейные развлечения", relax: "спокойный отдых", adventure: "активный отдых", shopping: "шопинг", cruise_port: "заход круизного лайнера" };
+const L_PACE: Record<string, string> = { relaxed: "спокойный", balanced: "умеренный", active: "насыщенный" };
+const L_TR: Record<string, string> = { undecided: "не решил(а)", private_car: "частный автомобиль", shared_tour: "групповые экскурсии", taxi_grab: "такси / Grab", own_motorbike: "свой мотобайк" };
+
 /** Plain-text brief for Telegram/WhatsApp/Admin. Contains the guest's own inputs only. */
 export function buildHandoff(r: PlannerRequest, nights: number): string {
   const kids = r.childAges.length ? `${r.childAges.length} (${r.childAges.join(", ")})` : "0";
   return [
     "GoVietStay Planner — заявка на подбор программы (не бронь, не цена)",
-    `Направление: ${r.destination}`,
+    `Направление: ${L_DEST[r.destination] ?? r.destination}`,
     `Даты: ${r.arrival} → ${r.departure} (${nights} н.)`,
     `Взрослые: ${r.adults}; дети: ${kids}`,
     r.budgetUsdPerPerson !== undefined ? `Бюджет на человека: ${r.budgetUsdPerPerson} USD` : "Бюджет: не указан",
-    `Интересы: ${r.interests.join(", ") || "—"}; темп: ${r.pace}`,
+    `Интересы: ${r.interests.map((i) => L_INT[i] ?? i).join(", ") || "—"}; темп: ${L_PACE[r.pace] ?? r.pace}`,
     `Отель: ${r.needsHotel ? (r.hotelBooked ? "уже забронирован" : "нужна помощь") : "не нужен"}; перелёт: ${r.flightBooked ? "куплен" : "не куплен"}`,
-    `Транспорт: ${r.transport}; язык: ${r.language}`,
+    `Транспорт: ${L_TR[r.transport] ?? r.transport}; язык: ${r.language}`,
     r.specialNeeds?.trim() ? `Особые пожелания: ${r.specialNeeds.trim()}` : "Особые пожелания: нет",
   ].join("\n");
 }
