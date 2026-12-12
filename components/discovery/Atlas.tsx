@@ -50,7 +50,20 @@ export function Atlas({
             <text x="444" y="629">Trường Sa</text>
           </g>
         </svg>
-        <small>{photo?.[1] ?? current?.name.vi}</small>
+        <small>
+          {photo?.[1] ?? current?.name.vi}
+          {current?.id === "nha-trang" && (
+            <>
+              {" · "}
+              <a href="https://commons.wikimedia.org/wiki/File:Nha_Trang_from_under_canopy.jpg">
+                Kevin King
+              </a>
+              {", "}
+              <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+              {" · цвет скорректирован"}
+            </>
+          )}
+        </small>
       </div>
       <div className={s.places}>
         {(["north", "central", "south"] as const).map((region, i) => (

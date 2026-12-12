@@ -129,6 +129,11 @@
   color: white;
   text-shadow: 0 1px 4px #000;
 }
+.art small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .places {
   padding: 26px 30px;
   display: grid;
