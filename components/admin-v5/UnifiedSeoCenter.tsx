@@ -1,5 +1,6 @@
 "use client";
 
+import SyncFreshness from "./SyncFreshness";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
@@ -213,6 +214,7 @@ export default function UnifiedSeoCenter() {
     {notice && <div className="gva-msg" role="status">{notice}</div>}
     {(view === "all" || view === "google") && <div className="gva-card" style={{ marginBottom: 15 }}>
       <div className="gva-section-head"><h3>Google Search Console</h3><button className="gva-btn secondary" disabled={syncingGoogle} onClick={() => void syncGoogle()}>{syncingGoogle ? "Đang đồng bộ…" : "Đồng bộ Google"}</button></div>
+      <SyncFreshness supabase={supabase} engine="google" refreshKey={syncingGoogle} />
       <div className="gva-mini">{engines.google.error || `Từ khóa: ${googleQueries.length} · Trang: ${googlePages.length} · Dữ liệu Search Console đã lưu trong Supabase.`}</div>
       {view === "google" && <QueryTable rows={googleQueries.map(row => ({ label: row.query, clicks: num(row.clicks), impressions: num(row.impressions), position: row.position }))} />}
     </div>}
@@ -224,6 +226,7 @@ export default function UnifiedSeoCenter() {
     </div>}
     {(view === "all" || view === "yandex") && <div className="gva-card" style={{ marginBottom: 15 }}>
       <div className="gva-section-head"><h3>Yandex Webmaster</h3><a href="https://webmaster.yandex.com/" target="_blank" rel="noopener noreferrer">Mở Yandex ↗</a></div>
+      <SyncFreshness supabase={supabase} engine="yandex" />
       <div className="gva-mini">{engines.yandex.error || "Bảng chi tiết từ khóa tiếng Nga, đồng bộ và kiểm tra index được giữ nguyên ở bên dưới."}</div>
       {view === "yandex" && <YandexSeoPanel supabase={supabase} days={days} />}
     </div>}
