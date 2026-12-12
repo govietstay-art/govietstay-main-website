@@ -1,0 +1,90 @@
+{
+  "id": "dn-combo-1",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "dn-combo-1",
+    "combo1"
+  ],
+  "kind": "package",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "2 days"
+    },
+    "overnight": true
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "components": [
+    "ba-na-hills",
+    "hoi-an-coconut"
+  ],
+  "destination": "da-nang",
+  "name": {
+    "en": "Classic Da Nang",
+    "ru": "Классический Дананг"
+  },
+  "variants": [
+    {
+      "id": "dn-combo-1:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 2660000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "govietstay-telegram-miniapp index.html hotCombos[combo1].price",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Per person, 2 days; Mini App shows a saving of 140000 VND vs buying separately."
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "pq-bw-10",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-10",
+    "PQ-10",
+    "blue-waves-pq-10"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "10:00–15:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Частный трансфер от Grand World.",
+      "Дорога через северные леса к Рать Вем.",
+      "Личный катер до пляжа морских звёзд.",
+      "Пляж и фотопрогулка; обед по желанию и за свой счёт.",
+      "Возвращение в Grand World."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Частный автомобиль от Grand World",
+      "Катер до пляжа и обратно",
+      "Безалкогольные напитки и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Обед в ресторане на воде",
+      "Дополнительный трансфер за пределами согласованного района"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-10.webp"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "Частная поездка к морским звёздам Рать Вем"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-10:private",
+      "mode": "private",
+      "pickupZone": null,
+      "minPax": 1,
+      "maxPax": 5,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": null,
+        "child": null,
+        "childRule": {
+          "en": "Same per-person rate for children (bwQuote private mode)"
+        },
+        "infant": null,
+        "groupTiers": [
+          {
+            "pax": 1,
+            "perPerson": 3900000
+          },
+          {
+            "pax": 2,
+            "perPerson": 2100000
+          },
+          {
+            "pax": 3,
+            "perPerson": 1500000
+          },
+          {
+            "pax": 4,
+            "perPerson": 1200000
+          },
+          {
+            "pax": 5,
+            "perPerson": 1150000
+          }
+        ],
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-10\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}

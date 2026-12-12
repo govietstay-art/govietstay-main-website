@@ -1,0 +1,140 @@
+{
+  "id": "pq-johns-cano-trip",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-cano-trip",
+    "CANO TRIP",
+    "PQ-CANO",
+    "cano-trip-speedboat",
+    "cano-trip-south-islands-speedboat"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:30–16:00",
+      "ru": "08:30–16:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup and transfer to An Thoi Harbor.",
+      "Board the speedboat for the southern islands.",
+      "Xuong Island or Buom Island: snorkeling in clear water.",
+      "Gam Ghi Island: second snorkeling stop among coral and rock formations.",
+      "May Rut Trong Island: lunch, swimming, beach relaxation and photo time.",
+      "Optional Seawalker is available at extra cost when operating.",
+      "Return to the hotel around 16:00."
+    ],
+    "ru": [
+      "Трансфер в порт Ан Тхой.",
+      "Посадка на скоростной катер и выход к южным островам.",
+      "Хон Сыонг или Хон Бом: снорклинг в прозрачной воде.",
+      "Гам Ги: второй снорклинг среди кораллов и скальных образований.",
+      "Мэй Рут Trong: обед, купание, пляжный отдых и фотографии.",
+      "Seawalker возможен за дополнительную плату, если услуга доступна.",
+      "Возвращение в отель примерно к 16:00."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer in the confirmed standard pickup zone",
+      "Speedboat",
+      "English-speaking guide",
+      "Lunch and water",
+      "Snorkeling equipment and life jackets",
+      "Drone photo/video benefit when the service is operating"
+    ],
+    "ru": [
+      "Трансфер туда/обратно в подтверждённой стандартной зоне",
+      "Скоростной катер",
+      "Англоязычный гид",
+      "Обед и вода",
+      "Снаряжение для снорклинга и спасательные жилеты",
+      "Съёмка дроном, когда услуга доступна"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "South Islands by Speedboat",
+    "ru": "CANO TRIP — Южные острова на скоростном катере"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-cano-trip:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 850000,
+        "child": 590000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CANO TRIP\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Seawalker and other optional island activities are not included."
+  ]
+}

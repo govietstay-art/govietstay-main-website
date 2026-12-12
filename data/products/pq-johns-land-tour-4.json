@@ -1,0 +1,140 @@
+{
+  "id": "pq-johns-land-tour-4",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-land-tour-4",
+    "LAND TOUR 4",
+    "PQ-LAND4",
+    "land-tour-4-cable-car-south",
+    "land-tour-4-cable-car-south"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "09:00–16:30",
+      "ru": "09:00–16:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pearl Farm.",
+      "Ho Quoc Pagoda with panoramic sea views.",
+      "Coconut Prison historical site.",
+      "Sao Beach.",
+      "Check in at An Thoi Cable Car Station.",
+      "Ride the Hon Thom cable car for about 25 minutes.",
+      "Aquatopia Water Park with multiple themed zones and rides.",
+      "Return to the hotel around 16:30."
+    ],
+    "ru": [
+      "Жемчужная ферма.",
+      "Пагода Хо Куок с панорамным видом на море.",
+      "Исторический объект Coconut Prison.",
+      "Пляж Бай Сао.",
+      "Станция канатной дороги Ан Тхой.",
+      "Поездка по канатной дороге Хон Тхом около 25 минут.",
+      "Аквапарк Aquatopia с тематическими зонами и аттракционами.",
+      "Возвращение в отель примерно к 16:30."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip car",
+      "Cable car and Aquatopia entrance ticket",
+      "English-speaking guide",
+      "Lunch",
+      "1 bottle of water"
+    ],
+    "ru": [
+      "Автомобиль туда/обратно",
+      "Билет на канатную дорогу и Aquatopia",
+      "Англоязычный гид",
+      "Обед",
+      "1 бутылка воды"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "Cable Car + South Phu Quoc",
+    "ru": "LAND TOUR 4 — Канатная дорога + юг Фукуока"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-land-tour-4:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1480000,
+        "child": 1250000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LAND TOUR 4\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Water-park operations can change for maintenance; the final sequence is reconfirmed before departure."
+  ]
+}
