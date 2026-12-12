@@ -9,7 +9,7 @@ export const it: KitCopy = {
   pageMeta: {
     esim: {
       title: "Richiesta eSIM Vietnam gratuita | Kit GoVietStay",
-      description: "5 GB al giorno per 10 giorni. La richiesta parte solo quando premi invio su WhatsApp.",
+      description: "5 GB al giorno per 7 giorni. La richiesta parte solo quando premi invio su WhatsApp.",
     },
     arrival: {
       title: "Dall'aeroporto all'hotel | Kit GoVietStay",
@@ -205,11 +205,11 @@ export const it: KitCopy = {
   },
   giftKicker: "Un regalo, non un negozio",
   giftTitle: "eSIM Vietnam gratuita",
-  giftBody: "5 GB al giorno per 10 giorni. La chiedi su WhatsApp e premi invio tu. Da questa pagina non parte nulla.",
+  giftBody: "5 GB al giorno per 7 giorni. La chiedi su WhatsApp e premi invio tu. Da questa pagina non parte nulla.",
   giftCta: "Come richiederla",
   toolsLabel: "Strumenti utili",
   tools: {
-    esim: { title: "eSIM gratuita", glance: "5 GB al giorno · 10 giorni" },
+    esim: { title: "eSIM gratuita", glance: "5 GB al giorno · 7 giorni" },
     arrival: { title: "Aeroporto e hotel", glance: "Una lista da spuntare" },
     money: { title: "Soldi", glance: "Un cambio di riferimento" },
     phrases: { title: "Vietnamita", glance: "Caratteri grandi da mostrare" },
@@ -281,25 +281,25 @@ export const it: KitCopy = {
     },
   },
   esim: {
-    lead: "GoVietStay offre una eSIM per il Vietnam in regalo: 5 GB al giorno per 10 giorni. Questa pagina non la installa e non invia il messaggio al posto tuo.",
-    youGet: ["5 GB al giorno", "10 giorni", "Per l'uso in Vietnam", "L'invio lo premi tu"],
+    lead: "GoVietStay offre una eSIM per il Vietnam in regalo: 5 GB al giorno per 7 giorni. Questa pagina non la installa e non invia il messaggio al posto tuo.",
+    youGet: ["5 GB al giorno", "7 giorni", "Per l'uso in Vietnam", "L'invio lo premi tu"],
     howTitle: "Come richiederla",
     how: [
       "Tocca il pulsante. Si apre WhatsApp con il testo già scritto.",
       "Leggilo. Aggiungi le date se vuoi.",
       "Premi invio tu. Finché non lo fai, non hai richiesto nulla.",
-      "Una persona di GoVietStay risponde in quella chat. Lì si conferma se il telefono è compatibile e da quando partono i 10 giorni.",
+      "Una persona di GoVietStay risponde in quella chat. Lì si conferma se il telefono è compatibile e da quando partono i 7 giorni.",
     ],
     unknown:
-      "Qui non c'è l'elenco dei telefoni che accettano una eSIM, né i passi di attivazione, né l'ora esatta in cui iniziano i 10 giorni. Quelle condizioni non erano pubblicate in un modo verificabile. Chiedile nella chat WhatsApp prima di contarci.",
+      "Qui non c'è l'elenco dei telefoni che accettano una eSIM, né i passi di attivazione, né l'ora esatta in cui iniziano i 7 giorni. Quelle condizioni non erano pubblicate in un modo verificabile. Chiedile nella chat WhatsApp prima di contarci.",
     button: "Richiedi su WhatsApp",
     foot: "Da questo telefono non esce nulla finché non premi invio. Non c'è una recensione da scrivere e non c'è un pagamento su questa pagina.",
-    message: "Buongiorno GoVietStay. Vorrei richiedere la eSIM Vietnam: 5 GB al giorno per 10 giorni. Sono a {city}.",
+    message: "Buongiorno GoVietStay. Vorrei richiedere la eSIM Vietnam: 5 GB al giorno per 7 giorni. Sono a {city}.",
     faq: [
       { q: "Il kit invia la richiesta al posto mio?", a: "No. Il pulsante apre WhatsApp con una bozza. La invii tu." },
       {
         q: "Che cosa comprende il regalo?",
-        a: "5 GB al giorno per 10 giorni, per l'uso in Vietnam, come lo descrive GoVietStay. Compatibilità e attivazione si confermano in chat, non su questa pagina.",
+        a: "5 GB al giorno per 7 giorni, per l'uso in Vietnam, come lo descrive GoVietStay. Compatibilità e attivazione si confermano in chat, non su questa pagina.",
       },
     ],
   },
@@ -334,7 +334,7 @@ export const it: KitCopy = {
       {
         title: "Una connessione",
         paragraphs: [
-          "Se vuoi i dati prima di uscire dal terminal, apri la pagina eSIM. Il regalo è 5 GB al giorno per 10 giorni, e invii tu il messaggio. Questa pagina non installa nulla.",
+          "Se vuoi i dati prima di uscire dal terminal, apri la pagina eSIM. Il regalo è 5 GB al giorno per 7 giorni, e invii tu il messaggio. Questa pagina non installa nulla.",
           "In Vietnam le autorità possono bloccare siti e rivedere ciò che c'è sui dispositivi. Non dare per scontato che ogni app di casa si apra.",
         ],
       },
@@ -534,7 +534,7 @@ export const it: KitCopy = {
         title: "Soldi e connessione",
         paragraphs: [
           "Cambia il contante solo a uno sportello ufficiale. La pagina soldi ha un tasso di riferimento e il nome della fonte.",
-          "Se ti serve la rete, la pagina eSIM spiega il regalo: 5 GB al giorno per 10 giorni, richiesto da te su WhatsApp. Il kit non promette che il tuo telefono possa installarla.",
+          "Se ti serve la rete, la pagina eSIM spiega il regalo: 5 GB al giorno per 7 giorni, richiesto da te su WhatsApp. Il kit non promette che il tuo telefono possa installarla.",
           "In Vietnam le autorità possono bloccare siti e rivedere ciò che c'è sui dispositivi. Non dare per scontato che ogni app di casa si apra.",
         ],
       },
@@ -615,7 +615,7 @@ export const it: KitCopy = {
         title: "Soldi e connessione",
         paragraphs: [
           "Cambia il contante solo a uno sportello ufficiale con un'insegna chiara. La pagina soldi ha un cambio di riferimento, il nome della fonte e l'ora.",
-          "Il regalo eSIM è 5 GB al giorno per 10 giorni. Lo chiedi su WhatsApp e premi invio tu. Quali telefoni la installano si conferma in chat.",
+          "Il regalo eSIM è 5 GB al giorno per 7 giorni. Lo chiedi su WhatsApp e premi invio tu. Quali telefoni la installano si conferma in chat.",
           "In Vietnam le autorità possono bloccare siti e rivedere ciò che c'è sui dispositivi.",
         ],
       },
@@ -766,7 +766,7 @@ export const it: KitCopy = {
     },
     {
       q: "Come ottengo la eSIM gratuita?",
-      a: "Apri la pagina eSIM e tocca WhatsApp. Il messaggio lo invii tu. L'offerta descritta qui è 5 GB al giorno per 10 giorni. La compatibilità del telefono si conferma in chat.",
+      a: "Apri la pagina eSIM e tocca WhatsApp. Il messaggio lo invii tu. L'offerta descritta qui è 5 GB al giorno per 7 giorni. La compatibilità del telefono si conferma in chat.",
     },
   ],
   otherCities: "La città si sceglie nell'intestazione. La guida, il meteo e il piano pioggia seguono quella scelta.",

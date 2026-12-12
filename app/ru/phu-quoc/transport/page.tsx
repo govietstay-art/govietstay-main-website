@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["транспорт Фукуок", "такси Фукуок", "трансфер Фукуок", "частный автомобиль Фукуок"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/transport",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/transport" },
   },
   robots: {
     index: true,
@@ -29,8 +30,8 @@ const config = {
   "title": "Транспорт на Фукуоке: выбирайте не «самый дешёвый способ», а правильный способ для конкретного дня.",
   "lead": "Для короткой поездки в центр достаточно простого трансфера. Для дня с несколькими остановками удобнее частный автомобиль. А если вы живёте на севере и едете на юг — логистику лучше считать заранее.",
   "chips": [
-    "Airport transfer",
-    "Private car",
+    "Трансфер из аэропорта",
+    "Частный автомобиль",
     "Север ↔ Юг",
     "Семьи"
   ],
@@ -61,7 +62,7 @@ const config = {
       "body": "Если вам нужно просто доехать из отеля в ресторан или на короткую прогулку, такси обычно проще, чем держать машину весь день."
     },
     {
-      "kicker": "Private car",
+      "kicker": "Частный автомобиль",
       "title": "Частный автомобиль удобен, когда точек несколько",
       "body": "Например: отель → достопримечательность → пляж → Sunset Town → обратно. Вы заранее знаете план дня и не ищете новый транспорт после каждой остановки."
     },
@@ -111,5 +112,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_transport" image={{ src: "/phu-quoc/ru-cluster/hero-sunset.png", alt: "Закат на Фукуоке" }} />;
 }

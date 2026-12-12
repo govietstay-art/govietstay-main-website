@@ -603,7 +603,7 @@ export default function LocalPointLandingPage() {
 
         <div className="adventureIntro">
           <p><span>✦</span> УМНАЯ ТОЧКА ДЛЯ ПУТЕШЕСТВИЙ</p>
-          <h1>Вьетнам<br/><em>под тебя</em></h1>
+          <h2>Вьетнам<br/><em>под тебя</em></h2>
         </div>
 
         <div className="mobileWorld">

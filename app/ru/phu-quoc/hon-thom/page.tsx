@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["Хон Тхом Фукуок", "канатная дорога Фукуок Sunset Town", "канатка на Фукуоке как спланировать", "билеты Хон Тхом", "Aquatopia Фукуок"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/hon-thom",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/hon-thom" },
   },
   robots: {
     index: true,
@@ -166,5 +167,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_hon_thom" image={{ src: "/tour/phuquoc/johns/cable-car-trip.jpg", alt: "Гостья на скалах у бирюзового моря Фукуока" }} />;
 }

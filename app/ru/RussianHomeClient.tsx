@@ -99,7 +99,7 @@ const signaturePackages: SignaturePackage[] = [
     image: "/tour/combo-1-ru-v2.png",
     route: "Ba Na Hills • Золотой мост • Кокосовый лес • Хойан",
     duration: "2 экскурсионных дня",
-    badge: "BEST SELLER",
+    badge: "ХИТ ПРОДАЖ",
     intro:
       "Классический маршрут для первого знакомства с Данангом и Хойаном: знаменитый Золотой мост, лодки-корзины и вечерняя атмосфера древнего города.",
     bestFor: ["Первый визит", "Семьи", "Пары", "Небольшие группы"],
@@ -228,7 +228,7 @@ const signaturePackages: SignaturePackage[] = [
     image: "/tour/combo-4-ru-v2.png",
     route: "Ba Na Hills • Хойан • Кокосовый лес • Императорский город Хюэ",
     duration: "3 экскурсионных дня",
-    badge: "BEST CULTURAL JOURNEY",
+    badge: "КУЛЬТУРНЫЙ МАРШРУТ",
     intro:
       "Три дня для гостей, которые хотят увидеть природу, древний город и императорское наследие Центрального Вьетнама без самостоятельного планирования.",
     bestFor: [
@@ -2117,7 +2117,7 @@ function PhuQuocTourDetail({ tour }: { tour: PhuQuocTour }) {
     <article className="overflow-hidden rounded-[2rem] bg-white text-[#06251b] shadow-2xl">
       <div className="relative aspect-[16/9] bg-[#e5ede8]">
         {/* Drive thumbnail URLs point to the specific supplier tour folder, not unrelated stock photos. */}
-        <img src={images[galleryIndex] || tour.image} alt={tour.title+" — фото "+(galleryIndex+1)} className="h-full w-full object-cover"
+        <img src={images[galleryIndex] || tour.image} alt={tour.title+" — фото "+(galleryIndex+1)} loading="lazy" decoding="async" className="h-full w-full object-cover"
           onError={(event)=>{if(event.currentTarget.src!==new URL(tour.image,window.location.origin).href)event.currentTarget.src=tour.image;}} />
       </div>
       {images.length>1 && <div className="grid grid-cols-3 gap-2 p-3">
@@ -2819,5 +2819,25 @@ export default function RussianPage() {
 
       <BookingModal pkg={bookingPackage} onClose={() => setBookingPackage(null)} />
     </main>
+  );
+}
+
+/**
+ * Tour catalogue and booking modal used by the 2027 /ru home (app/ru/page.tsx).
+ * Same sections, prices and booking flow as the previous home; only the page
+ * around them changed. RussianPage above stays as the rollback version.
+ */
+export function RussianTourCatalog() {
+  const [bookingPackage, setBookingPackage] = useState<SignaturePackage | null>(
+    null,
+  );
+  return (
+    <div className="bg-[#f7f1df] text-[#06251b]">
+      <SignaturePackagesSection onBook={setBookingPackage} />
+      <CoreToursSection />
+      <PhuQuocToursSection />
+      <NhaTrangPackagesSection onBook={setBookingPackage} />
+      <BookingModal pkg={bookingPackage} onClose={() => setBookingPackage(null)} />
+    </div>
   );
 }

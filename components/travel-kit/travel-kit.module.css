@@ -2073,7 +2073,7 @@
   position: absolute;
   inset: 0;
   z-index: -3;
-  background-image: linear-gradient(90deg, rgba(3,30,29,.93) 3%, rgba(4,39,36,.79) 60%, rgba(4,38,35,.54)), url('/travel-kit/opt/da-nang-golden-bridge-960.webp');
+  background-image: linear-gradient(90deg, rgba(3,30,29,.93) 3%, rgba(4,39,36,.79) 60%, rgba(4,38,35,.54)), url('/travel-kit/opt/da-nang-golden-bridge-640.webp');
   background-size: cover;
   background-position: center 36%;
   filter: saturate(.8);
@@ -2251,3 +2251,39 @@
 @media (prefers-reduced-motion: reduce) {
   .hybridExperience *, .hybridExperience *::before, .hybridExperience *::after { animation: none !important; transition: none !important; }
 }
+
+/* RU 2027 skin (2026-12-11): aligns /ru/travel-kit with the /ru ivory / champagne / green-gold
+   design. Scoped to :lang(ru); EN and IT keep the Hybrid Premium skin above. */
+.ruTg {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 42px; height: 42px; border-radius: 50%; background: #16699a; color: #fff !important;
+  box-shadow: 0 6px 16px -8px rgba(34, 158, 217, .8); margin-left: 8px;
+}
+.canvas:lang(ru) {
+  --paper: #fbf7ee;
+  --ink: #12302a;
+  --soft: #4a5a52;
+  --muted: #6f7b73;
+  --line: #eadfc8;
+  --forest: #1d5b43;
+  --cream: #fffdf9;
+  --card: #fffdf9;
+  --signal: #c9a45c;
+  --seal: #b08d4b;
+  --panel: #fffdf9;
+  background: radial-gradient(circle at 8% 4%, #f6ecd6 0, transparent 32%),
+    radial-gradient(circle at 92% 12%, #fbf3e2 0, transparent 30%), #f8f2e6;
+}
+.canvas:lang(ru) .device { background: #fbf7ee; }
+.canvas:lang(ru) .header { background: rgba(255, 253, 249, .92); border-bottom-color: rgba(176, 141, 75, .28); }
+.canvas:lang(ru) .main h2,
+.canvas:lang(ru) .main h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+.canvas:lang(ru) .langOn { background: #1d5b43; color: #fff; }
+.ruTours {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(176, 141, 75, .55); color: #1d5b43 !important; font-weight: 700; font-size: 14px;
+  background: #fffdf9; white-space: nowrap;
+}
+
+/* Perf: below-the-fold intro sections render only when near the viewport. */
+.hybridStory, .hybridDestinations { content-visibility: auto; contain-intrinsic-size: auto 900px; }

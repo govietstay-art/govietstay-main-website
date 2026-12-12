@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["где остановиться на Фукуоке", "где жить Фукуок", "районы Фукуока", "отели Фукуок какой район"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya" },
   },
   robots: {
     index: true,
@@ -122,5 +123,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_gde_ostanovitsya" image={{ src: "/taiwan/phu-quoc-aerial-1200.webp", alt: "Белый пляж и пальмы Фукуока с высоты" }} />;
 }

@@ -189,6 +189,11 @@ export default function RuYandexPreArrivalWeapon() {
       setMount(null);
       return;
     }
+    // The 2027 /ru home renders its own server-side knowledge center.
+    if (document.querySelector("[data-ru-home-2027]")) {
+      setMount(null);
+      return;
+    }
 
     const existing = document.getElementById("gvs-ru-yandex-weapon-mount");
     if (existing) {

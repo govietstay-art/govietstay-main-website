@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WeeklyGroupDealsLanding from "../../../components/WeeklyGroupDealsLanding";
+import { RuBar, RuFooter, RuHeader, ruStyles } from "../../../components/ru/RuShell";
 
 export const metadata: Metadata = {
   title: "Групповые экскурсии в Дананге на русском — GoVietStay",
@@ -8,4 +9,12 @@ export const metadata: Metadata = {
   twitter:{card:"summary_large_image",images:["/og/hoi-an.jpg"]},
   alternates: { canonical: "https://www.govietstay.com/ru/group-deals", languages: { ru:"https://www.govietstay.com/ru/group-deals", en:"https://www.govietstay.com/group-deals" } },
 };
-export default function Page() { return <WeeklyGroupDealsLanding locale="ru" />; }
+export default function Page() {
+  return (
+    <>
+      <div className={ruStyles.page} lang="ru" style={{ minHeight: 0, paddingBottom: 0 }}><RuHeader source="group_deals" /></div>
+      <WeeklyGroupDealsLanding locale="ru" hideHeader />
+      <div className={ruStyles.page} lang="ru" style={{ minHeight: 0 }}><RuFooter /><RuBar source="group_deals" /></div>
+    </>
+  );
+}

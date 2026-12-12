@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["Фукуок впервые", "первый раз на Фукуоке", "Фукуок советы туристам", "Фукуок 2026 отдых"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/pervyy-raz",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/pervyy-raz" },
   },
   robots: {
     index: true,
@@ -114,5 +115,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_pervyy_raz" image={{ src: "/tour/phuquoc/johns/trip3-may-rut-trong.jpg", alt: "Остров и пляж на юге Фукуока с высоты" }} />;
 }

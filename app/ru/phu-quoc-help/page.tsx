@@ -3,6 +3,7 @@ import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "../../../components/JsonLd";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../components/ru/RuShell";
 
 const BASE_URL = "https://www.govietstay.com";
 const canonical = `${BASE_URL}/ru/phu-quoc-help`;
@@ -220,177 +221,98 @@ export default function PhuQuocHelpPage() {
     ],
   };
 
+  const src = "pq_help";
   return (
-    <main className="min-h-screen bg-[#f7f1df] text-[#08271e]">
+    <main className={s.page} lang="ru">
       <JsonLd data={graph} />
-
-      <section className="relative isolate overflow-hidden bg-[#06251b] text-white">
-        <Image
-          src="/phu-quoc/ru-cluster/hero-sunset.png"
-          alt="Фукуок во Вьетнаме — местный гид на русском языке"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#031b14]/95 via-[#031b14]/82 to-[#031b14]/48" />
-        <div className="mx-auto flex min-h-[76svh] max-w-6xl flex-col px-5 py-6 md:px-10 md:py-9">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <Link href="/ru" className="inline-flex rounded-2xl bg-white/95 p-2 shadow-lg">
-              <Image
-                src="/brand/govietstay-official-logo.jpg"
-                alt="GoVietStay — Trusted Local Support"
-                width={300}
-                height={110}
-                className="h-12 w-auto object-contain sm:h-14"
-              />
-            </Link>
-            <nav aria-label="Навигация по Фукуоку" className="flex flex-wrap gap-2 text-sm font-semibold">
-              <a href="#first" className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10">
-                С чего начать
-              </a>
-              <a href="#emergency" className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10">
-                Важно
-              </a>
-              <Link href="/ru/tours/phu-quoc" className="rounded-full border border-white/30 px-4 py-2 backdrop-blur hover:bg-white/10">
-                Экскурсии
-              </Link>
-            </nav>
-          </header>
-
-          <div className="mt-auto max-w-4xl pb-9 pt-20">
-            <p className="text-sm font-extrabold uppercase tracking-[.2em] text-amber-300">
-              Бесплатная местная помощь · Фукуок
-            </p>
-            <h1 className="mt-4 text-4xl font-black leading-[1.04] tracking-tight sm:text-5xl md:text-7xl">
-              Уже на Фукуоке? Сначала разберёмся, потом решим, нужно ли что-то бронировать.
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85 md:text-xl">
-              Напишите название отеля, сколько дней вы будете на острове и с кем путешествуете. Мы бесплатно подскажем, что удобно именно из вашего района, где не стоит терять время и что лучше оставить на другой день.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-[#20a65a] px-6 py-4 font-black text-white shadow-lg transition hover:bg-[#168849]"
-              >
-                Написать в WhatsApp — бесплатно
-              </a>
-              <a
-                href="https://t.me/GoVietStay"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/35 px-6 py-4 font-bold text-white backdrop-blur transition hover:bg-white/10"
-              >
-                Telegram
-              </a>
+      <RuHeader source={src} />
+      <section className={s.hero} aria-labelledby="pqh-title">
+        <div className={s.heroInner}>
+          <div>
+            <nav aria-label="Хлебные крошки" className={s.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/phu-quoc">Фукуок</Link><span aria-hidden="true">/</span><span aria-current="page">Местная помощь</span></nav>
+            <p className={s.pill}>Бесплатная местная помощь · Фукуок</p>
+            <h1 id="pqh-title">Уже на Фукуоке? Сначала разберёмся, потом решим, нужно ли что-то бронировать.</h1>
+            <p className={s.lead}>Напишите название отеля, сколько дней вы будете на острове и с кем путешествуете. Мы бесплатно подскажем, что удобно именно из вашего района, где не стоит терять время и что лучше оставить на другой день.</p>
+            <div className={s.actions}>
+              <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
+              <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/65">
-              Не нужно выбирать тур заранее. Достаточно написать: отель · даты · сколько человек · возраст детей.
-            </p>
+            <ul className={s.assure}><li>Совет бесплатный</li><li>Не нужно выбирать тур заранее</li><li>Отель · даты · сколько человек · возраст детей</li></ul>
+          </div>
+          <div className={s.heroVisual}>
+            <Image className={s.heroImg} src="/phu-quoc/ru-cluster/hero-sunset.png" alt="Закат на Фукуоке — местная помощь GoVietStay на русском" width={1734} height={907} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-12 px-5 py-10 md:px-10 md:py-16">
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Быстрая помощь на Фукуоке">
-          {quickHelp.map((item) => (
-            <article key={item.title} className="rounded-[1.75rem] border border-[#06251b]/10 bg-white p-6 shadow-sm">
-              <span className="text-2xl" aria-hidden="true">{item.icon}</span>
-              <h2 className="mt-4 text-xl font-black">{item.title}</h2>
-              <p className="mt-3 leading-relaxed text-[#08271e]/70">{item.text}</p>
-            </article>
-          ))}
-        </section>
-
-        <section id="first" className="scroll-mt-6 rounded-[2rem] bg-white p-6 shadow-sm md:p-10">
-          <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Если вы впервые на Фукуоке</p>
-          <h2 className="mt-3 max-w-4xl text-3xl font-black md:text-5xl">Не пытайтесь посмотреть весь остров за один день</h2>
-          <div className="mt-6 max-w-4xl space-y-4 text-lg leading-relaxed text-[#08271e]/72">
-            <p>
-              Фукуок выглядит компактно на карте, но север, центр и юг — это разные туристические зоны. Самая частая ошибка первого дня — собрать Safari, пляж на юге, канатную дорогу и вечерний Grand World в один маршрут. Технически многое возможно, но отдых превращается в дорогу.
-            </p>
-            <p>
-              Лучше отталкиваться от вашего отеля. Сначала соберите локации в одной части острова, а морской день оставьте отдельным. Такой план обычно дешевле по транспорту и заметно спокойнее.
-            </p>
+      <section className={s.sectionIvory} aria-label="Быстрая помощь на Фукуоке">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Чем поможем</p><h2 className={s.orn}>Быстрая помощь, пока вы на острове</h2></div>
+          <div className={s.grid3}>
+            {quickHelp.map((item) => (
+              <article key={item.title} className={`${s.card} ${s.block}`}><h3>{item.title}</h3><p>{item.text}</p></article>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <section id="first" className={s.section} aria-labelledby="pqh-first">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Если вы впервые на Фукуоке</p><h2 id="pqh-first" className={s.orn}>Не пытайтесь посмотреть весь остров за один день</h2></div>
+          <div className={`${s.card} ${s.block}`}>
+            <p>Фукуок выглядит компактно на карте, но север, центр и юг — это разные туристические зоны. Самая частая ошибка первого дня — собрать Safari, пляж на юге, канатную дорогу и вечерний Grand World в один маршрут. Технически многое возможно, но отдых превращается в дорогу.</p>
+            <p>Лучше отталкиваться от вашего отеля. Сначала соберите локации в одной части острова, а морской день оставьте отдельным. Такой план обычно дешевле по транспорту и заметно спокойнее.</p>
+          </div>
+          <div className={s.grid3} style={{ marginTop: 16 }}>
             {zones.map((zone) => (
-              <article key={zone.title} className="rounded-3xl bg-[#f3ecd8] p-6">
-                <p className="text-xs font-black uppercase tracking-[.16em] text-green-800">{zone.label}</p>
-                <h3 className="mt-2 text-2xl font-black">{zone.title}</h3>
-                <p className="mt-4 leading-relaxed text-[#08271e]/72">{zone.text}</p>
-                <p className="mt-4 rounded-2xl bg-white/70 p-4 text-sm font-semibold leading-relaxed text-[#08271e]/76">
-                  Наш совет: {zone.tip}
-                </p>
+              <article key={zone.title} className={`${s.card} ${s.block}`}>
+                <p className={s.cond}>{zone.label}</p>
+                <h3>{zone.title}</h3>
+                <p>{zone.text}</p>
+                <p className={s.warn}>Наш совет: {zone.tip}</p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[2rem] border border-[#06251b]/10 bg-white/75 p-6 md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Погода и море</p>
-            <h2 className="mt-3 text-3xl font-black">Не планируйте морской день только по значку «дождь»</h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-[#08271e]/72">
-              <p>
-                С июня по сентябрь погода на Фукуоке менее предсказуема; сентябрь всё ещё относится к дождливому периоду. Октябрь — переходный месяц, а в ноябре условия обычно становятся стабильнее. Но даже в высокий сезон состояние моря может меняться.
-              </p>
-              <p>
-                Для катера и снорклинга важны ветер, волна и решение оператора/местных служб, а не только вероятность осадков в приложении. Если море выглядит сомнительно, лучше перепроверить программу ближе к выезду, чем заранее строить весь отпуск вокруг одного дня.
-              </p>
-            </div>
-          </article>
+      <section className={s.sectionIvory} aria-label="Погода, транспорт, деньги, связь">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Практично</p><h2 className={s.orn}>Погода, транспорт, деньги и связь</h2></div>
+          <div className={s.grid2}>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Погода и море</p>
+              <h3>Не планируйте морской день только по значку «дождь»</h3>
+              <p>С июня по сентябрь погода на Фукуоке менее предсказуема; сентябрь всё ещё относится к дождливому периоду. Октябрь — переходный месяц, а в ноябре условия обычно становятся стабильнее. Но даже в высокий сезон состояние моря может меняться.</p>
+              <p>Для катера и снорклинга важны ветер, волна и решение оператора/местных служб, а не только вероятность осадков в приложении. Если море выглядит сомнительно, лучше перепроверить программу ближе к выезду, чем заранее строить весь отпуск вокруг одного дня.</p>
+            </article>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Транспорт</p>
+              <h3>Grab есть, но это не единственный вариант</h3>
+              <p>На Фукуоке используют Grab, Xanh SM и Maxim. Для коротких поездок это часто самый простой вариант. На север также ходят автобусы VinBus, поэтому из некоторых районов можно заметно сэкономить на дороге.</p>
+              <p>С багажом, маленькими детьми, ранним выездом или маршрутом из нескольких точек заранее согласованный автомобиль часто удобнее: вы знаете время подачи и не собираете поездку заново после каждой остановки.</p>
+            </article>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Деньги</p>
+              <h3>Держите часть бюджета в донгах</h3>
+              <p>Официальная валюта — вьетнамский донг (VND). Карты принимают в отелях и многих туристических местах, но небольшие кафе, рынки и локальные услуги по-прежнему удобнее оплачивать наличными.</p>
+              <p>КД МИД России отдельно предупреждает, что оплата картами российских банков и снятие наличных могут быть затруднены. Поэтому не стройте поездку вокруг одной карты: разумнее иметь запас наличных и заранее понимать, чем вы будете платить.</p>
+            </article>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Связь</p>
+              <h3>Интернет лучше решить до первой поездки из аэропорта</h3>
+              <p>Местная SIM или eSIM упрощает всё: такси, карты, переводчик, связь с отелем и страховой. КД МИД России также рекомендует по прибытии приобрести SIM-карту местного оператора.</p>
+              <p>Если прилетаете поздно и не хотите разбираться с приложениями в аэропорту, заранее сохраните адрес отеля и контакт трансфера в телефоне — желательно офлайн.</p>
+              <Link className={s.more} href="/ru/free-vietnam-esim">Бесплатная eSIM для первой поездки →</Link>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <article className="rounded-[2rem] border border-[#06251b]/10 bg-white/75 p-6 md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Транспорт</p>
-            <h2 className="mt-3 text-3xl font-black">Grab есть, но это не единственный вариант</h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-[#08271e]/72">
-              <p>
-                На Фукуоке используют Grab, Xanh SM и Maxim. Для коротких поездок это часто самый простой вариант. На север также ходят автобусы VinBus, поэтому из некоторых районов можно заметно сэкономить на дороге.
-              </p>
-              <p>
-                С багажом, маленькими детьми, ранним выездом или маршрутом из нескольких точек заранее согласованный автомобиль часто удобнее: вы знаете время подачи и не собираете поездку заново после каждой остановки.
-              </p>
-            </div>
-          </article>
-
-          <article className="rounded-[2rem] border border-[#06251b]/10 bg-white/75 p-6 md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Деньги</p>
-            <h2 className="mt-3 text-3xl font-black">Держите часть бюджета в донгах</h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-[#08271e]/72">
-              <p>
-                Официальная валюта — вьетнамский донг (VND). Карты принимают в отелях и многих туристических местах, но небольшие кафе, рынки и локальные услуги по-прежнему удобнее оплачивать наличными.
-              </p>
-              <p>
-                КД МИД России отдельно предупреждает, что оплата картами российских банков и снятие наличных могут быть затруднены. Поэтому не стройте поездку вокруг одной карты: разумнее иметь запас наличных и заранее понимать, чем вы будете платить.
-              </p>
-            </div>
-          </article>
-
-          <article className="rounded-[2rem] border border-[#06251b]/10 bg-white/75 p-6 md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Связь</p>
-            <h2 className="mt-3 text-3xl font-black">Интернет лучше решить до первой поездки из аэропорта</h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-[#08271e]/72">
-              <p>
-                Местная SIM или eSIM упрощает всё: такси, карты, переводчик, связь с отелем и страховой. КД МИД России также рекомендует по прибытии приобрести SIM-карту местного оператора.
-              </p>
-              <p>
-                Если прилетаете поздно и не хотите разбираться с приложениями в аэропорту, заранее сохраните адрес отеля и контакт трансфера в телефоне — желательно офлайн.
-              </p>
-            </div>
-          </article>
-        </section>
-
-        <section className="rounded-[2rem] bg-[#06251b] p-6 text-white md:p-10">
-          <p className="text-sm font-extrabold uppercase tracking-[.18em] text-amber-300">3 острова или 4 острова?</p>
-          <h2 className="mt-3 max-w-4xl text-3xl font-black md:text-5xl">Цифра в названии тура почти ничего не говорит о качестве дня</h2>
-          <p className="mt-5 max-w-4xl text-lg leading-relaxed text-white/75">
-            У разных операторов «3 острова» и «4 острова» могут означать разные остановки и разную длительность. Перед оплатой задайте шесть вопросов — и сравнение станет намного понятнее.
-          </p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section className={s.section} aria-labelledby="pqh-islands">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>3 острова или 4 острова?</p><h2 id="pqh-islands" className={s.orn}>Цифра в названии тура почти ничего не говорит о качестве дня</h2><p>У разных операторов «3 острова» и «4 острова» могут означать разные остановки и разную длительность. Перед оплатой задайте шесть вопросов — и сравнение станет намного понятнее.</p></div>
+          <ol className={s.steps} style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
             {[
               "Сколько реального времени мы проведём на катере?",
               "Сколько будет остановок для снорклинга и сколько времени на каждой?",
@@ -398,136 +320,98 @@ export default function PhuQuocHelpPage() {
               "Что именно входит в обед и напитки?",
               "Откуда забирают и есть ли доплата за наш район/отель?",
               "Что происходит с маршрутом, если море или ветер меняются?",
-            ].map((item) => (
-              <div key={item} className="rounded-2xl bg-white/10 p-5 font-semibold leading-relaxed ring-1 ring-white/10">
-                {item}
-              </div>
+            ].map((item, i) => (
+              <li key={item} className={s.card}><b>{i + 1}</b><span>{item}</span></li>
             ))}
-          </div>
-          <p className="mt-6 max-w-4xl leading-relaxed text-white/70">
-            Если вы едете с маленькими детьми, не любите долгий день на воде или быстро укачивает — более короткая программа часто лучше. Если цель именно снорклинг и острова, наоборот, смотрите на время в море и точки остановок, а не на красивое название пакета.
-          </p>
-        </section>
+          </ol>
+          <p className={s.notice}>Если вы едете с маленькими детьми, не любите долгий день на воде или быстро укачивает — более короткая программа часто лучше. Если цель именно снорклинг и острова, наоборот, смотрите на время в море и точки остановок, а не на красивое название пакета.</p>
+        </div>
+      </section>
 
-        <section className="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
-          <div className="rounded-[2rem] bg-[#efe5c8] p-6 md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Фукуок с детьми</p>
-            <h2 className="mt-3 text-3xl font-black">Один главный план на день — обычно достаточно</h2>
-            <p className="mt-5 leading-relaxed text-[#08271e]/72">
-              Safari, VinWonders, пляж, катер и Sunset Town по отдельности могут быть отличными идеями. Проблема начинается, когда их пытаются соединить в один день. С ребёнком полезнее выбрать одну главную активность и оставить запас времени на еду, сон и дорогу.
-            </p>
-            <p className="mt-4 leading-relaxed text-[#08271e]/72">
-              Напишите возраст ребёнка и район отеля — мы предложим спокойную последовательность, а не программу «успеть всё».
-            </p>
+      <section className={s.sectionIvory} aria-label="Фукуок с детьми и самостоятельно">
+        <div className={s.wrap}>
+          <div className={s.grid2}>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Фукуок с детьми</p>
+              <h3>Один главный план на день — обычно достаточно</h3>
+              <p>Safari, VinWonders, пляж, катер и Sunset Town по отдельности могут быть отличными идеями. Проблема начинается, когда их пытаются соединить в один день. С ребёнком полезнее выбрать одну главную активность и оставить запас времени на еду, сон и дорогу.</p>
+              <p>Напишите возраст ребёнка и район отеля — мы предложим спокойную последовательность, а не программу «успеть всё».</p>
+            </article>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.cond}>Что можно посмотреть самостоятельно</p>
+              <h3>Не всё на Фукуоке требует экскурсии</h3>
+              <ul className={s.check}>
+                {[
+                  "Duong Dong и вечерний рынок — удобно оставить на свободный вечер.",
+                  "Long Beach и многие пляжные точки можно посещать самостоятельно.",
+                  "Grand World можно совместить с другими северными локациями без отдельной обзорной экскурсии.",
+                  "Bai Sao или Khem удобно включить в южный день, если погода и дорога подходят.",
+                  "Организация особенно полезна для морских маршрутов, большого количества билетов, частной машины или русскоязычного сопровождения.",
+                ].map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <div className="rounded-[2rem] bg-white p-6 shadow-sm md:p-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Что можно посмотреть самостоятельно</p>
-            <h2 className="mt-3 text-3xl font-black">Не всё на Фукуоке требует экскурсии</h2>
-            <ul className="mt-6 space-y-4 text-[#08271e]/72">
-              {[
-                "Duong Dong и вечерний рынок — удобно оставить на свободный вечер.",
-                "Long Beach и многие пляжные точки можно посещать самостоятельно.",
-                "Grand World можно совместить с другими северными локациями без отдельной обзорной экскурсии.",
-                "Bai Sao или Khem удобно включить в южный день, если погода и дорога подходят.",
-                "Организация особенно полезна для морских маршрутов, большого количества билетов, частной машины или русскоязычного сопровождения.",
-              ].map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="font-black text-green-700" aria-hidden="true">✓</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      <section id="emergency" className={s.section} aria-labelledby="pqh-sos">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Сохраните в телефон</p><h2 id="pqh-sos" className={s.orn}>Экстренные номера во Вьетнаме</h2></div>
+          <div className={s.facts} style={{ gridTemplateColumns: "repeat(3,minmax(0,1fr))" }}>
+            <div className={s.fact}><small>Полиция</small><b>113</b></div>
+            <div className={s.fact}><small>Пожарная</small><b>114</b></div>
+            <div className={s.fact}><small>Скорая</small><b>115</b></div>
           </div>
-        </section>
+          <div className={`${s.card} ${s.block}`} style={{ marginTop: 16 }}>
+            <p>Если ситуация не угрожает жизни, сначала свяжитесь со страховой по номеру в полисе и уточните, в какую клинику ехать. Официальная памятка КД МИД России предупреждает, что самостоятельное обращение иногда может повлиять на оплату расходов страховой компанией.</p>
+            <p>Экстренный телефон Генерального консульства РФ в Хошимине: <strong>+84 903 084 588</strong>. Этот номер предназначен именно для чрезвычайных ситуаций российских граждан, а не для обычных консульских консультаций.</p>
+          </div>
+        </div>
+      </section>
 
-        <section id="emergency" className="scroll-mt-6 rounded-[2rem] border-2 border-red-200 bg-red-50 p-6 md:p-9">
-          <p className="text-sm font-extrabold uppercase tracking-[.18em] text-red-700">Сохраните в телефон</p>
-          <h2 className="mt-3 text-3xl font-black text-red-950">Экстренные номера во Вьетнаме</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-white p-5"><p className="text-sm font-bold text-red-700">Полиция</p><p className="mt-1 text-3xl font-black">113</p></div>
-            <div className="rounded-2xl bg-white p-5"><p className="text-sm font-bold text-red-700">Пожарная служба</p><p className="mt-1 text-3xl font-black">114</p></div>
-            <div className="rounded-2xl bg-white p-5"><p className="text-sm font-bold text-red-700">Скорая помощь</p><p className="mt-1 text-3xl font-black">115</p></div>
+      <section className={s.sectionIvory} aria-labelledby="pqh-org">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Если всё-таки нужна организация</p><h2 id="pqh-org" className={s.orn}>Сначала совет. Бронирование — только если оно действительно упрощает ваш день.</h2><p>GoVietStay может помочь с аэропортовым трансфером, частной машиной, морскими программами, билетами и индивидуальными поездками по Фукуоку. Но если до нужного места проще доехать самостоятельно, мы так и скажем.</p></div>
+          <div className={s.related}>
+            <Link className={s.card} href="/ru/tours/phu-quoc"><b>Экскурсии и цены на Фукуоке →</b><span>Острова, Хон Тхом, частные программы</span></Link>
+            <Link className={s.card} href="/ru/phu-quoc/individualnye-ekskursii"><b>Индивидуальные поездки →</b><span>Своя машина и свой темп</span></Link>
+            <Link className={s.card} href="/ru/phu-quoc/transport"><b>Транспорт на Фукуоке →</b><span>Grab, VinBus, трансфер</span></Link>
           </div>
-          <div className="mt-5 space-y-3 leading-relaxed text-red-950/75">
-            <p>
-              Если ситуация не угрожает жизни, сначала свяжитесь со страховой по номеру в полисе и уточните, в какую клинику ехать. Официальная памятка КД МИД России предупреждает, что самостоятельное обращение иногда может повлиять на оплату расходов страховой компанией.
-            </p>
-            <p>
-              Экстренный телефон Генерального консульства РФ в Хошимине: <strong>+84 903 084 588</strong>. Этот номер предназначен именно для чрезвычайных ситуаций российских граждан, а не для обычных консульских консультаций.
-            </p>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="rounded-[2rem] bg-white p-6 shadow-sm md:p-9">
-          <div className="max-w-4xl">
-            <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Если всё-таки нужна организация</p>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">Сначала совет. Бронирование — только если оно действительно упрощает ваш день.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-[#08271e]/72">
-              GoVietStay может помочь с аэропортовым трансфером, частной машиной, морскими программами, билетами и индивидуальными поездками по Фукуоку. Но если до нужного места проще доехать самостоятельно, мы так и скажем.
-            </p>
-          </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-green-800 px-6 py-4 font-black text-white transition hover:bg-green-900">
-              Получить бесплатный совет
-            </a>
-            <Link href="/ru/tours/phu-quoc" className="rounded-full border border-green-800/25 px-6 py-4 font-bold text-green-900 transition hover:bg-green-50">
-              Посмотреть экскурсии на Фукуоке
-            </Link>
-          </div>
-        </section>
-
-        <section className="rounded-[2rem] border border-[#06251b]/10 bg-white/70 p-6 md:p-9">
-          <p className="text-sm font-extrabold uppercase tracking-[.18em] text-green-800">Источники и проверка информации</p>
-          <h2 className="mt-3 text-3xl font-black">Мы не хотим, чтобы этот гид был «ещё одной SEO-страницей»</h2>
-          <p className="mt-4 max-w-4xl leading-relaxed text-[#08271e]/70">
-            Практические факты сверены по русскоязычным источникам, которыми пользуются путешественники, и по официальным материалам Консульского департамента МИД России. Информация о погоде, транспорте и локальных условиях меняется — поэтому перед поездкой на катере, дальним трансфером или обращением за медицинской помощью проверяйте актуальную ситуацию на дату поездки.
-          </p>
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
+      <section className={s.section} aria-labelledby="pqh-src">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Источники и проверка информации</p><h2 id="pqh-src">Откуда эти данные</h2><p>Практические факты сверены по русскоязычным источникам, которыми пользуются путешественники, и по официальным материалам Консульского департамента МИД России. Погода, транспорт и локальные условия меняются — проверяйте актуальную ситуацию на дату поездки.</p></div>
+          <div className={s.grid2}>
             {sources.map((source) => (
-              <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer" className="rounded-3xl border border-[#06251b]/10 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-                <p className="font-black text-green-800">{source.label} ↗</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#08271e]/65">{source.text}</p>
-              </a>
+              <a key={source.href} href={source.href} {...ruExt} className={`${s.card} ${s.block}`}><b>{source.label} ↗</b><p style={{ marginTop: 8 }}>{source.text}</p></a>
             ))}
           </div>
-          <p className="mt-6 text-sm font-semibold text-[#08271e]/55">Обновлено: 9 сентября 2026 года.</p>
-        </section>
+          <p className={s.fine}>Обновлено: 9 сентября 2026 года.</p>
+        </div>
+      </section>
 
-        <section className="rounded-[2rem] bg-white p-6 shadow-sm md:p-9">
-          <h2 className="text-3xl font-black">Частые вопросы о Фукуоке</h2>
-          <div className="mt-5 divide-y divide-[#06251b]/10">
-            {faq.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="cursor-pointer list-none pr-8 text-lg font-bold">
-                  {item.question}
-                  <span aria-hidden="true" className="float-right text-green-700 transition group-open:rotate-45">＋</span>
-                </summary>
-                <p className="mt-3 max-w-4xl leading-relaxed text-[#08271e]/68">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+      <section className={s.sectionIvory} aria-labelledby="pqh-faq">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Вопросы</p><h2 id="pqh-faq" className={s.orn}>Частые вопросы о Фукуоке</h2></div>
+          <div className={s.faq}>{faq.map((item, i) => <details key={item.question} open={i === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+        </div>
+      </section>
 
-        <section className="rounded-[2rem] bg-green-800 p-7 text-center text-white md:p-12">
-          <p className="text-sm font-extrabold uppercase tracking-[.2em] text-green-200">GoVietStay · местная поддержка на русском</p>
-          <h2 className="mx-auto mt-3 max-w-4xl text-3xl font-black md:text-5xl">Напишите отель и количество дней — начнём с бесплатного плана</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/80">
-            Не нужно заранее знать названия экскурсий. Скажите, где вы живёте, кто с вами и что вам нравится — мы поможем собрать нормальный маршрут по Фукуоку на русском языке.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-6 py-4 font-black text-green-900 transition hover:bg-green-50">
-              Написать в WhatsApp
-            </a>
-            <a href="https://t.me/GoVietStay" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-6 py-4 font-bold transition hover:bg-white/10">
-              Telegram
-            </a>
+      <section className={s.final} aria-labelledby="pqh-cta">
+        <div className={s.wrap}>
+          <p className={s.eyebrow} style={{ justifyContent: "center" }}>GoVietStay · местная поддержка на русском</p>
+          <h2 id="pqh-cta" className={s.orn}>Напишите отель и количество дней — начнём с бесплатного плана</h2>
+          <p>Не нужно заранее знать названия экскурсий. Скажите, где вы живёте, кто с вами и что вам нравится — мы поможем собрать нормальный маршрут по Фукуоку на русском языке.</p>
+          <div className={s.finalActions}>
+            <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
+            <a className={s.btnWa} href={whatsappUrl} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
           </div>
-          <p className="mt-5 text-sm text-white/65">WhatsApp: +84 937 762 607</p>
-        </section>
-      </div>
+        </div>
+      </section>
+      <RuFooter />
+      <RuBar source={src} whatsapp={whatsappUrl} />
     </main>
   );
 }
-
-

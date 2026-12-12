@@ -1,8 +1,8 @@
 import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
@@ -20,6 +20,7 @@ import {
   Waves,
 } from "lucide-react";
 import BookingPanelRu from "./BookingPanelRu";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles, ruTg } from "../../../../components/ru/RuShell";
 import styles from "../../../tours/heritage-train-da-nang-hue/page.module.css";
 
 const ROOT = "https://www.govietstay.com";
@@ -226,39 +227,28 @@ export default function HeritageTrainRussianPage() {
     <main className={styles.site} lang="ru">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <header className={styles.header}>
-        <a href="/ru" className={styles.brand} aria-label="GoVietStay — главная страница на русском">
-          <Image src="/brand/govietstay-official-logo.jpg" alt="GoVietStay" width={44} height={44} />
-          <span><strong>GoVietStay</strong><small>МЕСТНАЯ ПОДДЕРЖКА</small></span>
-        </a>
-        <nav className={styles.nav} aria-label="Навигация по странице">
-          <a href="#experience">О путешествии</a>
-          <a href="#itinerary">Маршрут</a>
-          <a href="#faq">Вопросы</a>
-        </nav>
-        <a href={EN} className={styles.headerLang} lang="en" hrefLang="en" aria-label="English version">EN</a>
-        <a className={styles.headerCta} href="#plan">Спланировать <ArrowUpRight size={16} /></a>
-      </header>
-
-      <section className={styles.hero}>
-        <div className={styles.heroText}>
-          <div className={styles.heroEyebrow}><span className={styles.eyebrowLine} /> ЦЕНТРАЛЬНЫЙ ВЬЕТНАМ <span className={styles.heroDot} /> ОДИН ДЕНЬ</div>
-          <h1>Из Дананга в Хюэ <em>на поезде наследия</em></h1>
-          <p className={styles.heroTagline}>Там, где горы встречаются с морем, сама дорога становится частью путешествия.</p>
-          <p className={styles.heroDescription}>Проедьте вдоль побережья через перевал Хайван, откройте для себя императорский Хюэ и вернитесь в Дананг в тот же день.</p>
-          <div className={styles.heroActions}>
-            <a href="#plan" className={styles.primaryButton}>Составить мой маршрут <ArrowUpRight size={18} /></a>
-            <a href="#film" className={styles.textButton}><span className={styles.playCircle}><Play size={16} fill="currentColor" /></span> Смотреть видео</a>
+      <div className={ruStyles.page} style={{ minHeight: 0, paddingBottom: 0 }}>
+        <RuHeader source="train" />
+        <section className={ruStyles.hero} aria-labelledby="train-title">
+          <div className={ruStyles.heroInner}>
+            <div>
+              <nav aria-label="Хлебные крошки" className={ruStyles.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/danang">Дананг</Link><span aria-hidden="true">/</span><span aria-current="page">Поезд в Хюэ</span></nav>
+              <p className={ruStyles.pill}>Центральный Вьетнам · один день</p>
+              <h1 id="train-title">Из Дананга в Хюэ <em>на поезде наследия</em></h1>
+              <p className={ruStyles.lead}>Там, где горы встречаются с морем, сама дорога становится частью путешествия. Проедьте вдоль побережья через перевал Хайван, откройте для себя императорский Хюэ и вернитесь в Дананг в тот же день.</p>
+              <div className={ruStyles.actions}>
+                <a className={ruStyles.btnTg} href={ruTg("train", "hero")} {...ruExt}><RuIco name="telegram" size={22} />Маршрут и цена в Telegram</a>
+                <a className={ruStyles.btnWa} href={directWhatsApp} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
+              </div>
+              <ul className={ruStyles.assure}><li>Индивидуальный подход</li><li>Цена до бронирования</li><li><a href="#film">Смотреть видео из окна поезда</a></li></ul>
+              <p className={ruStyles.fine} style={{ textAlign: "left" }}><a href={EN} lang="en" hrefLang="en">English version</a></p>
+            </div>
+            <div className={ruStyles.heroVisual}>
+              <Image className={ruStyles.heroImg} src={`${MEDIA}/heritage-train-bridge-hai-van.jpeg`} alt="Промоизображение синего поезда на мосту среди гор и зелени рядом с морем" width={1122} height={1402} priority sizes="(max-width: 1000px) 100vw, 540px" quality={78} />
+            </div>
           </div>
-          <div className={styles.heroFoot}><ShieldCheck size={16} /> Индивидуальный подход <span /> Поддержка 24/7 <span /> Цена до бронирования</div>
-        </div>
-        <div className={styles.heroVisual}>
-          <Image src={`${MEDIA}/heritage-train-bridge-hai-van.jpeg`} alt="Промоизображение синего поезда на мосту среди гор и зелени рядом с морем" fill priority sizes="(max-width: 900px) 100vw, 52vw" className={styles.heroImage} />
-          <div className={styles.heroImageTint} />
-          <div className={styles.heroVisualNote}><Mountain size={16} /> ПОБЕРЕЖЬЕ ПЕРЕВАЛА ХАЙВАН <span>01 / 03</span></div>
-          <a href="#experience" className={styles.scrollCue} aria-label="Смотреть путешествие"><ArrowDownRight size={22} /></a>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className={styles.factRibbon} aria-label="Главное о поездке">
         <div><TrainFront /><span><strong>Живописный поезд утром</strong><small>Дананг → Хюэ через перевал Хайван</small></span></div>
@@ -398,13 +388,10 @@ export default function HeritageTrainRussianPage() {
         <BookingPanelRu />
       </section>
 
-      <footer className={styles.footer}>
-        <a href="/ru" className={styles.footerBrand}>GoVietStay<span>Trusted Local Support</span></a>
-        <p>Дананг · Хойан · Хюэ · Фукуок</p>
-        <div><a href="/ru">Главная</a><a href="/ru/tours/phu-quoc">Другие туры</a><a href={EN} hrefLang="en" lang="en">English version</a></div>
-        <small>© 2026 GoVietStay. Независимое планирование путешествий; мы не являемся железнодорожным перевозчиком. Расписание и услуги подтверждаются перед бронированием.</small>
-      </footer>
-      <a className={styles.mobileSticky} href="#plan"><MessageCircle size={18} /> Рассчитать поездку в Хюэ <ArrowUpRight size={17} /></a>
+      <div className={ruStyles.page} style={{ minHeight: 0 }}>
+        <RuFooter />
+        <RuBar source="train" whatsapp={directWhatsApp} />
+      </div>
     </main>
   );
 }

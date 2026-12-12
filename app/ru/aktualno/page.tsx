@@ -8,7 +8,7 @@ const canonical = "https://www.govietstay.com/ru/aktualno";
 export const metadata: Metadata = {
   title: "Актуально во Вьетнаме — Дананг, Хойан и Хюэ",
   description: "Живые обновления, советы местной команды, реальные истории и маршруты по Данангу, Хойану и Хюэ для русскоговорящих гостей.",
-  alternates: { canonical },
+  alternates: { canonical, languages: { ru: canonical } },
   keywords: [
     "Дананг на русском",
     "экскурсии Дананг",

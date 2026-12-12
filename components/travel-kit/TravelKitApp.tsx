@@ -36,6 +36,7 @@ import {
   type ToolSlug,
 } from "@/lib/travel-kit/types";
 import styles from "./travel-kit.module.css";
+import { ruTelegram } from "@/lib/russia/channels";
 import { FamilyPlanner } from "./FamilyPlanner";
 import { FamilyFoodGuide } from "./FamilyFoodGuide";
 import { HybridPremiumIntro } from "./HybridPremiumIntro";
@@ -289,7 +290,7 @@ export function TravelKitApp({ lang, tool, initialCity, weather, rates }: Props)
         <header className={styles.header}>
           <div className={styles.brandRow}>
             <div className={styles.brandLockup}>
-              <a className={styles.logoLink} href="https://govietstay.com" onKeyDown={activateOnSpace}>
+              <a className={styles.logoLink} href={lang === "ru" ? "/ru" : "https://govietstay.com"} onKeyDown={activateOnSpace}>
                 <span className={styles.logoChip}>
                   <Image
                     src="/brand/govietstay-official-logo.jpg"
@@ -329,6 +330,11 @@ export function TravelKitApp({ lang, tool, initialCity, weather, rates }: Props)
                 </a>
               ))}
             </nav>
+            {lang === "ru" ? (
+              <a className={styles.ruTg} href={ruTelegram("ru_travel_kit_" + (tool ?? "home"))} target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5l18.5-7.1c.9-.3 1.6.2 1.4 1.2Z"/></svg>
+              </a>
+            ) : null}
           </div>
           <div className={styles.toolRow}>
             <div className={styles.toolLead}>
@@ -392,6 +398,9 @@ export function TravelKitApp({ lang, tool, initialCity, weather, rates }: Props)
                 copy.weatherUnavailable
               )}
             </p>
+            {lang === "ru" ? (
+              <Link className={styles.ruTours} href="/ru#catalog">Экскурсии и цены →</Link>
+            ) : null}
           </div>
         </header>
         <nav className={styles.rail} aria-label={copy.navLabel}>

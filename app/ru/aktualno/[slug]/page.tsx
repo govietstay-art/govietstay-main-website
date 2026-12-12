@@ -2,7 +2,15 @@ import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AktualnoFooter, AktualnoHeader } from "../../../../components/AktualnoPage";
+import Image from "next/image";
+import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../../components/ru/RuShell";
+
+// Low-resolution source photos replaced in the hero only (OG/schema keep article.image).
+const HERO_FIX: Record<string, string> = {
+  "/tour/bana.jpg": "/social/golden-bridge-group.webp",
+  "/tour/cham.jpg": "/tour/cham-island/guest-on-island.jpg",
+  "/tour/combo-1-ru-v2.png": "/tour/coconut.jpg",
+};
 import JsonLd from "../../../../components/JsonLd";
 import { aktualnoArticles, getAktualnoArticle } from "../../../../lib/aktualnoArticles";
 
@@ -22,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical },
+    alternates: { canonical, languages: { ru: canonical } },
     openGraph: {
       type: "article",
       locale: "ru_RU",
@@ -74,53 +82,87 @@ export default async function AktualnoArticlePage({ params }: Props) {
     ],
   };
 
+  const heroSrc = HERO_FIX[article.image.replace("https://www.govietstay.com", "")] ?? article.image.replace("https://www.govietstay.com", "");
+  const src = `akt_${article.slug.replace(/-/g, "_")}`;
   return (
-    <div className="aktualno-page">
+    <main className={s.page} lang="ru">
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
-      <AktualnoHeader />
-      <main>
-        <article>
-          <header className="akt-article-hero">
-            <img src={article.image} alt={article.imageAlt} />
-            <div className="akt-article-shade" />
-            <div className="akt-shell akt-article-hero-content">
-              <Link href="/ru/aktualno" className="akt-back">← Все материалы</Link>
-              <div className="akt-tag-row"><span className={`akt-badge ${article.category}`}>{article.categoryLabel}</span><span>{article.location}</span></div>
+      <RuHeader source={src} />
+      <article>
+        <header className={s.hero}>
+          <div className={s.heroInner}>
+            <div>
+              <nav aria-label="Хлебные крошки" className={s.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><Link href="/ru/aktualno">Актуально</Link><span aria-hidden="true">/</span><span aria-current="page">{article.categoryLabel}</span></nav>
+              <p className={s.pill}>{article.categoryLabel} · {article.location}</p>
               <h1>{article.title}</h1>
-              <p>{article.excerpt}</p>
-              <div className="akt-byline"><img src="https://www.govietstay.com/founder/david-founder.png" alt="David Tran" /><div><strong>David Tran · GoVietStay Local Team</strong><span>{article.displayDate} · {article.readingTime}</span></div></div>
+              <p className={s.lead}>{article.excerpt}</p>
+              <p className={s.alt}>Дэвид Тран и местная команда GoVietStay · {article.displayDate} · {article.readingTime}</p>
+              <div className={s.actions} style={{ marginTop: 18 }}>
+                <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Спросить в Telegram</a>
+                <Link className={s.btnGhost} href={article.relatedTourUrl}>{article.relatedTourLabel}</Link>
+              </div>
             </div>
-          </header>
-
-          <div className="akt-shell akt-article-layout">
-            <aside className="akt-aside">
-              <span className="akt-aside-label">В ЭТОМ МАТЕРИАЛЕ</span>
-              {article.sections.map((section, index) => <a key={section.heading} href={`#section-${index + 1}`}>{section.heading}</a>)}
-              {article.faq && <a href="#faq">Частые вопросы</a>}
-              <div className="akt-aside-help"><strong>Нужна помощь сейчас?</strong><p>Местная команда ответит на русском.</p><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a></div>
-            </aside>
-
-            <div className="akt-article-content">
-              <div className="akt-summary"><span>Короткий ответ</span><p>{article.summary}</p></div>
-              {article.sections.map((section, index) => (
-                <section key={section.heading} id={`section-${index + 1}`}>
-                  <span className="akt-section-number">0{index + 1}</span>
-                  <h2>{section.heading}</h2>
-                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-                </section>
-              ))}
-              {article.faq && <section className="akt-faq" id="faq"><span className="akt-section-number">FAQ</span><h2>Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}<span>+</span></summary><p>{item.answer}</p></details>)}</section>}
-              <div className="akt-article-cta"><h2>Получите точное подтверждение перед поездкой</h2><p>Дата, отель, количество взрослых и детей — этого достаточно, чтобы начать.</p><div><a className="akt-primary-button" href={whatsapp} target="_blank" rel="noreferrer">Написать в WhatsApp ↗</a><a className="akt-text-button" href={article.relatedTourUrl}>{article.relatedTourLabel} →</a></div></div>
+            <div className={s.heroVisual}>
+              <Image className={s.heroImg} src={heroSrc} alt={article.imageAlt} width={1600} height={1400} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
             </div>
           </div>
-        </article>
+        </header>
 
-        <section className="akt-related"><div className="akt-shell"><div className="akt-related-heading"><div><span className="section-index">ЧИТАТЬ ДАЛЬШЕ</span><h2>Полезно перед поездкой</h2></div><Link href="/ru/aktualno">Все материалы →</Link></div><div className="akt-related-grid">{related.map((item) => <Link href={`/ru/aktualno/${item.slug}`} key={item.slug} className="akt-related-card"><img src={item.image} alt={item.imageAlt} /><div><span>{item.categoryLabel}</span><h3>{item.title}</h3><b>Читать →</b></div></Link>)}</div></div></section>
-      </main>
-      <AktualnoFooter />
-    </div>
+        <section className={s.section} aria-label="Короткий ответ">
+          <div className={s.wrap}>
+            <div className={`${s.card} ${s.answer}`}><p className={s.eyebrow}>Короткий ответ</p><p>{article.summary}</p></div>
+          </div>
+        </section>
+
+        <section className={s.sectionIvory} aria-label="Материал">
+          <div className={s.wrap} style={{ maxWidth: 860 }}>
+            <div style={{ display: "grid", gap: 18 }}>
+              {article.sections.map((section, index) => (
+                <section key={section.heading} id={`section-${index + 1}`} className={`${s.card} ${s.block}`}>
+                  <p className={s.eyebrow}>0{index + 1}</p>
+                  <h2>{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.bullets && <ul className={s.check}>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {article.faq && (
+          <section className={s.section} id="faq" aria-labelledby="akt-faq">
+            <div className={s.wrap} style={{ maxWidth: 860 }}>
+              <div className={s.head}><p className={s.eyebrow}>FAQ</p><h2 id="akt-faq" className={s.orn}>Частые вопросы</h2></div>
+              <div className={s.faq}>{article.faq.map((item, i) => <details key={item.question} open={i === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+            </div>
+          </section>
+        )}
+      </article>
+
+      <section className={s.sectionIvory} aria-labelledby="akt-related">
+        <div className={s.wrap}>
+          <div className={s.head}><p className={s.eyebrow}>Читать дальше</p><h2 id="akt-related">Полезно перед поездкой</h2><p><Link className={s.more} href="/ru/aktualno">Все материалы →</Link></p></div>
+          <div className={s.related}>
+            {related.map((item) => <Link href={`/ru/aktualno/${item.slug}`} key={item.slug} className={s.card}><b>{item.title} →</b><span>{item.categoryLabel}</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <section className={s.final} aria-labelledby="akt-cta">
+        <div className={s.wrap}>
+          <p className={s.eyebrow} style={{ justifyContent: "center" }}>GoVietStay · поддержка на русском</p>
+          <h2 id="akt-cta" className={s.orn}>Получите точное подтверждение перед поездкой</h2>
+          <p>Дата, отель, количество взрослых и детей — этого достаточно, чтобы начать.</p>
+          <div className={s.finalActions}>
+            <a className={s.btnTg} href={ruTg(src, "final")} {...ruExt}><RuIco name="telegram" size={22} />Telegram</a>
+            <a className={s.btnWa} href={whatsapp} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />Написать в WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <RuFooter />
+      <RuBar source={src} whatsapp={whatsapp} />
+    </main>
   );
 }

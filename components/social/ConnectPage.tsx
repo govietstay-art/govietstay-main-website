@@ -136,7 +136,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const heroPrimary = tw ? line : wa;
   const heroSecondary = tw ? wa : tg;
 
-  const socialIds = ["youtube", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "ok", "line-community-tw"];
+  const socialIds = ["youtube", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "ok", "dzen", "line-community-tw"];
   const socialLabel: Record<string, string> = {
     youtube: "@govietstay",
     instagram: "@govietstay",

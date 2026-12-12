@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["снорклинг Фукуок", "снорклинг на Фукуоке", "3 острова Фукуок", "4 острова Фукуок"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/snorkling",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/snorkling" },
   },
   robots: {
     index: true,
@@ -27,12 +28,12 @@ export const metadata: Metadata = {
 const config = {
   "eyebrow": "Море и острова",
   "title": "Снорклинг на Фукуоке: сначала выберите формат моря, потом количество островов.",
-  "lead": "Южные острова подходят тем, кто хочет активный полный день и island hopping. Север может быть спокойнее. Частный формат нужен тем, кому важны темп, маленькая группа и больше контроля над маршрутом.",
+  "lead": "Южные острова подходят тем, кто хочет активный полный день с переездами между островами. Север может быть спокойнее. Частный формат нужен тем, кому важны темп, маленькая группа и больше контроля над маршрутом.",
   "chips": [
     "Южные острова",
     "Север",
-    "3 vs 4 острова",
-    "Private sea day"
+    "3 или 4 острова",
+    "Частный морской день"
   ],
   "facts": [
     {
@@ -51,7 +52,7 @@ const config = {
   "sections": [
     {
       "kicker": "Юг",
-      "title": "Южные острова — классический island hopping",
+      "title": "Южные острова — классический маршрут по островам",
       "body": "Большинство популярных программ строятся вокруг скоростного катера, нескольких остановок, купания и снорклинга. Это активный день с ранним стартом и возвращением во второй половине дня."
     },
     {
@@ -115,5 +116,5 @@ const config = {
 };
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_snorkling" image={{ src: "/tour/phuquoc/johns/trip3-snorkeling.jpg", alt: "Снорклинг над рифом у островов Фукуока" }} />;
 }

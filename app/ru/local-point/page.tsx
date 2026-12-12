@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description: "ИИ-маршруты, подарки, курсы валют и русскоязычная поддержка GoVietStay 24/7 во Вьетнаме.",
   alternates: {
     canonical: "https://www.govietstay.com/ru/local-point",
+    languages: { ru: "https://www.govietstay.com/ru/local-point" },
   },
   openGraph: {
     title: "GoVietStay Local Point | Вьетнам на русском",

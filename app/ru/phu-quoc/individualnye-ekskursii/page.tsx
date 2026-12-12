@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: ["индивидуальные экскурсии Фукуок", "частные экскурсии Фукуок", "русский гид Фукуок", "private tour Phu Quoc"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii",
+    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii" },
   },
   robots: {
     index: true,
@@ -144,5 +145,5 @@ const config = {
 }
 
 export default function Page() {
-  return <PhuQuocLanding config={config} />;
+  return <PhuQuocLanding config={config} source="pq_individualnye_ekskursii" image={{ src: "/tour/phuquoc/johns/luxury-speedboat.jpg", alt: "Скоростной катер у островов Фукуока" }} />;
 }

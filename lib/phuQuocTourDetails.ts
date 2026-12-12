@@ -1,5 +1,6 @@
 export type PhuQuocTourDetail = {
   time: string;
+  timeRu?: string;
   transportEn: string;
   transportRu: string;
   itineraryEn: string[];
@@ -220,7 +221,7 @@ export const PHU_QUOC_TOUR_DETAILS: Record<string, PhuQuocTourDetail> = {
       "Возвращение в отель примерно к 16:00."
     ],
     includesEn: ["Round-trip transfer", "Small-group speedboat", "English-speaking guide", "Welcome drink", "Lunch and water", "Snorkeling equipment and life jackets", "Drone benefit when operating"],
-    includesRu: ["Трансфер туда/обратно", "Скоростной катер для небольшой группы", "Англоязычный гид", "Welcome drink", "Обед и вода", "Снаряжение для снорклинга и спасательные жилеты", "Съёмка дроном, когда услуга доступна"],
+    includesRu: ["Трансфер туда/обратно", "Скоростной катер для небольшой группы", "Англоязычный гид", "Приветственный напиток", "Обед и вода", "Снаряжение для снорклинга и спасательные жилеты", "Съёмка дроном, когда услуга доступна"],
     noteEn: "The exact island sequence can change with sea conditions.",
     noteRu: "Точный порядок островов может меняться в зависимости от состояния моря."
   },
@@ -257,6 +258,7 @@ export const PHU_QUOC_TOUR_DETAILS: Record<string, PhuQuocTourDetail> = {
 
   "CAMPING": {
     time: "2 days / 1 night · Day 1 08:30 to Day 2 17:00",
+    timeRu: "2 дня / 1 ночь · с 08:30 первого дня до 17:00 второго",
     transportEn: "Boat",
     transportRu: "Лодка",
     itineraryEn: [

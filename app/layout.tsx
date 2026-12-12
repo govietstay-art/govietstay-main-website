@@ -98,6 +98,8 @@ export default async function RootLayout({
   // Travel Kit opts out of site chrome and analytics. Every other route leaves this false.
   const supplierRegistration = headerList.get("x-govietstay-surface") === "supplier-registration";
   const travelKit = headerList.get("x-govietstay-surface") === "travel-kit" || supplierRegistration;
+  // Russian labels for the shared language footer on /ru pages only; other locales unchanged.
+  const ruChrome = String(locale).startsWith("ru");
   const mapsEntry = headerList.get("x-govietstay-entry") === "google_maps";
 
   return (
@@ -244,7 +246,7 @@ export default async function RootLayout({
         {mapsEntry && !travelKit ? <MapsWelcome locale={locale} /> : null}
         {children}
         {travelKit ? null : <footer
-          aria-label="GoVietStay language travel guides"
+          aria-label={ruChrome ? "Путеводители GoVietStay на разных языках" : "GoVietStay language travel guides"}
           style={{
             borderTop: "1px solid #e7e1d5",
             background: "#faf8f3",
@@ -253,7 +255,7 @@ export default async function RootLayout({
           }}
         >
           <nav
-            aria-label="Language guides"
+            aria-label={ruChrome ? "Языковые версии" : "Language guides"}
             style={{
               maxWidth: "1180px",
               margin: "0 auto",
@@ -265,8 +267,8 @@ export default async function RootLayout({
               lineHeight: 1.6,
             }}
           >
-            <strong style={{ color: "#17352e", marginRight: "4px" }}>Vietnam travel guides:</strong>
-            <a href="/community" style={{ color: "#17352e", fontWeight: 800 }}>GoVietStay Stories</a>
+            <strong style={{ color: "#17352e", marginRight: "4px" }}>{ruChrome ? "Путеводители по Вьетнаму:" : "Vietnam travel guides:"}</strong>
+            <a href="/community" style={{ color: "#17352e", fontWeight: 800 }}>{ruChrome ? "Истории GoVietStay" : "GoVietStay Stories"}</a>
             <a href="/cs/stredni-vietnam" hrefLang="cs-CZ" style={{ color: "#315c51" }}>Čeština</a>
             <a href="/ru" hrefLang="ru" style={{ color: "#315c51" }}>Русский</a>
             <a href="/it" hrefLang="it-IT" style={{ color: "#315c51" }}>Italiano</a>
