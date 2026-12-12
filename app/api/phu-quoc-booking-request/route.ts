@@ -7,7 +7,6 @@ const SUPABASE_PUBLIC_ANON_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 const DIRECT_SALES_CODE = "GVS-EN-DAVID-00"; // Owner / Direct Sales profile already enabled in Booking Master flow.
 
 import { PHU_QUOC_PUBLISHED_RATES as PRICE } from "../../../lib/phuQuocPublishedRates";
-import { johnsInternalForBooking } from "../../../lib/phuQuocJohnsInternal";
 
 function count(v:unknown){ return Math.max(0,Math.min(40,Math.floor(Number(v)||0))); }
 function text(v:unknown,max=500){ return String(v ?? "").trim().slice(0,max); }
@@ -25,7 +24,6 @@ export async function POST(req:NextRequest){
     if(!guest || !phone || !/^\d{4}-\d{2}-\d{2}$/.test(tourDate)) return NextResponse.json({error:"Missing required booking fields"},{status:400});
     const gross=item.adult*adults+item.child*children;
     const depositDue=Math.round(gross*0.30);
-    const internal=johnsInternalForBooking(text(body.tourCode,40),adults,children,gross);
     if(gross<=0) return NextResponse.json({error:"Selling price is required"},{status:400});
     const bookingCode=code();
     const notes=[
@@ -36,8 +34,6 @@ export async function POST(req:NextRequest){
       `Special request: ${text(body.request,1000)||"—"}`,
       "Passport/ID details intentionally NOT collected in public form; request securely after availability confirmation if supplier requires them.",
       "Pricing model: customer selling price = John’s Tours Published Rate; no extra markup on join-in tour.",
-      `Internal supplier net estimate: ${internal.supplierNet.toLocaleString("en-US")} VND`,
-      `Internal agency commission estimate: ${internal.commission.toLocaleString("en-US")} VND`,
       `Deposit requested (30% of published selling price): ${depositDue.toLocaleString("en-US")} VND. Transfer reference: ${bookingCode}. Deposit received: 0 VND until bank receipt is verified by GoVietStay. Availability and final price remain pending admin confirmation.`
     ].join("\n");
 

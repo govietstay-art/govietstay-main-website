@@ -45,6 +45,7 @@ jobs:
       - run: npm ci
       - run: node --experimental-strip-types scripts/check-seo-route-langs.mjs
       - run: npx tsc --noEmit --pretty false
+      - run: node --test tests/phu-quoc-net-out/route-payload.test.mjs
       - run: npm run build
       - run: node scripts/check-rendered-seo.mjs
       - run: node scripts/check-hebrew-depth.mjs
