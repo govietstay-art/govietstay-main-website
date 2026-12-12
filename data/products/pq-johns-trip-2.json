@@ -1,0 +1,138 @@
+{
+  "id": "pq-johns-trip-2",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-trip-2",
+    "TRIP 2",
+    "PQ-TRIP2",
+    "trip-2-fishing-snorkeling",
+    "trip-2-fishing-snorkeling-south"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "09:30–16:30",
+      "ru": "09:30–16:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Hotel pickup in the confirmed pickup zone and transfer toward An Thoi Harbor.",
+      "Board the boat and stop for about 30 minutes of traditional fishing with crew guidance.",
+      "Continue to Xuong Island or Gam Ghi Island for snorkeling over natural coral reefs.",
+      "Lunch is served on board.",
+      "Relax at May Rut Trong Island: swim, walk the beach, take photos or enjoy free time by the lagoon.",
+      "Return transfer to the hotel around 16:30."
+    ],
+    "ru": [
+      "Трансфер из отеля в подтверждённой зоне посадки и переезд к порту Ан Тхой.",
+      "Посадка на лодку и около 30 минут традиционной рыбалки с помощью экипажа.",
+      "Хон Сыонг или Гам Ги: снорклинг у природного кораллового рифа.",
+      "Обед подаётся на борту.",
+      "Мэй Рут Trong: купание, прогулка по пляжу, фотографии и свободное время у лагуны.",
+      "Возвращение в отель примерно к 16:30."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer in the confirmed standard pickup zone",
+      "Tour boat",
+      "English-speaking tour guide",
+      "Lunch and drinking water",
+      "Snorkeling and fishing equipment",
+      "Life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно в подтверждённой стандартной зоне",
+      "Туристическая лодка",
+      "Англоязычный гид по программе",
+      "Обед и питьевая вода",
+      "Снаряжение для снорклинга и рыбалки",
+      "Спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "South Island Fishing & Snorkeling",
+    "ru": "TRIP 2 — Рыбалка и снорклинг на юге"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-trip-2:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 650000,
+        "child": 450000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 2\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Island choice and sequence can change with sea and weather conditions."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "pq-johns-private-trip-4",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-private-trip-4",
+    "PQ-PRIVATE4",
+    "private-trip-4-3-islands-hon-thom"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "PRIVATE TRIP 4 — 3 islands + Hon Thom",
+    "ru": "PRIVATE TRIP 4 — Индивидуально: 3 острова + Хон Тхом"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-private-trip-4:private",
+      "mode": "private",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "quote_only",
+        "adult": null,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "needs_confirmation",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocSalesCatalog.ts (quoteOnly, no price published)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": null
+      }
+    }
+  ]
+}

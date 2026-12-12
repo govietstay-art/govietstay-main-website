@@ -1,0 +1,144 @@
+{
+  "id": "pq-johns-trip-3",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-trip-3",
+    "TRIP 3",
+    "PQ-TRIP3",
+    "trip-3-three-islands",
+    "trip-3-3-islands-by-boat",
+    "kz-pq-three-islands"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "08:30–17:00",
+      "ru": "08:30–17:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup and transfer to An Thoi Harbor.",
+      "Xuong Island or Buom Island: first snorkeling stop in clear water.",
+      "Gam Ghi Island: second snorkeling stop at one of Phu Quoc's larger coral areas.",
+      "Lunch on board.",
+      "May Rut Trong Island: beach time, swimming, photos and free time.",
+      "Return to the hotel around 17:00."
+    ],
+    "ru": [
+      "Трансфер и переезд в порт Ан Тхой.",
+      "Хон Сыонг или Хон Бом: первая остановка для снорклинга.",
+      "Гам Ги: второй снорклинг у одного из крупных коралловых рифов Фукуока.",
+      "Обед на борту.",
+      "Мэй Рут Trong: пляж, купание, фотографии и свободное время.",
+      "Возвращение в отель примерно к 17:00."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer in the confirmed standard pickup zone",
+      "Boat",
+      "English-speaking tour guide",
+      "Lunch and 1 bottle of water",
+      "Mask, snorkel and fins subject to size availability",
+      "Life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно в подтверждённой стандартной зоне",
+      "Лодка",
+      "Англоязычный гид",
+      "Обед и 1 бутылка воды",
+      "Маска, трубка и ласты при наличии подходящего размера",
+      "Спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/kz/phu-quoc-three-islands",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "3 Islands by Boat",
+    "ru": "TRIP 3 — 3 острова на лодке"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-trip-3:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 820000,
+        "child": 570000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 3\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "The captain may substitute islands depending on actual sea conditions."
+  ]
+}

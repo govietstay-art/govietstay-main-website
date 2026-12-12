@@ -1,0 +1,171 @@
+{
+  "id": "pq-bw-05",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-05",
+    "PQ-05",
+    "blue-waves-pq-05"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "08:15–17:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Утренний трансфер прямо к порту Антхой.",
+      "Скоростной катер до острова Май Рут Чонг; пляж, SUP и фотосъёмка.",
+      "Обед из морепродуктов по программе.",
+      "Nautilus: купание, снорклинг и водная горка.",
+      "Виды на Sunset Town с моря и возвращение."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Трансфер и скоростной катер",
+      "Посещение Nautilus",
+      "Обед из морепродуктов по программе",
+      "SUP, фото- и видеосъёмка по условиям рейса",
+      "Безалкогольные напитки и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Seawalker, дайвинг и другие платные аттракционы"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-05.jpg"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "Май Рут Тронг и круиз Nautilus за один день"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-05:join:center",
+      "mode": "join",
+      "pickupZone": "center",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1350000,
+        "child": 1150000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-05:join:north",
+      "mode": "join",
+      "pickupZone": "north",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1350000,
+        "child": 1150000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-05:join:south",
+      "mode": "join",
+      "pickupZone": "south",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1350000,
+        "child": 1150000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}
