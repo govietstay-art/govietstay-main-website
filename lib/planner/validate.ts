@@ -29,7 +29,7 @@ export function validateRequest(r: PlannerRequest, today: string): PlannerIssue[
   if (a === null) add("arrival", "date_invalid");
   if (d === null) add("departure", "date_invalid");
   if (a !== null && d !== null) {
-    if (d <= a) add("departure", "date_order");
+    if (d < a || (d === a && !r.cruise)) add("departure", "date_order");
     else if ((d - a) / DAY > 60) add("departure", "stay_too_long");
   }
   if (a !== null && t !== null && a < t) add("arrival", "date_past");
@@ -40,6 +40,14 @@ export function validateRequest(r: PlannerRequest, today: string): PlannerIssue[
 
   if (r.budgetUsdPerPerson !== undefined && (!Number.isFinite(r.budgetUsdPerPerson) || r.budgetUsdPerPerson < 0 || r.budgetUsdPerPerson > 100_000)) add("budgetUsdPerPerson", "budget_range");
   if (!Array.isArray(r.interests) || r.interests.some((i) => !INTERESTS.includes(i))) add("interests", "interest_unknown");
+  if (r.childHeightsCm && (r.childHeightsCm.length !== (r.childAges?.length ?? 0) || r.childHeightsCm.some((h) => h !== null && (!Number.isFinite(h) || h < 30 || h > 220))))
+    add("childHeightsCm", "child_height_range");
+  if (r.cruise) {
+    const c = parseDate(r.cruise.date);
+    const hhmm = (x?: string) => (x === undefined ? true : /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+    if (c === null || a === null || d === null || c < a || c > d || !hhmm(r.cruise.allAboard) || !hhmm(r.cruise.shipArrival)
+      || !r.cruise.allAboard) add("cruise", "cruise_invalid");
+  }
   if ((r.specialNeeds ?? "").length > 300) add("specialNeeds", "special_needs_too_long");
   return out;
 }

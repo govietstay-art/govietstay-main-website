@@ -6,7 +6,7 @@
 // Product Registry) will implement. Until then the provider is empty and every
 // price is "needs_confirmation".
 
-export const PLANNER_CONTRACT_VERSION = "2026-12-12.2";
+export const PLANNER_CONTRACT_VERSION = "2026-12-12.3";
 
 export type PlannerLocale = "ru" | "en" | "vi" | "it" | "zh-TW";
 export type Transport = "private_car" | "shared_tour" | "taxi_grab" | "own_motorbike" | "undecided";
@@ -21,6 +21,7 @@ export interface PlannerRequest {
   departure: string;                 // YYYY-MM-DD
   adults: number;
   childAges: number[];               // one entry per child, age 0..17
+  childHeightsCm?: (number | null)[]; // optional, aligned with childAges; needed only for height-based child rules
   budgetUsdPerPerson?: number;       // optional, total trip budget per person
   interests: Interest[];
   pace: Pace;
@@ -30,12 +31,15 @@ export interface PlannerRequest {
   transport: Transport;
   language: PlannerLocale;
   specialNeeds?: string;             // free text, max 300; never sent to any AI API
+  /** Cruise guests: a port day with a hard ship-return time. */
+  cruise?: { date: string; allAboard: string; shipArrival?: string }; // YYYY-MM-DD, "HH:MM" local, default arrival 08:00
 }
 
 export type PlannerIssueCode =
   | "destination_required" | "date_invalid" | "date_order" | "date_past"
   | "stay_too_long" | "adults_range" | "children_range" | "child_age_range"
-  | "budget_range" | "interest_unknown" | "special_needs_too_long";
+  | "budget_range" | "interest_unknown" | "special_needs_too_long"
+  | "child_height_range" | "cruise_invalid";
 
 export interface PlannerIssue { field: keyof PlannerRequest; code: PlannerIssueCode }
 
@@ -60,12 +64,25 @@ export function fromSmartTourStatus(x: SmartTourPriceStatus): PriceStatus {
  * PUBLIC sell price only. Supplier NET / cost must never be placed here
  * (the repo is public). A child price of 0 means "unconfirmed", never "free".
  */
+export type PriceBasis = "per_person" | "per_group" | "per_vehicle" | "per_service";
+
+/** Child fare tiers by age or by height. A tier price of 0 means "unconfirmed", never "free". */
+export interface ChildPolicy {
+  by: "age" | "height";
+  tiers: { upTo: number; price: number }[]; // ascending; above the last tier the child pays the adult price
+}
+
 export interface CatalogPrice {
   status: PriceStatus;
   currency: "USD" | "VND";
-  adult?: number;
-  child?: number;            // must be > 0 to be used; 0/undefined = not confirmed
-  childMaxAge?: number;      // children up to this age use `child`, older pay `adult`
+  basis?: PriceBasis;        // default per_person
+  adult?: number;            // per_person basis
+  amount?: number;           // per_group / per_vehicle (price per unit) or per_service (flat)
+  capacity?: number;         // people per group / seats per vehicle
+  childPolicy?: ChildPolicy; // per_person only
+  /** Shorthand for childPolicy by age with one tier. */
+  child?: number;
+  childMaxAge?: number;
   verifiedAt?: string;       // YYYY-MM-DD, required when status === "verified"
   source?: string;
 }
@@ -113,17 +130,29 @@ export interface PlannedItem {
   longDay: boolean;                        // programme + transfers exceed the pace's daily limit
   /** "not_quoted" while quoting is off: NO figure is attached to the item. */
   price: "not_quoted" | "verified_estimate" | "needs_confirmation";
-  estimate?: { currency: "USD" | "VND"; amount: number; verifiedAt: string };
+  estimate?: { currency: "USD" | "VND"; amount: number; verifiedAt: string; basis: PriceBasis; units: number };
   conditions: "listed" | "needs_confirmation";
   conditionsDetail?: ServiceConditions;
+  weatherPlan: "not_needed" | "alternative" | "needs_alternative";
   rainAlternativeProductId?: string;
 }
 
-export interface PlannedDay { date: string; items: PlannedItem[] }
+export interface DayTimeBudget {
+  activityHours: number; travelHours: number; mealHours: number;
+  restHours: number; bufferHours: number; totalHours: number;
+}
+
+export interface PlannedDay {
+  date: string;
+  items: PlannedItem[];
+  time: DayTimeBudget;
+  /** Cruise port day: latest time to leave the last stop so the guest is back before all-aboard. */
+  cruise?: { allAboard: string; mustLeaveLastStopBy: string };
+}
 
 export type ConfirmationTopic =
   | "price" | "availability" | "guide" | "tickets" | "hotel" | "flights"
-  | "transport" | "special_needs" | "weather_alternative" | "conditions";
+  | "transport" | "special_needs" | "weather_alternative" | "conditions" | "ship_return_time";
 
 export interface PlannerResult {
   contractVersion: string;
@@ -140,8 +169,14 @@ export interface PlannerResult {
     totals: { USD: number; VND: number } | null;   // native currencies, never mixed silently
     totalUsd: number | null;                       // VND converted only with a fresh FX rate
   };
-  budget: { status: "within" | "unknown"; totalUsd: number | null };
+  /** Tour prices only. Never compared to the whole trip budget as if it were the trip cost. */
+  budget: { status: "tours_within_budget" | "unknown"; scope: "tours_only"; toursTotalUsd: number | null };
+  tripCost: {
+    scope: "tours_only";
+    included: "tours"[];
+    notIncluded: ("hotel" | "flights" | "meals" | "local_transport" | "entrance_tickets" | "other_excluded_services")[];
+  };
   needsConfirmation: ConfirmationTopic[];
-  notes: ("catalog_empty" | "quote_disabled" | "partial_prices" | "no_fx_rate" | "budget_excluded")[];
+  notes: ("catalog_empty" | "quote_disabled" | "partial_prices" | "no_fx_rate" | "budget_excluded" | "cruise_window_too_short")[];
   handoffText: string;                // plain-text brief for Telegram / WhatsApp / Admin
 }

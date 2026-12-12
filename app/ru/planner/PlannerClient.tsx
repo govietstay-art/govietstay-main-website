@@ -22,7 +22,7 @@ const TRANSPORT_RU: Record<Transport, string> = {
 };
 const ISSUE_RU: Record<string, string> = {
   destination_required: "Выберите направление", date_invalid: "Укажите дату", date_order: "Выезд должен быть позже приезда",
-  date_past: "Дата приезда уже прошла", stay_too_long: "Не более 60 ночей", adults_range: "От 1 до 20 взрослых",
+  date_past: "Дата приезда уже прошла", cruise_invalid: "Проверьте дату захода и время «все на борт»", stay_too_long: "Не более 60 ночей", adults_range: "От 1 до 20 взрослых",
   children_range: "Слишком много детей", child_age_range: "Возраст ребёнка: 0–17", budget_range: "Проверьте бюджет",
   interest_unknown: "Неизвестный интерес", special_needs_too_long: "Не более 300 символов",
 };
@@ -90,6 +90,15 @@ export default function PlannerClient() {
         {submitted && err("childAges") && <em>{ISSUE_RU[err("childAges")!.code]}</em>}
         <label>Бюджет на человека, USD (необязательно)
           <input type="number" min={0} value={r.budgetUsdPerPerson ?? ""} onChange={(e) => set("budgetUsdPerPerson", e.target.value === "" ? undefined : Number(e.target.value))} /></label>
+        <label className={s.chk}><input type="checkbox" checked={!!r.cruise}
+          onChange={(e) => set("cruise", e.target.checked ? { date: r.arrival, allAboard: "17:00" } : undefined)} />Я приеду на круизном лайнере (один день в порту)</label>
+        {r.cruise && (
+          <div className={s.row}>
+            <label>Дата захода<input type="date" value={r.cruise.date} onChange={(e) => set("cruise", { ...r.cruise!, date: e.target.value })} /></label>
+            <label>«Все на борт» (время судна)<input type="time" value={r.cruise.allAboard} onChange={(e) => set("cruise", { ...r.cruise!, allAboard: e.target.value })} /></label>
+            {submitted && err("cruise") && <em>{ISSUE_RU.cruise_invalid}</em>}
+          </div>
+        )}
         <fieldset><legend>Интересы</legend>
           {ALL_INTERESTS.map((i) => (
             <label key={i} className={s.chk}><input type="checkbox" checked={r.interests.includes(i)}

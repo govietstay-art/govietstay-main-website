@@ -106,7 +106,8 @@ test("budget: within / over / unknown, and budget-aware selection only when quot
   const o = { catalog: cat(dear, cheap), quotingEnabled: true, today: TODAY };
   const r = buildPlan(req({ budgetUsdPerPerson: 100 }), o); // total budget 200 for 2
   assert.deepEqual(r.days.flatMap((d) => d.items.map((i) => i.productId)), ["C"]);
-  assert.equal(r.budget.status, "within");
+  assert.equal(r.budget.status, "tours_within_budget");
+  assert.equal(r.budget.scope, "tours_only");
   const none = buildPlan(req({ budgetUsdPerPerson: 10 }), { ...o, catalog: cat(cheap) }); // 40 > 20 → excluded, not "over"
   assert.equal(none.days.length, 0);
   assert.ok(none.notes.includes("budget_excluded"));
@@ -169,4 +170,81 @@ test("hotel/flight flags drive confirmation list; handoff has no price or bookin
   assert.ok(r.needsConfirmation.includes("special_needs"));
   assert.match(r.handoffText, /не бронь, не цена/);
   assert.match(r.handoffText, /коляска/);
+});
+
+const priced = (price: Partial<CatalogProduct["price"]>) =>
+  prod({ price: { status: "verified", currency: "USD", verifiedAt: "2026-12-01", ...price } });
+const O = { today: TODAY };
+
+test("pricing by group, vehicle and service; children do not change unit prices", () => {
+  const g = priced({ basis: "per_group", amount: 100, capacity: 4 });
+  assert.deepEqual(estimateProduct(g, req({ adults: 5 }), O), { currency: "USD", amount: 200, verifiedAt: "2026-12-01", basis: "per_group", units: 2 });
+  const v = priced({ basis: "per_vehicle", amount: 80, capacity: 7 });
+  assert.equal(estimateProduct(v, req({ adults: 4, childAges: [3, 6, 9, 12] }), O)?.units, 2);
+  const sv = priced({ basis: "per_service", amount: 15 });
+  assert.equal(estimateProduct(sv, req({ adults: 9 }), O)?.amount, 15);
+  assert.equal(estimateProduct(priced({ basis: "per_group", amount: 100 }), req(), O), null); // capacity missing
+  assert.equal(estimateProduct(priced({ basis: "per_vehicle", capacity: 7 }), req(), O), null); // amount missing
+});
+
+test("child policy by age tiers and by height; 0 tier and missing height never guessed", () => {
+  const byAge = priced({ adult: 50, childPolicy: { by: "age", tiers: [{ upTo: 3, price: 0 }, { upTo: 11, price: 30 }] } });
+  assert.equal(estimateProduct(byAge, req({ childAges: [8] }), O)?.amount, 130);
+  assert.equal(estimateProduct(byAge, req({ childAges: [2] }), O), null); // 0 = unconfirmed, not free
+  const byH = priced({ adult: 50, childPolicy: { by: "height", tiers: [{ upTo: 100, price: 10 }, { upTo: 130, price: 30 }] } });
+  assert.equal(estimateProduct(byH, req({ childAges: [6], childHeightsCm: [120] }), O)?.amount, 130);
+  assert.equal(estimateProduct(byH, req({ childAges: [6], childHeightsCm: [140] }), O)?.amount, 150); // above last tier: adult
+  assert.equal(estimateProduct(byH, req({ childAges: [6] }), O), null);                                  // no height given
+  assert.equal(estimateProduct(byH, req({ childAges: [6], childHeightsCm: [null] }), O), null);
+  assert.ok(validateRequest(req({ childAges: [6], childHeightsCm: [10] }), TODAY).some((i) => i.code === "child_height_range"));
+  assert.ok(validateRequest(req({ childAges: [6], childHeightsCm: [] }), TODAY).some((i) => i.code === "child_height_range"));
+});
+
+test("a tour price is never presented as the whole trip cost", () => {
+  const r = buildPlan(req({ budgetUsdPerPerson: 1000 }), { catalog: cat(prod()), quotingEnabled: true, today: TODAY });
+  assert.equal(r.tripCost.scope, "tours_only");
+  assert.deepEqual(r.tripCost.included, ["tours"]);
+  for (const k of ["hotel", "flights", "meals", "local_transport", "entrance_tickets"]) assert.ok(r.tripCost.notIncluded.includes(k as never));
+  assert.equal(r.budget.scope, "tours_only");
+  assert.equal(r.budget.toursTotalUsd, r.quote.totalUsd);
+  assert.equal(buildPlan(req(), { today: TODAY }).tripCost.included[0], "tours");
+});
+
+test("day time budget includes meal, rest and buffer; pace limits total span", () => {
+  const r = buildPlan(req({ pace: "balanced" }), { catalog: cat(prod({ durationHours: 4, travelMinutes: 30 })), today: TODAY });
+  assert.deepEqual(r.days[0].time, { activityHours: 4, travelHours: 1, mealHours: 1, restHours: 1, bufferHours: 0.5, totalHours: 7.5 });
+  const a = prod({ productId: "A", durationHours: 5, travelMinutes: 60 }), b = prod({ productId: "B", durationHours: 3, travelMinutes: 30 });
+  assert.deepEqual(buildPlan(req({ pace: "relaxed", interests: [] }), { catalog: cat(a, b), today: TODAY }).days.map((d) => d.items.length), [1, 1]);
+});
+
+test("cruise day: stays inside the all-aboard window with a return margin", () => {
+  const cruise = { date: "2027-02-01", allAboard: "17:00" };
+  const same = { arrival: "2027-02-01", departure: "2027-02-01", cruise };
+  assert.deepEqual(validateRequest(req(same), TODAY), []);
+  assert.ok(validateRequest(req({ arrival: "2027-02-01", departure: "2027-02-01" }), TODAY).some((i) => i.code === "date_order"));
+  assert.ok(validateRequest(req({ cruise: { date: "2027-03-01", allAboard: "17:00" } }), TODAY).some((i) => i.code === "cruise_invalid"));
+  assert.ok(validateRequest(req({ cruise: { date: "2027-02-02", allAboard: "5pm" } }), TODAY).some((i) => i.code === "cruise_invalid"));
+  const ok = prod({ productId: "OK", durationHours: 5, travelMinutes: 30 });     // 5+1+0.5+0.5=7h ≤ 17-8-1.5=7.5
+  const late = prod({ productId: "LATE", durationHours: 7, travelMinutes: 30 });  // too long for the window
+  const r = buildPlan(req(same), { catalog: cat(late, ok), today: TODAY });
+  assert.deepEqual(r.days.map((d) => d.items.map((i) => i.productId)), [["OK"]]);
+  assert.equal(r.days[0].cruise?.allAboard, "17:00");
+  assert.equal(r.days[0].cruise?.mustLeaveLastStopBy, "15:00"); // 17:00 - 1.5h margin - 0.5h transfer
+  assert.ok(r.needsConfirmation.includes("ship_return_time"));
+  const none = buildPlan(req(same), { catalog: cat(late), today: TODAY });
+  assert.equal(none.days.length, 0);
+  assert.ok(none.notes.includes("cruise_window_too_short"));
+  assert.ok(buildPlan(req({ ...same, cruise: { date: "2027-02-01", allAboard: "09:00" } }), { catalog: cat(ok), today: TODAY }).notes.includes("cruise_window_too_short"));
+  assert.match(buildPlan(req(same), { today: TODAY }).handoffText, /все на борт/);
+});
+
+test("bad weather: alternative per sensitive item, or an explicit 'needs alternative'", () => {
+  const wet = prod({ productId: "W", weatherSensitive: true }), dry = prod({ productId: "D" });
+  const withAlt = buildPlan(req(), { catalog: cat(wet, dry), today: TODAY });
+  const w = withAlt.days.flatMap((d) => d.items).find((i) => i.productId === "W")!;
+  assert.equal(w.weatherPlan, "alternative");
+  assert.equal(withAlt.days.flatMap((d) => d.items).find((i) => i.productId === "D")!.weatherPlan, "not_needed");
+  const noAlt = buildPlan(req(), { catalog: cat(wet), today: TODAY });
+  assert.equal(noAlt.days[0].items[0].weatherPlan, "needs_alternative");
+  assert.ok(noAlt.needsConfirmation.includes("weather_alternative"));
 });
