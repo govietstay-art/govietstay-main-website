@@ -1,0 +1,36 @@
+name: RU knowledge review
+
+# Opens (or updates) one issue listing Knowledge Center facts that are past their review date.
+# Nothing is changed in the repo or on the site. INACTIVE until the owner enables the schedule:
+# uncomment the `schedule` block. Manual run: Actions -> "RU knowledge review" -> Run workflow.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 1 * * 1"   # Mondays 08:00 Vietnam time
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Report overdue facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npx tsx scripts/knowledge-check.ts | tee report.txt
+          if grep -q '^OVERDUE' report.txt; then
+            {
+              echo "Факты центра знаний «Вьетнам без забот», у которых прошёл срок проверки. Источники и места использования: lib/russia/knowledge.ts, процесс: docs/ru-cis-2027/knowledge-center.md."
+              echo
+              echo '```'; grep '^OVERDUE' report.txt; echo '```'
+            } > body.md
+            existing=$(gh issue list --state open --search 'in:title "RU knowledge: facts to re-verify"' --json number --jq '.[0].number')
+            if [ -n "$existing" ]; then gh issue edit "$existing" --body-file body.md; else gh issue create --title "RU knowledge: facts to re-verify" --body-file body.md; fi
+          fi
