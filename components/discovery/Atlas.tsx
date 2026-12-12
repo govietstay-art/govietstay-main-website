@@ -34,20 +34,56 @@ export function Atlas({
             alt={photo[1]}
           />
         )}
-        <svg viewBox="0 0 650 725" role="img" aria-label="Обзорная карта Вьетнама">
-          <path d={vietnamOutline} fill="#f6e6be" stroke="#fff2d2" strokeWidth="2" />
+        <svg
+          viewBox="0 0 650 725"
+          role="img"
+          aria-label="Обзорная карта Вьетнама"
+        >
+          <path
+            d={vietnamOutline}
+            fill="#f6e6be"
+            stroke="#fff2d2"
+            strokeWidth="2"
+          />
           {destinations.map((d) => {
             if (!d.centre) return null;
             const [x, y] = atlasPosition(d.centre.lon, d.centre.lat);
-            return <circle key={d.id} cx={x} cy={y} r="6" fill="#d4984d" stroke="#0f3d30" strokeWidth="2" />;
+            return (
+              <circle
+                key={d.id}
+                cx={x}
+                cy={y}
+                r="6"
+                fill="#d4984d"
+                stroke="#0f3d30"
+                strokeWidth="2"
+              />
+            );
           })}
-          {current?.centre && (() => {
-            const [x, y] = atlasPosition(current.centre.lon, current.centre.lat);
-            return <circle cx={x} cy={y} r="11" fill="#d4984d" stroke="white" strokeWidth="3" />;
-          })()}
+          {current?.centre &&
+            (() => {
+              const [x, y] = atlasPosition(
+                current.centre.lon,
+                current.centre.lat,
+              );
+              return (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="11"
+                  fill="#d4984d"
+                  stroke="white"
+                  strokeWidth="3"
+                />
+              );
+            })()}
           <g fill="#fff8e7" fontSize="19">
-            <text x="436" y="357">Hoàng Sa</text>
-            <text x="444" y="629">Trường Sa</text>
+            <text x="436" y="357">
+              Hoàng Sa
+            </text>
+            <text x="444" y="629">
+              Trường Sa
+            </text>
           </g>
         </svg>
         <small>
@@ -59,10 +95,16 @@ export function Atlas({
                 Kevin King
               </a>
               {", "}
-              <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+              <a href="https://creativecommons.org/licenses/by/2.0/">
+                CC BY 2.0
+              </a>
               {" · цвет скорректирован"}
             </>
           )}
+          {" · "}
+          <a href="https://www.naturalearthdata.com/about/terms-of-use/">
+            Natural Earth
+          </a>
         </small>
       </div>
       <div className={s.places}>
@@ -82,12 +124,6 @@ export function Atlas({
               ))}
           </div>
         ))}
-        <a
-          href="https://www.naturalearthdata.com/about/terms-of-use/"
-          rel="noreferrer"
-        >
-          Контур · Natural Earth · обзорная схема
-        </a>
       </div>
     </div>
   );

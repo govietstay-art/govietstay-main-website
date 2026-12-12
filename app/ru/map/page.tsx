@@ -32,12 +32,12 @@ export default function Page() {
     <div className={ruStyles.page} lang="ru">
       <JsonLd data={graph} />
       <RuHeader source="map" />
-      <section className={ruStyles.section}>
+      <section className={`${ruStyles.section} ${s.mapSection}`}>
         <div className={ruStyles.wrap}>
           <div className={ruStyles.head}>
             <p className={ruStyles.eyebrow}>Умная карта</p>
             <h1 className={s.h1}>Вьетнам на карте</h1>
-            <p className={ruStyles.lead}>Выберите направление или найдите место по названию. Сохраните его в избранное, чтобы открыть по дороге.</p>
+            <p className={ruStyles.lead}>Найдите пляж, причал или место для прогулки. Сохраните нужное перед поездкой.</p>
           </div>
           <RuTravelMap />
           <p className={s.pending}>В проверке, пока не показываем: {MAP_PENDING.join(", ")}. Ни одного адреса, телефона или графика мы не выдумываем.</p>

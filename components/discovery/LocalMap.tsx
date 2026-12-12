@@ -13,6 +13,7 @@ export default function LocalMap({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [failed, fail] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const { centre, bounds } = destination;
     if (!ref.current || !centre || !bounds) return;
@@ -47,6 +48,7 @@ export default function LocalMap({
           if (stopped) return;
           clearTimeout(timer);
           container.dataset.mapState = "ready";
+          setReady(true);
           for (const layer of m.getStyle().layers) {
             if (layer.type === "background")
               m.setPaintProperty(layer.id, "background-color", "#fbf8f2");
@@ -86,6 +88,18 @@ export default function LocalMap({
   return failed ? (
     <p role="status">Карта недоступна. Выберите место в списке ниже.</p>
   ) : (
-    <div ref={ref} className={s.map} aria-label="Карта района" />
+    <>
+      {!ready && (
+        <p role="status" className={s.mapStatus}>
+          Загружаем карту района…
+        </p>
+      )}
+      <div
+        ref={ref}
+        className={s.map}
+        aria-busy={!ready}
+        aria-label="Карта района"
+      />
+    </>
   );
 }

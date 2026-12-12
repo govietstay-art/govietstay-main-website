@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useState, useMemo, useSyncExternalStore } from "react";
+import { useState, useMemo, useRef, useSyncExternalStore } from "react";
 import { mapLinks, MAP_POINTS } from "../../lib/russia/map-points";
 import { norm } from "../../lib/russia/norm";
 import { feed } from "../../lib/discovery/registry.generated";
@@ -48,6 +48,7 @@ export default function RuTravelMap({
   );
   const [q, search] = useState(""),
     [map, show] = useState(false);
+  const results = useRef<HTMLHeadingElement>(null);
   const fav = useFavorites();
   const city = initial || params.get("d"),
     active = feed.destinations.find((d) => d.id === city);
@@ -66,6 +67,12 @@ export default function RuTravelMap({
       window.location.pathname + (params.size ? "?" + params : ""),
     );
     window.dispatchEvent(new Event("popstate"));
+  }
+  function pickDestination(id: string) {
+    change("d", id);
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      requestAnimationFrame(() => results.current?.focus());
+    }
   }
   const shown = useMemo(
     () =>
@@ -94,171 +101,229 @@ export default function RuTravelMap({
       }),
     [city, need, q, point],
   );
+  const canShowMap =
+    process.env.NEXT_PUBLIC_DISCOVERY_MAP !== "off" &&
+    Boolean(active?.bounds && active.centre) &&
+    need !== "help-now" &&
+    shown.length > 0;
   return (
     <>
-      {!initial && (
-        <Atlas
-          destinations={feed.destinations}
-          current={active}
-          pick={(id) => change("d", city === id ? "" : id)}
-        />
-      )}
       {!point && (
-        <>
-          <div className={s.filters}>
+        <div className={s.finder}>
+          {!initial ? (
+            <label>
+              <span id="discovery-destination-label">Направление</span>
+              <select
+                aria-labelledby="discovery-destination-label"
+                value={active?.id ?? ""}
+                onChange={(e) => pickDestination(e.target.value)}
+              >
+                <option value="">Весь Вьетнам</option>
+                {feed.destinations.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name.ru}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <Link href="/ru/map">Все направления</Link>
+          )}
+          <label>
+            <span id="discovery-search-label">Поиск места</span>
             <input
+              aria-labelledby="discovery-search-label"
               type="search"
-              aria-label="Поиск места"
-              placeholder="Место, город или провинция"
+              placeholder="Пляж, порт…"
               value={q}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") results.current?.focus();
+              }}
               onChange={(e) => {
                 search(e.target.value);
                 show(false);
               }}
             />
-            {initial ? (
-              <Link href="/ru/map">Все направления</Link>
-            ) : (
-              <button onClick={() => change("d", "")}>Весь Вьетнам</button>
-            )}
-            {active && !initial && (
-              <Link href={"/ru/map/" + active.id}>{active.name.ru} →</Link>
-            )}
-            <Link href="/ru/favorites">Избранное · {fav.list.length}</Link>
-            <Link href="/ru/discover">Сравнить экскурсии</Link>
-          </div>
-          <fieldset className={ru.choiceSet}>
-            <legend className={s.legend}>Что вам нужно?</legend>
-            {Object.entries({ "": "Всё", ...needs }).map(([id, name]) => (
-              <button
-                key={id}
-                aria-pressed={need === id}
-                className={ru.choice + " " + (need === id ? ru.choiceOn : "")}
-                onClick={() => {
-                  search("");
-                  change("need", id);
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </fieldset>
-          <p className={s.count} aria-live="polite">
-            {active?.name.ru || "Вьетнам"} · Найдено мест: {shown.length}
-          </p>
-          {!shown.length && (
+          </label>
+          <Link className={s.savedLink} href="/ru/favorites">
+            Избранное · {fav.list.length}
+          </Link>
+        </div>
+      )}
+      {!initial && (
+        <Atlas
+          destinations={feed.destinations}
+          current={active}
+          pick={(id) => pickDestination(city === id ? "" : id)}
+        />
+      )}
+      {!point && (
+        <fieldset className={ru.choiceSet + " " + s.needs}>
+          <legend className={s.legend}>Что вам нужно?</legend>
+          {Object.entries({ "": "Всё", ...needs }).map(([id, name]) => (
             <button
-              className={ru.choice}
+              key={id}
+              aria-pressed={need === id}
+              className={ru.choice + " " + (need === id ? ru.choiceOn : "")}
               onClick={() => {
                 search("");
-                change("need", "");
+                change("need", id);
               }}
             >
-              Сбросить фильтры
+              {name}
             </button>
-          )}
-        </>
+          ))}
+        </fieldset>
       )}
-      {process.env.NEXT_PUBLIC_DISCOVERY_MAP !== "off" &&
-        active?.bounds &&
-        need !== "help-now" &&
-        shown.some((p) => p.geo) && (
-          <>
-            <button
-              className={ru.choice}
-              aria-expanded={map}
-              onClick={() => show(!map)}
-            >
-              {map ? "Скрыть карту" : "Показать карту района"}
-            </button>
-            {map && (
-              <>
-                <p>
-                  Показаны только проверенные районы, не места встречи.
-                  Остальные места ищите по названию.
-                </p>
-                <LocalMap key={active.id} destination={active} points={shown} />
-              </>
-            )}
-          </>
+      <div className={s.resultHeader}>
+        <div>
+          <h2 tabIndex={-1} ref={results} className={s.resultTitle}>
+            {point
+              ? "Как добраться и сохранить"
+              : active?.name.ru || "Места во Вьетнаме"}
+          </h2>
+          {!point && (
+            <p className={s.count} aria-live="polite">
+              Найдено мест: {shown.length}
+            </p>
+          )}
+        </div>
+        {canShowMap && (
+          <button
+            className={s.mapToggle}
+            aria-expanded={map}
+            aria-controls="discovery-local-map"
+            onClick={() => show(!map)}
+          >
+            {map ? "Скрыть карту" : "Показать карту района"}
+          </button>
         )}
-      <ul className={s.grid}>
-        {shown.map((p) => {
-          const d = feed.destinations.find((x) => x.id === p.destination)!;
-          const l = mapLinks({
-            query: p.mapQuery?.text ?? "",
-            coords: p.geo?.source === "ourairports" ? p.geo : undefined,
-          });
-          const href = "/ru/map/" + p.destination + "/" + p.slug,
-            title = p.title.ru!;
-          const source = p.verification.sources[0];
-          const more =
-            MAP_POINTS.find((x) => x.id === p.slug)?.href ??
-            (source.kind === "govietstay-page" ? source.url : undefined);
-          const signals = feed.community.find(
-            (r) =>
-              r.pointId === p.id &&
-              r.expiresAt >= new Date().toISOString().slice(0, 10),
-          );
-          return (
-            <li key={p.id} id={p.id} className={ru.card + " " + s.item}>
-              <span className={s.tag}>
-                {p.category === "emergency" ? "Вьетнам" : d.name.ru} ·{" "}
-                {needs[p.needs[0] as keyof typeof needs]}
-              </span>
-              <h3>{point ? title : <Link href={href}>{title}</Link>}</h3>
-              <p>{p.summary.ru}</p>
-              {l && (
-                <p className={s.links}>
-                  <a href={l.yandex} {...ext}>
-                    Яндекс Карты
+      </div>
+      {!point && (
+        <nav className={s.resultLinks} aria-label="Планирование поездки">
+          {active && !initial && (
+            <Link href={"/ru/map/" + active.id}>Путеводитель по району →</Link>
+          )}
+          <Link href="/ru/discover">Сравнить экскурсии →</Link>
+        </nav>
+      )}
+      {!shown.length && (
+        <div className={s.emptyState}>
+          <p>
+            По этому запросу мест нет. Попробуйте другой вариант написания или
+            сбросьте фильтр.
+          </p>
+          <button
+            className={ru.choice}
+            onClick={() => {
+              search("");
+              change("need", "");
+            }}
+          >
+            Сбросить фильтры
+          </button>
+        </div>
+      )}
+      {need === "cruise-day" && (
+        <p className={s.cruiseNote}>
+          Перед выходом уточните у экипажа причал и время возвращения на борт.
+        </p>
+      )}
+      <div className={map && canShowMap ? s.resultsWithMap : undefined}>
+        {map && canShowMap && active && (
+          <aside
+            className={s.mapPanel}
+            id="discovery-local-map"
+            aria-label="Карта района"
+          >
+            <LocalMap key={active.id} destination={active} points={shown} />
+            <p className={s.mapNote}>
+              Метки показывают районы. Точное место встречи согласуйте перед
+              поездкой.
+            </p>
+          </aside>
+        )}
+        <ul className={s.grid}>
+          {shown.map((p) => {
+            const d = feed.destinations.find((x) => x.id === p.destination)!;
+            const l = mapLinks({
+              query: p.mapQuery?.text ?? "",
+              coords: p.geo?.source === "ourairports" ? p.geo : undefined,
+            });
+            const href = "/ru/map/" + p.destination + "/" + p.slug,
+              title = p.title.ru!;
+            const source = p.verification.sources[0];
+            const more =
+              MAP_POINTS.find((x) => x.id === p.slug)?.href ??
+              (source.kind === "govietstay-page" ? source.url : undefined);
+            const signals = feed.community.find(
+              (r) =>
+                r.pointId === p.id &&
+                r.expiresAt >= new Date().toISOString().slice(0, 10),
+            );
+            return (
+              <li key={p.id} id={p.id} className={ru.card + " " + s.item}>
+                <span className={s.tag}>
+                  {p.category === "emergency" ? "Вьетнам" : d.name.ru} ·{" "}
+                  {needs[p.needs[0] as keyof typeof needs]}
+                </span>
+                <h3>{point ? title : <Link href={href}>{title}</Link>}</h3>
+                <p>{p.summary.ru}</p>
+                {l && (
+                  <p className={s.links}>
+                    <a href={l.yandex} {...ext}>
+                      Яндекс Карты
+                    </a>
+                    <a href={l.google} {...ext}>
+                      Google Maps
+                    </a>
+                    <a href={l.osm} {...ext}>
+                      OpenStreetMap
+                    </a>
+                  </p>
+                )}
+                {more && (
+                  <a className={ru.more} href={more}>
+                    Подробнее на сайте →
                   </a>
-                  <a href={l.google} {...ext}>
-                    Google Maps
+                )}
+                <div className={s.links}>
+                  <button
+                    className={ru.choice}
+                    aria-pressed={fav.has(href)}
+                    onClick={() => fav.toggle({ href, title, kind: "place" })}
+                  >
+                    {fav.has(href) ? "♥ Сохранено" : "♡ Сохранить"}
+                  </button>
+                  <a
+                    {...ext}
+                    href={ruTelegram("map_" + p.id.replace(".", "_"))}
+                  >
+                    Telegram
                   </a>
-                  <a href={l.osm} {...ext}>
-                    OpenStreetMap
-                  </a>
-                </p>
-              )}
-              {more && (
-                <a className={ru.more} href={more}>
-                  Подробнее на сайте →
-                </a>
-              )}
-              <div className={s.links}>
-                <button
-                  className={ru.choice}
-                  aria-pressed={fav.has(href)}
-                  onClick={() => fav.toggle({ href, title, kind: "place" })}
-                >
-                  {fav.has(href) ? "♥ Сохранено" : "♡ Сохранить"}
-                </button>
-                <a {...ext} href={ruTelegram("map_" + p.id.replace(".", "_"))}>
-                  Telegram
-                </a>
-              </div>
-              <small className={s.src}>
-                <a href={source.url} {...ext}>
-                  {source.label}
-                </a>{" "}
-                · {p.verification.verifiedAt}{" "}
-                {p.verification.status === "stale" ? "· Уточните данные" : ""}
-              </small>
-              {signals && (
-                <aside className={s.social}>
-                  Сообщество · не проверено
-                  {signals.signals.map((x, i) => (
-                    <p key={i}>
-                      {x.platform} · {x.text.ru}
-                    </p>
-                  ))}
-                </aside>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                </div>
+                <small className={s.src}>
+                  <a href={source.url} {...ext}>
+                    {source.label}
+                  </a>{" "}
+                  · {p.verification.verifiedAt}{" "}
+                  {p.verification.status === "stale" ? "· Уточните данные" : ""}
+                </small>
+                {signals && (
+                  <aside className={s.social}>
+                    Сообщество · не проверено
+                    {signals.signals.map((x, i) => (
+                      <p key={i}>
+                        {x.platform} · {x.text.ru}
+                      </p>
+                    ))}
+                  </aside>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </>
   );
 }
