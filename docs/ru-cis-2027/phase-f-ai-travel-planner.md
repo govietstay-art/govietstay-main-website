@@ -14,6 +14,15 @@ Status 2026-12-12: foundation on preview. No quoting, no AI API, not indexed, no
 - `app/ru/planner` — form UI (noindex). Output = request brief + confirmation checklist + Telegram (`ru_planner`) / WhatsApp / copy.
 - `tests/planner/planner.test.ts` — run: `node --import tsx --test tests/planner/planner.test.ts`.
 
+## Logic added 2026-12-12 (contract 2026-12-12.2)
+- Price status vocabulary = Phase C registry (`verified / published_unverified / conflict / missing`); `fromSmartTourStatus()` maps Smart Tour Intelligence statuses (only `verified_rate` is usable).
+- Quoting OFF: items carry `price: "not_quoted"` and no figure; no totals. ON: estimate only from verified, dated (<=90d) PUBLIC sell prices. Supplier NET never belongs in the catalog (repo is public).
+- Child price 0 or missing = unconfirmed, never free; unknown child age rule = no estimate.
+- VND/USD: native totals; USD conversion only with an FX rate <=7 days old passed by the caller (no hard-coded rate).
+- Budget: selection respects budget only when quoting is on; otherwise status "unknown".
+- Duration + transfer time per pace (6/9/12 h); unknown travel time and missing service conditions go to "needs confirmation".
+- Compatible with ops-hub Smart Tour: same read contract later, no code copy.
+
 ## Not done / gated
 - Catalog is empty until Phase C Product Registry (needs owner approval for any migration).
 - Quote + auto advice stay OFF until C/D data verified and owner approves.

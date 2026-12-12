@@ -6,7 +6,7 @@
 // Product Registry) will implement. Until then the provider is empty and every
 // price is "needs_confirmation".
 
-export const PLANNER_CONTRACT_VERSION = "2026-12-12.1";
+export const PLANNER_CONTRACT_VERSION = "2026-12-12.2";
 
 export type PlannerLocale = "ru" | "en" | "vi" | "it" | "zh-TW";
 export type Transport = "private_car" | "shared_tour" | "taxi_grab" | "own_motorbike" | "undecided";
@@ -41,29 +41,55 @@ export interface PlannerIssue { field: keyof PlannerRequest; code: PlannerIssueC
 
 // ---- Catalog (supplied by Phase C; empty until verified data exists) --------
 
-export type PriceStatus = "verified" | "unverified" | "missing";
+// Same vocabulary as the Phase C registry plan (verified / published_unverified /
+// conflict / missing). Only "verified" is ever usable for an estimate.
+export type PriceStatus = "verified" | "published_unverified" | "conflict" | "missing";
 
+/** Smart Tour Intelligence price-line statuses, mapped onto PriceStatus. */
+export type SmartTourPriceStatus =
+  | "catalog_reference" | "verified_rate" | "historical_actual"
+  | "historical_estimate" | "manual_estimate" | "needs_confirmation";
+
+export function fromSmartTourStatus(x: SmartTourPriceStatus): PriceStatus {
+  if (x === "verified_rate") return "verified";
+  if (x === "needs_confirmation") return "missing";
+  return "published_unverified"; // reference / historical / manual: never a quote
+}
+
+/**
+ * PUBLIC sell price only. Supplier NET / cost must never be placed here
+ * (the repo is public). A child price of 0 means "unconfirmed", never "free".
+ */
 export interface CatalogPrice {
   status: PriceStatus;
   currency: "USD" | "VND";
   adult?: number;
-  child?: number;            // price per child within childMaxAge, if any
-  childMaxAge?: number;
+  child?: number;            // must be > 0 to be used; 0/undefined = not confirmed
+  childMaxAge?: number;      // children up to this age use `child`, older pay `adult`
   verifiedAt?: string;       // YYYY-MM-DD, required when status === "verified"
-  source?: string;           // where the price was verified
+  source?: string;
+}
+
+export interface ServiceConditions {
+  includes: string[];
+  excludes: string[];
+  depositPercent?: number;
+  cancellation?: string;
 }
 
 export interface CatalogProduct {
   productId: string;         // unified Product ID (Phase C)
-  slug: string;              // website URL slug it maps to
+  slug: string;
   destination: string;
   title: string;
-  durationHours: number;
+  durationHours: number;     // on-site programme length
+  travelMinutes?: number;    // one-way transfer from the destination hub; unknown = undefined
   interests: Interest[];
   minAge?: number;
   private: boolean;
   guideLanguages: string[];
   price: CatalogPrice;
+  conditions?: ServiceConditions;
   weatherSensitive: boolean;
 }
 
@@ -82,9 +108,14 @@ export interface PlannedItem {
   productId: string;
   slug: string;
   title: string;
-  price: "verified_estimate" | "needs_confirmation";
-  estimateUsd?: number;       // only when price === "verified_estimate"
-  priceVerifiedAt?: string;
+  durationHours: number;
+  travelMinutesOneWay: number | null;     // null = needs confirmation
+  longDay: boolean;                        // programme + transfers exceed the pace's daily limit
+  /** "not_quoted" while quoting is off: NO figure is attached to the item. */
+  price: "not_quoted" | "verified_estimate" | "needs_confirmation";
+  estimate?: { currency: "USD" | "VND"; amount: number; verifiedAt: string };
+  conditions: "listed" | "needs_confirmation";
+  conditionsDetail?: ServiceConditions;
   rainAlternativeProductId?: string;
 }
 
@@ -92,7 +123,7 @@ export interface PlannedDay { date: string; items: PlannedItem[] }
 
 export type ConfirmationTopic =
   | "price" | "availability" | "guide" | "tickets" | "hotel" | "flights"
-  | "transport" | "special_needs" | "weather_alternative";
+  | "transport" | "special_needs" | "weather_alternative" | "conditions";
 
 export interface PlannerResult {
   contractVersion: string;
@@ -101,8 +132,16 @@ export interface PlannerResult {
   request: PlannerRequest;
   nights: number;
   days: PlannedDay[];                 // empty while the catalog is empty
-  quote: { enabled: boolean; totalUsd: number | null; currency: "USD"; complete: boolean; lines: number } ;
+  /** Totals exist only when quoting is enabled AND every line has a verified price. */
+  quote: {
+    enabled: boolean;
+    complete: boolean;
+    lines: number;
+    totals: { USD: number; VND: number } | null;   // native currencies, never mixed silently
+    totalUsd: number | null;                       // VND converted only with a fresh FX rate
+  };
+  budget: { status: "within" | "unknown"; totalUsd: number | null };
   needsConfirmation: ConfirmationTopic[];
-  notes: ("catalog_empty" | "quote_disabled" | "partial_prices")[];
+  notes: ("catalog_empty" | "quote_disabled" | "partial_prices" | "no_fx_rate" | "budget_excluded")[];
   handoffText: string;                // plain-text brief for Telegram / WhatsApp / Admin
 }
