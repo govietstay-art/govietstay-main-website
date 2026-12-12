@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BaNaHillsRussianPage from "../../../../components/BaNaHillsRussianPage";
+import { faqs } from "../../../../lib/russia/banaFaqs";
 import JsonLd from "../../../../components/JsonLd";
 // legacy styles ./ba-na-hills.css no longer used (2027 design)
 
@@ -50,6 +51,14 @@ export default function Page() {
               image: "https://www.govietstay.com/tour/bana.jpg",
               touristType: ["Families", "Couples", "Russian-speaking travelers"],
               provider: { "@id": "https://www.govietstay.com/#organization" },
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
             },
           ],
         }}

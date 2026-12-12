@@ -1106,6 +1106,7 @@ function BookingModal({
         </div>
 
         <form
+          data-gvs-booking-form="1"
           onSubmit={sendToWhatsApp}
           className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6"
         >
@@ -2144,7 +2145,7 @@ function PhuQuocTourDetail({ tour }: { tour: PhuQuocTour }) {
           <section className="rounded-2xl bg-[#f7f1df] p-4"><h4 className="font-extrabold">Не включено</h4><ul className="mt-2 text-sm">{tour.excluded.map(x=><li key={x}>• {x}</li>)}</ul></section>
         </div>
         <ul className="mt-4 space-y-2 text-sm text-[#06251b]/70">{tour.notes.map((note,index)=><li key={index}>• {note}</li>)}</ul>
-        <form onSubmit={submitBooking} className="mt-7 grid gap-3 rounded-2xl border border-[#06251b]/10 bg-[#f2f9f5] p-4 md:p-5">
+        <form data-gvs-booking-form="1" onSubmit={submitBooking} className="mt-7 grid gap-3 rounded-2xl border border-[#06251b]/10 bg-[#f2f9f5] p-4 md:p-5">
           <h4 className="text-xl font-extrabold">Заявка на бронирование GoVietStay</h4>
           <label className="text-sm font-semibold">Тип тура
             <select value={mode} onChange={e=>setMode(e.target.value as BWMode)} className="mt-1 w-full rounded-lg border bg-white p-3">

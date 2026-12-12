@@ -6,6 +6,20 @@ const ALLOWED_EVENTS = new Set([
   "page_view","whatsapp_click","partner_visit","partner_whatsapp_click","review_click","other",
 ]);
 
+// Phase B events travel as event_name "other" (tracking_events CHECK constraint, no migration).
+// For these, only the keys below are stored; anything else the browser sent is dropped.
+const PHASE_B_EVENTS = new Set(["telegram_click", "product_view", "booking_start"]);
+const PHASE_B_KEYS = ["event", "event_version", "product", "telegram_kind", "start_param", "link_text", "form_code", "title", "source"];
+function phaseBMetadata(meta: Record<string, unknown>) {
+  const out: Record<string, string> = {};
+  for (const k of PHASE_B_KEYS) {
+    const v = meta[k];
+    if (typeof v === "string" && v) out[k] = v.slice(0, k === "title" ? 300 : 80);
+  }
+  if (out.start_param && (!/^[A-Za-z0-9_-]{1,64}$/.test(out.start_param) || /\d{7,}/.test(out.start_param))) delete out.start_param;
+  return out;
+}
+
 function clean(value: unknown, max = 500) {
   return String(value ?? "").trim().slice(0, max);
 }
@@ -54,10 +68,11 @@ export async function POST(request: NextRequest) {
       region_code: clean(request.headers.get("x-vercel-ip-country-region"),20)||null,
       city: decodeHeader(request.headers.get("x-vercel-ip-city")),
       timezone: clean(request.headers.get("x-vercel-ip-timezone"),100)||null,
-      metadata: {
-        ...(body?.metadata && typeof body.metadata==="object" ? body.metadata : {}),
-        tracking_version:"v8"
-      }
+      metadata: (() => {
+        const raw = body?.metadata && typeof body.metadata==="object" ? body.metadata as Record<string, unknown> : {};
+        const base = eventName === "other" && PHASE_B_EVENTS.has(String(raw.event)) ? phaseBMetadata(raw) : raw;
+        return { ...base, tracking_version:"v8" };
+      })()
     };
 
     const response = await fetch(`${SUPABASE_URL}/rest/v1/tracking_events`,{
