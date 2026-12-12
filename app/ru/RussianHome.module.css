@@ -480,3 +480,23 @@
   .hero h1{margin-top:8px}
   .heroInner{padding-bottom:12px;gap:12px}
 }
+
+.tripLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 24px}
+.tripLinks a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid var(--hair);border-radius:24px;background:#fffdf9;color:var(--green);font-weight:700;text-align:center}
+.tripLinks a:hover,.tripLinks a:focus-visible{border-color:var(--gold);text-decoration:underline}
+@media(max-width:640px){.tripLinks a{flex:1 1 100%;font-size:15px}}
+
+/* Keep the primary actions above the contact bar on short phones. */
+@media(max-width:640px) and (max-height:780px){
+  .heroInner>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  .heroActions{width:100%;margin-top:14px}
+  .heroLead{order:1}
+  .heroAssure,.heroAlt{order:2}
+}
+@media(max-width:640px) and (max-height:680px){
+  .heroImg{max-height:92px}
+  .hero h1{font-size:32px}
+  .heroSub{order:1;font-size:18px}
+  .heroEyebrow{letter-spacing:0}
+  .heroActions a{padding-inline:10px;font-size:15px}
+}

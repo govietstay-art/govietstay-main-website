@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import { phuQuocTours, type PhuQuocTour } from "./phuQuocPartnerTours";
@@ -2451,6 +2452,11 @@ function RussianTrustSection() {
   );
 }
 
+const LegacyPreArrival = dynamic(
+  () => import("../../components/ru/RuYandexPreArrivalWeapon"),
+  { ssr: false },
+);
+
 export default function RussianPage() {
   const [bookingPackage, setBookingPackage] = useState<SignaturePackage | null>(
     null,
@@ -2458,6 +2464,7 @@ export default function RussianPage() {
 
   return (
     <main className="bg-[#f7f1df] text-[#06251b] pb-24 md:pb-0">
+      <LegacyPreArrival />
       <JsonLd
         data={{
           "@context": "https://schema.org",

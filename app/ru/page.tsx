@@ -75,11 +75,11 @@ const help = [
   { tag: "Деньги", t: "Обмен и оплата", d: "Как платить на месте, где менять рубли, доллары и донги, чем оплатить наши услуги.", href: "/ru/travel-kit/money" },
   { tag: "Связь", t: "SIM и eSIM", d: "Интернет с первой минуты. Бесплатная eSIM на 7 дней — одна на группу в первой поездке.", href: "/ru/free-vietnam-esim" },
   { tag: "Трансфер", t: "Встреча и машина", d: "Аэропорт, отель, межгород. Частная машина с водителем по согласованной цене.", href: "/ru/transfer-danang" },
-  { tag: "Маршрут", t: "Программа поездки", d: "Сколько дней, где жить, что успеть с детьми или родителями — без лишних переездов.", href: "#knowledge" },
+  { tag: "Маршрут", t: "Карта Вьетнама", d: "Выберите город, найдите пляжи и достопримечательности и сохраните их для поездки.", href: "/ru/map" },
   { tag: "Экскурсии", t: "Экскурсии и цены", d: "Готовые программы с ценами и бронированием, а также индивидуальные маршруты.", href: "#catalog" },
   { tag: "Жильё", t: "Отели и районы", d: "Подскажем район под ваш отдых: море, семья, тишина или вечерняя жизнь.", href: "/ru/phu-quoc/gde-ostanovitsya" },
   { tag: "На месте", t: "Местная помощь", d: "Подскажем, куда обратиться на месте: аптека, врач, сервис, транспорт.", href: "/ru/local-point" },
-  { tag: "Круизы", t: "Береговые экскурсии", d: "Порты Чан Мэй, Тьен Са, Фу Ми, Фуок Ан и Халонг. Возврат на лайнер вовремя.", href: "#cruise" },
+  { tag: "Круизы", t: "Береговые экскурсии", d: "Порты Чан Мэй, Тьен Са, Фу Ми, Фуок Ан и Халонг. Уточним время отправления и заложим запас на обратную дорогу.", href: "#cruise" },
   { tag: "Срочно", t: "Непредвиденная ситуация", d: "Напишите в Telegram или WhatsApp. Экстренные службы Вьетнама: 113, 114, 115.", href: TG_HELP, urgent: true },
 ] as const;
 
@@ -285,7 +285,7 @@ export default function RussianHome() {
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
-            <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} priority sizes="(max-width: 1000px) 100vw, 640px" quality={75} />
+            <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} priority sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 60px), (max-width: 1200px) 43vw, 520px" quality={75} />
             <figure className={styles.heroCard}>
               <img src="/social/airport-welcome.webp" alt="Команда GoVietStay встречает гостей в аэропорту" width={1280} height={761} loading="lazy" />
               <figcaption><b>Встречаем в аэропорту</b>Реальные гости GoVietStay</figcaption>
@@ -335,6 +335,11 @@ export default function RussianHome() {
             <h2 id="dest-title">Куда поехать во Вьетнаме?</h2>
             <p>Начните с типа отдыха: острова и пляж, город у моря с экскурсиями или тихий берег на всю зиму.</p>
           </div>
+          <nav aria-label="Планирование поездки" className={styles.tripLinks}>
+            <Link href="/ru/map" prefetch={false}>Открыть карту</Link>
+            <Link href="/ru/discover" prefetch={false}>Сравнить экскурсии</Link>
+            <Link href="/ru/favorites" prefetch={false}>Избранное на этом устройстве</Link>
+          </nav>
           <div className={styles.destGrid}>
             {destinations.map((d) => (
               <Out key={d.t} href={d.href} external={"external" in d} className={styles.dest}>

@@ -8,13 +8,13 @@ const links = [
   ["Экскурсия в Хюэ", "/ru/hue"],
   ["Туры на Фукуоке", "/ru/tours/phu-quoc"],
   ["Гид по Фукуоку", "/ru/phu-quoc"],
-  ["Ba Na Hills", "/ru/tours/ba-na-hills"],
+  ["Бана Хиллс", "/ru/tours/ba-na-hills"],
   ["Остров Чам", "/ru/tours/cham-island"],
   ["Круизные экскурсии", "/ru/cruise-port-shore-excursions"],
   ["Подбор экскурсии", "/ru/discover"],
   ["Групповые экскурсии", "/ru/group-deals"],
   ["Актуально во Вьетнаме", "/ru/aktualno"],
-  ["Local Point", "/ru/local-point"],
+  ["Помощь на месте", "/ru/local-point"],
   ["Партнёрам", "/ru/partner"],
 ] as const;
 

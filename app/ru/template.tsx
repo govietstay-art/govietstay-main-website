@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
-import RuYandexPreArrivalWeapon from "@/components/ru/RuYandexPreArrivalWeapon";
 
+// Keep the navigation reset, but leave the legacy portal to the legacy home.
 export default function Template({ children }: { children: ReactNode }) {
-  return (
-    <>
-      {children}
-      <RuYandexPreArrivalWeapon />
-    </>
-  );
+  return <>{children}</>;
 }
