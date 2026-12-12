@@ -143,7 +143,7 @@ export default function Home() {
           <div className={s.grid2}>
             {([
               ["morning", "01", "Классический выбор", "Утренняя экскурсия", "07:30–17:00", ["Золотой мост при дневном свете", "Обед «шведский стол»", "Французская деревня и Fantasy Park", "Больше времени днём"], "Выбрать утро →"],
-              ["evening", "02", "Поздний выезд", "Днём и вечером", "13:00–20:30/21:15", ["Золотой мост во второй половине дня", "Ужин в Beer Plaza", "Французская деревня после заката", "Прохладная вечерняя атмосфера"], "Выбрать дневной вариант →"],
+              ["evening", "02", "Поздний выезд", "Днём и вечером", "13:00–20:30/21:15", ["Золотой мост во второй половине дня", "Ужин в Beer Plaza", "Французская деревня после заката", "Прохладная вечерняя атмосфера"], "Выбрать выезд в 13:00 →"],
             ] as const).map(([key, n, tag, title, time, items, cta]) => (
               <button key={key} type="button" onClick={() => pick(key)} aria-pressed={option === key} className={`${s.card} ${s.optCard}`} style={{ textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit", outline: option === key ? "2px solid #c9a36a" : undefined }}>
                 <p className={s.eyebrow}>{n} · {tag}</p>
@@ -204,7 +204,7 @@ export default function Home() {
                 <div className={s.fact}><small>Взрослый</small><b>1 550 000 VND</b></div>
                 <div className={s.fact}><small>Ребёнок</small><b>1 400 000 VND</b></div>
               </div>
-              <p style={{ marginTop: 16, color: "#3e4b44" }}>Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно. Предоплата 30% — после подтверждения.</p>
+              <p style={{ marginTop: 16, color: "#3e4b44" }}>Эти цены указаны для группы с англоговорящим гидом. Если нужен русскоязычный гид, уточним стоимость и наличие мест на вашу дату. Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно. Предоплата 30% — после подтверждения.</p>
               <div style={{ marginTop: 18 }}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Бана Хиллс и Золотой мост" sourcePage="/ru/tours/ba-na-hills" locale="ru" /></div>
             </div>
             <aside className={`${s.card} ${s.bookCard}`}>
