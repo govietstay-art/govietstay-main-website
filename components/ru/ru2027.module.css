@@ -222,3 +222,4 @@
 .articleCard h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 .articleCard p{color:#3e4b44;font-size:14.5px;margin:0 0 10px}
 .articleCard .more{margin-top:auto}
+.head h1{font-family:Georgia,"Noto Serif",serif;font-size:clamp(30px,4vw,48px);line-height:1.12;margin:0;color:var(--green)}
