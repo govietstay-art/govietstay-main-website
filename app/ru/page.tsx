@@ -135,6 +135,10 @@ const topics = [
   { t: "Из Алматы и Ташкента", d: "Как добраться", href: "/ru/phu-quoc/from-almaty" },
   { t: "Транспорт", d: "Такси, Grab, машина", href: "/ru/phu-quoc/transport" },
   { t: "Актуально сейчас", d: "Погода, море, острова", href: "/ru/aktualno" },
+  { t: "Перелёт из Минска", d: "Фукуок: рейсы и время", href: "/ru/phu-quoc/from-minsk" },
+  { t: "Казахстан: виза", d: "Без визы до 30 дней", href: "/kz/vietnam-visa-free-kazakhstan" },
+  { t: "Хойан за один день", d: "Что посмотреть", href: "/ru/hoi-an" },
+  { t: "Ба На Хиллс в дождь", d: "Работает ли канатка", href: "/ru/aktualno/bana-hills-in-rain" },
 ] as const;
 
 const personal = [
