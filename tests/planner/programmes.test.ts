@@ -90,3 +90,15 @@ test("one sunset per full day with no invented price or child and ship schedule"
     0,
   );
 });
+
+test("Ba Na keeps both drop-offs and budgets for the later return", () => {
+  const [tour] = plannerSelection("ba-na-hills");
+  assert.deepEqual(matchingTimes(tour, "afternoon"), [
+    { text: "13:00–20:30/21:15", minutes: 495, part: "afternoon" },
+  ]);
+  assert.equal(matchingTimes(tour, "afternoon", 8).length, 0);
+  assert.equal(matchingTimes(tour, "morning")[0].minutes, 570);
+  for (const bad of ["13:00–20:30/21:65", "13:00–20:30/19:00", "13:00–12:00/21:15"]) {
+    assert.deepEqual(programmes(bad), []);
+  }
+});

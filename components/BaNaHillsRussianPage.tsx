@@ -130,8 +130,8 @@ export default function Home() {
           </div>
           <div className={s.grid2}>
             {([
-              ["morning", "01", "Классический выбор", "Утренняя экскурсия", "07:30–17:00", ["Золотой мост при дневном свете", "Обед «шведский стол»", "Французская деревня и Fantasy Park", "Больше времени днём"], "Выбрать утро →"],
-              ["evening", "02", "Поздний выезд", "Днём и вечером", "13:00–20:30/21:15", ["Золотой мост во второй половине дня", "Ужин в Beer Plaza", "Французская деревня после заката", "Прохладная вечерняя атмосфера"], "Выбрать выезд в 13:00 →"],
+              ["morning", "01", "Классический выбор", "Утренняя экскурсия", BANA_DEPARTURE.morning.hours, ["Золотой мост при дневном свете", "Обед «шведский стол»", "Французская деревня и Fantasy Park", "Больше времени днём"], "Выбрать утро →"],
+              ["evening", "02", "Поздний выезд", "Днём и вечером", BANA_DEPARTURE.evening.hours, ["Золотой мост во второй половине дня", "Ужин в Beer Plaza", "Французская деревня после заката", "Прохладная вечерняя атмосфера"], "Выбрать выезд в 13:00 →"],
             ] as const).map(([key, n, tag, title, time, items, cta]) => (
               <button key={key} type="button" onClick={() => pick(key)} aria-pressed={option === key} className={`${s.card} ${s.optCard}`} style={{ textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit", outline: option === key ? "2px solid #c9a36a" : undefined }}>
                 <p className={s.eyebrow}>{n} · {tag}</p>
@@ -149,7 +149,7 @@ export default function Home() {
         <div className={s.wrap}>
           <div className={s.stepsGrid}>
             <div className={s.head}>
-              <p className={s.eyebrow}>Выбранная программа · {option === "morning" ? "07:30–17:00" : "13:00–20:30/21:15"}</p>
+              <p className={s.eyebrow}>Выбранная программа · {selected.hours}</p>
               <h2 id="bana-itinerary" className={s.orn}>{optionName}</h2>
               <p>Программа и время ориентировочные. Гид может изменить порядок и продолжительность в зависимости от очередей, погоды, работы канатной дороги, официальных указаний и фактического движения группы.</p>
             </div>

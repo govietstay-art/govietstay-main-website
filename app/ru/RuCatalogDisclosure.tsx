@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import styles from "./RussianHome.module.css";
 
 // Keeps the long tour catalogue in the HTML (prices, SEO) but folded by
@@ -17,7 +17,23 @@ const groups = [
 
 const ids: readonly string[] = groups.map((g) => g.id);
 
-export default function RuCatalogDisclosure({ children }: { children: React.ReactNode }) {
+// Keep the complete catalogue in the server HTML. Its interactive bundle
+// can load independently of the header, contact actions and primary copy.
+const Catalog = lazy(() =>
+  import("./RussianHomeClient").then(({ RussianTourCatalog }) => ({
+    default: RussianTourCatalog,
+  })),
+);
+
+// Wait for the shared section to be mounted before scrolling. On a cold
+// navigation the browser can restore scroll position during hydration.
+function CatalogReady({ notify }: { notify: (ready: boolean) => void }) {
+  useEffect(() => notify(true), [notify]);
+  return null;
+}
+
+export default function RuCatalogDisclosure() {
+  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState<string | null>(null);
 
@@ -55,14 +71,13 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
   }, []);
 
   useEffect(() => {
-    if (!open || !target) return;
-    const el = document.getElementById(target);
+    if (!open || !target || !ready) return;
     const id = requestAnimationFrame(() => {
-      el?.scrollIntoView({ block: "start" });
+      document.getElementById(target)?.scrollIntoView({ block: "start" });
       setTarget(null);
     });
     return () => cancelAnimationFrame(id);
-  }, [open, target]);
+  }, [open, target, ready]);
 
   return (
     <div id="catalog" className={styles.catalogBox}>
@@ -89,7 +104,10 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
         </button>
       </div>
       <div id="ru-catalog-body" className={styles.catalog} data-open={open ? "true" : "false"}>
-        {children}
+        <Suspense fallback={<p role="status">Загружаем экскурсии и цены…</p>}>
+          <Catalog />
+          <CatalogReady notify={setReady} />
+        </Suspense>
       </div>
     </div>
   );

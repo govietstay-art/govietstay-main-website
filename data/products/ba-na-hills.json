@@ -22,7 +22,7 @@
     "minutes": null,
     "label": {
       "en": "08:00–17:00 or 11:30–19:00",
-      "ru": "08:00–17:00 или 11:30–19:00"
+      "ru": "07:30–17:00 или 13:00–20:30/21:15"
     },
     "overnight": false
   },
@@ -117,7 +117,7 @@
   "destination": "da-nang",
   "name": {
     "en": "Ba Na Hills & Golden Bridge",
-    "ru": "Экскурсия в Ba Na Hills и на Золотой мост"
+    "ru": "Экскурсия в Бана Хиллс и на Золотой мост"
   },
   "variants": [
     {

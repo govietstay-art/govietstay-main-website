@@ -24,3 +24,11 @@ test("several start times", () => {
   assert.deepEqual(dayPartsOf("08:00–14:15 или 14:00–20:30"), ["morning", "afternoon"]);
   assert.ok(discover({ region: "phuquoc", dayPart: "afternoon" }).some((p) => p.id === "pq-09"));
 });
+
+test("Ba Na appears under both departure filters with the booking schedule", () => {
+  for (const dayPart of ["morning", "afternoon"] as const) {
+    const tour = discover({ region: "danang", interest: "mountain", dayPart }).find(p => p.id === "ba-na-hills");
+    assert.equal(tour?.duration, "07:30–17:00 или 13:00–20:30/21:15");
+    assert.match(tour.title, /Бана Хиллс/);
+  }
+});

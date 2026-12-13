@@ -27,7 +27,7 @@ export function Atlas({
   expand: () => void;
   pick: (id: string) => void;
 }) {
-  const photo = current ? photos[current.id] : photos["hoi-an"];
+  const photo = current ? photos[current.id] : undefined;
   return (
     <div className={s.atlas}>
       <div className={s.art}>
@@ -50,7 +50,7 @@ export function Atlas({
           <span aria-hidden="true">⤢</span> На весь экран
         </button>
         <small>
-          {photo?.[1] ?? current?.name.vi}
+          {photo?.[1] ?? current?.name.vi ?? "Вьетнам"}
           {current?.id === "nha-trang" && (
             <>
               {" · "}
