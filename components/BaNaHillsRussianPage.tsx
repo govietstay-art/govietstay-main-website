@@ -6,8 +6,7 @@ import Link from "next/link";
 import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "./ru/RuShell";
 import { useMemo, useState } from "react";
 import PublicInquiryForm from "./PublicInquiryForm";
-
-const PHONE = "84937762607";
+import { BANA_DEPARTURE, banaWhatsappUrl, type BanaDepartureId } from "../lib/russia/banaDeparture";
 
 const morning = [
   ["07:30–08:00", "Трансфер из отеля", "Встреча в выбранных отелях Дананга."],
@@ -76,27 +75,16 @@ const reviews = [
 ];
 
 export default function Home() {
-  const [option, setOption] = useState<"morning" | "evening">("morning");
+  const [option, setOption] = useState<BanaDepartureId>("morning");
   const [booking, setBooking] = useState({ date: "", adults: "2", children: "0", childInfo: "", hotel: "" });
   const itinerary = option === "morning" ? morning : evening;
-  const optionName = option === "morning" ? "Утренняя классическая экскурсия" : "Дневная и вечерняя экскурсия";
+  const selected = BANA_DEPARTURE[option];
+  const optionName = selected.name;
 
-  const whatsapp = useMemo(() => {
-    const message = `Здравствуйте, GoVietStay! Я хочу проверить наличие мест на экскурсию Бана Хиллс: ${optionName}.
-
-Дата: ${booking.date || "не указана"}
-Взрослые: ${booking.adults || "не указано"}
-Дети: ${booking.children || "0"}
-Возраст/рост детей: ${booking.childInfo || "нет"}
-Отель: ${booking.hotel || "не указан"}
-Язык гида: английский
-
-Я понимаю, что в Бана Хиллс может быть очень многолюдно и невозможно гарантировать количество посетителей, очереди, погоду, видимость и фактическую ситуацию. Пожалуйста, подтвердите наличие мест, трансфер, питание и точную стоимость до оплаты.`;
-    return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
-  }, [booking, optionName]);
+  const whatsapp = useMemo(() => banaWhatsappUrl(option, booking), [booking, option]);
 
   const src = "tour_ba_na_hills";
-  const pick = (o: "morning" | "evening") => setOption(o);
+  const pick = (o: BanaDepartureId) => setOption(o);
 
   return (
     <main className={s.page} lang="ru">
@@ -205,10 +193,11 @@ export default function Home() {
                 <div className={s.fact}><small>Ребёнок</small><b>1 400 000 VND</b></div>
               </div>
               <p style={{ marginTop: 16, color: "#3e4b44" }}>Эти цены указаны для группы с англоговорящим гидом. Если нужен русскоязычный гид, уточним стоимость и наличие мест на вашу дату. Детский тариф определяется действующими правилами оператора по росту. Индивидуальную экскурсию для группы от четырёх человек можно запросить и подтвердить отдельно. Предоплата 30% — после подтверждения.</p>
-              <div style={{ marginTop: 18 }}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Бана Хиллс и Золотой мост" sourcePage="/ru/tours/ba-na-hills" locale="ru" /></div>
+              <div style={{ marginTop: 18 }} data-bana-departure={option}><PublicInquiryForm productCode="ba-na-hills-ru" productName="Бана Хиллс и Золотой мост" sourcePage="/ru/tours/ba-na-hills" locale="ru" inquiryNote={selected.note} /></div>
             </div>
             <aside className={`${s.card} ${s.bookCard}`}>
               <p className={s.price}>Выбрано: <strong>{optionName}</strong></p>
+              <p className={s.cond}>{selected.note}</p>
               <div className={s.fields}>
                 <label>Дата поездки<input type="date" value={booking.date} onChange={(e) => setBooking({ ...booking, date: e.target.value })} /></label>
                 <div className={s.fields2}>
