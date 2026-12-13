@@ -116,6 +116,11 @@ function looksLikeBot(ua: string) {
 
 export async function POST(request: NextRequest) {
   try {
+    // Local production builds also use NODE_ENV=production. Keep smoke
+    // tests out of real analytics without trusting a client event field.
+    if (!process.env.VERCEL && ["127.0.0.1", "localhost", "[::1]"].includes(request.nextUrl.hostname)) {
+      return NextResponse.json({ ok: true, skipped: "local" });
+    }
     const body = await request.json();
     const eventName = clean(body?.event_name, 80);
     if (!ALLOWED_EVENTS.has(eventName)) {

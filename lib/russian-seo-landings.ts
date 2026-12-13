@@ -1,3 +1,5 @@
+import { PRE_ARRIVAL } from "./russia/knowledge";
+
 export type RussianSeoLandingCard = {
   title: string;
   text: string;
@@ -803,6 +805,12 @@ export const russianSeoLandings: RussianSeoLanding[] = [
     "cardsIntro": "Визовые правила меняются: проверьте действующую редакцию по вашему паспорту и точным датам до оплаты невозвратных билетов.",
     "cards": [
       {
+        "title": "Анкета перед прилётом (PAI)",
+        "text": PRE_ARRIVAL.text,
+        "href": PRE_ARRIVAL.source.url,
+        "label": "Проверить аэропорт и заполнить анкету"
+      },
+      {
         "title": "МИД Вьетнама — список визовых освобождений",
         "text": "Официальные условия для граждан Казахстана и России, включая сроки безвизового пребывания.",
         "href": "https://web.mofa.gov.vn/web/guest/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-172.html",
@@ -868,6 +876,11 @@ export const russianSeoLandings: RussianSeoLanding[] = [
       }
     ],
     "relatedLinks": [
+      {
+        "href": "/kz/vietnam-visa-free-kazakhstan",
+        "label": "Для граждан Казахстана",
+        "text": "Как посчитать срок безвизового пребывания и подготовиться к поездке"
+      },
       {
         "href": "/ru/transfer-danang",
         "label": "После прилёта в Дананг",

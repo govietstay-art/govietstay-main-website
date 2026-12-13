@@ -23,7 +23,13 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
 
   useEffect(() => {
     const check = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      let id: string;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        // A truncated shared URL must not break hydration or later clicks.
+        return;
+      }
       if (id === "catalog" || ids.includes(id)) {
         setOpen(true);
         setTarget(id);

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import { phuQuocTours, type PhuQuocTour } from "./phuQuocPartnerTours";
@@ -806,7 +807,7 @@ function TourDetailCard({ tour }: { tour: RuTour }) {
               {tour.ruPriceAdult && (
                 <div className="flex justify-between gap-4">
                   <span className="text-[#06251b]/70">
-                    С русским гидом / взрослый
+                    Русскоязычный гид по запросу / взрослый
                   </span>
                   <span className="font-extrabold text-[#b42318] text-right">
                     {tour.ruPriceAdult}
@@ -816,7 +817,7 @@ function TourDetailCard({ tour }: { tour: RuTour }) {
               {tour.ruPriceChild && (
                 <div className="flex justify-between gap-4">
                   <span className="text-[#06251b]/70">
-                    С русским гидом / ребёнок
+                    Русскоязычный гид по запросу / ребёнок
                   </span>
                   <span className="font-extrabold text-[#b42318] text-right">
                     {tour.ruPriceChild}
@@ -2132,8 +2133,8 @@ function PhuQuocTourDetail({ tour }: { tour: PhuQuocTour }) {
         <p className="text-xs font-extrabold uppercase tracking-[2px] text-green-800">{tour.category}</p>
         <h3 className="mt-2 text-2xl font-extrabold leading-tight md:text-3xl">{tour.title}</h3>
         <p className="mt-4 leading-relaxed text-[#06251b]/70">{tour.summary}</p>
-        <p className="mt-4 text-lg font-extrabold text-green-800">{tour.adult}</p>
-        <p className="mt-1 text-sm">{tour.child} · {tour.duration}</p>
+        <p className="mt-4 text-lg font-extrabold text-green-800">{BW_RATES[tour.id.toUpperCase()]?.adult ? "Взрослый · " : ""}{tour.adult}</p>
+        <p className="mt-1 text-sm">{BW_RATES[tour.id.toUpperCase()]?.child ? "Ребёнок · " : ""}{tour.child} · {tour.duration}</p>
         <section className="mt-6 rounded-2xl border border-[#06251b]/10 p-4 md:p-5">
           <h4 className="font-extrabold">Программа тура</h4>
           <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#06251b]/75">
@@ -2451,6 +2452,11 @@ function RussianTrustSection() {
   );
 }
 
+const LegacyPreArrival = dynamic(
+  () => import("../../components/ru/RuYandexPreArrivalWeapon"),
+  { ssr: false },
+);
+
 export default function RussianPage() {
   const [bookingPackage, setBookingPackage] = useState<SignaturePackage | null>(
     null,
@@ -2458,6 +2464,7 @@ export default function RussianPage() {
 
   return (
     <main className="bg-[#f7f1df] text-[#06251b] pb-24 md:pb-0">
+      <LegacyPreArrival />
       <JsonLd
         data={{
           "@context": "https://schema.org",

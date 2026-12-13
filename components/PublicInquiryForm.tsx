@@ -3,8 +3,8 @@ import { useState,type FormEvent } from "react";
 
 import {sendPublicInquiry} from "../lib/publicInquiryClient";
 type Locale="en"|"ru"|"it"|"th";
-type Props={productCode:string;productName:string;sourcePage:string;locale?:Locale;compact?:boolean};
-export default function PublicInquiryForm({productCode,productName,sourcePage,locale="en",compact=false}:Props){
+type Props={productCode:string;productName:string;sourcePage:string;locale?:Locale;compact?:boolean;inquiryNote?:string};
+export default function PublicInquiryForm({productCode,productName,sourcePage,locale="en",compact=false,inquiryNote}:Props){
  const ru=locale==="ru";
  const it=locale==="it";
  const th=locale==="th";
@@ -23,6 +23,7 @@ export default function PublicInquiryForm({productCode,productName,sourcePage,lo
  const [saving,setSaving]=useState(false);
  const [code,setCode]=useState("");
  const [error,setError]=useState("");
+ const note=(inquiryNote??"").trim();
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(saving)return;
   setSaving(true);setError("");
@@ -30,7 +31,7 @@ export default function PublicInquiryForm({productCode,productName,sourcePage,lo
    const result=await sendPublicInquiry({
      product_code:productCode,product_name:productName,source_page:sourcePage,
      full_name:name.trim(),whatsapp:phone.trim(),email:email.trim(),tour_date:date,
-     adults:Number(adults),children:Number(children),hotel:hotel.trim(),details:[`Tour type: ${tourType}`,`Selected tours: ${selectedTours}`,`Preferred contact: ${contactMethod}`,details.trim()].filter(Boolean).join("\n"),
+     adults:Number(adults),children:Number(children),hotel:hotel.trim(),details:[note,`Tour type: ${tourType}`,`Selected tours: ${selectedTours}`,`Preferred contact: ${contactMethod}`,details.trim()].filter(Boolean).join("\n"),
      language:locale,website
    });
    setCode(result.inquiry_code);
@@ -39,7 +40,7 @@ export default function PublicInquiryForm({productCode,productName,sourcePage,lo
  }
  const wa="https://wa.me/84937762607?text="+encodeURIComponent(
   (ru?"Здравствуйте! Мой запрос GoVietStay: ":it?"Buongiorno! La mia richiesta GoVietStay è ":th?"สวัสดีค่ะ/ครับ หมายเลขคำขอ GoVietStay: ":"Hello, my GoVietStay request is ")+code+
-  ". "+productName
+  ". "+productName+(note?"\n"+note:"")
  );
  const input="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-950";
  if(code)return <div className="rounded-2xl border border-green-300 bg-green-50 p-5 text-green-950" role="status">

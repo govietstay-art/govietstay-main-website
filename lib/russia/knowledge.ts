@@ -78,7 +78,7 @@ const L = "https://longthanh.govietstay.com/ru";
 const manual: Entry[] = [
   // Visa and entry
   { id: "visa", title: "Виза во Вьетнам для России и Казахстана", summary: "Безвизовые сроки 2026–2027, e-visa и что проверить перед вылетом.", href: "/ru/visa-vietnam", kind: "guide", cats: ["visa"], keywords: "виза безвиз e-visa evisa паспорт въезд 45 дней 30 дней казахстан россия беларусь узбекистан", verifiedAt: "2026-12-12" },
-  { id: "pq-prearrival", title: "Фукуок: онлайн-декларация до прилёта (пока добровольная)", summary: "Что это такое и где заполнить на государственном сайте. Проверяйте статус перед вылетом.", href: "/ru/visa-vietnam", kind: "guide", cats: ["visa"], keywords: "декларация prearrival фукуок прилёт иммиграция", verifiedAt: "2026-12-12" },
+  { id: "pq-prearrival", title: "Анкета перед прилётом во Вьетнам (PAI)", summary: "Что это такое и где заполнить на государственном сайте. Проверяйте статус перед вылетом.", href: "/ru/visa-vietnam", kind: "guide", cats: ["visa"], keywords: "декларация анкета PAI prearrival фукуок прилёт иммиграция", verifiedAt: "2026-12-12" },
   // Flights
   { id: "from-moscow", title: "Москва — Фукуок: рейсы и трансфер", summary: "Объявленные прямые рейсы, как проверить расписание, как добраться до отеля.", href: "/ru/phu-quoc/from-moscow", kind: "guide", cats: ["flights"], keywords: "москва аэрофлот прямой рейс шереметьево" },
   { id: "from-almaty", title: "Алматы — Фукуок", summary: "Рейсы зимнего сезона, аэропорт PQC, трансфер и районы.", href: "/ru/phu-quoc/from-almaty", kind: "guide", cats: ["flights"], keywords: "алматы казахстан air astana" },
@@ -209,11 +209,19 @@ export type Fact = {
   usedOn: string[];
 };
 
+// Keep the original record ID so the review queue can replay this update.
+export const PRE_ARRIVAL: Fact = {
+  id: "pq-declaration", cat: "visa",
+  text: "По сообщению от 30 сентября 2026 года, предварительная подача данных (PAI) добровольная и бесплатная. Если вы летите на Фукуок или в другой аэропорт Вьетнама, проверьте на официальном сайте, есть ли ваш аэропорт в списке и не изменились ли правила. Анкета не заменяет визу.",
+  source: { label: "prearrival.immigration.gov.vn", url: "https://prearrival.immigration.gov.vn/" },
+  verifiedAt: "2026-12-12", reviewDays: 30, usedOn: ["/ru", "/ru/visa-vietnam"],
+};
+
 export const FACTS: Fact[] = [
   { id: "visa-ru-45", cat: "visa", text: "Граждане России с обычным паспортом: до 45 дней без визы (с 15 марта 2025 по 14 марта 2028 года).", source: { label: "МИД Вьетнама, список безвизового въезда", url: "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html" }, verifiedAt: "2026-12-12", reviewDays: 30, usedOn: ["/ru", "/ru/visa-vietnam"] },
   { id: "visa-kz-30", cat: "visa", text: "Граждане Казахстана: до 30 дней за поездку, не более 90 дней за 180 дней.", source: { label: "МИД Вьетнама, список безвизового въезда", url: "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html" }, verifiedAt: "2026-12-12", reviewDays: 30, usedOn: ["/ru", "/ru/visa-vietnam"] },
   { id: "evisa-90", cat: "visa", text: "Для других паспортов и долгих поездок: e-visa до 90 дней оформляется на государственном сайте.", source: { label: "evisa.gov.vn", url: "https://evisa.gov.vn/" }, verifiedAt: "2026-12-12", reviewDays: 30, usedOn: ["/ru", "/ru/visa-vietnam"] },
-  { id: "pq-declaration", cat: "visa", text: "С 1 июня 2026 года для прилёта на Фукуок работает бесплатная онлайн-декларация, но по официальному уведомлению от 30 сентября 2026 года она пока добровольная, не обязательная. Правила могут измениться.", source: { label: "prearrival.immigration.gov.vn", url: "https://prearrival.immigration.gov.vn/" }, verifiedAt: "2026-12-12", reviewDays: 30, usedOn: ["/ru"] },
+  PRE_ARRIVAL,
   { id: "emergency", cat: "health", text: "Полиция 113, пожарные 114, скорая 115, поиск и спасение 112. Операторы отвечают по-вьетнамски.", source: { label: "GOV.UK: Vietnam travel advice, Getting help", url: "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help" }, verifiedAt: "2026-12-12", reviewDays: 90, usedOn: ["/ru", "/ru/travel-kit/safety"] },
   { id: "rainy-season", cat: "weather", text: "В центральном Вьетнаме сезон дождей с сентября по декабрь, самые сильные дожди в октябре–декабре.", source: { label: "Официальный туристический портал Дананга", url: "https://danangfantasticity.com/en/weather-da-nang" }, verifiedAt: "2026-12-12", reviewDays: 180, usedOn: ["/ru/aktualno/danang-in-rain"] },
   { id: "dn-museums", cat: "weather", text: "Музеи Дананга на дождливый день: Музей скульптуры Тям, Музей Дананга, Музей изящных искусств; часы и билеты сверяются перед визитом.", source: { label: "Официальный туристический портал Дананга, билеты 2026", url: "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites" }, verifiedAt: "2026-12-12", reviewDays: 60, usedOn: ["/ru/aktualno/danang-in-rain"] },
