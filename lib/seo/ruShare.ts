@@ -40,31 +40,58 @@ const titles: Record<string, string> = {
 
 // Dragon Bridge at night (Danang) - DSC02093.JPG, Daderot, CC0 1.0
 // https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG
-const photos = {
-  bridge: ["da-nang-dragon-bridge", "Мост Дракона в Дананге ночью"],
-  hoi: ["hoi-an", "Хойан вечером"],
-  hue: ["hue", "Ворота цитадели в Хюэ"],
-  pq: ["phu-quoc-islands", "Острова у Фукуока"],
-  bana: ["ba-na-hills", "Золотой мост на Бана Хиллс"],
-} as const;
+// File sizes below were read from public/og/*.jpg (all 1200×630).
+type Shot = readonly [file: string, alt: string, width: number, height: number];
 
-function photo(path: string) {
-  if (path.includes("phu-quoc") || path === "/ru") return photos.pq;
-  if (path.includes("hoi-an")) return photos.hoi;
-  if (path.includes("hue") || path.includes("cruise-port")) return photos.hue;
-  if (path.includes("ba-na-hills")) return photos.bana;
-  return photos.bridge;
+const brand = ["govietstay-brand-card", "GoVietStay", 1200, 630] as const satisfies Shot;
+const bridge = ["da-nang-dragon-bridge", "Мост Дракона в Дананге ночью", 1200, 630] as const satisfies Shot;
+const home = ["phu-quoc-sunset", "Закат на пляже Фукуока", 1200, 630] as const satisfies Shot;
+const hoi = ["hoi-an", "Хойан вечером", 1200, 630] as const satisfies Shot;
+const hue = ["hue", "Ворота цитадели в Хюэ", 1200, 630] as const satisfies Shot;
+const pq = ["phu-quoc-islands", "Острова у Фукуока", 1200, 630] as const satisfies Shot;
+const bana = ["ba-na-hills", "Золотой мост на Бана Хиллс", 1200, 630] as const satisfies Shot;
+const cham = ["cham-island", "Остров Чам", 1200, 630] as const satisfies Shot;
+
+// Pages that are not a place photo. Food, Sunset Town and fishing stay on the
+// brand card until a cleared image is confirmed.
+const BRAND_PATHS = new Set([
+  "/ru/visa-vietnam",
+  "/ru/free-vietnam-esim",
+  "/ru/vietnam-bez-zabot",
+  "/ru/partner",
+  "/ru/social",
+  "/ru/map",
+  "/ru/aktualno/support-for-kazakhstan-guests",
+  "/ru/medovyy-mesyats-vo-vetname",
+  "/ru/local-experiences/da-nang-local-flavors-explorer",
+  "/ru/local-experiences/da-nang-night-bites-city-lights",
+  "/ru/aktualno/sunset-town-phu-quoc",
+  "/ru/phu-quoc/sunset-town",
+  "/ru/morskaya-rybalka-danang-phu-quoc",
+]);
+
+function photo(path: string): Shot {
+  if (path === "/ru") return home;
+  if (path === "/ru/danang") return bridge;
+  if (path.startsWith("/ru/travel-kit")) return brand;
+  if (BRAND_PATHS.has(path)) return brand;
+  if (path.includes("ba-na")) return bana;
+  if (path.includes("phu-quoc")) return pq;
+  if (path.includes("hoi-an")) return hoi;
+  if (path.includes("hue") || path.includes("cruise-port")) return hue;
+  if (path.includes("cham")) return cham;
+  return brand;
 }
 
 export function ruShare(path: string, meta: Metadata): Metadata {
   const title = titles[path] ?? (typeof meta.title === "string" ? meta.title : meta.title && "absolute" in meta.title ? meta.title.absolute : undefined);
   if (path.startsWith("/ru/aktualno/") && !titles[path]) return meta;
-  const [file, alt] = photo(path);
+  const [file, alt, width, height] = photo(path);
   const url = "https://www.govietstay.com/og/" + file + ".jpg";
   const copy = title ? {title} : {};
   return {
     ...meta, ...copy,
-    openGraph: {...meta.openGraph, ...copy, images: [{url, width:1200, height:630, alt}]},
+    openGraph: {...meta.openGraph, ...copy, images: [{url, width, height, alt}]},
     twitter: {...meta.twitter, ...copy, card:"summary_large_image", images:[{url,alt}]},
   };
 }

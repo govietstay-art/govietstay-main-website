@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     title: "Актуально во Вьетнаме | GoVietStay",
     description: "Vietnam Radar, маршруты за 30 секунд и проверенная местная информация для русскоговорящих гостей.",
-    images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "Актуально во Вьетнаме — GoVietStay" }],
+    images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", width: 1200, height: 630, alt: "Актуально во Вьетнаме — GoVietStay" }],
   },
   twitter: {
     card: "summary_large_image",

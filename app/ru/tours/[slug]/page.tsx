@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: tour.promise,
       url,
       locale: "ru_RU",
-      images: [{ url: lightPreviewImage(tour.image) }],
+      images: [{ url: lightPreviewImage(tour.image), width: 1200, height: 630 }],
     },
   };
 }
