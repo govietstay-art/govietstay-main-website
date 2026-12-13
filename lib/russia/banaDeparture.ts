@@ -6,10 +6,12 @@ export const BANA_WHATSAPP_PHONE = "84937762607";
 
 export const BANA_DEPARTURE = {
   morning: {
+    hours: "07:30–17:00",
     name: "Утренняя классическая экскурсия",
     note: "Время выезда: утро, 07:30",
   },
   evening: {
+    hours: "13:00–20:30/21:15",
     name: "Дневная и вечерняя экскурсия",
     note: "Время выезда: 13:00",
   },

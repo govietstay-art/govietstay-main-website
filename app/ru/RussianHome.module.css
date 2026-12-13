@@ -500,3 +500,21 @@
   .heroEyebrow{letter-spacing:0}
   .heroActions a{padding-inline:10px;font-size:15px}
 }
+
+/* Keep the island photo beside the headline and the primary actions in reach. */
+@media (max-width:640px){
+  .heroInner{position:relative;padding-top:22px}
+  .heroInner>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  .heroVisual{position:absolute;top:28px;right:18px;width:28%}
+  .heroVisual .heroImg{width:100%;height:clamp(90px,24vw,116px);aspect-ratio:auto;max-height:none;object-fit:cover;border-radius:60px 60px 16px 16px}
+  .heroVisual::before{left:6px;right:-6px;top:-6px;bottom:8px;border-radius:60px 60px 16px 16px}
+  .heroTag{display:none}
+  .heroEyebrow,.hero h1{max-width:66%}
+  .heroEyebrow{letter-spacing:.04em;font-size:11px}
+  .hero h1{font-size:clamp(23px,7.35vw,40px);margin:10px 0 12px}
+
+  .heroActions{width:100%}
+}
+@media (max-width:380px){
+  .heroEyebrow{font-size:10px;letter-spacing:0;padding-inline:8px}
+}
