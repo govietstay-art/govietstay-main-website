@@ -50,7 +50,7 @@ const excluded = [
 const reviews = [
   {
     name: "Mehak Khanna",
-    quote: "Сервис 10/10. David и Terry очень профессиональны и всегда готовы помочь. Наша поездка в Бана Хиллс была замечательной благодаря GoVietStay.",
+    quote: "Сервис 10/10. David и Terry очень профессиональны и всегда готовы помочь. Наша поездка в Ba Na Hills была замечательной благодаря GoVietStay.",
     detail: "Индивидуальная экскурсия · личный автомобиль · поддержка во время поездки",
     image: "/tour/ba-na-hills/reviews/mehak-google.png",
   },
