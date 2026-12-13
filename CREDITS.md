@@ -10,16 +10,16 @@ Checked 13 Dec 2026.
 | --- | --- | --- |
 | `public/og/govietstay-brand-card.jpg` | General RU pages, policies and topics without a cleared photo. 1200×630 card drawn in-repo: brand green `#0f3d30`, gold `#c9a36a`, the words GoVietStay. No third-party picture. | GoVietStay, created for this site 13 Dec 2026. |
 | `public/og/da-nang-dragon-bridge.jpg` | Da Nang, its city guides and relevant city tours. 1200×630. | Wikimedia Commons file “Dragon Bridge at night (Danang) - DSC02093” by Daderot. Page states CC0 1.0 Universal Public Domain Dedication. Rechecked 13 Dec 2026: https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG |
-| `public/og/phu-quoc-sunset.jpg` | Archived candidate, do not select for new RU share cards pending review. | Source and rights pending |
+| `public/og/phu-quoc-sunset.jpg` | Archived candidate, not selected for RU share cards. | GoVietStay / owner photos, cleared 13 Dec 2026 |
 | `public/og/phu-quoc-islands.jpg` | Phu Quoc share images that are not Sunset Town. 1200×630. | Owner-confirmed, 13 Dec 2026 |
 | `public/og/ba-na-hills.jpg` | `/ru/tours/ba-na-hills` share image. 1200×630. | Owner-confirmed, 13 Dec 2026 |
 | `public/og/hoi-an.jpg` | Hoi An share images, `/ru/aktualno`, `/ru/group-deals`. 1200×630. | Owner-confirmed, 13 Dec 2026 |
 | `public/og/hue.jpg` | Hue and heritage train share images. 1200×630. | Owner-confirmed, 13 Dec 2026 |
-| `public/og/cham-island.jpg` | Archived candidate, do not select for new RU share cards pending review. | Source and rights pending |
-| `public/og/coconut-forest.jpg` | Archived candidate, do not select for new RU share cards pending review. | Source and rights pending |
-| `public/og/heritage-train-heritage-train-bridge-hai-van.jpg` | Archived candidate, do not select for new RU share cards pending review. | Source and rights pending |
+| `public/og/cham-island.jpg` | Archived candidate, not selected for RU share cards. | GoVietStay / owner photos, cleared 13 Dec 2026 |
+| `public/og/coconut-forest.jpg` | Archived candidate, not selected for RU share cards. | GoVietStay / owner photos, cleared 13 Dec 2026 |
+| `public/og/heritage-train-heritage-train-bridge-hai-van.jpg` | Archived candidate, not selected for RU share cards. | GoVietStay / owner photos, cleared 13 Dec 2026 |
 
-Food, Sunset Town and fishing pages use the brand card. Repo files such as `local-food-my-quang.jpg` were not used: their rights are not verified.
+Food, Sunset Town and fishing pages use the brand card. The image selection remains unchanged after clearance.
 
 ## Scope of owner clearance
 
@@ -35,7 +35,7 @@ The RU home and general fallback use the GoVietStay brand card. The heritage tra
 
 ## Social WebP inventory
 
-Existing assets in this directory are outside the nine-file decision. Source, usage rights and guest consent where applicable remain unverified in this record. Do not repurpose these for new share cards without confirmation.
+GoVietStay / owner photos. [Ops #14, follow-up confirmation](https://github.com/govietstay-art/govietstay-ops-hub/issues/14#issuecomment-7665926601) records David Tran’s permission to use the photos in `/social/*` and `/og/*`, including `phu-quoc-sunset.jpg`. The separate attribution for the CC0 Dragon Bridge image above still applies. This entry records permission to use the images, not individual guest releases.
 
 - `public/social/airport-welcome.webp`
 - `public/social/beach-family.webp`

@@ -3,10 +3,8 @@ import { PRE_ARRIVAL } from "../../lib/russia/knowledge";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { QRCodeSVG } from "qrcode.react";
 import { SOCIAL_ICON_PATHS } from "../../lib/socialHubIcons";
 import { RU_CONTACT, ruTelegram } from "../../lib/russia/channels";
-import { RussianTourCatalog } from "./RussianHomeClient";
 import RuCatalogDisclosure from "./RuCatalogDisclosure";
 import styles from "./RussianHome.module.css";
 
@@ -250,7 +248,7 @@ export default function RussianHome() {
 
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/ru" className={styles.brand}>
+          <Link href="/ru" prefetch={false} className={styles.brand}>
             <Image src="/taiwan/logo-96.webp" alt="" width={40} height={40} />
             <span><b>GoVietStay</b><small>TRUSTED LOCAL SUPPORT</small></span>
           </Link>
@@ -262,7 +260,7 @@ export default function RussianHome() {
             <a href="#about">О нас</a>
           </nav>
           <div className={styles.lang} aria-label="Язык">
-            <Link href="/" hrefLang="en" lang="en">EN</Link>
+            <Link href="/" prefetch={false} hrefLang="en" lang="en">EN</Link>
             <span aria-current="page">RU</span>
           </div>
           <a className={`${styles.btnTg} ${styles.headerTg}`} href={TG_HERO} {...ext}><Ico name="telegram" size={16} />Telegram</a>
@@ -351,7 +349,7 @@ export default function RussianHome() {
             {destinations.map((d) => (
               <Out key={d.t} href={d.href} external={"external" in d} className={styles.dest}>
                 <span className={styles.destMedia}>
-                  <Image src={d.img} alt={d.alt} width={d.w} height={d.h} sizes="(max-width: 700px) 80vw, 320px" quality={70} />
+                  <Image fetchPriority="low" src={d.img} alt={d.alt} width={d.w} height={d.h} sizes="(max-width: 700px) 80vw, 320px" quality={70} />
                   {"credit" in d ? <small className={styles.credit}>{d.credit}</small> : null}
                 </span>
                 <div>
@@ -462,7 +460,7 @@ export default function RussianHome() {
                   </div>
                   <div className={styles.simCard}>
                     <div className={styles.simTop}><span className={styles.chip} /><span>eSIM</span></div>
-                    <QRCodeSVG value="https://www.govietstay.com/ru/free-vietnam-esim" size={104} bgColor="#ffffff" fgColor="#0f3d30" />
+                    <img src="/ru/qr/esim.svg" alt="QR-код для получения eSIM" width={104} height={104} loading="lazy" />
                     <p>7 дней · 5 ГБ в день<br /><small>подарок GoVietStay</small></p>
                   </div>
                   <div className={styles.miniMap}><span>Аэропорт → отель</span><b>Связь с первой минуты</b></div>
@@ -547,7 +545,7 @@ export default function RussianHome() {
               </ul>
               <a className={styles.btnTg} href={TG_ASSIST} {...ext}><Ico name="telegram" size={22} />Открыть помощника в Telegram</a>
               <div className={styles.qrRow}>
-                <QRCodeSVG value={TG_ASSIST} size={112} includeMargin bgColor="#ffffff" fgColor="#0f3d30" />
+                <img src="/ru/qr/assistant.svg" alt="QR-код Telegram-помощника" width={112} height={112} loading="lazy" />
                 <span><b>Откройте с телефона</b>Наведите камеру на QR-код — бот откроется на русском.</span>
               </div>
             </div>
@@ -590,9 +588,7 @@ export default function RussianHome() {
         </div>
       </section>
       <div className={styles.wrap}>
-        <RuCatalogDisclosure>
-          <RussianTourCatalog />
-        </RuCatalogDisclosure>
+        <RuCatalogDisclosure />
       </div>
 
       {/* Booking & payment */}
