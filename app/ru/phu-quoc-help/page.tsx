@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${BASE_URL}/og/phu-quoc-islands.jpg`,
+        width: 1200,
+        height: 630,
         alt: "Фукуок, Вьетнам — полезный гид GoVietStay на русском языке",
       },
     ],

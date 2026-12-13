@@ -22,7 +22,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const TITLE = "Вьетнам с уверенностью: экскурсии и поддержка на русском | GoVietStay";
 const DESCRIPTION =
   "Местная команда GoVietStay во Вьетнаме: ответы в Telegram, виза и оплата, eSIM, частные экскурсии и трансферы на Фукуоке, в Дананге, Хойане и Хюэ. Цена и условия — до оплаты.";
-const OG_IMAGE = `${BASE}/og/phu-quoc-sunset.jpg`;
+const OG_IMAGE = `${BASE}/og/govietstay-brand-card.jpg`;
 
 export const metadata: Metadata = ruShare("/ru", {
   title: { absolute: TITLE },
