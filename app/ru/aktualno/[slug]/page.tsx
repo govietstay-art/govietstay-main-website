@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   const canonical = `${BASE}/${article.slug}`;
 
-  return {
+  return ruShare(new URL(canonical).pathname, {
     title: article.title,
     description: article.excerpt,
     alternates: { canonical, languages: { ru: canonical } },
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: lightPreviewImage(article.image), alt: article.imageAlt }],
     },
     twitter: { card: "summary_large_image", title: article.title, description: article.excerpt, images: [lightPreviewImage(article.image)] },
-  };
+  });
 }
 
 export default async function AktualnoArticlePage({ params }: Props) {

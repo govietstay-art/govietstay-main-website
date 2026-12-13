@@ -1,7 +1,8 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/phu-quoc/transport", {
   title: "Транспорт на Фукуоке — трансфер, такси или частный автомобиль | GoVietStay",
   description: "Как передвигаться по Фукуоку: аэропорт, такси, частный автомобиль, север и юг острова. Когда выгоднее заранее заказать трансфер и как построить маршрут без лишних переездов.",
   keywords: ["транспорт Фукуок", "такси Фукуок", "трансфер Фукуок", "частный автомобиль Фукуок"],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg", alt: "Фукуок — GoVietStay" }],
   },
   twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg"] },
-};
+});
 
 const config = {
   "eyebrow": "Передвижение по острову",

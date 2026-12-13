@@ -1,0 +1,142 @@
+{
+  "id": "pq-johns-island-life",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-johns-island-life",
+    "ISLAND LIFE",
+    "PQ-ISLAND-LIFE",
+    "island-life",
+    "island-life-day"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "09:00–16:30",
+      "ru": "09:00–16:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "08:45–09:00 pickup; depart around 09:00.",
+      "09:30 arrive at An Thoi Harbor and board the speedboat.",
+      "10:00 traditional handline fishing with crew support.",
+      "11:00 snorkeling at an unspoiled reef.",
+      "12:30 relax on the island while lunch is prepared.",
+      "13:00 island-style private BBQ lunch with free beer under the program.",
+      "15:30 swimming, snorkeling, coastline walk and sunbathing.",
+      "16:00 return to harbor; around 16:30 back at the hotel."
+    ],
+    "ru": [
+      "08:45–09:00 трансфер; отправление около 09:00.",
+      "09:30 прибытие в порт Ан Тхой и посадка на скоростной катер.",
+      "10:00 традиционная рыбалка с помощью экипажа.",
+      "11:00 снорклинг у малолюдного природного рифа.",
+      "12:30 отдых на острове, пока готовится обед.",
+      "13:00 островной BBQ-обед с бесплатным пивом по программе.",
+      "15:30 купание, снорклинг, прогулка вдоль берега и солнечные ванны.",
+      "16:00 возвращение в порт; около 16:30 — в отель."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer",
+      "Speedboat",
+      "Guide",
+      "Fishing and snorkeling activities",
+      "Island BBQ lunch under the confirmed program",
+      "Drinking water and life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно",
+      "Скоростной катер",
+      "Гид",
+      "Рыбалка и снорклинг",
+      "Островной BBQ-обед по подтверждённой программе",
+      "Питьевая вода и спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "Discover Island Life",
+    "ru": "ISLAND LIFE — День островной жизни"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-island-life:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1700000,
+        "child": 1190000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"ISLAND LIFE\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "Designed as a small-group island experience; availability should be reconfirmed before payment."
+  ]
+}

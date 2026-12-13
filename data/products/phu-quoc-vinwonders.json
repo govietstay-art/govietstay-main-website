@@ -1,0 +1,82 @@
+{
+  "id": "phu-quoc-vinwonders",
+  "familyId": null,
+  "opsSlug": "phu-quoc-vinwonders",
+  "familyCode": null,
+  "aliases": [
+    "phu-quoc-vinwonders"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "VinWonders Phu Quoc"
+  },
+  "variants": [
+    {
+      "id": "phu-quoc-vinwonders:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": null,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "needs_confirmation",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/data/discovery/v1/:file", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, {key:"X-Robots-Tag",value:"noindex"}] },
       { source: "/logo.png", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       { source: "/ar-assets/logo.webp", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
       { source: "/ar-assets/hero-hoian.webp", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },

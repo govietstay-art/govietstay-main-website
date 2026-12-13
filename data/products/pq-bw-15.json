@@ -1,0 +1,283 @@
+{
+  "id": "pq-bw-15",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-15",
+    "PQ-15",
+    "blue-waves-pq-15"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "15:00–20:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Трансфер в порт и приветственный напиток на Marmoris.",
+      "Водные развлечения, снорклинг и фотосъёмка.",
+      "Закат под живую музыку.",
+      "BBQ и буфет с морепродуктами, вечерняя DJ-программа.",
+      "Возвращение в порт и отель."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Трансфер и Marmoris",
+      "Ужин/BBQ по программе",
+      "SUP, снорклинг и водные активности",
+      "Фотосъёмка, напитки по пакету и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Личные расходы",
+      "Повышение категории палубы"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-15.webp"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "Marmoris Sunset: закат, BBQ и DJ"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-15:join:center",
+      "mode": "join",
+      "pickupZone": "center",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 2700000,
+        "child": 2300000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-15:join:north",
+      "mode": "join",
+      "pickupZone": "north",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 2700000,
+        "child": 2300000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-15:join:south",
+      "mode": "join",
+      "pickupZone": "south",
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 2700000,
+        "child": 2300000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-15:charter",
+      "mode": "charter",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": 5,
+      "price": {
+        "currency": "VND",
+        "basis": "per_group",
+        "type": "fixed",
+        "adult": 44000000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Total for the whole vessel, up to 5 guests (adult field holds the group total)."
+      }
+    },
+    {
+      "id": "pq-bw-15:charter",
+      "mode": "charter",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": 10,
+      "price": {
+        "currency": "VND",
+        "basis": "per_group",
+        "type": "fixed",
+        "adult": 50000000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Total for the whole vessel, up to 10 guests (adult field holds the group total)."
+      }
+    },
+    {
+      "id": "pq-bw-15:charter",
+      "mode": "charter",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": 20,
+      "price": {
+        "currency": "VND",
+        "basis": "per_group",
+        "type": "fixed",
+        "adult": 65000000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Total for the whole vessel, up to 20 guests (adult field holds the group total)."
+      }
+    },
+    {
+      "id": "pq-bw-15:charter",
+      "mode": "charter",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": 30,
+      "price": {
+        "currency": "VND",
+        "basis": "per_group",
+        "type": "fixed",
+        "adult": 75000000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Total for the whole vessel, up to 30 guests (adult field holds the group total)."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}

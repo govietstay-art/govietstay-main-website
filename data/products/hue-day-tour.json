@@ -1,0 +1,130 @@
+{
+  "id": "hue-day-tour",
+  "familyId": null,
+  "opsSlug": "hue-day-tour",
+  "familyCode": "hue-rieng",
+  "aliases": [
+    "hue-day-tour",
+    "hue_city",
+    "kz-hue"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/kz/hue-from-danang",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "hue",
+  "name": {
+    "en": "Hue Day Tour"
+  },
+  "variants": [
+    {
+      "id": "hue-day-tour:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": null,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": true,
+        "conflictFields": [
+          "adult",
+          "child"
+        ],
+        "candidates": [
+          {
+            "field": "adult",
+            "value": 1450000,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "adult",
+            "value": 1450000,
+            "channel": "website-kz",
+            "source": "lib/kazakhstanPrices.ts hue.standardAdult"
+          },
+          {
+            "field": "adult",
+            "value": 2750000,
+            "channel": "miniapp",
+            "source": "govietstay-telegram-miniapp index.html tourDetails[hue-city].price (same product unconfirmed)"
+          },
+          {
+            "field": "child",
+            "value": null,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "child",
+            "value": 1250000,
+            "channel": "website-kz",
+            "source": "lib/kazakhstanPrices.ts hue.standardChild"
+          },
+          {
+            "field": "child",
+            "value": 2100000,
+            "channel": "miniapp",
+            "source": "govietstay-telegram-miniapp index.html tourDetails[hue-city].child (same product unconfirmed)"
+          }
+        ],
+        "inSupabase": true,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    }
+  ]
+}

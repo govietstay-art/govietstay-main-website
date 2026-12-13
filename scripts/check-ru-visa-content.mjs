@@ -22,7 +22,7 @@ try{
  const r=await fetch(origin+"/ru/visa-vietnam",{signal:AbortSignal.timeout(30000)});
  assert.equal(r.status,200);
  const html=await r.text();
- for(const phrase of ["Нужна ли гражданам Казахстана виза во Вьетнам","Можно ли гражданину Казахстана получить визу","90 дней в течение","https://evisa.gov.vn/","FAQPage","https://wa.me/"])
+ for(const phrase of ["https://prearrival.immigration.gov.vn/", "/kz/vietnam-visa-free-kazakhstan", "добровольная и бесплатная", "Нужна ли гражданам Казахстана виза во Вьетнам","Можно ли гражданину Казахстана получить визу","90 дней в течение","https://evisa.gov.vn/","FAQPage","https://wa.me/"])
    assert.ok(html.includes(phrase),"Missing visa claim/FAQ/source: "+phrase);
  assert.ok(html.includes('href="https://www.govietstay.com/ru/visa-vietnam"'),"Visa canonical missing");
  const ld=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]

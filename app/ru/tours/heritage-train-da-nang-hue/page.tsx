@@ -1,4 +1,3 @@
-import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,10 +52,10 @@ export const metadata: Metadata = {
       "Живописная железная дорога через перевал Хайван, императорское наследие Хюэ и комфортное возвращение в Дананг с GoVietStay.",
     images: [
       {
-        url: lightPreviewImage(`${MEDIA}/heritage-train-bridge-hai-van.jpeg`),
-        width: 1122,
-        height: 1402,
-        alt: "Иллюстрация поезда на живописном мосту среди зелёных гор у моря",
+        url: "/og/hue.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ворота цитадели в Хюэ",
       },
     ],
   },
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Поезд наследия Дананг — Хюэ | Экскурсия за день",
     description: "Хайван, Императорская цитадель и возвращение в Дананг в тот же день.",
-    images: [lightPreviewImage(`${MEDIA}/heritage-train-bridge-hai-van.jpeg`)],
+    images: ["/og/hue.jpg"],
   },
 };
 

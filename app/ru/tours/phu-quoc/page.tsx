@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import { RuBar, RuFooter, ruStyles } from "../../../../components/ru/RuShell";
 import PhuQuocJohnsCatalog from "../../../../components/PhuQuocJohnsCatalog";
@@ -12,7 +13,7 @@ const seoTitle = "Экскурсии на Фукуоке: цены, остров
 const seoDescription =
   "Экскурсии на Фукуоке: цены на 3–4 острова, Хон Тхом и частные туры. Детские тарифы, трансфер, помощь на русском и заявка через WhatsApp.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/tours/phu-quoc", {
   title: seoTitle,
   description: seoDescription,
   alternates: {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     description: seoDescription,
     images: ["/og/tour-phuquoc-johns-trip3-may-rut-trong.jpg"],
   },
-};
+});
 
 export default function Page() {
   return (

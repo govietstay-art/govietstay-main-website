@@ -1,0 +1,3569 @@
+[
+  {
+    "productId": "airport-transfer",
+    "variantId": "airport-transfer:transfer",
+    "price": {
+      "currency": "VND",
+      "basis": "per_vehicle",
+      "type": "from",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "adult"
+      ],
+      "candidates": [
+        {
+          "field": "adult",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "adult",
+          "value": 350000,
+          "channel": "bot",
+          "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK airport.publicPrice (per car)"
+        }
+      ],
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "ba-na-hills",
+    "variantId": "ba-na-hills:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1550000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "child"
+      ],
+      "candidates": [
+        {
+          "field": "child",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "child",
+          "value": 1450000,
+          "channel": "website",
+          "source": "lib/tour-landing-data.ts ba-na-hills.childPrice"
+        },
+        {
+          "field": "child",
+          "value": 1450000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts bana.standardChild"
+        }
+      ],
+      "inSupabase": true,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "cham-island",
+    "variantId": "cham-island:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 950000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "child"
+      ],
+      "candidates": [
+        {
+          "field": "child",
+          "value": 750000,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "child",
+          "value": 800000,
+          "channel": "website",
+          "source": "lib/tour-landing-data.ts cham-island.childPrice"
+        },
+        {
+          "field": "child",
+          "value": 800000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts cham.standardChild"
+        },
+        {
+          "field": "child",
+          "value": 750000,
+          "channel": "bot",
+          "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK cham.sharedChild"
+        },
+        {
+          "field": "child",
+          "value": 800000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[cham].child"
+        }
+      ],
+      "inSupabase": true,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "cham-island",
+    "variantId": "cham-island:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1350000,
+      "child": 1050000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK (private tour; not in Supabase)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": null
+    }
+  },
+  {
+    "productId": "dn-aphrodite-sunset-cruise",
+    "variantId": "dn-aphrodite-sunset-cruise:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2400000,
+      "child": 1950000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[aphrodite]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"1 950 000 VND\"."
+    }
+  },
+  {
+    "productId": "dn-atv-bbq",
+    "variantId": "dn-atv-bbq:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2650000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[atv]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"3 500 000 VND single\"."
+    }
+  },
+  {
+    "productId": "dn-city-han-river-marble",
+    "variantId": "dn-city-han-river-marble:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1350000,
+      "child": 1150000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[danang-city]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"1 150 000 VND\"."
+    }
+  },
+  {
+    "productId": "dn-combo-1",
+    "variantId": "dn-combo-1:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2660000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html hotCombos[combo1].price",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Per person, 2 days; Mini App shows a saving of 140000 VND vs buying separately."
+    }
+  },
+  {
+    "productId": "dn-combo-2",
+    "variantId": "dn-combo-2:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2090000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html hotCombos[combo2].price",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Per person, 2 days; Mini App shows a saving of 110000 VND vs buying separately."
+    }
+  },
+  {
+    "productId": "dn-combo-3",
+    "variantId": "dn-combo-3:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 3500000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html hotCombos[combo3].price",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Per person, 3 days; Mini App shows a saving of 250000 VND vs buying separately."
+    }
+  },
+  {
+    "productId": "dn-combo-4",
+    "variantId": "dn-combo-4:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 3995000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html hotCombos[combo4].price",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Per person, 3 days; Mini App shows a saving of 255000 VND vs buying separately."
+    }
+  },
+  {
+    "productId": "dn-food-dragon-bridge",
+    "variantId": "dn-food-dragon-bridge:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1300000,
+      "child": 1000000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[danang-food]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"1 000 000 VND\"."
+    }
+  },
+  {
+    "productId": "dn-hai-van-motorbike",
+    "variantId": "dn-hai-van-motorbike:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_vehicle",
+      "type": "fixed",
+      "adult": 2700000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[haivan]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"за мотобайк\"."
+    }
+  },
+  {
+    "productId": "dn-marble-son-tra",
+    "variantId": "dn-marble-son-tra:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 850000,
+      "child": 650000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts marble",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "dn-marble-son-tra-dinner",
+    "variantId": "dn-marble-son-tra-dinner:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 800000,
+      "child": 600000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[marble-sontra]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"600 000 VND\"."
+    }
+  },
+  {
+    "productId": "dn-nui-than-tai",
+    "variantId": "dn-nui-than-tai:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2500000,
+      "child": 2050000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[nuithantai]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"2 050 000 VND\"."
+    }
+  },
+  {
+    "productId": "dn-rafting-hoa-phu-thanh",
+    "variantId": "dn-rafting-hoa-phu-thanh:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1800000,
+      "child": 1400000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[rafting]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"1 400 000 VND\"."
+    }
+  },
+  {
+    "productId": "hoi-an-coconut",
+    "variantId": "hoi-an-coconut:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1250000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "child"
+      ],
+      "candidates": [
+        {
+          "field": "child",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "child",
+          "value": 1000000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts coconut.standardChild"
+        },
+        {
+          "field": "child",
+          "value": 950000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[hoian-night].child (same product unconfirmed)"
+        }
+      ],
+      "inSupabase": true,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "hoi-an-memory",
+    "variantId": "hoi-an-memory:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "adult",
+        "child"
+      ],
+      "candidates": [
+        {
+          "field": "adult",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "adult",
+          "value": 2400000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts memories.standardAdult"
+        },
+        {
+          "field": "adult",
+          "value": 2400000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[memories].price"
+        },
+        {
+          "field": "child",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "child",
+          "value": 1900000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts memories.standardChild"
+        },
+        {
+          "field": "child",
+          "value": 1900000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[memories].child"
+        }
+      ],
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "hoian-food-tour",
+    "variantId": "hoian-food-tour:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 850000,
+      "child": 600000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[food-hoian]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"600 000 VND\"."
+    }
+  },
+  {
+    "productId": "hoian-tra-que-farmer-day",
+    "variantId": "hoian-tra-que-farmer-day:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 950000,
+      "child": 700000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[traque]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"700 000 VND\"."
+    }
+  },
+  {
+    "productId": "hue-day-tour",
+    "variantId": "hue-day-tour:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": true,
+      "conflictFields": [
+        "adult",
+        "child"
+      ],
+      "candidates": [
+        {
+          "field": "adult",
+          "value": 1450000,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "adult",
+          "value": 1450000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts hue.standardAdult"
+        },
+        {
+          "field": "adult",
+          "value": 2750000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[hue-city].price (same product unconfirmed)"
+        },
+        {
+          "field": "child",
+          "value": null,
+          "channel": "supabase",
+          "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+        },
+        {
+          "field": "child",
+          "value": 1250000,
+          "channel": "website-kz",
+          "source": "lib/kazakhstanPrices.ts hue.standardChild"
+        },
+        {
+          "field": "child",
+          "value": 2100000,
+          "channel": "miniapp",
+          "source": "govietstay-telegram-miniapp index.html tourDetails[hue-city].child (same product unconfirmed)"
+        }
+      ],
+      "inSupabase": true,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "hue-heritage-by-train",
+    "variantId": "hue-heritage-by-train:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1500000,
+      "child": 1000000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "govietstay-telegram-miniapp index.html tourDetails[hue-train]",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Mini App priceStatus=\"previous_reference_only\". Raw child field: \"1 000 000 VND\"."
+    }
+  },
+  {
+    "productId": "linh-ung-marble-hoi-an",
+    "variantId": "linh-ung-marble-hoi-an:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc",
+    "variantId": "phu-quoc:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-3-islands",
+    "variantId": "phu-quoc-3-islands:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-3-islands-cable-car",
+    "variantId": "phu-quoc-3-islands-cable-car:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-4-islands",
+    "variantId": "phu-quoc-4-islands:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-airport-private-car",
+    "variantId": "phu-quoc-airport-private-car:transfer",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-north-island",
+    "variantId": "phu-quoc-north-island:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-safari",
+    "variantId": "phu-quoc-safari:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-south-island",
+    "variantId": "phu-quoc-south-island:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-sunset-squid-fishing",
+    "variantId": "phu-quoc-sunset-squid-fishing:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-vinwonders",
+    "variantId": "phu-quoc-vinwonders:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "phu-quoc-vinwonders-safari",
+    "variantId": "phu-quoc-vinwonders-safari:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+    }
+  },
+  {
+    "productId": "pq-bw-01",
+    "variantId": "pq-bw-01:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-01\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-01",
+    "variantId": "pq-bw-01:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1050000,
+      "child": 900000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-01\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-01",
+    "variantId": "pq-bw-01:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-01\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-01",
+    "variantId": "pq-bw-01:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 5450000
+        },
+        {
+          "pax": 2,
+          "perPerson": 2900000
+        },
+        {
+          "pax": 3,
+          "perPerson": 2000000
+        },
+        {
+          "pax": 4,
+          "perPerson": 1600000
+        },
+        {
+          "pax": 5,
+          "perPerson": 1450000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-01\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-02",
+    "variantId": "pq-bw-02:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1100000,
+      "child": 950000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-02",
+    "variantId": "pq-bw-02:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1050000,
+      "child": 900000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-02",
+    "variantId": "pq-bw-02:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1150000,
+      "child": 1000000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-03",
+    "variantId": "pq-bw-03:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1250000,
+      "child": 1050000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-03\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-03",
+    "variantId": "pq-bw-03:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1250000,
+      "child": 1050000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-03\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-03",
+    "variantId": "pq-bw-03:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1350000,
+      "child": 1150000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-03\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-03",
+    "variantId": "pq-bw-03:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 4,
+          "perPerson": 1250000
+        },
+        {
+          "pax": 5,
+          "perPerson": 1200000
+        },
+        {
+          "pax": 6,
+          "perPerson": 1000000
+        },
+        {
+          "pax": 7,
+          "perPerson": 1050000
+        },
+        {
+          "pax": 8,
+          "perPerson": 1050000
+        },
+        {
+          "pax": 9,
+          "perPerson": 1000000
+        },
+        {
+          "pax": 10,
+          "perPerson": 1000000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-03\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-04",
+    "variantId": "pq-bw-04:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1000000,
+      "child": 850000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-04\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-04",
+    "variantId": "pq-bw-04:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1000000,
+      "child": 850000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-04\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-04",
+    "variantId": "pq-bw-04:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1100000,
+      "child": 950000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-04\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-04",
+    "variantId": "pq-bw-04:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 8500000
+        },
+        {
+          "pax": 2,
+          "perPerson": 4450000
+        },
+        {
+          "pax": 3,
+          "perPerson": 3100000
+        },
+        {
+          "pax": 4,
+          "perPerson": 2550000
+        },
+        {
+          "pax": 5,
+          "perPerson": 2300000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-04\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-05",
+    "variantId": "pq-bw-05:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1350000,
+      "child": 1150000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-05",
+    "variantId": "pq-bw-05:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1350000,
+      "child": 1150000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-05",
+    "variantId": "pq-bw-05:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1350000,
+      "child": 1150000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-05\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-06",
+    "variantId": "pq-bw-06:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-06\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-06",
+    "variantId": "pq-bw-06:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-06\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-06",
+    "variantId": "pq-bw-06:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-06\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-07",
+    "variantId": "pq-bw-07:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2100000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-07\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-07",
+    "variantId": "pq-bw-07:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2250000,
+      "child": 1900000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-07\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-07",
+    "variantId": "pq-bw-07:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2100000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-07\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-07",
+    "variantId": "pq-bw-07:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 6950000
+        },
+        {
+          "pax": 2,
+          "perPerson": 4250000
+        },
+        {
+          "pax": 3,
+          "perPerson": 3300000
+        },
+        {
+          "pax": 4,
+          "perPerson": 2850000
+        },
+        {
+          "pax": 5,
+          "perPerson": 2700000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-07\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-08",
+    "variantId": "pq-bw-08:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2750000,
+      "child": 2350000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-08\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-08",
+    "variantId": "pq-bw-08:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-08\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-08",
+    "variantId": "pq-bw-08:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2850000,
+      "child": 2400000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-08\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-08",
+    "variantId": "pq-bw-08:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 2,
+          "perPerson": 4650000
+        },
+        {
+          "pax": 3,
+          "perPerson": 3700000
+        },
+        {
+          "pax": 4,
+          "perPerson": 3400000
+        },
+        {
+          "pax": 5,
+          "perPerson": 3200000
+        },
+        {
+          "pax": 6,
+          "perPerson": 3100000
+        },
+        {
+          "pax": 7,
+          "perPerson": 3050000
+        },
+        {
+          "pax": 8,
+          "perPerson": 3000000
+        },
+        {
+          "pax": 9,
+          "perPerson": 2950000
+        },
+        {
+          "pax": 10,
+          "perPerson": 2900000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-08\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2050000,
+      "child": 1500000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2250000,
+      "child": 1700000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2050000,
+      "child": 1500000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join-sunset:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1600000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join-sunset:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2350000,
+      "child": 1800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:join-sunset:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1600000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-09",
+    "variantId": "pq-bw-09:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 33000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-09\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 10 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-10",
+    "variantId": "pq-bw-10:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 3900000
+        },
+        {
+          "pax": 2,
+          "perPerson": 2100000
+        },
+        {
+          "pax": 3,
+          "perPerson": 1500000
+        },
+        {
+          "pax": 4,
+          "perPerson": 1200000
+        },
+        {
+          "pax": 5,
+          "perPerson": 1150000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-10\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-11",
+    "variantId": "pq-bw-11:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2150000,
+      "child": 1850000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-11\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-11",
+    "variantId": "pq-bw-11:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2300000,
+      "child": 1950000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-11\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-11",
+    "variantId": "pq-bw-11:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2050000,
+      "child": 1750000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-11\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-11",
+    "variantId": "pq-bw-11:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 4300000
+        },
+        {
+          "pax": 2,
+          "perPerson": 3000000
+        },
+        {
+          "pax": 3,
+          "perPerson": 2600000
+        },
+        {
+          "pax": 4,
+          "perPerson": 2400000
+        },
+        {
+          "pax": 5,
+          "perPerson": 2350000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-11\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-12",
+    "variantId": "pq-bw-12:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-12\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-12",
+    "variantId": "pq-bw-12:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1100000,
+      "child": 950000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-12\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-12",
+    "variantId": "pq-bw-12:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-12\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-12",
+    "variantId": "pq-bw-12:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 4050000
+        },
+        {
+          "pax": 2,
+          "perPerson": 2250000
+        },
+        {
+          "pax": 3,
+          "perPerson": 1650000
+        },
+        {
+          "pax": 4,
+          "perPerson": 1500000
+        },
+        {
+          "pax": 5,
+          "perPerson": 1450000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-12\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-13",
+    "variantId": "pq-bw-13:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 1,
+          "perPerson": 5850000
+        },
+        {
+          "pax": 2,
+          "perPerson": 3350000
+        },
+        {
+          "pax": 3,
+          "perPerson": 2500000
+        },
+        {
+          "pax": 4,
+          "perPerson": 2700000
+        },
+        {
+          "pax": 5,
+          "perPerson": 2450000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-13\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 44000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 5 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 50000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 10 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 65000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 20 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-14",
+    "variantId": "pq-bw-14:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 75000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-14\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 30 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 2700000,
+      "child": 2300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 44000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 5 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 50000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 10 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 65000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 20 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-15",
+    "variantId": "pq-bw-15:charter",
+    "price": {
+      "currency": "VND",
+      "basis": "per_group",
+      "type": "fixed",
+      "adult": 75000000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-15\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Total for the whole vessel, up to 30 guests (adult field holds the group total)."
+    }
+  },
+  {
+    "productId": "pq-bw-16",
+    "variantId": "pq-bw-16:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 4,
+          "perPerson": 2950000
+        },
+        {
+          "pax": 5,
+          "perPerson": 2600000
+        },
+        {
+          "pax": 6,
+          "perPerson": 2350000
+        },
+        {
+          "pax": 8,
+          "perPerson": 2100000
+        },
+        {
+          "pax": 10,
+          "perPerson": 1900000
+        },
+        {
+          "pax": 12,
+          "perPerson": 1800000
+        },
+        {
+          "pax": 15,
+          "perPerson": 1750000
+        },
+        {
+          "pax": 20,
+          "perPerson": 1600000
+        },
+        {
+          "pax": 25,
+          "perPerson": 1500000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-16\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-bw-17",
+    "variantId": "pq-bw-17:join:center",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-17",
+    "variantId": "pq-bw-17:join:north",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 1000000,
+      "child": 850000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-17",
+    "variantId": "pq-bw-17:join:south",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "from",
+      "adult": 950000,
+      "child": 800000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "From price for small groups; see bwQuote() for 11+ guests."
+    }
+  },
+  {
+    "productId": "pq-bw-17",
+    "variantId": "pq-bw-17:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": null,
+      "child": null,
+      "childRule": {
+        "en": "Same per-person rate for children (bwQuote private mode)"
+      },
+      "infant": null,
+      "groupTiers": [
+        {
+          "pax": 5,
+          "perPerson": 1450000
+        },
+        {
+          "pax": 6,
+          "perPerson": 1250000
+        },
+        {
+          "pax": 7,
+          "perPerson": 1150000
+        },
+        {
+          "pax": 8,
+          "perPerson": 1100000
+        },
+        {
+          "pax": 9,
+          "perPerson": 1050000
+        },
+        {
+          "pax": 10,
+          "perPerson": 1000000
+        }
+      ],
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+    }
+  },
+  {
+    "productId": "pq-johns-bbq-trip",
+    "variantId": "pq-johns-bbq-trip:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1550000,
+      "child": 1050000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"BBQ TRIP\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-cable-car-trip",
+    "variantId": "pq-johns-cable-car-trip:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1700000,
+      "child": 1190000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CABLE CAR TRIP\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-camping",
+    "variantId": "pq-johns-camping:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1940000,
+      "child": 1360000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CAMPING\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-cano-trip",
+    "variantId": "pq-johns-cano-trip:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 850000,
+      "child": 590000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"CANO TRIP\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-island-life",
+    "variantId": "pq-johns-island-life:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1700000,
+      "child": 1190000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"ISLAND LIFE\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-land-tour-1",
+    "variantId": "pq-johns-land-tour-1:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 620000,
+      "child": 430000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LAND TOUR 1\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-land-tour-2",
+    "variantId": "pq-johns-land-tour-2:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 990000,
+      "child": 690000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LAND TOUR 2\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-land-tour-4",
+    "variantId": "pq-johns-land-tour-4:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1480000,
+      "child": 1250000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LAND TOUR 4\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-luxury-trip",
+    "variantId": "pq-johns-luxury-trip:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1320000,
+      "child": 920000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"LUXURY TRIP\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-option-2",
+    "variantId": "pq-johns-option-2:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 430000,
+      "child": 300000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"OPTION 2\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-private-custom",
+    "variantId": "pq-johns-private-custom:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "quote_only",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocSalesCatalog.ts (quoteOnly, no price published)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": null
+    }
+  },
+  {
+    "productId": "pq-johns-private-trip-2",
+    "variantId": "pq-johns-private-trip-2:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "quote_only",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocSalesCatalog.ts (quoteOnly, no price published)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": null
+    }
+  },
+  {
+    "productId": "pq-johns-private-trip-3",
+    "variantId": "pq-johns-private-trip-3:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "quote_only",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocSalesCatalog.ts (quoteOnly, no price published)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": null
+    }
+  },
+  {
+    "productId": "pq-johns-private-trip-4",
+    "variantId": "pq-johns-private-trip-4:private",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "quote_only",
+      "adult": null,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "needs_confirmation",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/phuQuocSalesCatalog.ts (quoteOnly, no price published)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": null
+    }
+  },
+  {
+    "productId": "pq-johns-trip-2",
+    "variantId": "pq-johns-trip-2:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 650000,
+      "child": 450000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 2\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-trip-3",
+    "variantId": "pq-johns-trip-3:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 820000,
+      "child": 570000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 3\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-johns-trip-4",
+    "variantId": "pq-johns-trip-4:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1600000,
+      "child": 1120000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"TRIP 4\"] (tariff set 2026-2027)",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+    }
+  },
+  {
+    "productId": "pq-kz-hon-thom-kiss",
+    "variantId": "pq-kz-hon-thom-kiss:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2470000,
+      "child": 2080000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-hon-thom-kiss",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-island-discovery",
+    "variantId": "pq-kz-island-discovery:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 520000,
+      "child": 260000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-island-discovery",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-nemo-yacht",
+    "variantId": "pq-kz-nemo-yacht:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 2340000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-nemo-yacht",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-north-snorkeling",
+    "variantId": "pq-kz-north-snorkeling:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1300000,
+      "child": 910000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-north-snorkeling",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-north-sunset",
+    "variantId": "pq-kz-north-sunset:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 650000,
+      "child": 390000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-north-sunset",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-private-sailing",
+    "variantId": "pq-kz-private-sailing:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 3250000,
+      "child": null,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-private-sailing",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  },
+  {
+    "productId": "pq-kz-squid-fishing",
+    "variantId": "pq-kz-squid-fishing:join",
+    "price": {
+      "currency": "VND",
+      "basis": "per_person",
+      "type": "fixed",
+      "adult": 1040000,
+      "child": 650000,
+      "childRule": null,
+      "infant": null,
+      "groupTiers": null,
+      "status": "catalog_reference",
+      "conflict": false,
+      "conflictFields": [],
+      "candidates": null,
+      "inSupabase": false,
+      "source": "lib/kazakhstanPrices.ts pq-squid-fishing",
+      "verifiedAt": null,
+      "reviewBy": null,
+      "validFrom": null,
+      "validTo": null,
+      "note": "Kazakhstan page note: offers other than Ba Na, Cham and John's packages are preliminary references until supplier check."
+    }
+  }
+]

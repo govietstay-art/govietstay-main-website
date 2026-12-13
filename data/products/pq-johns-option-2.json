@@ -1,0 +1,138 @@
+{
+  "id": "pq-johns-option-2",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": "cau-muc",
+  "aliases": [
+    "pq-johns-option-2",
+    "OPTION 2",
+    "PQ-OPTION2",
+    "option-2-sunset-squid",
+    "option-2-sunset-squid-fishing"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "johns"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "17:00–21:00",
+      "ru": "17:00–21:00"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Pickup before departure and transfer to Duong Dong Harbor or the confirmed seasonal departure point.",
+      "Cruise out while enjoying the evening scenery; sunset viewing is weather and season dependent.",
+      "Stop at the fishing area and learn the basic technique for traditional night squid fishing.",
+      "The crew can cook the catch when conditions allow.",
+      "Enjoy a light dinner on board while cruising back.",
+      "Return to the hotel around 21:00."
+    ],
+    "ru": [
+      "Трансфер перед отправлением к порту Зыонг Донг или к подтверждённой сезонной точке отправления.",
+      "Морская прогулка; наблюдение заката зависит от сезона и погоды.",
+      "Остановка для ночной ловли кальмара и объяснение техники рыбалки.",
+      "При возможности экипаж приготовит ваш улов.",
+      "Лёгкий ужин на борту по пути обратно.",
+      "Возвращение в отель примерно к 21:00."
+    ]
+  },
+  "included": {
+    "en": [
+      "Round-trip transfer in the confirmed pickup zone",
+      "Boat",
+      "English-speaking guide",
+      "Light dinner and water",
+      "Local squid-fishing equipment",
+      "Life jackets"
+    ],
+    "ru": [
+      "Трансфер туда/обратно в подтверждённой зоне",
+      "Лодка",
+      "Англоязычный гид",
+      "Лёгкий ужин и вода",
+      "Снаряжение для ловли кальмара",
+      "Спасательные жилеты"
+    ]
+  },
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "en",
+      "path": "/tours/phu-quoc",
+      "role": "catalog"
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "en": "Sunset & Night Squid Fishing",
+    "ru": "OPTION 2 — Закат + ночная ловля кальмаров"
+  },
+  "variants": [
+    {
+      "id": "pq-johns-option-2:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 430000,
+        "child": 300000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "John's Tours published selling rates, lib/phuQuocPublishedRates.ts [\"OPTION 2\"] (tariff set 2026-2027)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Join-in selling price; no markup is added to join-in tours (see source file comment)."
+      }
+    }
+  ],
+  "notes": [
+    "During the rainy season the departure point can move to Sao Beach or An Thoi and sunset viewing may not be available."
+  ]
+}

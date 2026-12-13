@@ -1,0 +1,97 @@
+{
+  "id": "airport-transfer",
+  "familyId": null,
+  "opsSlug": "airport-transfer",
+  "familyCode": null,
+  "aliases": [
+    "airport-transfer"
+  ],
+  "kind": "transfer",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {},
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {},
+  "included": {},
+  "excluded": {},
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [],
+  "media": {
+    "hero": null
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "multi",
+  "name": {
+    "en": "Airport Transfer"
+  },
+  "variants": [
+    {
+      "id": "airport-transfer:transfer",
+      "mode": "transfer",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_vehicle",
+        "type": "from",
+        "adult": null,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": true,
+        "conflictFields": [
+          "adult"
+        ],
+        "candidates": [
+          {
+            "field": "adult",
+            "value": null,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "adult",
+            "value": 350000,
+            "channel": "bot",
+            "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK airport.publicPrice (per car)"
+          }
+        ],
+        "inSupabase": false,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    }
+  ]
+}

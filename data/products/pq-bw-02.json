@@ -1,0 +1,169 @@
+{
+  "id": "pq-bw-02",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-02",
+    "PQ-02",
+    "blue-waves-pq-02"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "09:00–14:00 или 12:30–17:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Отправление от отеля в северную часть острова.",
+      "Посадка на лодку и прогулка вдоль побережья Бай Дай.",
+      "Рыбалка и снорклинг у Хон Банг.",
+      "Пресный душ, местная еда в Sunset Story и возвращение."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Трансфер и лодка",
+      "Рыболовное и снорклинг-снаряжение",
+      "Обед или ужин по выбранному времени",
+      "Безалкогольные напитки и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Личные покупки и неуказанные услуги"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-02.webp"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "Снорклинг и рыбалка у северных островов"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-02:join:center",
+      "mode": "join",
+      "pickupZone": "center",
+      "minPax": 7,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1100000,
+        "child": 950000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-02:join:north",
+      "mode": "join",
+      "pickupZone": "north",
+      "minPax": 7,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1050000,
+        "child": 900000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-02:join:south",
+      "mode": "join",
+      "pickupZone": "south",
+      "minPax": 7,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1150000,
+        "child": 1000000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-02\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}

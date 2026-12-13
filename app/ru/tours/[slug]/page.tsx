@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: { ru: url },
     },
     openGraph: {
-      title: `${tour.title} | GoVietStay`,
+      title: tour.title,
       description: tour.promise,
       url,
       locale: "ru_RU",
-      images: [{ url: lightPreviewImage(tour.image) }],
+      images: [{ url: slug === "cham-island" ? "/og/govietstay-brand-card.jpg" : lightPreviewImage(tour.image), width: 1200, height: 630 }],
     },
   };
 }

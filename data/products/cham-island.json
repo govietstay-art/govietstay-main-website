@@ -1,0 +1,209 @@
+{
+  "id": "cham-island",
+  "familyId": null,
+  "opsSlug": "cham-island",
+  "familyCode": "dn-cu-lao-cham-rieng",
+  "aliases": [
+    "cham-island",
+    "cham_island",
+    "kz-cham",
+    "cham"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "govietstay",
+    "code": null
+  },
+  "summary": {
+    "en": "A smooth island day with speedboat, sightseeing, snorkeling, seafood lunch and local WhatsApp support.",
+    "ru": "Как добраться на Чамские острова из Дананга или Хойана: трансфер к причалу Cua Dai, скоростной катер, снорклинг и обед. Сравните групповой и частный формат, сезон и язык гида до бронирования."
+  },
+  "duration": {
+    "minutes": null,
+    "label": {
+      "en": "07:30–15:30",
+      "ru": "07:30–15:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "en": [
+      "Hotel pickup and transfer to Cua Dai Pier",
+      "Speedboat to Cham Island",
+      "Bai Lang sightseeing and Hai Tang Pagoda",
+      "Snorkeling at the coral area",
+      "Seafood lunch and beach time",
+      "Return to the mainland and hotel drop-off"
+    ],
+    "ru": [
+      "Утром — трансфер из отеля в Дананге или Хойане к причалу Cua Dai; время зависит от адреса",
+      "Посадка на скоростной катер после подтверждения безопасного выхода",
+      "Деревня Bai Lang и пагода Hai Tang в рамках согласованной программы",
+      "Снорклинг на подходящей остановке, если позволяет состояние моря; можно не участвовать",
+      "Обед по согласованному меню и время на пляже",
+      "Возвращение на материк и трансфер в отель, точное время зависит от оператора"
+    ]
+  },
+  "included": {
+    "en": [
+      "Hotel pickup and drop-off",
+      "English-speaking guide",
+      "Round-trip speedboat",
+      "Entrance tickets",
+      "Snorkeling equipment",
+      "Seafood lunch and water"
+    ],
+    "ru": [
+      "Трансфер из отеля и обратно",
+      "Англоязычный гид",
+      "Скоростной катер",
+      "Входные билеты",
+      "Снаряжение для снорклинга",
+      "Обед и вода"
+    ]
+  },
+  "excluded": {
+    "en": [
+      "Personal expenses",
+      "Additional beverages",
+      "Optional sea activities not listed"
+    ],
+    "ru": [
+      "Личные расходы",
+      "Дополнительные напитки",
+      "Дополнительные морские развлечения"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/cham-island",
+      "role": "canonical"
+    },
+    {
+      "locale": "ru",
+      "path": "/kz/cham-island-tour",
+      "role": "mention"
+    }
+  ],
+  "media": {
+    "hero": "/tour/cham.jpg"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "da-nang",
+  "name": {
+    "en": "Cham Island",
+    "ru": "Чамские острова из Дананга и Хойана: катер, снорклинг и цены"
+  },
+  "variants": [
+    {
+      "id": "cham-island:join",
+      "mode": "join",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 950000,
+        "child": null,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": true,
+        "conflictFields": [
+          "child"
+        ],
+        "candidates": [
+          {
+            "field": "child",
+            "value": 750000,
+            "channel": "supabase",
+            "source": "Supabase tours.adult_price_vnd / child_price_vnd (read-only check 2026-12-12)"
+          },
+          {
+            "field": "child",
+            "value": 800000,
+            "channel": "website",
+            "source": "lib/tour-landing-data.ts cham-island.childPrice"
+          },
+          {
+            "field": "child",
+            "value": 800000,
+            "channel": "website-kz",
+            "source": "lib/kazakhstanPrices.ts cham.standardChild"
+          },
+          {
+            "field": "child",
+            "value": 750000,
+            "channel": "bot",
+            "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK cham.sharedChild"
+          },
+          {
+            "field": "child",
+            "value": 800000,
+            "channel": "miniapp",
+            "source": "govietstay-telegram-miniapp index.html tourDetails[cham].child"
+          }
+        ],
+        "inSupabase": true,
+        "source": "Supabase tours (adult/child); website, KZ pages, bot and Mini App values in candidates/conflicts",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "Registry mirrors displayed selling prices. Supabase is the only price store; conflicts need owner confirmation."
+      }
+    },
+    {
+      "id": "cham-island:private",
+      "mode": "private",
+      "pickupZone": null,
+      "minPax": null,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": 1350000,
+        "child": 1050000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "govietstay-telegram-miniapp api/telegram.js PRICE_BOOK (private tour; not in Supabase)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": null
+      }
+    }
+  ]
+}

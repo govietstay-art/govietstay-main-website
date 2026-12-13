@@ -1,7 +1,8 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/phu-quoc/gde-ostanovitsya", {
   title: "Где остановиться на Фукуоке — районы для первого путешествия | GoVietStay",
   description: "Где лучше жить на Фукуоке: Дыонг Донг и Long Beach, Онг Ланг, Sunset Town и Ан Тхой, Бай Дай и Grand World. Выбор района под пляж, семью, экскурсии и транспорт.",
   keywords: ["где остановиться на Фукуоке", "где жить Фукуок", "районы Фукуока", "отели Фукуок какой район"],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg", alt: "Фукуок — GoVietStay" }],
   },
   twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg"] },
-};
+});
 
 const config = {
   "eyebrow": "Выбор района",

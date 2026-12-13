@@ -1,4 +1,3 @@
-import {lightPreviewImage} from "../../../lib/seo/previewImage";
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,7 +42,9 @@ export const metadata: Metadata = {
       "Практический гид для тех, кто уже на Фукуоке: что посмотреть, как передвигаться, чем платить, куда ехать с детьми и что делать в экстренной ситуации.",
     images: [
       {
-        url: lightPreviewImage(`${BASE_URL}/phu-quoc/ru-cluster/hero-sunset.png`),
+        url: `${BASE_URL}/og/phu-quoc-islands.jpg`,
+        width: 1200,
+        height: 630,
         alt: "Фукуок, Вьетнам — полезный гид GoVietStay на русском языке",
       },
     ],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     title: "Фукуок на русском — бесплатная местная помощь",
     description:
       "Полезный гид GoVietStay для туристов на Фукуоке: районы, транспорт, деньги, погода, дети и экстренные контакты.",
-    images: [lightPreviewImage(`${BASE_URL}/phu-quoc/ru-cluster/hero-sunset.png`)],
+    images: [`${BASE_URL}/og/phu-quoc-islands.jpg`],
   },
 };
 

@@ -1,7 +1,8 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/phu-quoc/individualnye-ekskursii", {
   title: "Индивидуальные экскурсии на Фукуоке — маршрут под вас | GoVietStay",
   description: "Частные экскурсии на Фукуоке: ваш отель, ваш темп, ваш маршрут. Русскоязычная поддержка GoVietStay, частный автомобиль и программа под семью, пару или небольшую группу.",
   keywords: ["индивидуальные экскурсии Фукуок", "частные экскурсии Фукуок", "русский гид Фукуок", "private tour Phu Quoc"],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/og/phu-quoc.jpg", alt: "Фукуок — GoVietStay" }],
   },
   twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/phu-quoc.jpg"] },
-};
+});
 
 const config = {
   "eyebrow": "Индивидуальный Фукуок · 2026–2027",

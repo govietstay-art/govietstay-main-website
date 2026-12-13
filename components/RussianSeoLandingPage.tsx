@@ -13,7 +13,7 @@ const WHATSAPP_NUMBER = "84937762607";
 // Hero photos sized for the arched frame (>= 1000 px on the short side), so
 // they stay sharp on retina phones. landing.image stays the OG / schema image.
 const HERO: Record<string, { src: string; alt: string }> = {
-  danang: { src: "/social/golden-bridge-group.webp", alt: "Гости из Казахстана с GoVietStay на Золотом мосту Ba Na Hills, Дананг" },
+  danang: { src: "/social/golden-bridge-group.webp", alt: "Гости из Казахстана с GoVietStay на Золотом мосту Бана Хиллс, Дананг" },
   "hoi-an": { src: "/hero-hoian-new.png", alt: "Вечерний Хойан: фонари на лодках и старый город у реки Тхубон" },
   "transfer-danang": { src: "/partner/guest-pickup.jpg", alt: "Гости GoVietStay у микроавтобуса перед трансфером" },
 };

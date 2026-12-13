@@ -42,7 +42,7 @@ export function policyMetadata(slug: PolicySlug, locale: PolicyLocale = "en"): M
       locale: POLICY_UI[locale].ogLocale,
       title: policy.metaTitle,
       description: policy.metaDescription,
-      images: [{ url: `${BASE}/og/hoi-an-lanterns.jpg`, width: 1200, height: 630, alt: "GoVietStay" }],
+      images: [{ url: locale === "ru" ? `${BASE}/og/govietstay-brand-card.jpg` : `${BASE}/og/hoi-an-lanterns.jpg`, width: 1200, height: 630, alt: "GoVietStay" }],
     },
     robots: draft ? { index: false, follow: true } : { index: true, follow: true },
   };

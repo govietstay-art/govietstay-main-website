@@ -1,0 +1,226 @@
+{
+  "id": "pq-bw-17",
+  "familyId": null,
+  "opsSlug": null,
+  "familyCode": null,
+  "aliases": [
+    "pq-bw-17",
+    "PQ-17",
+    "blue-waves-pq-17"
+  ],
+  "kind": "tour",
+  "status": "active",
+  "supplier": {
+    "kind": "partner",
+    "code": "blue-waves"
+  },
+  "summary": {},
+  "duration": {
+    "minutes": null,
+    "label": {
+      "ru": "08:30–16:30"
+    },
+    "overnight": false
+  },
+  "schedule": {
+    "departs": null,
+    "weekdays": null
+  },
+  "itinerary": {
+    "ru": [
+      "Трансфер от отеля и посещение жемчужной фермы.",
+      "Исторический комплекс тюрьмы Фукуока.",
+      "Традиционное производство рыбного соуса.",
+      "Обед из морепродуктов и отдых на пляже Бай Сао.",
+      "Пагода Хо Куок и прогулка по южной части острова."
+    ]
+  },
+  "included": {
+    "ru": [
+      "Трансфер, сопровождающий и входы по программе",
+      "Обед на пляже Бай Сао",
+      "Безалкогольные напитки и страховка"
+    ]
+  },
+  "excluded": {
+    "ru": [
+      "Канатная дорога Хон Тхом",
+      "Шоу Kiss of the Sea",
+      "Личные расходы"
+    ]
+  },
+  "guideLanguages": [],
+  "policies": {
+    "deposit": {
+      "id": "standard-30",
+      "url": "/booking-policy"
+    },
+    "cancellation": {
+      "id": "standard-30",
+      "url": "/cancellation-policy"
+    },
+    "payment": {
+      "id": "standard-30",
+      "url": "/payment-policy"
+    }
+  },
+  "urls": [
+    {
+      "locale": "ru",
+      "path": "/ru/tours/phu-quoc",
+      "role": "catalog"
+    }
+  ],
+  "media": {
+    "hero": "/tour/phuquoc/partner-2026/pq-17.jpg"
+  },
+  "updatedAt": "2026-12-12",
+  "destination": "phu-quoc",
+  "name": {
+    "ru": "История и южные пляжи Фукуока"
+  },
+  "variants": [
+    {
+      "id": "pq-bw-17:join:center",
+      "mode": "join",
+      "pickupZone": "center",
+      "minPax": 9,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 950000,
+        "child": 800000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-17:join:north",
+      "mode": "join",
+      "pickupZone": "north",
+      "minPax": 9,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 1000000,
+        "child": 850000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-17:join:south",
+      "mode": "join",
+      "pickupZone": "south",
+      "minPax": 9,
+      "maxPax": null,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "from",
+        "adult": 950000,
+        "child": 800000,
+        "childRule": null,
+        "infant": null,
+        "groupTiers": null,
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "From price for small groups; see bwQuote() for 11+ guests."
+      }
+    },
+    {
+      "id": "pq-bw-17:private",
+      "mode": "private",
+      "pickupZone": null,
+      "minPax": 5,
+      "maxPax": 10,
+      "price": {
+        "currency": "VND",
+        "basis": "per_person",
+        "type": "fixed",
+        "adult": null,
+        "child": null,
+        "childRule": {
+          "en": "Same per-person rate for children (bwQuote private mode)"
+        },
+        "infant": null,
+        "groupTiers": [
+          {
+            "pax": 5,
+            "perPerson": 1450000
+          },
+          {
+            "pax": 6,
+            "perPerson": 1250000
+          },
+          {
+            "pax": 7,
+            "perPerson": 1150000
+          },
+          {
+            "pax": 8,
+            "perPerson": 1100000
+          },
+          {
+            "pax": 9,
+            "perPerson": 1050000
+          },
+          {
+            "pax": 10,
+            "perPerson": 1000000
+          }
+        ],
+        "status": "catalog_reference",
+        "conflict": false,
+        "conflictFields": [],
+        "candidates": null,
+        "inSupabase": false,
+        "source": "lib/phuQuocBlueWaves.ts BW_RATES[\"PQ-17\"] (Blue Waves Tour Book 2026 pp.4-7, public selling prices)",
+        "verifiedAt": null,
+        "reviewBy": null,
+        "validFrom": null,
+        "validTo": null,
+        "note": "perPerson = price per guest at that group size. Between tiers the lower tier applies; above the largest tier confirm manually."
+      }
+    }
+  ],
+  "notes": [
+    "Group (11+ guests), PQ-09 sunset session and Sky Lounge upgrade rules live in bwQuote() in lib/phuQuocBlueWaves.ts; they are not re-implemented here."
+  ]
+}

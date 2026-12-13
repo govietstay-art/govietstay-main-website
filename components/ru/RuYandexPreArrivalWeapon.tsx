@@ -39,7 +39,7 @@ const beforeTrip: LinkItem[] = [
   {
     href: "/ru/danang",
     title: "Дананг: с чего начать",
-    desc: "Ba Na Hills, Хойан, Хюэ или море — выберите направление ещё до прилёта.",
+    desc: "Бана Хиллс, Хойан, Хюэ или море — выберите направление ещё до прилёта.",
     tag: "Центральный Вьетнам",
   },
   {
@@ -105,8 +105,8 @@ const decision: LinkItem[] = [
   {
     href: "/ru/phu-quoc/individualnye-ekskursii",
     title: "Индивидуальные экскурсии",
-    desc: "Когда private формат помогает экономить время и подстроить день под себя.",
-    tag: "private",
+    desc: "Когда частный формат помогает экономить время и подстроить день под себя.",
+    tag: "частный",
   },
   {
     href: "/ru/tours/phu-quoc",
@@ -116,7 +116,7 @@ const decision: LinkItem[] = [
   },
   {
     href: "/ru/tours/ba-na-hills",
-    title: "Ba Na Hills и Золотой мост",
+    title: "Бана Хиллс и Золотой мост",
     desc: "Полная программа, варианты формата и что важно знать перед поездкой.",
     tag: "Дананг",
   },
@@ -186,19 +186,17 @@ export default function RuYandexPreArrivalWeapon() {
 
   useEffect(() => {
     if (pathname !== "/ru") {
-      setMount(null);
       return;
     }
     // The 2027 /ru home renders its own server-side knowledge center.
     if (document.querySelector("[data-ru-home-2027]")) {
-      setMount(null);
       return;
     }
 
     const existing = document.getElementById("gvs-ru-yandex-weapon-mount");
     if (existing) {
-      setMount(existing);
-      return;
+      const frame = requestAnimationFrame(() => setMount(existing));
+      return () => cancelAnimationFrame(frame);
     }
 
     const headings = Array.from(document.querySelectorAll("h2"));
@@ -221,9 +219,10 @@ export default function RuYandexPreArrivalWeapon() {
       document.body.appendChild(holder);
     }
 
-    setMount(holder);
+    const frame = requestAnimationFrame(() => setMount(holder));
 
     return () => {
+      cancelAnimationFrame(frame);
       if (holder.parentElement) holder.remove();
     };
   }, [pathname]);

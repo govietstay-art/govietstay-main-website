@@ -1,3 +1,5 @@
+import { BANA_DEPARTURE } from "./russia/banaDeparture";
+
 export type Locale = "en" | "ru";
 
 export type TourLanding = {
@@ -120,10 +122,10 @@ const en: Record<string, TourLanding> = {
 const ru: Record<string, TourLanding> = {
   "ba-na-hills": {
     ...en["ba-na-hills"],
-    title: "Экскурсия в Ba Na Hills и на Золотой мост",
+    title: "Экскурсия в Бана Хиллс и на Золотой мост",
     eyebrow: "Главная горная достопримечательность Дананга",
     promise: "Золотой мост, канатная дорога, Французская деревня и шведский стол — с местной поддержкой от бронирования до возвращения в отель.",
-    duration: "08:00–17:00 или 11:30–19:00",
+    duration: `${BANA_DEPARTURE.morning.hours} или ${BANA_DEPARTURE.evening.hours}`,
     location: "Трансфер из Дананга",
     priceNote: "Цена указана от. Итог зависит от времени экскурсии, питания, даты поездки и действующих правил Sun World. Точную сумму подтверждаем до оплаты.",
     highlights: ["Время для фото на Золотом мосту", "Канатная дорога туда и обратно", "Французская деревня", "Сады Le Jardin D’Amour и пагода Linh Ung", "Свободное время в Fantasy Park", "Шведский стол по выбранному пакету"],

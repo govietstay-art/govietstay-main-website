@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import styles from "./RussianHome.module.css";
 
 // Keeps the long tour catalogue in the HTML (prices, SEO) but folded by
@@ -9,21 +9,43 @@ import styles from "./RussianHome.module.css";
 // to one of its sections (e.g. #nha-trang-packages).
 
 const groups = [
-  { id: "signature-packages", t: "Маршруты на 2–4 дня", d: "Дананг, Хойан, Хюэ, Ba Na Hills" },
-  { id: "ru-tours", t: "Экскурсии в Дананге", d: "Ba Na Hills, остров Чам, Хойан, Хюэ" },
+  { id: "signature-packages", t: "Маршруты на 2–4 дня", d: "Дананг, Хойан, Хюэ, Бана Хиллс" },
+  { id: "ru-tours", t: "Экскурсии в Дананге", d: "Бана Хиллс, остров Чам, Хойан, Хюэ" },
   { id: "phu-quoc-tours", t: "Фукуок", d: "Острова, рыбалка, закат, север и юг" },
   { id: "nha-trang-packages", t: "Из Нячанга в Дананг", d: "Поездки на 1–3 дня" },
 ] as const;
 
 const ids: readonly string[] = groups.map((g) => g.id);
 
-export default function RuCatalogDisclosure({ children }: { children: React.ReactNode }) {
+// Keep the complete catalogue in the server HTML. Its interactive bundle
+// can load independently of the header, contact actions and primary copy.
+const Catalog = lazy(() =>
+  import("./RussianHomeClient").then(({ RussianTourCatalog }) => ({
+    default: RussianTourCatalog,
+  })),
+);
+
+// Wait for the shared section to be mounted before scrolling. On a cold
+// navigation the browser can restore scroll position during hydration.
+function CatalogReady({ notify }: { notify: (ready: boolean) => void }) {
+  useEffect(() => notify(true), [notify]);
+  return null;
+}
+
+export default function RuCatalogDisclosure() {
+  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState<string | null>(null);
 
   useEffect(() => {
     const check = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      let id: string;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        // A truncated shared URL must not break hydration or later clicks.
+        return;
+      }
       if (id === "catalog" || ids.includes(id)) {
         setOpen(true);
         setTarget(id);
@@ -49,14 +71,13 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
   }, []);
 
   useEffect(() => {
-    if (!open || !target) return;
-    const el = document.getElementById(target);
+    if (!open || !target || !ready) return;
     const id = requestAnimationFrame(() => {
-      el?.scrollIntoView({ block: "start" });
+      document.getElementById(target)?.scrollIntoView({ block: "start" });
       setTarget(null);
     });
     return () => cancelAnimationFrame(id);
-  }, [open, target]);
+  }, [open, target, ready]);
 
   return (
     <div id="catalog" className={styles.catalogBox}>
@@ -83,7 +104,10 @@ export default function RuCatalogDisclosure({ children }: { children: React.Reac
         </button>
       </div>
       <div id="ru-catalog-body" className={styles.catalog} data-open={open ? "true" : "false"}>
-        {children}
+        <Suspense fallback={<p role="status">Загружаем экскурсии и цены…</p>}>
+          <Catalog />
+          <CatalogReady notify={setReady} />
+        </Suspense>
       </div>
     </div>
   );

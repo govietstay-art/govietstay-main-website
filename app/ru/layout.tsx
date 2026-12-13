@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RussianInternalLinks from "../../components/RussianInternalLinks";
+import RuSavePage from "../../components/ru/RuSavePage";
 
 export const metadata: Metadata = {
   title: "Экскурсии во Вьетнаме с поддержкой на русском",
@@ -23,7 +24,9 @@ export const metadata: Metadata = {
     siteName: "GoVietStay",
     images: [
       {
-        url: "https://www.govietstay.com/og/hoi-an.jpg",
+        url: "https://www.govietstay.com/og/govietstay-brand-card.jpg",
+        width: 1200,
+        height: 630,
         alt: "GoVietStay — туры во Вьетнаме на русском",
       },
     ],
@@ -37,6 +40,7 @@ export default function RussianLayout({
     <div lang="ru" data-locale="ru">
       {children}
       <RussianInternalLinks />
+      <RuSavePage />
     </div>
   );
 }

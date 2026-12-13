@@ -36,6 +36,7 @@ export function RuHeader({ source }: { source: string }) {
           <Link href="/ru/visa-vietnam">Виза</Link>
           <Link href="/ru#catalog">Экскурсии и цены</Link>
           <Link href="/ru#about">О нас</Link>
+          <Link href="/ru/favorites">Избранное</Link>
         </nav>
         <a className={`${s.btnTg} ${s.headerTg}`} href={ruTg(source, "header")} {...ruExt}><RuIco name="telegram" size={16} />Telegram</a>
         <a className={s.headerTgIcon} href={ruTg(source, "header")} aria-label="Написать в Telegram" {...ruExt}><RuIco name="telegram" size={20} /></a>
@@ -59,6 +60,7 @@ export function RuFooter() {
           <Link href="/ru/visa-vietnam">Виза</Link>
           <Link href="/ru/vietnam-bez-zabot">Вьетнам без забот</Link>
           <Link href="/ru/aktualno">Актуально</Link>
+          <Link href="/ru/map">Карта</Link>
           <Link href="/ru/social">GoVietStay Connect</Link>
         </p>
         <p className={s.footerLinks}>

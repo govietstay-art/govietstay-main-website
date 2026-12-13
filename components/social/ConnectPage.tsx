@@ -164,7 +164,9 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
     "free-esim": entry("free-esim")?.url,
     visa: entry("visa")?.url,
     "local-food": entry("local-food")?.url,
-    "local-experiences": entry("local-experiences")?.url,
+    "local-experiences": locale === "ru"
+      ? `${BASE}/ru/local-experiences/da-nang-night-bites-city-lights`
+      : entry("local-experiences")?.url,
     cruise: tw ? `${BASE}/tw/cruise-port-shore-excursions` : entry("cruise")?.url,
     stories: entry("stories")?.url,
   };
