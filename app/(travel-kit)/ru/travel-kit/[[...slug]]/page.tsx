@@ -1,8 +1,9 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import { TravelKitRoute, travelKitPageMetadata } from "@/components/travel-kit/TravelKitRoute";
 
-export function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
-  return travelKitPageMetadata("ru", params);
+export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
+  return ruShare("/ru/travel-kit/" + ((await params).slug ?? []).join("/"), await travelKitPageMetadata("ru", params));
 }
 
 export default function Page({

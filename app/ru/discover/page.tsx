@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 import RuTourDiscovery from "../../../components/ru/RuTourDiscovery";
@@ -8,13 +9,13 @@ const URL = "https://www.govietstay.com/ru/discover";
 const TITLE = "Подбор экскурсии во Вьетнаме: Дананг, Хойан, Фукуок — GoVietStay";
 const DESC = "Выберите город, интерес, время и формат, и увидите подходящие экскурсии GoVietStay с продолжительностью и условиями. Цены и наличие мест подтверждаем до оплаты.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/discover", {
   title: TITLE,
   description: DESC,
   alternates: { canonical: URL, languages: { ru: URL } },
   robots: { index: true, follow: true },
   openGraph: { type: "website", locale: "ru_RU", url: URL, siteName: "GoVietStay", title: TITLE, description: DESC, images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "GoVietStay" }] },
-};
+});
 
 export default async function Page({ searchParams }: { searchParams: Promise<{region?:string|string[]}> }) {
   const {region}=await searchParams;

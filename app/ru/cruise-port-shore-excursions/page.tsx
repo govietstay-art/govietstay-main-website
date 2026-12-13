@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -52,7 +53,7 @@ const daNangRegionalCalls: string[][] = [
   ["30 янв 2027", "Celebrity Solstice", "08:00", "20:00"],
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/cruise-port-shore-excursions", {
   title: "Экскурсии из портов Чан Мэй и Тьен Са 2026–2027 | GoVietStay",
   description:
     "Индивидуальные экскурсии из портов Чан Мэй и Тьен Са: актуальный календарь лайнеров, встреча в порту, Хюэ, Дананг, Хойан, Ba Na Hills и безопасный возврат к судну.",
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
       "Понимайте заранее, что реально успеть за время стоянки лайнера — с частным транспортом, координацией встречи и безопасным возвратом к судну.",
     images: [lightPreviewImage(`${BASE_URL}/hero-hoian-new.png`)],
   },
-};
+});
 
 const portCards = [
   {

@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import { PRE_ARRIVAL } from "../../lib/russia/knowledge";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -23,7 +24,7 @@ const DESCRIPTION =
   "Местная команда GoVietStay во Вьетнаме: ответы в Telegram, виза и оплата, eSIM, частные экскурсии и трансферы на Фукуоке, в Дананге, Хойане и Хюэ. Цена и условия — до оплаты.";
 const OG_IMAGE = `${BASE}/og/phu-quoc-sunset.jpg`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru", {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "Вьетнам с уверенностью — GoVietStay", description: DESCRIPTION, images: [OG_IMAGE] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const TG_HERO = ruTelegram("ru_home_hero");
 const TG_ASSIST = ruTelegram("ru_home_assistant");

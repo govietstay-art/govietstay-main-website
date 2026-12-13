@@ -1,9 +1,10 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 import LocalPointLandingPage from "../../../components/LocalPointLandingPage";
 import "../../../components/LocalPointLandingPage.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/local-point", {
   title: "Local Point — Вьетнам на русском",
   description: "ИИ-маршруты, подарки, курсы валют и русскоязычная поддержка GoVietStay 24/7 во Вьетнаме.",
   alternates: {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/local-point/govietstay-logo.jpg", alt: "GoVietStay Local Point" }],
   },
   twitter: { card: "summary_large_image", images: ["/local-point/govietstay-logo.jpg"] },
-};
+});
 
 export default function RussianLocalPointPage() {
   return (

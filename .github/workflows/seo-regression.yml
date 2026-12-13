@@ -53,6 +53,7 @@ jobs:
       - run: node --experimental-strip-types scripts/check-seo-route-langs.mjs
       - run: npm run discovery:build
       - run: node --import tsx --test tests/ru/*.ts tests/planner/*.ts tests/russia-knowledge/*.ts
+      - run: node --test tests/phu-quoc-net-out/route-payload.test.mjs
       - run: npx tsc --noEmit --pretty false
       - run: npm run build
       - run: node scripts/check-rendered-seo.mjs

@@ -47,3 +47,7 @@ _backup_*/
 /supabase/.temp/
 /supabase/functions/gvs-supplier-gateway/gateway-config.json
 /.private/
+
+# Prevent obsolete private pricing files from returning
+**/phuQuocJohnsInternal.ts*
+**/INTERNAL-PRICE-MASTER.md

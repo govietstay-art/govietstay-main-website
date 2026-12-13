@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import Image from "next/image";
 import Link from "next/link";
 import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../../components/ru/RuShell";
@@ -11,7 +12,7 @@ const title="Из Минска на Фукуок в 2026–2027: рейсы, в�
 const description="Честный путеводитель для гостей из Беларуси: рейсы Минск — Фукуок, виза, сезон, пляжи, районы отелей, трансферы, реальные фотографии и экскурсии с местной поддержкой.";
 const wa="https://wa.me/84937762607?text="+encodeURIComponent("Здравствуйте! Я лечу из Минска на Фукуок. Даты: ____. Рейс: ____. Отель: ____. Взрослые/дети: ____. Нужен трансфер или экскурсии.");
 
-export const metadata:Metadata={
+export const metadata:Metadata=ruShare("/ru/phu-quoc/from-minsk", {
   title:{absolute:"Минск — Фукуок 2026–2027: рейсы, виза и отдых | GoVietStay"},
   description,
   keywords:["Минск Фукуок 2026","Белавиа Фукуок Минск","Беларусь Фукуок без визы","трансфер Фукуок аэропорт","Фукуок экскурсии на русском","Фукуок для белорусов"],
@@ -19,7 +20,7 @@ export const metadata:Metadata={
   robots:{index:true,follow:true},
   openGraph:{type:"article",locale:"ru_RU",siteName:"GoVietStay",title,description,url:canonical,images:[{url:BASE+"/tour/phuquoc/partner-2026/pq-06.jpg",alt:"Канатная дорога Хон Тхом и море Фукуока"}]},
   twitter:{card:"summary_large_image",title,description,images:[BASE+"/tour/phuquoc/partner-2026/pq-06.jpg"]}
-};
+});
 
 const sections=[
 {id:"rejsy",kicker:"01 · АВИАРЕЙСЫ",h:"Какие рейсы из Минска на Фукуок доступны в сезоне 2026–2027?",
