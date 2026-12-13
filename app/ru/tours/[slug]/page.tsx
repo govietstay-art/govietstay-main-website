@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: { ru: url },
     },
     openGraph: {
-      title: `${tour.title} | GoVietStay`,
+      title: tour.title,
       description: tour.promise,
       url,
       locale: "ru_RU",

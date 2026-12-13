@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -11,7 +12,7 @@ const CANONICAL = `${BASE}/ru/morskaya-rybalka-danang-phu-quoc`;
 const HERO = "/ru/fishing/day-catch-sunset.webp";
 const WHATSAPP = `https://wa.me/84937762607?text=${encodeURIComponent("Здравствуйте! Интересует морская рыбалка. Локация: Дананг / Фукуок. Дата: ___. Гостей: ___. Опыт рыбалки: ___. Вид ловли: профессиональная / дневная / ночная ловля кальмара. Желаемая длительность: ___. Нужны снасти: да / нет. Отель: ___.")}`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/morskaya-rybalka-danang-phu-quoc", {
   title: "Морская рыбалка в Дананге и на Фукуоке",
   description: "Морская рыбалка в Дананге и на Фукуоке: профессиональные выходы для опытных рыболовов, дневная рыбалка и ночная ловля кальмара. Цена и программа — по запросу.",
   keywords: ["морская рыбалка", "рыбалка в Дананге", "морская рыбалка в Дананге", "рыбалка на Фукуоке", "морская рыбалка на Фукуоке", "профессиональная рыбалка Вьетнам", "ночная ловля кальмара", "ловля кальмаров Вьетнам"],
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: { type: "website", locale: "ru_RU", url: CANONICAL, siteName: "GoVietStay", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная морская рыбалка для опытных гостей, дневные выходы и ночная ловля кальмара. Только Дананг и Фукуок.", images: [{ url: lightPreviewImage(`${BASE}${HERO}`), width: 720, height: 540, alt: "Морская рыбалка GoVietStay во Вьетнаме" }] },
   twitter: { card: "summary_large_image", title: "Морская рыбалка в Дананге и на Фукуоке | GoVietStay", description: "Профессиональная рыбалка, дневные выходы и ночная ловля кальмара. Дананг и Фукуок.", images: [lightPreviewImage(`${BASE}${HERO}`)] },
-};
+});
 
 const faqs = [
   ["Где проходят рыболовные туры GoVietStay?", "На этой странице мы предлагаем морские рыболовные форматы только в Дананге и на Фукуоке. Конкретная точка выхода зависит от выбранного формата, моря и доступного судна."],

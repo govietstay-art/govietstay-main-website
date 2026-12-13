@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import BaNaHillsRussianPage from "../../../../components/BaNaHillsRussianPage";
 import { faqs } from "../../../../lib/russia/banaFaqs";
@@ -6,7 +7,7 @@ import JsonLd from "../../../../components/JsonLd";
 
 const canonical = "https://www.govietstay.com/ru/tours/ba-na-hills";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/tours/ba-na-hills", {
   title: "Бана Хиллс утром или вечером",
   description:
     "Утренняя или дневная-вечерняя экскурсия в Бана Хиллс с англоговорящим гидом, Золотым мостом и поддержкой GoVietStay.",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     images: [{ url: "/og/ba-na-hills.jpg", alt: "Бана Хиллс и Золотой мост" }],
   },
-};
+});
 
 export default function Page() {
   return (

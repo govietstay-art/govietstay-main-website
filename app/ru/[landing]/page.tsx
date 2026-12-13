@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export async function generateMetadata({
   const canonical = `${BASE_URL}/ru/${landing.slug}`;
   const image = `${BASE_URL}${landing.image}`;
 
-  return {
+  return ruShare(new URL(canonical).pathname, {
     title: landing.metaTitle,
     description: landing.description,
     keywords: landing.keywords,
@@ -52,7 +53,7 @@ export async function generateMetadata({
       description: landing.description,
       images: [lightPreviewImage(image)],
     },
-  };
+  });
 }
 
 export default async function Page({

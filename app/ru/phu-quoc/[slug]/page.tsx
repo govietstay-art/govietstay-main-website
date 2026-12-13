@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = getRussianPhuQuocPage(slug);
   if (!page) return {};
   const canonical = `${BASE_URL}${page.path}`;
-  return {
+  return ruShare(new URL(canonical).pathname, {
     title: page.metaTitle,
     description: page.description,
     keywords: page.keywords,
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [{ url: lightPreviewImage(`${BASE_URL}${page.image}`), alt: page.shortTitle }],
     },
     twitter: { card: "summary_large_image", title: page.metaTitle, description: page.description, images: [lightPreviewImage(`${BASE_URL}${page.image}`)] },
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

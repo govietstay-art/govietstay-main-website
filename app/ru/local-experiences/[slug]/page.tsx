@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import LocalExperienceDraftPage, { buildExperienceMetadata } from '../../../../components/LocalExperienceDraftPage';
@@ -11,8 +12,8 @@ export function generateStaticParams(){return [...experienceSlugs,...signatureSl
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params;
  const signature=findSignature(slug);
- if(signature)return signatureMetadata('ru',signature);
- return buildExperienceMetadata('ru',slug);
+ if(signature)return ruShare("/ru/local-experiences/" + slug, signatureMetadata('ru',signature));
+ return ruShare("/ru/local-experiences/" + slug, buildExperienceMetadata('ru',slug));
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;

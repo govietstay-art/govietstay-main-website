@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ const UPDATED = "2026-12-12";
 const TITLE = "Вьетнам без забот: визы, деньги, eSIM, погода и поездка на русском";
 const DESCRIPTION = "Центр знаний GoVietStay для русскоговорящих гостей: виза, перелёты, деньги, eSIM, погода, районы, дети, трансферы, круизы и помощь. У каждого факта источник и дата проверки.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/vietnam-bez-zabot", {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL, languages: { ru: CANONICAL } },
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     images: [{ url: OG_IMAGE, alt: "Вьетнам без забот — центр знаний GoVietStay" }],
   },
   twitter: { card: "summary_large_image", title: "Вьетнам без забот | GoVietStay", description: DESCRIPTION, images: [OG_IMAGE] },
-};
+});
 
 const schema = {
   "@context": "https://schema.org",

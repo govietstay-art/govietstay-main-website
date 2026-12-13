@@ -1,7 +1,8 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/phu-quoc/pervyy-raz", {
   title: "Фукуок впервые — что знать до поездки в 2026–2027 | GoVietStay",
   description: "Первый раз на Фукуоке: какой район выбрать, как спланировать трансфер, сколько активностей ставить в день, погода, море, деньги и полезный план до прилёта.",
   keywords: ["Фукуок впервые", "первый раз на Фукуоке", "Фукуок советы туристам", "Фукуок 2026 отдых"],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg", alt: "Фукуок — GoVietStay" }],
   },
   twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/tour-phuquoc-tour-01-1.jpg"] },
-};
+});
 
 const config = {
   "eyebrow": "Первый визит",

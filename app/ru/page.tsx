@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import { PRE_ARRIVAL } from "../../lib/russia/knowledge";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -23,7 +24,7 @@ const DESCRIPTION =
   "Местная команда GoVietStay во Вьетнаме: ответы в Telegram, виза и оплата, eSIM, частные экскурсии и трансферы на Фукуоке, в Дананге, Хойане и Хюэ. Цена и условия — до оплаты.";
 const OG_IMAGE = `${BASE}/og/phu-quoc-sunset.jpg`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru", {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "Вьетнам с уверенностью — GoVietStay", description: DESCRIPTION, images: [OG_IMAGE] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-};
+});
 
 const TG_HERO = ruTelegram("ru_home_hero");
 const TG_ASSIST = ruTelegram("ru_home_assistant");
@@ -244,6 +245,7 @@ function Out({ href, external, className, children }: { href: string; external?:
 export default function RussianHome() {
   return (
     <main className={styles.page} lang="ru" data-ru-home-2027="">
+      <link rel="preload" as="image" href="/ru/pq-coast.avif" type="image/avif" media="(max-width: 640px) and (max-height: 940px)" fetchPriority="high" />
       <a className={styles.skip} href="#help">Перейти к содержанию</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -291,7 +293,10 @@ export default function RussianHome() {
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
-            <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} priority sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 60px), (max-width: 1200px) 43vw, 520px" quality={75} />
+            <picture>
+              <source media="(max-width: 640px) and (max-height: 940px)" type="image/avif" srcSet="/ru/pq-coast.avif" />
+              <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} loading="eager" fetchPriority="high" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 60px), (max-width: 1200px) 43vw, 520px" quality={75} />
+            </picture>
             <figure className={styles.heroCard}>
               <img src="/social/airport-welcome.webp" alt="Команда GoVietStay встречает гостей в аэропорту" width={1280} height={761} loading="lazy" />
               <figcaption><b>Встречаем в аэропорту</b>Реальные гости GoVietStay</figcaption>

@@ -1,7 +1,8 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/phu-quoc/snorkling", {
   title: "Снорклинг на Фукуоке — южные острова, север и частные программы | GoVietStay",
   description: "Снорклинг на Фукуоке: чем отличаются южные острова и север, 3 острова или 4 острова, групповой или частный формат. Погода, море и как выбрать программу.",
   keywords: ["снорклинг Фукуок", "снорклинг на Фукуоке", "3 острова Фукуок", "4 острова Фукуок"],
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.govietstay.com/og/phu-quoc.jpg", alt: "Фукуок — GoVietStay" }],
   },
   twitter: { card: "summary_large_image", images: ["https://www.govietstay.com/og/phu-quoc.jpg"] },
-};
+});
 
 const config = {
   "eyebrow": "Море и острова",

@@ -1,3 +1,4 @@
+import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
 import RuTravelMap from "../../../components/ru/RuTravelMap";
@@ -9,13 +10,13 @@ const URL = "https://www.govietstay.com/ru/map";
 const TITLE = "Карта путешественника по Вьетнаму: аэропорты, пляжи, места — GoVietStay";
 const DESC = "Аэропорты, пляжи и места Дананга, Хойана, Хюэ и Фукуока с фильтрами и ссылками на Яндекс Карты, Google Maps и OpenStreetMap. У каждого пункта указан источник и дата проверки.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = ruShare("/ru/map", {
   title: TITLE,
   description: DESC,
   alternates: { canonical: URL, languages: { ru: URL } },
   robots: { index: true, follow: true },
   openGraph: { type: "website", locale: "ru_RU", url: URL, siteName: "GoVietStay", title: TITLE, description: DESC, images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "GoVietStay" }] },
-};
+});
 
 export default function Page() {
   const graph = {
@@ -30,6 +31,7 @@ export default function Page() {
   };
   return (
     <div className={ruStyles.page} lang="ru">
+      <link rel="preload" as="image" href="/ru/hoi-an-atlas.avif" type="image/avif" media="(max-width: 700px)" fetchPriority="high" />
       <JsonLd data={graph} />
       <RuHeader source="map" />
       <section className={`${ruStyles.section} ${s.mapSection}`}>
