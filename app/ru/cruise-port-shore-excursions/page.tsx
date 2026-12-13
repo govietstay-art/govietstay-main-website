@@ -56,7 +56,7 @@ const daNangRegionalCalls: string[][] = [
 export const metadata: Metadata = ruShare("/ru/cruise-port-shore-excursions", {
   title: "Экскурсии из портов Чан Мэй и Тьен Са 2026–2027 | GoVietStay",
   description:
-    "Индивидуальные экскурсии из портов Чан Мэй и Тьен Са: актуальный календарь лайнеров, встреча в порту, Хюэ, Дананг, Хойан, Ba Na Hills и безопасный возврат к судну.",
+    "Индивидуальные экскурсии из портов Чан Мэй и Тьен Са: актуальный календарь лайнеров, встреча в порту, Хюэ, Дананг, Хойан, Бана Хиллс и безопасный возврат к судну.",
   keywords: [
     "порт Чан Май экскурсия",
     "порт Тьен Са экскурсия",
@@ -104,7 +104,7 @@ const portCards = [
       "Центр Дананга: примерно 20–30 мин",
       "Мраморные горы: примерно 35–45 мин",
       "Хойан: примерно 50–65 мин",
-      "Ba Na Hills: примерно 60–75 мин",
+      "Бана Хиллс: примерно 60–75 мин",
     ],
   },
 ];
@@ -145,8 +145,8 @@ const tienSaPlans = [
   },
   {
     time: "Около 9 часов на берегу",
-    title: "Хойан + Кокосовый лес ИЛИ Ba Na Hills",
-    plan: "Выберите один основной маршрут: Хойан + деревня Камтхань и лодки-корзины или Ba Na Hills. Мы обычно не соединяем слишком много удалённых мест в один круизный день.",
+    title: "Хойан + Кокосовый лес ИЛИ Бана Хиллс",
+    plan: "Выберите один основной маршрут: Хойан + деревня Камтхань и лодки-корзины или Бана Хиллс. Мы обычно не соединяем слишком много удалённых мест в один круизный день.",
     note: "Маршрут корректируется по мобильности гостей, очередям и времени all aboard.",
   },
 ];
@@ -277,7 +277,7 @@ export default function Page() {
             {[
               { image: CRUISE_IMAGES.hue, title: "Хюэ", detail: "Императорский город" },
               { image: CRUISE_IMAGES.hoian, title: "Хойан", detail: "Старый город" },
-              { image: CRUISE_IMAGES.banahills, title: "Ba Na Hills", detail: "Золотой мост" },
+              { image: CRUISE_IMAGES.banahills, title: "Бана Хиллс", detail: "Золотой мост" },
             ].map((place) => (
               <a href="#itineraries" key={place.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
                 <Image src={place.image} alt={place.detail} width={1100} height={825} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "4/3", objectFit: "cover", display: "block" }} />

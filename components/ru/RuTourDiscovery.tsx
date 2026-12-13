@@ -18,6 +18,11 @@ import s from "./discovery.module.css";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+/** Display-only. Source titles stay in the catalog so the product registry is unchanged. */
+function visibleTitle(title: string) {
+  return title.replaceAll("Ba Na Hills", "Бана Хиллс").replaceAll("Рать Вем", "Рач Вем");
+}
+
 function Group<T extends string>({
   legend,
   items,
@@ -172,13 +177,13 @@ export default function RuTourDiscovery({
             <div className={s.grid}>
               {chosen.map((p) => (
                 <article key={p.id} className={ru.card + " " + s.item}>
-                  <h3>{p.title}</h3>
+                  <h3>{visibleTitle(p.title)}</h3>
                   <p>{duration(p)}</p>
                   <p>
                     {p.formats.map((f) => LABEL.format[f]).join(" · ") ||
                       "Формат уточняется"}
                   </p>
-                  <p>Включено · {p.included.join(", ") || "уточняется"}</p>
+                  <p>Включено · {visibleTitle(p.included.join(", ")) || "уточняется"}</p>
                   <button
                     className={ru.choice}
                     onClick={() => compare(ids.filter((id) => id !== p.id))}
@@ -205,7 +210,7 @@ export default function RuTourDiscovery({
                 ]
               }
             </span>
-            <h3>{p.title}</h3>
+            <h3>{visibleTitle(p.title)}</h3>
             <p className={s.meta}>
               Время: {duration(p)}. Формат:{" "}
               {p.formats.length
@@ -213,7 +218,7 @@ export default function RuTourDiscovery({
                 : "уточняем при заявке"}
               .
             </p>
-            <p>{p.summary}</p>
+            <p>{visibleTitle(p.summary)}</p>
             <ul className={s.chips}>
               {p.interests.map((i) => (
                 <li key={i}>{LABEL.interest[i]}</li>

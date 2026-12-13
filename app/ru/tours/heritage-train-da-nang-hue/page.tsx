@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: lightPreviewImage(`${MEDIA}/heritage-train-bridge-hai-van.jpeg`),
-        width: 1122,
-        height: 1402,
+        width: 1200,
+        height: 630,
         alt: "Иллюстрация поезда на живописном мосту среди зелёных гор у моря",
       },
     ],
