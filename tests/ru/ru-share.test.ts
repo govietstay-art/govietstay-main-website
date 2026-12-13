@@ -5,10 +5,10 @@ import { ruShare } from "../../lib/seo/ruShare";
 function image(path: string) {
   const meta = ruShare(path, { title: "t" });
   const images = meta.openGraph?.images;
-  const first = Array.isArray(images) ? images[0] : images;
-  assert.equal(typeof first, "object");
-  assert.ok(first && "url" in first);
-  return first as { url: string; width: number; height: number };
+  const list = Array.isArray(images) ? images : images ? [images] : [];
+  const first = list[0];
+  if (!first || typeof first === "string" || !("url" in first)) throw new Error("missing og image for " + path);
+  return { url: String(first.url), width: Number(first.width), height: Number(first.height) };
 }
 
 test("unrelated Russian pages use the brand card, not Dragon Bridge or Phu Quoc islands", () => {
