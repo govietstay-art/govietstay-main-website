@@ -32,19 +32,13 @@ export function Atlas({
     <div className={s.atlas}>
       <div className={s.art}>
         {photo && (
-          <picture>
-          {photo === photos["hoi-an"] && (
-            <source media="(max-width: 700px)" type="image/avif" srcSet="/ru/hoi-an-atlas.avif" />
-          )}
           <Image
             fill
-            loading="eager"
-            fetchPriority="high"
+            priority
             sizes="(max-width:640px) 95vw, 490px"
             src={photo[0]}
             alt={photo[1]}
           />
-          </picture>
         )}
         <Overview destinations={destinations} current={current} pick={pick} />
         <button

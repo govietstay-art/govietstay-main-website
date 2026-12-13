@@ -245,7 +245,6 @@ function Out({ href, external, className, children }: { href: string; external?:
 export default function RussianHome() {
   return (
     <main className={styles.page} lang="ru" data-ru-home-2027="">
-      <link rel="preload" as="image" href="/ru/pq-coast.avif" type="image/avif" media="(max-width: 640px) and (max-height: 940px)" fetchPriority="high" />
       <a className={styles.skip} href="#help">Перейти к содержанию</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -293,10 +292,7 @@ export default function RussianHome() {
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
           <div className={styles.heroVisual}>
-            <picture>
-              <source media="(max-width: 640px) and (max-height: 940px)" type="image/avif" srcSet="/ru/pq-coast.avif" />
-              <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} loading="eager" fetchPriority="high" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 60px), (max-width: 1200px) 43vw, 520px" quality={75} />
-            </picture>
+            <Image className={styles.heroImg} src="/ru/phu-quoc-island-bay.webp" alt="Остров, белый пляж и бирюзовое море на юге Фукуока" width={1800} height={1344} priority sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1000px) calc(100vw - 60px), (max-width: 1200px) 43vw, 520px" quality={75} />
             <figure className={styles.heroCard}>
               <img src="/social/airport-welcome.webp" alt="Команда GoVietStay встречает гостей в аэропорту" width={1280} height={761} loading="lazy" />
               <figcaption><b>Встречаем в аэропорту</b>Реальные гости GoVietStay</figcaption>

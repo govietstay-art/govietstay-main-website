@@ -31,7 +31,6 @@ export default function Page() {
   };
   return (
     <div className={ruStyles.page} lang="ru">
-      <link rel="preload" as="image" href="/ru/hoi-an-atlas.avif" type="image/avif" media="(max-width: 700px)" fetchPriority="high" />
       <JsonLd data={graph} />
       <RuHeader source="map" />
       <section className={`${ruStyles.section} ${s.mapSection}`}>
