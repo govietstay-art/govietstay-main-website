@@ -9,15 +9,18 @@ import {
 export function programmes(duration: string) {
   return duration.split(/\s+или\s+/).flatMap((text) => {
     const m =
-      /^([01]?\d|2[0-3]):([0-5]\d)\s*[–—-]\s*([01]?\d|2[0-3]):([0-5]\d)$/.exec(
+      /^([01]?\d|2[0-3]):([0-5]\d)\s*[–—-]\s*([01]?\d|2[0-3]):([0-5]\d)(?:\/([01]?\d|2[0-3]):([0-5]\d))?$/.exec(
         text.trim(),
       );
     if (!m) return [];
-    const minutes =
-      (Number(m[3]) - Number(m[1])) * 60 + Number(m[4]) - Number(m[2]);
-    return minutes > 0
-      ? [{ text: text.trim(), minutes, part: dayPartOf(text) }]
-      : [];
+    // Some trips return to two towns at different times. Keep the label
+    // intact and reserve enough time for the later drop-off.
+    const start = Number(m[1]) * 60 + Number(m[2]);
+    const firstEnd = Number(m[3]) * 60 + Number(m[4]);
+    const end = m[5] ? Number(m[5]) * 60 + Number(m[6]) : firstEnd;
+    if (firstEnd <= start || end < firstEnd) return [];
+    const minutes = end - start;
+    return [{ text: text.trim(), minutes, part: dayPartOf(text) }];
   });
 }
 
