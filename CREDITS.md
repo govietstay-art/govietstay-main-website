@@ -8,8 +8,8 @@ Checked 13 Dec 2026.
 
 | File | Used on | Credit |
 | --- | --- | --- |
-| `public/og/govietstay-brand-card.jpg` | Non-destination `/ru` share images (visa, eSIM, knowledge centre, travel kit, partner, social, map, Kazakhstan support, honeymoon, Da Nang food pages, Sunset Town, fishing). 1200×630 card drawn in-repo: brand green `#0f3d30`, gold `#c9a36a`, the words GoVietStay. No third-party picture. | GoVietStay, created for this site 13 Dec 2026. |
-| `public/og/da-nang-dragon-bridge.jpg` | `/ru/danang` share image. 1200×630. | Wikimedia Commons file “Dragon Bridge at night (Danang) - DSC02093” by Daderot. Page states CC0 1.0 Universal Public Domain Dedication. Rechecked 13 Dec 2026: https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG |
+| `public/og/govietstay-brand-card.jpg` | General RU pages, policies and topics without a cleared photo. 1200×630 card drawn in-repo: brand green `#0f3d30`, gold `#c9a36a`, the words GoVietStay. No third-party picture. | GoVietStay, created for this site 13 Dec 2026. |
+| `public/og/da-nang-dragon-bridge.jpg` | Da Nang, its city guides and relevant city tours. 1200×630. | Wikimedia Commons file “Dragon Bridge at night (Danang) - DSC02093” by Daderot. Page states CC0 1.0 Universal Public Domain Dedication. Rechecked 13 Dec 2026: https://commons.wikimedia.org/wiki/File:Dragon_Bridge_at_night_(Danang)_-_DSC02093.JPG |
 | `public/og/phu-quoc-sunset.jpg` | Archived candidate, do not select for new RU share cards pending review. | Source and rights pending |
 | `public/og/phu-quoc-islands.jpg` | Phu Quoc share images that are not Sunset Town. 1200×630. | Owner-confirmed, 13 Dec 2026 |
 | `public/og/ba-na-hills.jpg` | `/ru/tours/ba-na-hills` share image. 1200×630. | Owner-confirmed, 13 Dec 2026 |

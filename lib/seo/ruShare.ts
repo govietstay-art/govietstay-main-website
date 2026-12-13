@@ -70,10 +70,16 @@ const BRAND_PATHS = new Set([
 
 function photo(path: string): Shot {
   if (path === "/ru") return brand;
-  if (path === "/ru/danang") return bridge;
+  if (path === "/ru/danang" || path === "/ru/travel-kit/da-nang" ||
+      path === "/ru/aktualno/danang-in-rain" || path === "/ru/aktualno/first-day-in-danang-after-flight" ||
+      path === "/ru/local-experiences/da-nang-city-pulse-discovery" ||
+      path === "/ru/local-experiences/da-nang-in-a-day-private-tour") return bridge;
+  if (path === "/ru/travel-kit/hoi-an") return hoi;
+  if (path === "/ru/travel-kit/hue") return hue;
+  if (path === "/ru/travel-kit/phu-quoc") return pq;
   if (path.startsWith("/ru/travel-kit")) return brand;
   if (BRAND_PATHS.has(path)) return brand;
-  if (path.includes("ba-na")) return bana;
+  if (path.includes("ba-na") || path === "/ru/aktualno/bana-hills-in-rain") return bana;
   if (path.includes("phu-quoc")) return pq;
   if (path.includes("hoi-an")) return hoi;
   if (path.includes("hue")) return hue;
@@ -83,7 +89,6 @@ function photo(path: string): Shot {
 
 export function ruShare(path: string, meta: Metadata): Metadata {
   const title = titles[path] ?? (typeof meta.title === "string" ? meta.title : meta.title && "absolute" in meta.title ? meta.title.absolute : undefined);
-  if (path.startsWith("/ru/aktualno/") && !titles[path]) return meta;
   const [file, alt, width, height] = photo(path);
   const url = "https://www.govietstay.com/og/" + file + ".jpg";
   const copy = title ? {title} : {};

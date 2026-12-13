@@ -46,3 +46,17 @@ test("home uses a cleared brand card and Danang keeps Dragon Bridge", () => {
   assert.match(image("/ru/tours/ba-na-hills").url, /ba-na-hills\.jpg$/);
   assert.match(image("/ru/phu-quoc").url, /phu-quoc-islands\.jpg$/);
 });
+
+test("articles without title overrides still get measured cards and preserve the headline", () => {
+  for (const [slug, file] of [
+    ["bana-hills-in-rain", "ba-na-hills"],
+    ["cham-island-status", "govietstay-brand-card"],
+    ["russian-or-english-guide", "govietstay-brand-card"],
+  ]) {
+    const path = "/ru/aktualno/" + slug;
+    const card = image(path);
+    assert.equal(card.url, "https://www.govietstay.com/og/" + file + ".jpg");
+    assert.deepEqual([card.width, card.height], [1200, 630]);
+    assert.equal(ruShare(path, { title: "Заголовок" }).title, "Заголовок");
+  }
+});
