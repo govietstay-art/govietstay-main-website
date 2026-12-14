@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef, type ReactNode } from "react";
 
 export const reviews = [
   {
@@ -38,18 +40,27 @@ const copy = {
 } satisfies Record<Locale, Record<string,string>>;
 const external = { target:"_blank", rel:"noopener noreferrer" } as const;
 function GoogleMark() {
-  return <svg aria-hidden="true" viewBox="0 0 48 48" className="h-8 w-8 shrink-0"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5.1h6.7c3.9-3.6 6-8.8 6-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.6-4.6l-6.7-5.1c-1.8 1.2-4.2 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.7v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6v-5.3H5.7a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.7 14.9l6.9 5.3A12 12 0 0 1 24 11.8Z"/></svg>;
+  return <svg aria-hidden="true" viewBox="0 0 48 48" className="h-9 w-9 shrink-0"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5.1h6.7c3.9-3.6 6-8.8 6-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.6-4.6l-6.7-5.1c-1.8 1.2-4.2 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.7v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6v-5.3H5.7a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.7 14.9l6.9 5.3A12 12 0 0 1 24 11.8Z"/></svg>;
 }
 export function CompactBadge({locale="en", rating, count}:{locale?:Locale; rating?:number; count?:number}) {
   const c=copy[locale]; const valid=typeof rating==="number" && Number.isFinite(rating) && rating>=1 && rating<=5 && typeof count==="number" && Number.isInteger(count) && count>0;
-  return <a href={GOOGLE_MAPS} {...external} data-track="google_reviews_open" className="inline-flex max-w-full items-center gap-3 rounded-2xl border border-[#d9c7a0] bg-white px-4 py-3 text-[#06251b] shadow-sm hover:border-[#a87c3f]"><GoogleMark/><span className="min-w-0"><strong className="block text-sm">{c.badge}</strong><span className="block text-xs text-[#0b6b4f]">{valid ? `${rating?.toFixed(1)}/5 · ${count?.toLocaleString(locale)}` : c.open} ↗</span></span></a>;
+  return <a href={GOOGLE_MAPS} {...external} data-track="google_reviews_open" className="inline-flex max-w-full items-center gap-3 rounded-2xl border border-[#dce4f1] bg-white px-4 py-3 text-[#17233a] shadow-[0_8px_24px_-8px_rgba(66,133,244,0.30)] transition hover:-translate-y-0.5 hover:border-[#4285f4]"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f1f6ff]"><GoogleMark/></span><span className="min-w-0"><strong className="block text-base font-bold">{c.badge}</strong>{valid && <span className="block text-sm font-bold text-[#b76b00]">{rating?.toFixed(1)}/5 · {count?.toLocaleString(locale)}</span>}<span className="block text-xs font-semibold text-[#1967d2]">{c.open} ↗</span></span></a>;
 }
 export function ReviewCarousel({locale="en"}:{locale?:Locale}) {
   const c=copy[locale];
-  return <div className="rounded-[28px] border border-[#d9c7a0] bg-[#fffdf8] p-5 text-[#06251b] shadow-sm md:p-8">
-    <div className="flex flex-wrap items-center justify-between gap-4"><div><h3 className="text-2xl font-semibold md:text-3xl">{c.title}</h3><p className="mt-2 text-sm text-[#06251b]/65">{c.selected}</p></div><CompactBadge locale={locale}/></div>
-    <div role="region" aria-label={c.title} tabIndex={0} className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-[#0b6b4f]">
-      {reviews.map((r,i)=><article key={r.image} className="flex w-[85%] shrink-0 snap-start flex-col rounded-2xl border border-[#e6dcc6] bg-white p-5 sm:w-[48%] lg:w-[32%]"><div className="flex items-center justify-between gap-3"><GoogleMark/><span aria-label="5/5" className="text-xl tracking-wider text-[#a66e12]">★★★★★</span></div><blockquote lang="en" className="mt-4 flex-1 text-base leading-relaxed">“{r.quote}”</blockquote><strong className="mt-5 block text-sm">{r.name}</strong><span className="mt-1 text-xs text-[#06251b]/65">{i>=2?c.translated:c.english}</span><a href={r.image} {...external} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#0b6b4f] underline underline-offset-4">{c.original} ↗</a></article>)}
+  const track=useRef<HTMLDivElement>(null);
+  const move=(direction:number)=>{const el=track.current;if(!el)return;const card=el.firstElementChild?.getBoundingClientRect().width??el.clientWidth;el.scrollBy({left:direction*(card+16),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+  const accents=["#4285f4","#34a853","#fbbc05","#ea4335"];
+  const prev={en:"Previous review",ru:"Предыдущий отзыв",it:"Recensione precedente",de:"Vorherige Bewertung","zh-TW":"上一則評論"}[locale];
+  const next={en:"Next review",ru:"Следующий отзыв",it:"Recensione successiva",de:"Nächste Bewertung","zh-TW":"下一則評論"}[locale];
+  return <div className="overflow-hidden rounded-[28px] border border-[#dce4f1] bg-gradient-to-br from-[#edf5ff] via-white to-[#e9f9ef] text-[#17233a] shadow-[0_18px_60px_-24px_rgba(27,75,132,0.35)]">
+    <div aria-hidden="true" className="grid h-1.5 grid-cols-4">{accents.map(color=><span key={color} style={{backgroundColor:color}}/>)}</div>
+    <div className="p-5 md:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4"><div><div className="flex items-center gap-2"><GoogleMark/><span className="text-sm font-bold tracking-wide text-[#1967d2]">Google Reviews</span></div><h3 className="mt-3 text-2xl font-bold md:text-3xl">{c.title}</h3><p className="mt-2 text-sm text-slate-600">{c.selected}</p></div><CompactBadge locale={locale}/></div>
+      <div ref={track} role="region" aria-label={c.title} tabIndex={0} className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-[#1967d2]">
+        {reviews.map((r,i)=><article key={r.image} style={{borderTopColor:accents[i%4]}} className="flex w-[85%] shrink-0 snap-start flex-col rounded-2xl border border-slate-200 border-t-4 bg-white p-5 shadow-sm sm:w-[48%] lg:w-[32%]"><div className="flex items-center gap-3"><span aria-hidden="true" style={{backgroundColor:accents[i%4]}} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg font-bold text-white">{r.name[0]}</span><div className="min-w-0 flex-1"><strong className="block text-sm">{r.name}</strong><span className="text-xs text-slate-500">Google review</span></div><GoogleMark/></div><div aria-label="5/5" className="mt-4 text-2xl tracking-wide text-[#e5a000]">★★★★★</div><blockquote lang="en" className="mt-3 flex-1 text-base leading-relaxed text-slate-700">“{r.quote}”</blockquote><span className="mt-4 text-xs text-slate-500">{i>=2?c.translated:c.english}</span><a href={r.image} {...external} className="mt-4 inline-flex min-h-11 items-center self-start rounded-full bg-[#edf4ff] px-4 text-sm font-semibold text-[#1967d2] hover:bg-[#d9e8ff]">{c.original} ↗</a></article>)}
+      </div>
+      <div className="mt-3 flex items-center justify-center gap-3"><button type="button" aria-label={prev} onClick={()=>move(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-[#dce4f1] bg-white text-xl text-[#1967d2] shadow-sm hover:bg-[#edf4ff]">‹</button><span aria-hidden="true" className="flex gap-1.5">{accents.map(color=><span key={color} className="h-2 w-2 rounded-full" style={{backgroundColor:color}}/>)}</span><button type="button" aria-label={next} onClick={()=>move(1)} className="grid h-11 w-11 place-items-center rounded-full border border-[#dce4f1] bg-white text-xl text-[#1967d2] shadow-sm hover:bg-[#edf4ff]">›</button></div>
     </div>
   </div>;
 }
