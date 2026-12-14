@@ -4,6 +4,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { ReviewCarousel } from "../components/social/ReviewWidgets";
 
 const EXCHANGE_RATE = 26000;
 
@@ -3716,6 +3717,7 @@ export default function Home() {
               ticket, transfer or local support.
             </p>
           </div>
+          <div className="mt-8"><ReviewCarousel /></div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-5 md:gap-6 items-stretch">
             <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 md:p-9 shadow-2xl shadow-black/20 backdrop-blur-sm">
