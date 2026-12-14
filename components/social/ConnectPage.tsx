@@ -34,6 +34,7 @@ const BRAND_COLOR: Record<string, string> = {
   odnoklassniki: "#EE8208",
   facebook: "#0866FF",
   instagram: "#000000",
+  tiktok: "#000000",
   threads: "#000000",
 };
 
@@ -137,9 +138,10 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const heroPrimary = tw ? line : wa;
   const heroSecondary = tw ? wa : tg;
 
-  const socialIds = ["youtube", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "ok", "dzen", "line-community-tw"];
+  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "ok", "dzen", "line-community-tw"];
   const socialLabel: Record<string, string> = {
     youtube: "@govietstay",
+    "tiktok-founder": "@trongthang.tran2607",
     instagram: "@govietstay",
     threads: "@govietstay",
     "facebook-govietstay-tw": "GoVietStay 越安心",
@@ -149,6 +151,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   };
   const socialName: Record<string, string> = {
     youtube: "YouTube",
+    "tiktok-founder": "TikTok · David Tran",
     instagram: "Instagram",
     threads: "Threads",
     "facebook-govietstay-tw": "Facebook",
