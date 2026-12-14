@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CompactBadge, TrustWall } from "./ReviewWidgets";
 import Image from "next/image";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
@@ -96,7 +97,7 @@ export function connectMetadata(locale: ConnectLocale): Metadata {
       images: [{ url: image, width: 1050, height: 1400, alt: c.hero.photoAlt }],
     },
     twitter: { card: "summary_large_image", title: c.metaTitle, description: c.metaDescription, images: [image] },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+    robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   };
 }
 
@@ -290,6 +291,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
                 </a>
               )}
             </div>
+            <div className="mt-5"><CompactBadge locale={locale} /></div>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
               <a href="#verify" className="text-[#0b6b4f] underline-offset-4 hover:underline">{c.hero.verify} →</a>
               <a href="#founder" className="text-[#0b6b4f] underline-offset-4 hover:underline">{c.hero.story} →</a>
@@ -356,6 +358,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
             ))}
           </ul>
         </section>
+
+        <TrustWall locale={locale} />
 
         {/* 4. Happy travellers */}
         <section id="travellers" aria-labelledby="travellers-title" className="scroll-mt-28 border-y border-[#d9c7a0]/60 bg-gradient-to-b from-[#efe5cf] via-[#f4ecdb] to-[#f7f3ea] py-16 md:py-20">
