@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { reviews } from "../../../components/social/ReviewWidgets";
 import "./ba-na-hills.css";
 import PublicInquiryForm from "../../../components/PublicInquiryForm";
 
@@ -52,32 +53,7 @@ const faqs = [
   ["What happens if the weather changes?", "Mountain weather can change rapidly. The itinerary may be adjusted for safety, visibility, cable-car operation or official instructions. Weather and visibility are not guaranteed."],
 ];
 
-const reviews = [
-  {
-    name: "Mehak Khanna",
-    quote: "10/10 service. David and Terry are very professional and super supportive. Our trip to Ba Na Hills Da Nang was amazing because of GoVietStay.",
-    detail: "Private tour · private car service · responsive support throughout the trip",
-    image: "/tour/ba-na-hills/reviews/mehak-google.png",
-  },
-  {
-    name: "Ryan",
-    quote: "An amazing trip! Our first visit to Da Nang with GoVietStay. Great service and very helpful support. Highly recommended!",
-    detail: "Google review with real Ba Na Hills guest photos",
-    image: "/tour/ba-na-hills/reviews/ryan-google.png",
-  },
-  {
-    name: "GoVietStay guest",
-    quote: "A sincere thank you to the travel company, especially Anna and David, who explained everything very clearly. They gave us their time wholeheartedly, like family.",
-    detail: "Translated from the guest’s original Russian-language Google review",
-    image: "/tour/ba-na-hills/reviews/russian-family-google.png",
-  },
-  {
-    name: "Dariga Baitleuova",
-    quote: "A wonderful, unforgettable holiday. Thank you, Anna and David! The delicious dinner was an unexpected surprise—this was wow! I recommend it to everyone.",
-    detail: "Translated from the guest’s original Russian-language Google review",
-    image: "/tour/ba-na-hills/reviews/dariga-google.png",
-  },
-];
+
 
 export default function Home() {
   const [option, setOption] = useState<"morning" | "evening">("morning");
