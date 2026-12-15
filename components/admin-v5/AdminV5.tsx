@@ -13,6 +13,7 @@ import PiPartnerTools from "./PiPartnerTools";
 import MerchantNetworkTools from "./MerchantNetworkTools";
 import FinancePL from "./FinancePL";
 import OperationsCenter from "./OperationsCenter";
+import TrainingCenter from "./TrainingCenter";
 import PaymentCenter from "./PaymentCenter";
 import OperatorPayables from "./OperatorPayables";
 import YandexSeoPanel from "./YandexSeoPanel";
@@ -202,7 +203,7 @@ export default function AdminV5() {
   const [bootstrap,setBootstrap]=useState("");
   const [msg,setMsg]=useState("");
   const [err,setErr]=useState("");
-  const [tab,setTab]=useState<"dashboard"|"operations"|"payment_center"|"customers"|"supplier_directory"|"analytics"|"marketing"|"partners"|"pi_partners"|"merchant_network"|"seo"|"leads"|"bookings"|"reviews"|"finance"|"team"|"operator_payables"|"yandex"|"phuquoc"|"web_inquiries">("dashboard");
+  const [tab,setTab]=useState<"dashboard"|"operations"|"payment_center"|"customers"|"supplier_directory"|"analytics"|"marketing"|"partners"|"pi_partners"|"merchant_network"|"seo"|"leads"|"bookings"|"reviews"|"finance"|"team"|"operator_payables"|"yandex"|"phuquoc"|"web_inquiries"|"training">("dashboard");
   useEffect(()=>{
     const view=new URLSearchParams(window.location.search).get("view");
     if(view==="web_inquiries"||view==="supplier_directory") setTab(view);
@@ -780,6 +781,7 @@ export default function AdminV5() {
       <div className="gva-nav">
         <button className={tab==="dashboard"?"active":""} onClick={()=>setTab("dashboard")}>Tổng quan</button>
         <button className={tab==="operations"?"active":""} onClick={()=>setTab("operations")}>Điều phối tour</button>
+        {staff.role==="owner"&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<button className={tab==="training"?"active":""} onClick={()=>setTab("training")}>AI Training Center</button>}
         <button className={tab==="payment_center"?"active":""} onClick={()=>setTab("payment_center")}>Payment Center · Thu tiền</button>
         <button className={tab==="bookings"?"active":""} onClick={()=>setTab("bookings")}>Bookings</button>
         <button className={tab==="customers"?"active":""} onClick={()=>setTab("customers")}>Khách hàng</button>
@@ -818,6 +820,7 @@ export default function AdminV5() {
         )}
       </div>
       {tab==="operations"&&<OperationsCenter embedded />}
+      {tab==="training"&&staff.role==="owner"&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<TrainingCenter key={staff.id} />}
       {tab==="payment_center"&&<PaymentCenter embedded />}
       {tab==="dashboard"&&(()=>{
         const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -1293,7 +1296,7 @@ function bookingRowClass(s:string){return "gva-booking-row "+(["pending","confir
 function bookingPaymentLabel(s:string){return ({paid:"Đã thu đủ",unpaid:"Chưa thu",partial:"Đã thu một phần",partially_paid:"Đã thu một phần",deposit:"Đã đặt cọc",refunded:"Đã hoàn tiền"} as Record<string,string>)[s]||s||"Chưa cập nhật";}
 function bookingPaymentClass(s:string){const color=s==="paid"?"paid":s==="unpaid"?"unpaid":s==="partial"||s==="partially_paid"||s==="deposit"?"partial":"neutral";return "gva-payment gva-payment-"+color;}
 function adminPageTitle(tab:any){
-  return tab==="operations"?"Điều phối tour":tab==="payment_center"?"Payment Center · Thu tiền":tab==="customers"?"Khách hàng":tab==="supplier_directory"?"Nhà cung cấp":tab==="web_inquiries"?"Yêu cầu đặt vé / tour từ website":tab=="operator_payables"?"Công nợ nhà tổ chức tour ghép":tab==="team"?"Sales Team / Payroll":tab==="finance"?"Monthly P&L":tab==="dashboard"?"Tổng quan":tab==="analytics"?"Analytics khách truy cập":tab==="marketing"?"Marketing Funnel":tab==="partners"?"Partners thường / QR":tab==="pi_partners"?"Pi Community Partners":tab==="merchant_network"?"Merchant Network Lab":tab==="seo"?"SEO Intelligence":tab==="yandex"?"Yandex Search":tab==="leads"?"Quản lý Leads":tab==="reviews"?"Review WhatsApp":"Quản lý Bookings";
+  return tab==="training"?"AI Training Center":tab==="operations"?"Điều phối tour":tab==="payment_center"?"Payment Center · Thu tiền":tab==="customers"?"Khách hàng":tab==="supplier_directory"?"Nhà cung cấp":tab==="web_inquiries"?"Yêu cầu đặt vé / tour từ website":tab=="operator_payables"?"Công nợ nhà tổ chức tour ghép":tab==="team"?"Sales Team / Payroll":tab==="finance"?"Monthly P&L":tab==="dashboard"?"Tổng quan":tab==="analytics"?"Analytics khách truy cập":tab==="marketing"?"Marketing Funnel":tab==="partners"?"Partners thường / QR":tab==="pi_partners"?"Pi Community Partners":tab==="merchant_network"?"Merchant Network Lab":tab==="seo"?"SEO Intelligence":tab==="yandex"?"Yandex Search":tab==="leads"?"Quản lý Leads":tab==="reviews"?"Review WhatsApp":"Quản lý Bookings";
 }
 
 function shortPage(value:any){

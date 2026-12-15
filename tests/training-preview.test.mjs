@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateDraft} from "../components/admin-v5/training-preview.mjs";
+const valid={kind:"correction",audience:"staff",language:"vi",question:"Khách giả lập hỏi giờ mở cửa",answer:"Nhắc kiểm tra thông tin chính thức",source:"Nguồn chính thức cần kiểm chứng",checks:[true,true,true,true]};
+test("valid synthetic draft meets form requirements",()=>assert.deepEqual(validateDraft(valid),[]));
+test("empty answer blocked",()=>assert.ok(validateDraft({...valid,answer:" "}).length));
+test("unrecognized audience blocked",()=>assert.ok(validateDraft({...valid,audience:"all"}).length));
+test("unrecognized language blocked",()=>assert.ok(validateDraft({...valid,language:"other"}).length));
+test("missing checklist blocked",()=>assert.ok(validateDraft({...valid,checks:[true,true,true,false]}).length));
+test("email-shaped input blocked",()=>assert.ok(validateDraft({...valid,question:"example@example.invalid"}).length));
+test("phone-shaped input blocked",()=>assert.ok(validateDraft({...valid,answer:"123456789"}).length));
+test("credential terms blocked",()=>assert.ok(validateDraft({...valid,source:"passport number"}).length));
+test("oversize draft blocked",()=>assert.ok(validateDraft({...valid,answer:"a".repeat(651)}).length));
