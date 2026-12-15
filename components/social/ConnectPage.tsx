@@ -138,7 +138,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const heroPrimary = tw ? line : wa;
   const heroSecondary = tw ? wa : tg;
 
-  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "ok", "dzen", "line-community-tw"];
+  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "facebook-community", "ok", "dzen", "line-community-tw"];
   const socialLabel: Record<string, string> = {
     youtube: "@govietstay",
     "tiktok-founder": "@trongthang.tran2607",
@@ -146,6 +146,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
     threads: "@govietstay",
     "facebook-govietstay-tw": "GoVietStay 越安心",
     "facebook-hotram": "Ho Tram Travel",
+    "facebook-community": "Vietnam Travel Community | GoVietStay",
+    dzen: "GoVietStay",
     ok: "GoVietStay",
     "line-community-tw": c.follow.community,
   };
@@ -156,6 +158,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
     threads: "Threads",
     "facebook-govietstay-tw": "Facebook",
     "facebook-hotram": "Facebook",
+    "facebook-community": "Facebook Group",
+    dzen: locale === "ru" ? "Дзен" : "Dzen",
     ok: locale === "ru" ? "Одноклассники" : "Odnoklassniki",
     "line-community-tw": "LINE",
   };
@@ -420,8 +424,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
                       <BrandIcon icon={e.icon} size={24} />
                     </span>
                     <span className="min-w-0 leading-tight">
-                      <b className="block">{socialName[e.id]}</b>
-                      <span className="block truncate text-sm text-[#06251b]/60">{socialLabel[e.id]}</span>
+                      <b className="block">{socialName[e.id] ?? e.name}</b>
+                      <span className="block break-words text-sm text-[#06251b]/60">{socialLabel[e.id] ?? e.name}</span>
                     </span>
                   </a>
                 </li>
