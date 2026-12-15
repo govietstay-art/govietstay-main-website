@@ -781,7 +781,7 @@ export default function AdminV5() {
       <div className="gva-nav">
         <button className={tab==="dashboard"?"active":""} onClick={()=>setTab("dashboard")}>Tổng quan</button>
         <button className={tab==="operations"?"active":""} onClick={()=>setTab("operations")}>Điều phối tour</button>
-        {staff.role==="owner"&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<button className={tab==="training"?"active":""} onClick={()=>setTab("training")}>AI Training Center</button>}
+        {staff.role==="owner"&&staff.active===true&&staff.auth_user_id===session?.user?.id&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<button className={tab==="training"?"active":""} onClick={()=>setTab("training")}>AI Training Center</button>}
         <button className={tab==="payment_center"?"active":""} onClick={()=>setTab("payment_center")}>Payment Center · Thu tiền</button>
         <button className={tab==="bookings"?"active":""} onClick={()=>setTab("bookings")}>Bookings</button>
         <button className={tab==="customers"?"active":""} onClick={()=>setTab("customers")}>Khách hàng</button>
@@ -820,7 +820,7 @@ export default function AdminV5() {
         )}
       </div>
       {tab==="operations"&&<OperationsCenter embedded />}
-      {tab==="training"&&staff.role==="owner"&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<TrainingCenter key={staff.id} />}
+      {tab==="training"&&staff.role==="owner"&&staff.active===true&&staff.auth_user_id===session?.user?.id&&process.env.NEXT_PUBLIC_GVS_TRAINING_PREVIEW==="1"&&<TrainingCenter key={staff.id} />}
       {tab==="payment_center"&&<PaymentCenter embedded />}
       {tab==="dashboard"&&(()=>{
         const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());

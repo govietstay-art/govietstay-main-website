@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validateDraft} from "../components/admin-v5/training-preview.mjs";
-const valid={kind:"correction",audience:"staff",language:"vi",question:"Khách giả lập hỏi giờ mở cửa",answer:"Nhắc kiểm tra thông tin chính thức",source:"Nguồn chính thức cần kiểm chứng",checks:[true,true,true,true]};
+import {validateDraft as validateAt} from "../components/admin-v5/training-preview.mjs";
+const now=Date.parse("2026-12-15T07:00:00Z");
+const validateDraft=d=>validateAt(d,now);
+const valid={kind:"correction",audience:"staff",language:"vi",question:"Khách giả lập hỏi giờ mở cửa",answer:"Nhắc kiểm tra thông tin chính thức",source:"Nguồn chính thức cần kiểm chứng",checked:"2026-12-15",reviewBy:"2027-01-15",regression:"Hỏi lại giờ mở cửa; không bịa giờ",checks:[true,true,true,true]};
 test("valid synthetic draft meets form requirements",()=>assert.deepEqual(validateDraft(valid),[]));
 test("empty answer blocked",()=>assert.ok(validateDraft({...valid,answer:" "}).length));
 test("unrecognized audience blocked",()=>assert.ok(validateDraft({...valid,audience:"all"}).length));
@@ -11,3 +13,11 @@ test("email-shaped input blocked",()=>assert.ok(validateDraft({...valid,question
 test("phone-shaped input blocked",()=>assert.ok(validateDraft({...valid,answer:"123456789"}).length));
 test("credential terms blocked",()=>assert.ok(validateDraft({...valid,source:"passport number"}).length));
 test("oversize draft blocked",()=>assert.ok(validateDraft({...valid,answer:"a".repeat(651)}).length));
+test("missing regression blocked",()=>assert.ok(validateDraft({...valid,regression:""}).length));
+test("future verification blocked",()=>assert.ok(validateDraft({...valid,checked:"2026-12-16"}).length));
+test("expired review blocked",()=>assert.ok(validateDraft({...valid,reviewBy:"2026-12-15"}).length));
+test("invalid calendar day blocked",()=>assert.ok(validateDraft({...valid,reviewBy:"2027-02-30"}).length));
+test("sensitive content in regression blocked",()=>assert.ok(validateDraft({...valid,regression:"example@example.invalid"}).length));
+test("Vietnam midnight boundary blocks expired item",()=>assert.ok(validateAt(valid,Date.parse("2027-01-14T17:00:00Z")).length));
+test("Vietnam midnight boundary allows prior day",()=>assert.deepEqual(validateAt(valid,Date.parse("2027-01-14T16:59:59Z")),[]));
+test("invalid clock fails closed",()=>assert.ok(validateAt(valid,NaN).length));

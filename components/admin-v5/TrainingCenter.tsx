@@ -4,12 +4,12 @@ import {validateDraft} from "./training-preview.mjs";
 
 const categories=[["correction","Sửa câu trả lời sai"],["knowledge","Kiến thức mới"],["booking","Kinh nghiệm booking"],["psychology","Tâm lý khách hàng"]];
 const checks=["Đã bỏ thông tin nhận dạng khách hàng","Có căn cứ kiểm chứng; không tự suy ra giá hoặc cam kết","Đã chọn phạm vi và ngôn ngữ phù hợp","Có tình huống kiểm thử lại trước khi phát hành"];
-const initial={kind:"correction",audience:"staff",language:"vi",question:"",answer:"",source:"",checks:[false,false,false,false]};
+const initial={kind:"correction",audience:"staff",language:"vi",question:"",answer:"",source:"",checked:"",reviewBy:"",regression:"",checks:[false,false,false,false]};
 export default function TrainingCenter(){
  const [draft,setDraft]=useState(initial);
  const [result,setResult]=useState<string[]|null>(null);
  function update<K extends keyof typeof initial>(key:K,value:(typeof initial)[K]){
-  setDraft(old=>({...old,[key]:value}));setResult(null);
+  setDraft(old=>({...old,[key]:value,...(key==="checks"?{}:{checks:[false,false,false,false]})}));setResult(null);
  }
  return <section className="gva-card" aria-labelledby="training-heading" style={{maxWidth:960,margin:"0 auto"}}>
   <h2 id="training-heading">GoVietStay AI Training Center</h2>
@@ -24,7 +24,12 @@ export default function TrainingCenter(){
     <label className="gva-field">Phạm vi dự kiến<select className="gva-select" value={draft.audience} onChange={e=>update("audience",e.target.value)}><option value="staff">Nhân viên</option><option value="public">Công khai (cần duyệt)</option><option value="owner">Owner</option></select></label>
     <label className="gva-field">Ngôn ngữ<select className="gva-select" value={draft.language} onChange={e=>update("language",e.target.value)}><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ru">Русский</option></select></label>
    </div>
-   {([["question","Tình huống giả lập"],["answer","Câu trả lời / bài học mong muốn"],["source","Căn cứ hoặc nguồn cần kiểm chứng"]] as const).map(([key,label])=><label className="gva-field" key={key}>{label}<textarea className="gva-input" rows={3} maxLength={650} value={draft[key]} onChange={e=>update(key,e.target.value)} style={{width:"100%",boxSizing:"border-box"}}/></label>)}
+   {([["question","Tình huống giả lập"],["answer","Câu trả lời / bài học mong muốn"],["source","Căn cứ hoặc nguồn cần kiểm chứng"],["regression","Tình huống kiểm thử lại và hành vi mong đợi"]] as const).map(([key,label])=><label className="gva-field" key={key}>{label}<textarea className="gva-input" rows={3} maxLength={650} value={draft[key]} onChange={e=>update(key,e.target.value)} style={{width:"100%",boxSizing:"border-box"}}/></label>)}
+   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12}}>
+    <label className="gva-field">Ngày kiểm chứng (giả lập)<input className="gva-input" type="date" value={draft.checked} onChange={e=>update("checked",e.target.value)}/></label>
+    <label className="gva-field">Hạn kiểm tra lại<input className="gva-input" type="date" value={draft.reviewBy} onChange={e=>update("reviewBy",e.target.value)}/></label>
+   </div>
+   <p className="gva-mini">Sửa bất kỳ nội dung nào sẽ đặt lại các bước tự kiểm tra. Đây không phải xác nhận của người duyệt.</p>
    <fieldset style={{border:"1px solid #d8e0eb",borderRadius:10,padding:12,margin:"16px 0"}}>
     <legend>Tự kiểm tra bản nháp (không phải phê duyệt)</legend>
     {checks.map((label,i)=><label key={label} style={{display:"flex",gap:8,alignItems:"flex-start",padding:"7px 0"}}><input type="checkbox" checked={draft.checks[i]} onChange={e=>update("checks",draft.checks.map((v,j)=>j===i?e.target.checked:v))}/><span>{label}</span></label>)}
