@@ -21,3 +21,11 @@ test("sensitive content in regression blocked",()=>assert.ok(validateDraft({...v
 test("Vietnam midnight boundary blocks expired item",()=>assert.ok(validateAt(valid,Date.parse("2027-01-14T17:00:00Z")).length));
 test("Vietnam midnight boundary allows prior day",()=>assert.deepEqual(validateAt(valid,Date.parse("2027-01-14T16:59:59Z")),[]));
 test("invalid clock fails closed",()=>assert.ok(validateAt(valid,NaN).length));
+test("missing draft fails closed",()=>assert.ok(validateDraft(null).length));
+test("sparse checklist cannot pass",()=>assert.ok(validateDraft({...valid,checks:new Array(4)}).length));
+test("zero-width credential text blocked",()=>assert.ok(validateDraft({...valid,answer:"pass\u200bword"}).length));
+test("Unicode numeric identifier blocked",()=>assert.ok(validateDraft({...valid,question:"١٢٣٤٥٦٧٨٩"}).length));
+test("short verification code wording blocked across EN RU VI",()=>{
+ for(const answer of ["verification code 1234","код подтверждения 1234","mã xác minh 1234"])assert.ok(validateDraft({...valid,answer}).length);
+});
+test("synthetic API key wording blocked",()=>assert.ok(validateDraft({...valid,regression:"API key abc-example"}).length));
