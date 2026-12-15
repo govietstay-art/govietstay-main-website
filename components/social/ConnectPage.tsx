@@ -138,12 +138,14 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const heroPrimary = tw ? line : wa;
   const heroSecondary = tw ? wa : tg;
 
-  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "facebook-govietstay-tw", "facebook-hotram", "facebook-community", "ok", "dzen", "line-community-tw"];
+  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "x-founder", "facebook-govietstay-tw", "facebook-hotram", "facebook-community", "ok", "dzen", "pikabu", "line-community-tw"];
   const socialLabel: Record<string, string> = {
     youtube: "@govietstay",
     "tiktok-founder": "@trongthang.tran2607",
     instagram: "@govietstay",
     threads: "@govietstay",
+    "x-founder": "@Thangtran267",
+    pikabu: "@GoVietStay",
     "facebook-govietstay-tw": "GoVietStay 越安心",
     "facebook-hotram": "Ho Tram Travel",
     "facebook-community": "Vietnam Travel Community | GoVietStay",
@@ -156,6 +158,8 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
     "tiktok-founder": "TikTok · David Tran",
     instagram: "Instagram",
     threads: "Threads",
+    "x-founder": "X · David Tran",
+    pikabu: locale === "ru" ? "Пикабу" : "Pikabu",
     "facebook-govietstay-tw": "Facebook",
     "facebook-hotram": "Facebook",
     "facebook-community": "Facebook Group",
