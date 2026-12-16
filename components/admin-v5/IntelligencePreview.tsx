@@ -1,39 +1,52 @@
 "use client";
 import {useEffect,useMemo,useRef,useState,type FormEvent} from "react";
 import {createClient} from "@supabase/supabase-js";
+import type {Overview} from "../../lib/central-intelligence/overview";
 
 export default function IntelligencePreview({url,publishableKey}:{url:string;publishableKey:string}){
  const db=useMemo(()=>createClient(url,publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"gvs-ci-staging-owner-only"}}),[url,publishableKey]);
  const [allowed,setAllowed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const [overview,setOverview]=useState<Overview|null>(null);
  const generation=useRef(0);
  useEffect(()=>{
   const {data}=db.auth.onAuthStateChange((event)=>{
    if(event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"||event==="USER_UPDATED"){
-    generation.current++;setAllowed(false);
+    generation.current++;setAllowed(false);setOverview(null);
    }
   });
   return()=>{generation.current++;data.subscription.unsubscribe();};
  },[db]);
  async function login(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(busy)return;
-  setBusy(true);setAllowed(false);setMessage("");
+  setBusy(true);setAllowed(false);setOverview(null);setMessage("");
   const form=e.currentTarget, f=new FormData(form), seq=++generation.current;
   try{
-   const {error}=await db.auth.signInWithPassword({email:String(f.get("email")||""),password:String(f.get("password")||"")});
+   const {data:loginData,error}=await db.auth.signInWithPassword({email:String(f.get("email")||""),password:String(f.get("password")||"")});
    if(error)throw Error("denied");
    const {data:{user},error:userError}=await db.auth.getUser();
    if(userError||!user)throw Error("denied");
    // Staging's existing RLS permits reading only one's own staff profile.
    const {data:profile,error:roleError}=await db.from("staff_profiles").select("role,active").eq("auth_user_id",user.id).maybeSingle();
    if(roleError||profile?.role!=="owner"||profile?.active!==true)throw Error("denied");
-   if(seq===generation.current){setAllowed(true);setMessage("Đã xác minh tài khoản Owner trên staging. Chưa phê duyệt tri thức.");}
+   if(seq!==generation.current)return;
+   setAllowed(true);setMessage("Đã xác minh tài khoản Owner trên staging. Chưa phê duyệt tri thức.");
+   const accessToken=loginData.session?.access_token;
+   if(!accessToken)return;
+   try{
+    const response=await fetch("/api/admin/central-intelligence/overview",{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"});
+    if(seq!==generation.current)return;
+    if(response.status===401||response.status===403){setAllowed(false);setOverview(null);setMessage("Phiên Owner không còn hợp lệ.");await db.auth.signOut({scope:"local"});return;}
+    if(!response.ok)return;
+    const value=await response.json() as Overview;
+    if(seq===generation.current&&value.source==="staging-fixture")setOverview(value);
+   }catch{/* Leave unavailable; never substitute zeros. */}
   }catch{
    if(seq===generation.current){setAllowed(false);setMessage("Không xác minh được quyền Owner staging. Kiểm tra tài khoản hoặc cấu hình.");}
    await db.auth.signOut({scope:"local"}).catch(()=>undefined);
   }finally{form.reset();setBusy(false);}
  }
  async function logout(){
-  generation.current++;setAllowed(false);setMessage("");
+  generation.current++;setAllowed(false);setOverview(null);setMessage("");
   await db.auth.signOut({scope:"local"}).catch(()=>undefined);
  }
  return <main style={{maxWidth:960,margin:"0 auto",padding:"24px 18px",color:"#17352e"}}>
@@ -51,7 +64,7 @@ export default function IntelligencePreview({url,publishableKey}:{url:string;pub
    <h2>Owner session — staging</h2>
    <p>Đây là bước xác minh danh tính, chưa phải cơ chế phê duyệt độc lập. Không có quyền ghi dữ liệu tri thức.</p>
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12,margin:"20px 0"}}>
-   {["Intelligence Overview","Daily Learning","Knowledge Review","Knowledge Library","Knowledge-to-Action","Security & Audit"].map(name=><article key={name} style={{padding:16,border:"1px solid #dce6e3",borderRadius:10}}><strong>{name}</strong><p style={{marginTop:8,fontSize:14}}>Chưa kết nối · Chờ nghiệm thu</p></article>)}
+   {["Intelligence Overview","Daily Learning","Knowledge Review","Knowledge Library","Knowledge-to-Action","Security & Audit"].map(name=><article key={name} style={{padding:16,border:"1px solid #dce6e3",borderRadius:10}}><strong>{name}</strong>{name==="Intelligence Overview"?overview?<div><p style={{fontSize:12,fontWeight:700}}>DỮ LIỆU MẪU STAGING — KHÔNG PHẢI SỐ LIỆU THẬT</p><p>Tổng: {overview.total} · Chờ duyệt: {overview.pending} · Đã duyệt: {overview.approved} · Khác: {overview.other}</p><p style={{fontSize:12}}>Thời điểm kiểm thử: {overview.asOf}</p></div>:<p>Chưa có dữ liệu kiểm thử.</p>:<p style={{marginTop:8,fontSize:14}}>Chưa kết nối · Chờ nghiệm thu</p>}</article>)}
    </div>
    <button onClick={()=>void logout()} style={{border:"1px solid #8ba29a",borderRadius:8,padding:"10px 16px"}}>Đăng xuất staging</button>
   </section>}
