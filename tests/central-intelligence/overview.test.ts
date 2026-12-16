@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {handleOverview} from "../../lib/central-intelligence/overview.ts";
+import {handleOverview} from "../../lib/central-intelligence/overview";
 const fixture = {total:3,pending:2,approved:1,other:0,latestImport:null,asOf:"2026-12-16T00:00:00Z",source:"staging-fixture" as const};
 const request=(token="abc.def.ghi")=>new Request("https://example.test/api/admin/central-intelligence/overview",{headers:token?{authorization:"Bearer "+token}:{}});
 const deps=()=>({authenticate:async()=>true,isOwner:async()=>true,readOverview:async()=>fixture,expectedSource:"staging-fixture" as const});
