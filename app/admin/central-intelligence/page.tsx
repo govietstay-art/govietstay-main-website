@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import IntelligencePreview from "../../../components/admin-v5/IntelligencePreview";
+import IntelligenceOwnerHome from "../../../components/admin-v5/IntelligenceOwnerHome";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title:"Central Intelligence | Admin staging",robots:{index:false,follow:false},referrer:"no-referrer" };
+export const metadata: Metadata = { title:"Central Intelligence | Admin",robots:{index:false,follow:false},referrer:"no-referrer" };
 export default function Page(){
-  // No fallback to production, no production secrets, no implicit activation.
+  // Production uses the existing Admin session; preview never falls back to it.
+  if(process.env.VERCEL_ENV==="production")return <IntelligenceOwnerHome/>;
   const url=process.env.GVS_CI_STAGING_URL;
   const key=process.env.GVS_CI_STAGING_PUBLISHABLE_KEY;
   if(process.env.VERCEL_ENV!=="preview"||process.env.GVS_CI_ADMIN_PREVIEW!=="1"||
