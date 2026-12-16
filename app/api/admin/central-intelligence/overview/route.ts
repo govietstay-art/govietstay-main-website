@@ -1,5 +1,5 @@
 import {createClient} from "@supabase/supabase-js";
-import {handleOverview,unavailable} from "../../../../../lib/central-intelligence/overview";
+import {handleOverview,unavailable,ictDate} from "../../../../../lib/central-intelligence/overview";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 // Phase 1: isolated preview only. Never connect to production or use a service key.
@@ -23,9 +23,14 @@ export async function GET(request: Request) {
       const {data,error}=await db.from("staff_profiles").select("role,active").eq("auth_user_id",userId).maybeSingle();
       return !error&&data?.role==="owner"&&data.active===true;
     },
-    readOverview:async ()=>({
-      total:3,pending:2,approved:1,other:0,latestImport:null,
-      asOf:new Date().toISOString(),source:"staging-fixture"
-    })
+    readOverview:async ()=>{
+      const asOf=new Date().toISOString();
+      return {total:3,pending:2,approved:1,other:0,latestImport:asOf,
+        asOf,source:"staging-fixture",
+        dailyImports30d:[
+          {date:ictDate(new Date(Date.parse(asOf)-86400000).toISOString()),imported:1,currentPending:0,currentApproved:1},
+          {date:ictDate(asOf),imported:2,currentPending:2,currentApproved:0}
+        ]};
+    }
   });
 }
