@@ -27,6 +27,15 @@ export function proxy(request:NextRequest){
  }
  const requestHeaders=new Headers(request.headers);
  requestHeaders.set("x-govietstay-locale",getPageLocale(pathname));
+ // Isolate the staging owner identity screen from site-wide tracking and chrome.
+ if(pathname==="/admin/central-intelligence"||pathname==="/admin/central-intelligence/"){
+  requestHeaders.set("x-govietstay-surface","travel-kit");
+  const response=NextResponse.next({request:{headers:requestHeaders}});
+  response.headers.set("Cache-Control","private, no-store");
+  response.headers.set("X-Robots-Tag","noindex, nofollow");
+  response.headers.set("Referrer-Policy","no-referrer");
+  return response;
+ }
  if(pathname==="/cooperate"||pathname.startsWith("/cooperate/")||pathname==="/admin/suppliers"){
   requestHeaders.set("x-govietstay-surface","supplier-registration");
  }
