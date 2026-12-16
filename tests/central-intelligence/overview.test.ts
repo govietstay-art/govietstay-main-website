@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {handleOverview} from "../../lib/central-intelligence/overview";
-const fixture = {total:3,pending:2,approved:1,other:0,latestImport:null,asOf:"2026-12-16T00:00:00Z",source:"staging-fixture" as const};
+import {handleOverview,ictDate} from "../../lib/central-intelligence/overview";
+const fixture = {total:3,pending:2,approved:1,other:0,latestImport:null,asOf:"2026-12-16T00:00:00Z",source:"staging-fixture" as const,dailyImports30d:[{date:"2026-12-16",imported:3,currentPending:2,currentApproved:1}]};
 const request=(token="abc.def.ghi")=>new Request("https://example.test/api/admin/central-intelligence/overview",{headers:token?{authorization:"Bearer "+token}:{}});
 const deps=()=>({authenticate:async()=>true,isOwner:async()=>true,readOverview:async()=>fixture,expectedSource:"staging-fixture" as const});
 test("verified owner receives allowlisted aggregate only and no-store",async()=>{
@@ -27,4 +27,19 @@ test("missing data, inconsistent counts and source mismatch fail closed",async()
 });
 test("upstream error never exposes detail or turns into zero",async()=>{
  const result=await handleOverview(request(),{...deps(),readOverview:async()=>{throw Error("internal")}});assert.equal(result.status,503);assert.deepEqual(await result.json(),{error:"unavailable"});
+});
+test("daily import dates use Vietnam midnight",()=>{
+ assert.equal(ictDate("2026-12-15T16:59:59Z"),"2026-12-15");
+ assert.equal(ictDate("2026-12-15T17:00:00Z"),"2026-12-16");
+});
+test("daily buckets expose only allowed fields",async()=>{
+ const result=await handleOverview(request(),{...deps(),readOverview:async()=>({...fixture,dailyImports30d:[{...fixture.dailyImports30d[0],privatePayload:"no"}]})});
+ assert.equal(result.status,200);assert.deepEqual(await result.json(),fixture);
+});
+test("bad daily buckets fail closed",async()=>{
+ const day=fixture.dailyImports30d[0];
+ for(const dailyImports30d of [[day,day],[{...day,date:"2026-11-01"}],[{...day,date:"2026-12-17"}],[{...day,imported:4}],[{...day,currentPending:3}],[{...day,date:"2026-02-30"}],[{...day,imported:0,currentPending:0,currentApproved:0}],[{...day,currentApproved:0}]]){
+  const result=await handleOverview(request(),{...deps(),readOverview:async()=>({...fixture,dailyImports30d})});
+  assert.equal(result.status,503);
+ }
 });
