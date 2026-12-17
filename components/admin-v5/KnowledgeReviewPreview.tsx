@@ -1,27 +1,40 @@
 "use client";
 import {useState} from "react";
+import type {ReviewQueue,ReviewSource} from "../../lib/central-intelligence/review";
 
-// Synthetic UX fixtures only. Never treat these as real records, approvals or a second knowledge store.
-const fixtures=[
- {id:"sample-consultation",revision:"1",scope:"Tư vấn",source:"Tình huống minh họa — không phải quyết định đã xác minh của Founder",rule:"Đề xuất lịch trình phù hợp với nhu cầu nghỉ ngơi đã được khách xác nhận.",verify:"Xác minh thời gian di chuyển và khả năng tiếp cận trước khi cam kết."},
- {id:"sample-care",revision:"1",scope:"Chăm sóc khách",source:"Tình huống minh họa — không phải phản hồi thực tế của khách",rule:"Ghi nhận bất tiện khi khách báo xe đến trễ; chỉ thông báo ETA đã xác minh.",verify:"Kiểm tra điều phối thực tế, không tự nhận đã liên hệ tài xế."}
-] as const;
-export default function KnowledgeReviewPreview(){
+const labels:Record<ReviewSource,string>={
+ owner_consultation_lessons:"Tư vấn và thiết kế lịch trình",
+ booking_operational_lessons:"Booking",
+ pricing_operational_lessons:"Định giá",
+ customer_care_operational_lessons:"Chăm sóc khách hàng"
+};
+export default function KnowledgeReviewPreview({queue}:{queue:ReviewQueue|null}){
  const [selected,setSelected]=useState<string|null>(null);
- const candidate=fixtures.find(row=>row.id===selected);
+ const candidate=queue?.candidates.find(row=>row.id===selected);
+ if(!queue)return <div role="status" style={{fontSize:13}}>
+  <p><strong>Chưa kết nối nguồn kiểm duyệt staging.</strong></p>
+  <p>Không hiển thị dữ liệu giả hoặc số lượng bằng 0 khi nguồn chưa được xác minh.</p>
+  <p>Phê duyệt vẫn khóa cho đến khi quyền và nơi lưu quyết định độc lập được nghiệm thu.</p>
+ </div>;
  return <div>
-   <p style={{fontSize:12,fontWeight:700}}>DỮ LIỆU MẪU STAGING — KHÔNG PHẢI HỒ SƠ THẬT</p>
-   <p style={{fontSize:13}}>Xem trước quy trình kiểm duyệt từng bài học; chưa có quyền duyệt, từ chối hoặc đưa vào Bot.</p>
-   <ul style={{paddingLeft:18}}>
-     {fixtures.map(row=><li key={row.id} style={{marginBottom:8}}><button type="button" aria-pressed={selected===row.id} onClick={()=>setSelected(row.id)} style={{border:"1px solid #8ba29a",borderRadius:6,padding:"6px 8px",textAlign:"left"}}>{row.scope} · Chờ kiểm duyệt mẫu</button></li>)}
-   </ul>
-   {candidate&&<section aria-label="Chi tiết ứng viên mẫu" style={{borderTop:"1px solid #dce6e3",paddingTop:8,fontSize:13}}>
-     <p><strong>Phiên bản mẫu:</strong> {candidate.revision}</p>
-     <p><strong>Nguồn:</strong> {candidate.source}</p>
+   <p style={{fontSize:12,fontWeight:700}}>HÀNG CHỜ KIỂM DUYỆT STAGING · CHỈ ĐỌC</p>
+   <p style={{fontSize:13}}>Số ứng viên trong phạm vi được phép đọc: {queue.candidates.length}. Không phải kiến thức đã phê duyệt.</p>
+   {queue.candidates.length===0?<p>Không có ứng viên trong phạm vi được phép.</p>:<ul style={{paddingLeft:18}}>
+     {queue.candidates.map(row=><li key={row.id} style={{marginBottom:8}}><button type="button" aria-pressed={selected===row.id} onClick={()=>setSelected(row.id)} style={{border:"1px solid #8ba29a",borderRadius:6,padding:"6px 8px",textAlign:"left"}}>{labels[row.sourceSet]} · {row.id}</button></li>)}
+   </ul>}
+   {candidate&&<section aria-label="Chi tiết ứng viên kiểm duyệt" style={{borderTop:"1px solid #dce6e3",paddingTop:8,fontSize:13,overflowWrap:"anywhere"}}>
+     <p><strong>Nhóm:</strong> {labels[candidate.sourceSet]}</p>
+     <p><strong>Nguồn:</strong> {candidate.provenance}</p>
      <p><strong>Nguyên tắc đề xuất:</strong> {candidate.rule}</p>
      <p><strong>Điều cần kiểm tra:</strong> {candidate.verify}</p>
+     <p><strong>Dấu vân tay nội dung:</strong> <code>{candidate.digest}</code></p>
      <p><strong>Phạm vi:</strong> nội bộ; không được xuất ra khách.</p>
-     <p><strong>Quyết định:</strong> chưa có. Chờ xác minh nguồn phê duyệt độc lập và lưu phiên bản nội dung chính xác.</p>
+     <p><strong>Trạng thái:</strong> Chờ kiểm duyệt. Chưa có quyết định phê duyệt.</p>
+     <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+       <button type="button" disabled aria-disabled="true">Yêu cầu chỉnh sửa</button>
+       <button type="button" disabled aria-disabled="true">Phê duyệt</button>
+     </div>
+     <p style={{fontSize:12}}>Chức năng quyết định chưa được kích hoạt.</p>
      <button type="button" onClick={()=>setSelected(null)}>Đóng chi tiết</button>
    </section>}
  </div>;
