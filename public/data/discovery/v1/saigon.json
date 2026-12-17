@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "saigon",
+   "kind": "city",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Saigon / Ho Chi Minh City",
+    "ru": "Сайгон / Хошимин",
+    "vi": "Sài Gòn"
+   },
+   "aliases": [
+    "Saigon",
+    "Ho Chi Minh",
+    "HCMC",
+    "Хошимин",
+    "Сайгон"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": null,
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "en",
+     "url": "https://saigon.govietstay.com"
+    }
+   ],
+   "priorityOrder": 14
+  }
+ ],
+ "points": [
+  {
+   "id": "saigon.sgn",
+   "slug": "sgn",
+   "destination": "saigon",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "ru": "Аэропорт Тан Шон Ныт (SGN)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Главный аэропорт Хошимина."
+   },
+   "whyVisit": {
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 10.8188,
+    "lon": 106.652,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVTS",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Tan Son Nhat International Airport (SGN)",
+    "near": "saigon"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "OurAirports VVTS",
+      "url": "https://ourairports.com/airports/VVTS/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "_note": "All pending: drafts for ChatGPT verification.",
+ "defaults": {},
+ "points": [
+  {
+   "id": "chan-may.chan-may-port",
+   "slug": "chan-may-port",
+   "destination": "chan-may",
+   "area": null,
+   "category": "cruise-port",
+   "subcategory": "cruise-terminal",
+   "needs": [
+    "cruise-day",
+    "arrival"
+   ],
+   "bestFor": [
+    "cruise-guests"
+   ],
+   "title": {
+    "en": "Chan May port"
+   },
+   "aliases": [
+    "Cảng Chân Mây",
+    "Чан Мэй"
+   ],
+   "summary": {
+    "en": "Deep-water cruise port in Thua Thien Hue area serving Hue and Hoi An shore days."
+   },
+   "whyVisit": {
+    "en": "Gateway for Hue and Da Nang area excursions."
+   },
+   "practical": {
+    "en": [
+     "Distance to Hue and Hoi An and return deadlines must follow each ship's all-aboard time with a safety buffer."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Chan May port",
+    "near": "chan-may"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.tien-sa-port",
+   "slug": "tien-sa-port",
+   "destination": "da-nang",
+   "area": null,
+   "category": "cruise-port",
+   "subcategory": "cruise-terminal",
+   "needs": [
+    "cruise-day",
+    "arrival"
+   ],
+   "bestFor": [
+    "cruise-guests"
+   ],
+   "title": {
+    "en": "Tien Sa port, Da Nang"
+   },
+   "aliases": [
+    "Cảng Tiên Sa",
+    "Тьен Са"
+   ],
+   "summary": {
+    "en": "Port on the Son Tra peninsula where cruise ships call for Da Nang, Hoi An and Hue."
+   },
+   "whyVisit": {
+    "en": "Gateway for Da Nang, Hoi An and Ba Na Hills shore days."
+   },
+   "practical": {
+    "en": [
+     "Return deadline is the ship's all-aboard time minus a buffer, never a generic number."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Tien Sa port, Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.han-river-night",
+   "slug": "han-river-night",
+   "destination": "da-nang",
+   "area": null,
+   "category": "photo-spot",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Han River evening promenade"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Riverfront walk in central Da Nang with the Dragon Bridge and Love Lock area nearby."
+   },
+   "whyVisit": {
+    "en": "Easy evening walk for families."
+   },
+   "practical": {
+    "en": [
+     "Weekend evenings can be crowded."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Han River evening promenade",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 24,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.museum-cham",
+   "slug": "museum-cham",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "rainy-day",
+    "explore"
+   ],
+   "bestFor": [
+    "seniors",
+    "couples",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Museum of Cham Sculpture"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Museum of Cham sculpture in central Da Nang."
+   },
+   "whyVisit": {
+    "en": "Indoor, calm, good on a rainy day."
+   },
+   "practical": {
+    "en": [
+     "Check opening hours."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 45,
+    "maxMinutes": 90
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Museum of Cham Sculpture",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 25,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hoi-an.an-bang-beach",
+   "slug": "an-bang-beach",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "An Bang Beach"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Beach about 4 km from Hoi An Ancient Town, with cafes and sunbeds."
+   },
+   "whyVisit": {
+    "en": "The usual beach day from Hoi An."
+   },
+   "practical": {
+    "en": [
+     "Sea conditions vary with season; check flags."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "An Bang Beach",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hoi-an.lantern-night",
+   "slug": "lantern-night",
+   "destination": "hoi-an",
+   "area": "Ancient Town",
+   "category": "photo-spot",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo"
+   ],
+   "bestFor": [
+    "couples",
+    "families"
+   ],
+   "title": {
+    "en": "Hoi An lantern evening"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Evening lantern-lit streets and river in the Ancient Town."
+   },
+   "whyVisit": {
+    "en": "The signature photo scene of Hoi An."
+   },
+   "practical": {
+    "en": [
+     "Best after dusk; avoid peak crowds by arriving early."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hoi An lantern evening",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 11,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hoi-an.hoi-an-stay-areas",
+   "slug": "hoi-an-stay-areas",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "stay-area",
+   "subcategory": null,
+   "needs": [
+    "relax",
+    "independent"
+   ],
+   "bestFor": [
+    "couples",
+    "families",
+    "long-stay"
+   ],
+   "title": {
+    "en": "Where to stay near Hoi An"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Choices: inside or near the Ancient Town, An Bang beach, or Cua Dai."
+   },
+   "whyVisit": {
+    "en": "Pick between walkability and beach."
+   },
+   "practical": {
+    "en": [
+     "Ancient Town is walk-only at times; ask your hotel about drop-off."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Where to stay near Hoi An",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 30,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hue.thien-mu-pagoda",
+   "slug": "thien-mu-pagoda",
+   "destination": "hue",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "photo"
+   ],
+   "bestFor": [
+    "first-timers",
+    "seniors"
+   ],
+   "title": {
+    "en": "Thien Mu Pagoda"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Historic seven-storey pagoda on the Perfume River."
+   },
+   "whyVisit": {
+    "en": "Easy add-on to the Imperial City."
+   },
+   "practical": {
+    "en": [
+     "Dress modestly."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 45,
+    "maxMinutes": 75
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Thien Mu Pagoda",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hue.hue-tombs",
+   "slug": "hue-tombs",
+   "destination": "hue",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers",
+    "seniors",
+    "groups"
+   ],
+   "title": {
+    "en": "Royal tombs of Hue"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Nguyen dynasty royal tombs in the countryside outside Hue (e.g. Khai Dinh, Minh Mang, Tu Duc)."
+   },
+   "whyVisit": {
+    "en": "Well-preserved architecture and gardens."
+   },
+   "practical": {
+    "en": [
+     "Tombs are spread out; choose two or three, not all."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Royal tombs of Hue",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 11,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ]
+}

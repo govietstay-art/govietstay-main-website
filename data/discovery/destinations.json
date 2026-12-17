@@ -1,0 +1,552 @@
+[
+  {
+    "id": "vietnam",
+    "kind": "national",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "en": "Vietnam (national help)",
+      "ru": "Вьетнам (общая помощь)",
+      "vi": "Việt Nam"
+    },
+    "aliases": [
+      "Vietnam",
+      "Вьетнам"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "advice",
+    "inAtlas": false,
+    "hubs": [],
+    "priorityOrder": 0
+  },
+  {
+    "id": "da-nang",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "en": "Da Nang",
+      "ru": "Дананг",
+      "vi": "Đà Nẵng"
+    },
+    "aliases": [
+      "Danang",
+      "Дананг",
+      "Đà Nẵng"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/danang"
+      }
+    ],
+    "priorityOrder": 1,
+    "cruise": {
+      "portPointIds": [
+        "da-nang.tien-sa-port"
+      ],
+      "note": {
+        "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+        "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+      }
+    }
+  },
+  {
+    "id": "hoi-an",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "en": "Hoi An",
+      "ru": "Хойан",
+      "vi": "Hội An"
+    },
+    "aliases": [
+      "Hoian",
+      "Хойан",
+      "Faifo"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Quảng Nam (before the 2025 merger)",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/hoi-an"
+      }
+    ],
+    "priorityOrder": 2
+  },
+  {
+    "id": "ba-na-hills",
+    "kind": "attraction-complex",
+    "region": "central",
+    "parent": "da-nang",
+    "name": {
+      "en": "Ba Na Hills",
+      "ru": "Бана Хиллс",
+      "vi": "Bà Nà Hills"
+    },
+    "aliases": [
+      "Bana Hills",
+      "Golden Bridge",
+      "Бана Хиллс",
+      "Золотой мост"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/tours/ba-na-hills"
+      }
+    ],
+    "priorityOrder": 3
+  },
+  {
+    "id": "hue",
+    "kind": "city",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "en": "Hue",
+      "ru": "Хюэ",
+      "vi": "Huế"
+    },
+    "aliases": [
+      "Hue",
+      "Хюэ",
+      "Thua Thien Hue"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Thừa Thiên Huế",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/hue"
+      }
+    ],
+    "priorityOrder": 4
+  },
+  {
+    "id": "chan-may",
+    "kind": "port-area",
+    "region": "central",
+    "parent": "hue",
+    "name": {
+      "en": "Chan May port",
+      "ru": "Порт Чан Мэй",
+      "vi": "Cảng Chân Mây"
+    },
+    "aliases": [
+      "Chan May",
+      "Chanmay",
+      "Чан Мэй",
+      "Chân Mây"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/kruiznye-ekskursii-chan-may-tien-sa"
+      }
+    ],
+    "priorityOrder": 5,
+    "cruise": {
+      "portPointIds": [
+        "chan-may.chan-may-port"
+      ],
+      "note": {
+        "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+        "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+      }
+    }
+  },
+  {
+    "id": "phong-nha",
+    "kind": "resort-area",
+    "region": "central",
+    "parent": null,
+    "name": {
+      "en": "Phong Nha",
+      "ru": "Фонгня",
+      "vi": "Phong Nha"
+    },
+    "aliases": [
+      "Phong Nha-Ke Bang",
+      "Phong Nha Ke Bang",
+      "Фонгня",
+      "Донгхой",
+      "Dong Hoi"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Quảng Bình",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "growing",
+    "serviceCapability": "unconfirmed",
+    "inAtlas": true,
+    "hubs": [],
+    "priorityOrder": 6
+  },
+  {
+    "id": "hanoi",
+    "kind": "city",
+    "region": "north",
+    "parent": null,
+    "name": {
+      "en": "Hanoi",
+      "ru": "Ханой",
+      "vi": "Hà Nội"
+    },
+    "aliases": [
+      "Hanoi",
+      "Ханой",
+      "Ha Noi"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "growing",
+    "serviceCapability": "unconfirmed",
+    "inAtlas": true,
+    "hubs": [],
+    "priorityOrder": 7
+  },
+  {
+    "id": "ha-long",
+    "kind": "resort-area",
+    "region": "north",
+    "parent": null,
+    "name": {
+      "en": "Ha Long",
+      "ru": "Халонг",
+      "vi": "Hạ Long"
+    },
+    "aliases": [
+      "Halong",
+      "Ha Long Bay",
+      "Халонг",
+      "Бухта Халонг"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Quảng Ninh",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "growing",
+    "serviceCapability": "unconfirmed",
+    "inAtlas": true,
+    "hubs": [],
+    "priorityOrder": 8,
+    "cruise": {
+      "portPointIds": [
+        "ha-long.ha-long-cruise-port"
+      ],
+      "note": {
+        "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+        "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+      }
+    }
+  },
+  {
+    "id": "nha-trang",
+    "kind": "city",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Nha Trang",
+      "ru": "Нячанг",
+      "vi": "Nha Trang"
+    },
+    "aliases": [
+      "Nhatrang",
+      "Нячанг",
+      "Cam Ranh",
+      "Камрань"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Khánh Hòa",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "unconfirmed",
+    "inAtlas": true,
+    "hubs": [],
+    "priorityOrder": 9
+  },
+  {
+    "id": "mui-ne",
+    "kind": "resort-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Mui Ne",
+      "ru": "Муйне",
+      "vi": "Mũi Né"
+    },
+    "aliases": [
+      "Muine",
+      "Муйне",
+      "Муине",
+      "Phan Thiet"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Bình Thuận",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "en",
+        "url": "https://muine.govietstay.com"
+      }
+    ],
+    "priorityOrder": 10
+  },
+  {
+    "id": "ho-tram",
+    "kind": "resort-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Ho Tram",
+      "ru": "Хотрам",
+      "vi": "Hồ Tràm"
+    },
+    "aliases": [
+      "Hotram",
+      "Хо Трам",
+      "Хотрам"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Bà Rịa–Vũng Tàu",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "en",
+        "url": "https://hotram.govietstay.com"
+      }
+    ],
+    "priorityOrder": 11
+  },
+  {
+    "id": "phu-my",
+    "kind": "port-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Phu My / Phuoc An",
+      "ru": "Фу Ми / Фуок Ан",
+      "vi": "Phú Mỹ / Phước An"
+    },
+    "aliases": [
+      "Phu My",
+      "Phuoc An",
+      "Cai Mep",
+      "Фу Ми",
+      "Фуок Ан",
+      "Cái Mép"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Bà Rịa–Vũng Tàu",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "en",
+        "url": "https://phumy.govietstay.com"
+      }
+    ],
+    "priorityOrder": 12,
+    "cruise": {
+      "portPointIds": [
+        "phu-my.phuoc-an-port"
+      ],
+      "note": {
+        "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+        "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+      }
+    }
+  },
+  {
+    "id": "long-thanh",
+    "kind": "airport-area",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Long Thanh",
+      "ru": "Лонгтхань",
+      "vi": "Long Thành"
+    },
+    "aliases": [
+      "Long Thanh",
+      "Лонгтхань",
+      "LTH"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Đồng Nai",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "en",
+        "url": "https://longthanh.govietstay.com"
+      }
+    ],
+    "priorityOrder": 13
+  },
+  {
+    "id": "saigon",
+    "kind": "city",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Saigon / Ho Chi Minh City",
+      "ru": "Сайгон / Хошимин",
+      "vi": "Sài Gòn"
+    },
+    "aliases": [
+      "Saigon",
+      "Ho Chi Minh",
+      "HCMC",
+      "Хошимин",
+      "Сайгон"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": null,
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "active",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "en",
+        "url": "https://saigon.govietstay.com"
+      }
+    ],
+    "priorityOrder": 14
+  },
+  {
+    "id": "phu-quoc",
+    "kind": "island",
+    "region": "south",
+    "parent": null,
+    "name": {
+      "en": "Phu Quoc",
+      "ru": "Фукуок",
+      "vi": "Phú Quốc"
+    },
+    "aliases": [
+      "Phuquoc",
+      "Фукуок",
+      "Phu Quoc island"
+    ],
+    "admin": {
+      "current": null,
+      "legacy": "Kiên Giang",
+      "checkedAt": null
+    },
+    "centre": null,
+    "bounds": null,
+    "coverage": "core",
+    "serviceCapability": "operated",
+    "inAtlas": true,
+    "hubs": [
+      {
+        "locale": "ru",
+        "url": "/ru/phu-quoc"
+      }
+    ],
+    "priorityOrder": 15
+  }
+]

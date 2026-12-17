@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "ha-long",
+   "kind": "resort-area",
+   "region": "north",
+   "parent": null,
+   "name": {
+    "en": "Ha Long",
+    "ru": "Халонг",
+    "vi": "Hạ Long"
+   },
+   "aliases": [
+    "Halong",
+    "Ha Long Bay",
+    "Халонг",
+    "Бухта Халонг"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Quảng Ninh",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "growing",
+   "serviceCapability": "unconfirmed",
+   "inAtlas": true,
+   "hubs": [],
+   "priorityOrder": 8,
+   "cruise": {
+    "portPointIds": [],
+    "note": {
+     "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+     "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+    }
+   }
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

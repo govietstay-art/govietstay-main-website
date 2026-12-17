@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "ho-tram",
+   "kind": "resort-area",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Ho Tram",
+    "ru": "Хотрам",
+    "vi": "Hồ Tràm"
+   },
+   "aliases": [
+    "Hotram",
+    "Хо Трам",
+    "Хотрам"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Bà Rịa–Vũng Tàu",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "en",
+     "url": "https://hotram.govietstay.com"
+    }
+   ],
+   "priorityOrder": 11
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

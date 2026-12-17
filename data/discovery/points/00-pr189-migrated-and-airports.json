@@ -1,0 +1,1581 @@
+{
+ "defaults": {
+  "updatedAt": "2026-12-12"
+ },
+ "points": [
+  {
+   "id": "da-nang.dad",
+   "slug": "dad",
+   "destination": "da-nang",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Da Nang International Airport (DAD)",
+    "ru": "Аэропорт Дананг (DAD)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Da Nang's international airport. Book transfers to Hoi An and Ba Na Hills in advance.",
+    "ru": "Международный аэропорт Дананга. Для Хойана и Бана Хиллс закажите трансфер заранее."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 16.0439,
+    "lon": 108.198997,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVDN",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Da Nang International Airport (DAD)",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVDN",
+      "url": "https://ourairports.com/airports/VVDN/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/transfer-danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "dad"
+   ]
+  },
+  {
+   "id": "hue.hui",
+   "slug": "hui",
+   "destination": "hue",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Phu Bai International Airport (HUI)",
+    "ru": "Аэропорт Фу Бай, Хюэ (HUI)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Hue's airport.",
+    "ru": "Аэропорт Хюэ."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 16.400581,
+    "lon": 107.704094,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVPB",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Phu Bai International Airport (HUI)",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVPB",
+      "url": "https://ourairports.com/airports/VVPB/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hue",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "hui"
+   ]
+  },
+  {
+   "id": "phu-quoc.pqc",
+   "slug": "pqc",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Phu Quoc International Airport (PQC)",
+    "ru": "Аэропорт Фукуок (PQC)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Phu Quoc island's international airport.",
+    "ru": "Международный аэропорт острова Фукуок."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 10.169783,
+    "lon": 103.99353,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVPQ",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Phu Quoc International Airport (PQC)",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVPQ",
+      "url": "https://ourairports.com/airports/VVPQ/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "pqc"
+   ]
+  },
+  {
+   "id": "nha-trang.cxr",
+   "slug": "cxr",
+   "destination": "nha-trang",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Cam Ranh International Airport (CXR)",
+    "ru": "Аэропорт Камрань (CXR)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Nha Trang's airport is in Cam Ranh, separate from the city.",
+    "ru": "Аэропорт Нячанга находится в Камрани, отдельно от города."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 11.9982,
+    "lon": 109.219002,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVCR",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Cam Ranh International Airport (CXR)",
+    "near": "nha-trang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVCR",
+      "url": "https://ourairports.com/airports/VVCR/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "cxr"
+   ]
+  },
+  {
+   "id": "saigon.sgn",
+   "slug": "sgn",
+   "destination": "saigon",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Tan Son Nhat International Airport (SGN)",
+    "ru": "Аэропорт Тан Шон Ныт (SGN)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Ho Chi Minh City's main airport.",
+    "ru": "Главный аэропорт Хошимина."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 10.8188,
+    "lon": 106.652,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVTS",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Tan Son Nhat International Airport (SGN)",
+    "near": "saigon"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVTS",
+      "url": "https://ourairports.com/airports/VVTS/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "sgn"
+   ]
+  },
+  {
+   "id": "hanoi.han",
+   "slug": "han",
+   "destination": "hanoi",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Noi Bai International Airport (HAN)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Hanoi's main international airport, north of the city."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 21.221201,
+    "lon": 105.806999,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVNB",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Noi Bai International Airport (HAN)",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVNB",
+      "url": "https://ourairports.com/airports/VVNB/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.vdo",
+   "slug": "vdo",
+   "destination": "ha-long",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Van Don International Airport (VDO)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Airport serving the Ha Long Bay area in Quang Ninh."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 21.120693,
+    "lon": 107.41539,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVVD",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Van Don International Airport (VDO)",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVVD",
+      "url": "https://ourairports.com/airports/VVVD/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.hph",
+   "slug": "hph",
+   "destination": "ha-long",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Cat Bi International Airport (HPH), Hai Phong"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Hai Phong airport; an alternative gateway for the Ha Long area."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 20.817428,
+    "lon": 106.724315,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVCI",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Cat Bi International Airport (HPH), Hai Phong",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVCI",
+      "url": "https://ourairports.com/airports/VVCI/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 3,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phong-nha.vdh",
+   "slug": "vdh",
+   "destination": "phong-nha",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Dong Hoi Airport (VDH)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Nearest commercial airport to Phong Nha-Ke Bang."
+   },
+   "whyVisit": {
+    "en": "Main air gateway for this destination.",
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer for late arrivals."
+    ],
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 17.515,
+    "lon": 106.590556,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVDH",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Dong Hoi Airport (VDH)",
+    "near": "phong-nha"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "OurAirports VVDH",
+      "url": "https://ourairports.com/airports/VVDH/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ba-na-hills.golden-bridge",
+   "slug": "golden-bridge",
+   "destination": "ba-na-hills",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Ba Na Hills and Golden Bridge",
+    "ru": "Бана Хиллс и Золотой мост"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Full-day trip from Da Nang.",
+    "ru": "Экскурсия на целый день из Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ba Na Hills Golden Bridge",
+    "near": "ba-na-hills"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/ba-na-hills",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "banahills"
+   ]
+  },
+  {
+   "id": "da-nang.marble-mountains",
+   "slug": "marble-mountains",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "en": "Marble Mountains",
+    "ru": "Мраморные горы"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Ngu Hanh Son area between Da Nang and Hoi An.",
+    "ru": "Район Нгуханшон между Данангом и Хойаном."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Marble Mountains Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "marble"
+   ]
+  },
+  {
+   "id": "da-nang.son-tra",
+   "slug": "son-tra",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "relax"
+   ],
+   "bestFor": [
+    "couples",
+    "solo"
+   ],
+   "title": {
+    "en": "Son Tra Peninsula",
+    "ru": "Полуостров Шонча"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Green peninsula in north-east Da Nang.",
+    "ru": "Зелёный полуостров на северо-востоке Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Son Tra Peninsula Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 22,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "sontra"
+   ]
+  },
+  {
+   "id": "da-nang.dragon-bridge",
+   "slug": "dragon-bridge",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Dragon Bridge",
+    "ru": "Мост Дракона"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Bridge over the Han River in central Da Nang.",
+    "ru": "Мост через реку Хан в центре Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Dragon Bridge Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 23,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "dragon"
+   ]
+  },
+  {
+   "id": "hoi-an.ancient-town",
+   "slug": "ancient-town",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "evening"
+   ],
+   "bestFor": [
+    "couples",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Hoi An Ancient Town",
+    "ru": "Старый город Хойан"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Historic centre; busy in the evening.",
+    "ru": "Исторический центр; вечером многолюдно."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hoi An Ancient Town",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:hoian"
+   ],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hoi-an",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "hoian"
+   ]
+  },
+  {
+   "id": "hoi-an.coconut-forest",
+   "slug": "coconut-forest",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "family",
+    "explore"
+   ],
+   "bestFor": [
+    "families"
+   ],
+   "title": {
+    "en": "Coconut Forest (basket boats)",
+    "ru": "Кокосовый лес (лодки-корзины)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Included in Hoi An tour programmes.",
+    "ru": "Программа в экскурсиях по Хойану."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Bay Mau Coconut Forest Hoi An",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/hoi-an-coconut-forest",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 20,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "coconut"
+   ]
+  },
+  {
+   "id": "hue.imperial-city",
+   "slug": "imperial-city",
+   "destination": "hue",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "en": "Hue Imperial City",
+    "ru": "Императорская цитадель Хюэ"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Hue's main historic site.",
+    "ru": "Главный исторический объект Хюэ."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hue Imperial City",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:hue"
+   ],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hue",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "hue-citadel"
+   ]
+  },
+  {
+   "id": "phu-quoc.sunset-town",
+   "slug": "sunset-town",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo"
+   ],
+   "bestFor": [
+    "couples",
+    "families"
+   ],
+   "title": {
+    "en": "Sunset Town, Phu Quoc",
+    "ru": "Sunset Town, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Details and sources in the site article.",
+    "ru": "Подробности и источники в статье на сайте."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Sunset Town Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:pq-sunset"
+   ],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/aktualno/sunset-town-phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 20,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "sunset-town"
+   ]
+  },
+  {
+   "id": "da-nang.my-khe-beach",
+   "slug": "my-khe-beach",
+   "destination": "da-nang",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "My Khe Beach",
+    "ru": "Пляж Миты (My Khe), Дананг"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Da Nang's main city beach.",
+    "ru": "Главный городской пляж."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "My Khe Beach Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "mykhe"
+   ]
+  },
+  {
+   "id": "hoi-an.cham-island",
+   "slug": "cham-island",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "relax"
+   ],
+   "bestFor": [
+    "groups"
+   ],
+   "title": {
+    "en": "Cham Island",
+    "ru": "Остров Чам"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Sea excursion; weather dependent.",
+    "ru": "Морская экскурсия, зависит от погоды."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Cu Lao Cham",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/cham-island",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "cham"
+   ]
+  },
+  {
+   "id": "phu-quoc.sao-beach",
+   "slug": "sao-beach",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Sao Beach, Phu Quoc",
+    "ru": "Пляж Сао, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Beach on the south-east of the island.",
+    "ru": "Пляж на юго-востоке острова."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Sao Beach Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "sao"
+   ]
+  },
+  {
+   "id": "phu-quoc.an-thoi-port",
+   "slug": "an-thoi-port",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "ferry-pier",
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "groups"
+   ],
+   "title": {
+    "en": "An Thoi Port, Phu Quoc",
+    "ru": "Порт Антхой, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Departure point for sea trips to the southern islands.",
+    "ru": "Отсюда начинаются морские прогулки к южным островам."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "An Thoi Port Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc/snorkling",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 22,
+   "featured": false,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "anthoi"
+   ]
+  },
+  {
+   "id": "vietnam.emergency-numbers",
+   "slug": "emergency-numbers",
+   "destination": "vietnam",
+   "area": null,
+   "category": "emergency",
+   "subcategory": null,
+   "needs": [
+    "help-now"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families",
+    "solo"
+   ],
+   "title": {
+    "en": "Vietnam emergency numbers",
+    "ru": "Экстренные номера Вьетнама"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Police 113, fire 114, ambulance 115, rescue 112. Operators answer in Vietnamese.",
+    "ru": "Полиция 113, пожарные 114, скорая 115, спасательная служба 112. Операторы отвечают по-вьетнамски."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "critical",
+   "geo": null,
+   "mapQuery": null,
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-16",
+    "reviewDays": 180,
+    "sources": [
+     {
+      "label": "gov.uk FCDO: Vietnam, getting help",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+      "kind": "government",
+      "checkedAt": "2026-10-16"
+     }
+    ],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "ru": "reviewed",
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12",
+   "legacyIds": [
+    "emergency"
+   ],
+   "timeSensitive": [
+    {
+     "key": "national-numbers",
+     "text": {
+      "en": "Police 113, fire 114, ambulance 115, rescue 112.",
+      "ru": "Полиция 113, пожарные 114, скорая 115, спасательная служба 112."
+     },
+     "sourceUrl": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+     "verifiedAt": "2026-10-16",
+     "expiresAt": "2027-04-16"
+    }
+   ]
+  }
+ ]
+}

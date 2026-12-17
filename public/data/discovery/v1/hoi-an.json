@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "hoi-an",
+   "kind": "city",
+   "region": "central",
+   "parent": null,
+   "name": {
+    "en": "Hoi An",
+    "ru": "Хойан",
+    "vi": "Hội An"
+   },
+   "aliases": [
+    "Hoian",
+    "Хойан",
+    "Faifo"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Quảng Nam (before the 2025 merger)",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "core",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "ru",
+     "url": "/ru/hoi-an"
+    }
+   ],
+   "priorityOrder": 2
+  }
+ ],
+ "points": [
+  {
+   "id": "hoi-an.ancient-town",
+   "slug": "ancient-town",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "evening"
+   ],
+   "bestFor": [
+    "couples",
+    "first-timers"
+   ],
+   "title": {
+    "ru": "Старый город Хойан"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Исторический центр; вечером многолюдно."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hoi An Ancient Town",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:hoian"
+   ],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hoi-an",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hoi-an.coconut-forest",
+   "slug": "coconut-forest",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "family",
+    "explore"
+   ],
+   "bestFor": [
+    "families"
+   ],
+   "title": {
+    "ru": "Кокосовый лес (лодки-корзины)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Программа в экскурсиях по Хойану."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Bay Mau Coconut Forest Hoi An",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/hoi-an-coconut-forest",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 20,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hoi-an.cham-island",
+   "slug": "cham-island",
+   "destination": "hoi-an",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "relax"
+   ],
+   "bestFor": [
+    "groups"
+   ],
+   "title": {
+    "ru": "Остров Чам"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Морская экскурсия, зависит от погоды."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Cu Lao Cham",
+    "near": "hoi-an"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/cham-island",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

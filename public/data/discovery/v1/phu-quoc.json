@@ -1,0 +1,300 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "phu-quoc",
+   "kind": "island",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Phu Quoc",
+    "ru": "Фукуок",
+    "vi": "Phú Quốc"
+   },
+   "aliases": [
+    "Phuquoc",
+    "Фукуок",
+    "Phu Quoc island"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Kiên Giang",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "core",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "ru",
+     "url": "/ru/phu-quoc"
+    }
+   ],
+   "priorityOrder": 15
+  }
+ ],
+ "points": [
+  {
+   "id": "phu-quoc.pqc",
+   "slug": "pqc",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "ru": "Аэропорт Фукуок (PQC)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Международный аэропорт острова Фукуок."
+   },
+   "whyVisit": {
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 10.169783,
+    "lon": 103.99353,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVPQ",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Phu Quoc International Airport (PQC)",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "OurAirports VVPQ",
+      "url": "https://ourairports.com/airports/VVPQ/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-quoc.sunset-town",
+   "slug": "sunset-town",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo"
+   ],
+   "bestFor": [
+    "couples",
+    "families"
+   ],
+   "title": {
+    "ru": "Sunset Town, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Подробности и источники в статье на сайте."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Sunset Town Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:pq-sunset"
+   ],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/aktualno/sunset-town-phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 20,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-quoc.sao-beach",
+   "slug": "sao-beach",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "ru": "Пляж Сао, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Пляж на юго-востоке острова."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Sao Beach Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-quoc.an-thoi-port",
+   "slug": "an-thoi-port",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "ferry-pier",
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "groups"
+   ],
+   "title": {
+    "ru": "Порт Антхой, Фукуок"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Отсюда начинаются морские прогулки к южным островам."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "An Thoi Port Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/phu-quoc/snorkling",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 22,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

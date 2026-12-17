@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "hanoi",
+   "kind": "city",
+   "region": "north",
+   "parent": null,
+   "name": {
+    "en": "Hanoi",
+    "ru": "Ханой",
+    "vi": "Hà Nội"
+   },
+   "aliases": [
+    "Hanoi",
+    "Ханой",
+    "Ha Noi"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": null,
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "growing",
+   "serviceCapability": "unconfirmed",
+   "inAtlas": true,
+   "hubs": [],
+   "priorityOrder": 7
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

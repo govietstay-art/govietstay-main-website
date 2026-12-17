@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "vietnam",
+   "kind": "national",
+   "region": "central",
+   "parent": null,
+   "name": {
+    "en": "Vietnam (national help)",
+    "ru": "Вьетнам (общая помощь)",
+    "vi": "Việt Nam"
+   },
+   "aliases": [
+    "Vietnam",
+    "Вьетнам"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": null,
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "core",
+   "serviceCapability": "advice",
+   "inAtlas": false,
+   "hubs": [],
+   "priorityOrder": 0
+  }
+ ],
+ "points": [
+  {
+   "id": "vietnam.emergency-numbers",
+   "slug": "emergency-numbers",
+   "destination": "vietnam",
+   "area": null,
+   "category": "emergency",
+   "subcategory": null,
+   "needs": [
+    "help-now"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families",
+    "solo"
+   ],
+   "title": {
+    "ru": "Экстренные номера Вьетнама"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Полиция 113, пожарные 114, скорая 115, спасательная служба 112. Операторы отвечают по-вьетнамски."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "critical",
+   "geo": null,
+   "mapQuery": null,
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [
+    {
+     "key": "national-numbers",
+     "text": {
+      "ru": "Полиция 113, пожарные 114, скорая 115, спасательная служба 112."
+     },
+     "sourceUrl": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+     "verifiedAt": "2026-10-16",
+     "expiresAt": "2027-04-16"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-16",
+    "sources": [
+     {
+      "label": "gov.uk FCDO: Vietnam, getting help",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+      "kind": "government",
+      "checkedAt": "2026-10-16"
+     }
+    ]
+   },
+   "validUntil": "2027-04-14",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

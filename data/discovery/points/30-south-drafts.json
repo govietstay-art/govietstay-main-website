@@ -1,0 +1,772 @@
+{
+ "_note": "All pending: drafts for ChatGPT verification.",
+ "defaults": {},
+ "points": [
+  {
+   "id": "nha-trang.nha-trang-beach",
+   "slug": "nha-trang-beach",
+   "destination": "nha-trang",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Nha Trang city beach"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Long city beach along Tran Phu street."
+   },
+   "whyVisit": {
+    "en": "Convenient beach day in the city."
+   },
+   "practical": {
+    "en": [
+     "Check sea conditions and swimming flags; busy on weekends."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Nha Trang city beach",
+    "near": "nha-trang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "nha-trang.po-nagar",
+   "slug": "po-nagar",
+   "destination": "nha-trang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "first-timers",
+    "seniors"
+   ],
+   "title": {
+    "en": "Po Nagar Cham Towers"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Cham temple towers on a hill north of the city centre."
+   },
+   "whyVisit": {
+    "en": "Short cultural stop."
+   },
+   "practical": {
+    "en": [
+     "Dress modestly; check opening hours."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 30,
+    "maxMinutes": 60
+   },
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Po Nagar Cham Towers",
+    "near": "nha-trang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 11,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "mui-ne.red-sand-dunes",
+   "slug": "red-sand-dunes",
+   "destination": "mui-ne",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "photo",
+    "explore",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Mui Ne Red Sand Dunes"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Red dunes close to Mui Ne village, popular for sunrise and sunset."
+   },
+   "whyVisit": {
+    "en": "The most recognisable Mui Ne landscape."
+   },
+   "practical": {
+    "en": [
+     "Sand is hot at midday; go early or late."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Mui Ne Red Sand Dunes",
+    "near": "mui-ne"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "mui-ne.fairy-stream",
+   "slug": "fairy-stream",
+   "destination": "mui-ne",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "family"
+   ],
+   "bestFor": [
+    "families"
+   ],
+   "title": {
+    "en": "Fairy Stream (Suoi Tien)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Shallow stream walk between small red and white sand formations."
+   },
+   "whyVisit": {
+    "en": "Easy, shaded walk."
+   },
+   "practical": {
+    "en": [
+     "Water level changes with season."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Fairy Stream (Suoi Tien)",
+    "near": "mui-ne"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "mui-ne.fishing-village",
+   "slug": "fishing-village",
+   "destination": "mui-ne",
+   "area": null,
+   "category": "photo-spot",
+   "subcategory": null,
+   "needs": [
+    "photo",
+    "explore"
+   ],
+   "bestFor": [
+    "solo",
+    "couples"
+   ],
+   "title": {
+    "en": "Mui Ne fishing village"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Harbour with colourful boats, best at sunrise."
+   },
+   "whyVisit": {
+    "en": "Authentic local scene."
+   },
+   "practical": {
+    "en": [
+     "Go early; respect people at work and ask before photographing individuals."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Mui Ne fishing village",
+    "near": "mui-ne"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 3,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ho-tram.ho-tram-beach",
+   "slug": "ho-tram-beach",
+   "destination": "ho-tram",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples",
+    "long-stay"
+   ],
+   "title": {
+    "en": "Ho Tram beach"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Quiet sandy coastline with resorts and a nature reserve behind."
+   },
+   "whyVisit": {
+    "en": "Calm alternative to busier beach towns."
+   },
+   "practical": {
+    "en": [
+     "Conditions vary by season."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ho Tram beach",
+    "near": "ho-tram"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-my.phuoc-an-port",
+   "slug": "phuoc-an-port",
+   "destination": "phu-my",
+   "area": null,
+   "category": "cruise-port",
+   "subcategory": "cruise-terminal",
+   "needs": [
+    "cruise-day",
+    "arrival"
+   ],
+   "bestFor": [
+    "cruise-guests"
+   ],
+   "title": {
+    "en": "Phuoc An port (Phu My area)"
+   },
+   "aliases": [
+    "Cảng Phước An",
+    "Фуок Ан",
+    "Phu My port",
+    "Cai Mep"
+   ],
+   "summary": {
+    "en": "Cruise call point serving Ho Chi Minh City shore days, in the Phu My / Cai Mep area."
+   },
+   "whyVisit": {
+    "en": "Gateway to Saigon, Ho Tram and Vung Tau shore days."
+   },
+   "practical": {
+    "en": [
+     "Distance to Saigon and ship all-aboard time decide what is possible; allow a safety buffer."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Phuoc An port (Phu My area)",
+    "near": "phu-my"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "long-thanh.lth-airport",
+   "slug": "lth-airport",
+   "destination": "long-thanh",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "en": "Long Thanh International Airport (LTH)"
+   },
+   "aliases": [
+    "Sân bay Long Thành"
+   ],
+   "summary": {
+    "en": "New international airport in Dong Nai province, east of Ho Chi Minh City."
+   },
+   "whyVisit": {
+    "en": "Know which airport you fly into."
+   },
+   "practical": {
+    "en": [
+     "Airline and route availability changes: check before you buy tickets."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Long Thanh International Airport (LTH)",
+    "near": "long-thanh"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "saigon.ben-thanh-market",
+   "slug": "ben-thanh-market",
+   "destination": "saigon",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Ben Thanh Market"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Historic covered market in District 1."
+   },
+   "whyVisit": {
+    "en": "Easy first stop for souvenirs and street food."
+   },
+   "practical": {
+    "en": [
+     "Agree prices before buying; keep valuables close."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ben Thanh Market",
+    "near": "saigon"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "saigon.war-remnants-museum",
+   "slug": "war-remnants-museum",
+   "destination": "saigon",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "rainy-day",
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers",
+    "seniors"
+   ],
+   "title": {
+    "en": "War Remnants Museum"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Museum about the Vietnam War in central Ho Chi Minh City."
+   },
+   "whyVisit": {
+    "en": "Significant, sobering history."
+   },
+   "practical": {
+    "en": [
+     "Some exhibits are graphic; may not suit young children."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "with-care",
+   "timeNeeded": {
+    "minMinutes": 60,
+    "maxMinutes": 120
+   },
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "War Remnants Museum",
+    "near": "saigon"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 11,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "saigon.notre-dame-post-office",
+   "slug": "notre-dame-post-office",
+   "destination": "saigon",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "photo",
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "en": "Notre-Dame Cathedral and Central Post Office"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "French-colonial landmarks facing each other in District 1."
+   },
+   "whyVisit": {
+    "en": "Compact photo and architecture stop."
+   },
+   "practical": {
+    "en": [
+     "The cathedral has had long restoration closures; check access."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Notre-Dame Cathedral and Central Post Office",
+    "near": "saigon"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 12,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-quoc.grand-world",
+   "slug": "grand-world",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "rainy-day",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "en": "Grand World Phu Quoc"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Large themed entertainment and shopping district in the north-west of the island."
+   },
+   "whyVisit": {
+    "en": "Evening and rainy-day alternative."
+   },
+   "practical": {
+    "en": [
+     "Check which shows and attractions run on your dates."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Grand World Phu Quoc",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 23,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phu-quoc.long-beach",
+   "slug": "long-beach",
+   "destination": "phu-quoc",
+   "area": null,
+   "category": "stay-area",
+   "subcategory": null,
+   "needs": [
+    "relax",
+    "independent"
+   ],
+   "bestFor": [
+    "families",
+    "couples",
+    "long-stay"
+   ],
+   "title": {
+    "en": "Long Beach (Bai Truong)"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Long west-coast strip of resorts and restaurants close to the airport."
+   },
+   "whyVisit": {
+    "en": "The most common base for first stays."
+   },
+   "practical": {
+    "en": [
+     "Sunsets are on this coast; the sea is calmer in dry season."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Long Beach (Bai Truong)",
+    "near": "phu-quoc"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 24,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ]
+}

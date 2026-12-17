@@ -1,0 +1,26 @@
+name: Discovery data
+on:
+  pull_request:
+    paths:
+      - "data/discovery/**"
+      - "lib/discovery/**"
+      - "scripts/build-discovery.ts"
+      - "tests/discovery/**"
+      - "public/data/discovery/**"
+      - ".github/workflows/discovery-data.yml"
+permissions:
+  contents: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsx scripts/build-discovery.ts --check
+      - run: npx tsx --test tests/discovery/discovery.test.ts
+      - name: Type check discovery
+        run: npx tsc --noEmit --strict --target es2021 --moduleResolution bundler --module esnext --skipLibCheck --resolveJsonModule lib/discovery/*.ts scripts/build-discovery.ts

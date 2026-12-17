@@ -1,0 +1,184 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "hue",
+   "kind": "city",
+   "region": "central",
+   "parent": null,
+   "name": {
+    "en": "Hue",
+    "ru": "Хюэ",
+    "vi": "Huế"
+   },
+   "aliases": [
+    "Hue",
+    "Хюэ",
+    "Thua Thien Hue"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Thừa Thiên Huế",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "ru",
+     "url": "/ru/hue"
+    }
+   ],
+   "priorityOrder": 4
+  }
+ ],
+ "points": [
+  {
+   "id": "hue.hui",
+   "slug": "hui",
+   "destination": "hue",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "ru": "Аэропорт Фу Бай, Хюэ (HUI)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Аэропорт Хюэ."
+   },
+   "whyVisit": {
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 16.400581,
+    "lon": 107.704094,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVPB",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Phu Bai International Airport (HUI)",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "OurAirports VVPB",
+      "url": "https://ourairports.com/airports/VVPB/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hue",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hue.imperial-city",
+   "slug": "imperial-city",
+   "destination": "hue",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "ru": "Императорская цитадель Хюэ"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Главный исторический объект Хюэ."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hue Imperial City",
+    "near": "hue"
+   },
+   "officialUrl": null,
+   "relatedArticles": [
+    "ru:hue"
+   ],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/hue",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

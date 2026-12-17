@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "nha-trang",
+   "kind": "city",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Nha Trang",
+    "ru": "Нячанг",
+    "vi": "Nha Trang"
+   },
+   "aliases": [
+    "Nhatrang",
+    "Нячанг",
+    "Cam Ranh",
+    "Камрань"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Khánh Hòa",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "unconfirmed",
+   "inAtlas": true,
+   "hubs": [],
+   "priorityOrder": 9
+  }
+ ],
+ "points": [
+  {
+   "id": "nha-trang.cxr",
+   "slug": "cxr",
+   "destination": "nha-trang",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "ru": "Аэропорт Камрань (CXR)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Аэропорт Нячанга находится в Камрани, отдельно от города."
+   },
+   "whyVisit": {
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 11.9982,
+    "lon": 109.219002,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVCR",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Cam Ranh International Airport (CXR)",
+    "near": "nha-trang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "OurAirports VVCR",
+      "url": "https://ourairports.com/airports/VVCR/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

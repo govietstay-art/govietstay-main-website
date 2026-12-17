@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "mui-ne",
+   "kind": "resort-area",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Mui Ne",
+    "ru": "Муйне",
+    "vi": "Mũi Né"
+   },
+   "aliases": [
+    "Muine",
+    "Муйне",
+    "Муине",
+    "Phan Thiet"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Bình Thuận",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "en",
+     "url": "https://muine.govietstay.com"
+    }
+   ],
+   "priorityOrder": 10
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

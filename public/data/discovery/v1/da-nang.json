@@ -1,0 +1,364 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "da-nang",
+   "kind": "city",
+   "region": "central",
+   "parent": null,
+   "name": {
+    "en": "Da Nang",
+    "ru": "Дананг",
+    "vi": "Đà Nẵng"
+   },
+   "aliases": [
+    "Danang",
+    "Дананг",
+    "Đà Nẵng"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": null,
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "core",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "ru",
+     "url": "/ru/danang"
+    }
+   ],
+   "priorityOrder": 1,
+   "cruise": {
+    "portPointIds": [],
+    "note": {
+     "en": "Shore time is set by the ship's own all-aboard time minus a safety buffer, confirmed per call. No fixed number of hours.",
+     "ru": "Время на берегу определяется временем возврата на борт по данным лайнера минус запас. Фиксированного числа часов нет."
+    }
+   }
+  }
+ ],
+ "points": [
+  {
+   "id": "da-nang.dad",
+   "slug": "dad",
+   "destination": "da-nang",
+   "area": null,
+   "category": "transport-hub",
+   "subcategory": "airport",
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "ru": "Аэропорт Дананг (DAD)"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Международный аэропорт Дананга. Для Хойана и Бана Хиллс закажите трансфер заранее."
+   },
+   "whyVisit": {
+    "ru": "Основные воздушные ворота направления."
+   },
+   "practical": {
+    "ru": [
+     "Трансфер лучше заказать заранее, особенно при позднем прилёте."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": {
+    "lat": 16.0439,
+    "lon": 108.198997,
+    "precision": "exact",
+    "source": "ourairports",
+    "ref": "VVDN",
+    "verifiedAt": "2026-12-12"
+   },
+   "mapQuery": {
+    "text": "Da Nang International Airport (DAD)",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "OurAirports VVDN",
+      "url": "https://ourairports.com/airports/VVDN/",
+      "kind": "dataset",
+      "checkedAt": "2026-12-12"
+     },
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/transfer-danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.my-khe-beach",
+   "slug": "my-khe-beach",
+   "destination": "da-nang",
+   "area": null,
+   "category": "beach",
+   "subcategory": null,
+   "needs": [
+    "relax"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "ru": "Пляж Миты (My Khe), Дананг"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Главный городской пляж."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "My Khe Beach Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.marble-mountains",
+   "slug": "marble-mountains",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "ru": "Мраморные горы"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Район Нгуханшон между Данангом и Хойаном."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Marble Mountains Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 21,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.son-tra",
+   "slug": "son-tra",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "relax"
+   ],
+   "bestFor": [
+    "couples",
+    "solo"
+   ],
+   "title": {
+    "ru": "Полуостров Шонча"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Зелёный полуостров на северо-востоке Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Son Tra Peninsula Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 22,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "da-nang.dragon-bridge",
+   "slug": "dragon-bridge",
+   "destination": "da-nang",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "evening",
+    "photo"
+   ],
+   "bestFor": [
+    "families",
+    "couples"
+   ],
+   "title": {
+    "ru": "Мост Дракона"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Мост через реку Хан в центре Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Dragon Bridge Da Nang",
+    "near": "da-nang"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/danang",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 23,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "ba-na-hills",
+   "kind": "attraction-complex",
+   "region": "central",
+   "parent": "da-nang",
+   "name": {
+    "en": "Ba Na Hills",
+    "ru": "Бана Хиллс",
+    "vi": "Bà Nà Hills"
+   },
+   "aliases": [
+    "Bana Hills",
+    "Golden Bridge",
+    "Бана Хиллс",
+    "Золотой мост"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": null,
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "core",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "ru",
+     "url": "/ru/tours/ba-na-hills"
+    }
+   ],
+   "priorityOrder": 3
+  }
+ ],
+ "points": [
+  {
+   "id": "ba-na-hills.golden-bridge",
+   "slug": "golden-bridge",
+   "destination": "ba-na-hills",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "family"
+   ],
+   "bestFor": [
+    "families",
+    "first-timers"
+   ],
+   "title": {
+    "ru": "Бана Хиллс и Золотой мост"
+   },
+   "aliases": [],
+   "summary": {
+    "ru": "Экскурсия на целый день из Дананга."
+   },
+   "whyVisit": {},
+   "practical": {},
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "operated",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ba Na Hills Golden Bridge",
+    "near": "ba-na-hills"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "timeSensitive": [],
+   "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-12-12",
+    "sources": [
+     {
+      "label": "GoVietStay page",
+      "url": "/ru/tours/ba-na-hills",
+      "kind": "govietstay-page",
+      "checkedAt": "2026-12-12"
+     }
+    ]
+   },
+   "validUntil": "2027-06-10",
+   "locales": [
+    "ru"
+   ],
+   "priorityOrder": 1,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

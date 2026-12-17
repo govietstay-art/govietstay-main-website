@@ -24,15 +24,21 @@ export type IsoDate = string;
 
 // ---------- destinations ----------
 
-export type DestinationId =
-  | "hanoi" | "ha-long" | "phong-nha"
-  | "hue" | "chan-may" | "da-nang" | "ba-na-hills" | "hoi-an"
-  | "nha-trang" | "mui-ne" | "ho-tram" | "phu-my" | "long-thanh" | "saigon" | "phu-quoc";
+/**
+ * Stable kebab-case string, validated at build against data/discovery/destinations.json
+ * (not a closed union: new destinations are added as data, never by editing types).
+ */
+export type DestinationId = string;
 
-export type DestinationKind = "city" | "resort-area" | "attraction-complex" | "port-area" | "airport-area" | "island";
+export type DestinationKind = "national" | "city" | "resort-area" | "attraction-complex" | "port-area" | "airport-area" | "island";
 export type Region = "north" | "central" | "south";
-/** How deep GoVietStay works here: drives badges, CTA wording and ranking. */
+/**
+ * EDITORIAL priority only (how much content we invest in). It is NOT a promise of service.
+ * What GoVietStay can actually do is Destination.serviceCapability / PlacePoint.supportLevel.
+ */
 export type Coverage = "core" | "active" | "growing" | "planned";
+/** Actual service reality for the destination, confirmed by ops. "unconfirmed" = say nothing promising. */
+export type ServiceCapability = "operated" | "arranged" | "advice" | "unconfirmed";
 
 export type Destination = {
   id: DestinationId;
@@ -44,15 +50,23 @@ export type Destination = {
   /** Extra search words: legacy names, transliterations ("Нячанг", "Nha Trang", "Хошимин", "Сайгон"). */
   aliases: string[];
   /** Admin unit after the 2025 province merger, plus the pre-merger name people still search. */
-  admin: { current: string; legacy: string | null; checkedAt: IsoDate };
+  /** current/checkedAt stay null until checked against a government source (never published as fact before). */
+  admin: { current: string | null; legacy: string | null; checkedAt: IsoDate | null };
   /** Centre for the atlas medallion and default camera. Same sourcing rule as points. */
   centre: Geo | null;
   /** Camera bounds for the detail map: [west, south, east, north]. Required before the detail map is enabled. */
   bounds: [number, number, number, number] | null;
   coverage: Coverage;
+  serviceCapability: ServiceCapability;
+  /** false for non-geographic groupings (national help numbers). */
+  inAtlas: boolean;
   /** Existing GoVietStay pages for this destination, per locale (hub or subdomain). */
   hubs: { locale: Locale; url: string }[];
   /** Cruise destinations: ports served and the shore-day pattern. */
+  /**
+   * Cruise destinations: ports served. No blanket "N hours ashore": the shore window is always
+   * the ship's own all-aboard time minus a safety buffer (note says so).
+   */
   cruise?: { portPointIds: string[]; note: L10n };
   priorityOrder: number;
 };
@@ -119,6 +133,15 @@ export type VerificationStatus =
 /** What GoVietStay can actually do for the guest at this point. */
 export type SupportLevel = "operated" | "arranged" | "advice" | "info-only";
 
+export type TimeSensitiveFact = {
+  key: string;
+  text: L10n;
+  sourceUrl: string;
+  verifiedAt: IsoDate;
+  /** After this date the fact must not be shown or spoken by any channel. */
+  expiresAt: IsoDate;
+};
+
 export type PlacePoint = {
   /** Stable forever: "<destination>.<slug>". Never reused, never renamed. */
   id: string;
@@ -151,8 +174,15 @@ export type PlacePoint = {
   /** Official site / ticket page; never an affiliate link. */
   officialUrl: string | null;
 
-  /** Ids from lib/russia/knowledge.ts ENTRIES (and later other markets' knowledge). */
+  /** Namespaced knowledge ids "<market>:<id>", e.g. "ru:pq-hub" (lib/russia/knowledge.ts ENTRIES). */
   relatedArticles: string[];
+  /** Ids this point had in PR 189 lib/russia/map-points.ts, so /ru/map links keep working. */
+  legacyIds?: string[];
+  /**
+   * Safety / entry / opening / ticket-type facts that go stale quickly. Each has its own expiry;
+   * an expired one is removed from the feed and from every consumer (runtime, not only at build).
+   */
+  timeSensitive?: TimeSensitiveFact[];
   /** ProductV1.id from lib/products (Phase C). Price is read from there, never stored here. */
   relatedProducts: string[];
 
@@ -194,9 +224,9 @@ export type Signal = {
   /** Rough volume bucket for the window, never exact follower or user data. */
   strength: "low" | "medium" | "high";
   window: { from: IsoDate; to: IsoDate };
-  /** Optional public permalink kept only for internal review; never rendered. */
-  reviewRef?: string;
 };
+// There is deliberately NO reviewRef / permalink / username field. Raw research and links stay in
+// private research_records, never in the repo or the feed. The validator rejects unknown keys.
 
 export type CommunitySignals = {
   pointId: string;
@@ -221,9 +251,19 @@ export type DiscoveryFeedV1 = {
   version: 1;
   generatedAt: string;
   destinations: Destination[];
-  /** Only status verified | partially-verified | stale, only reviewed locales. */
-  points: PlacePoint[];
+  /** Allowlisted projection (FeedPoint), only verified | partially-verified | stale, only reviewed locales. */
+  points: FeedPoint[];
   /** Only non-expired, reviewed signals. Consumers must render them visually apart. */
   community: CommunitySignals[];
+  /** ISO timestamp; consumers must run lib/discovery/validity (or consumer.mjs) at READ time. */
+  validUntil: string;
   attribution: string[];
+};
+
+/** Public projection of a point: explicit allowlist, built by lib/discovery/feed.ts toFeedPoint(). */
+export type FeedPoint = Omit<PlacePoint, "verification" | "locales" | "legacyIds"> & {
+  verification: { status: VerificationStatus; verifiedAt: IsoDate; sources: SourceLink[] };
+  /** verifiedAt + reviewDays; after it the point is "stale", 90 days later consumers drop it. */
+  validUntil: IsoDate;
+  locales: Locale[];
 };

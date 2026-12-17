@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "phong-nha",
+   "kind": "resort-area",
+   "region": "central",
+   "parent": null,
+   "name": {
+    "en": "Phong Nha",
+    "ru": "Фонгня",
+    "vi": "Phong Nha"
+   },
+   "aliases": [
+    "Phong Nha-Ke Bang",
+    "Phong Nha Ke Bang",
+    "Фонгня",
+    "Донгхой",
+    "Dong Hoi"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Quảng Bình",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "growing",
+   "serviceCapability": "unconfirmed",
+   "inAtlas": true,
+   "hubs": [],
+   "priorityOrder": 6
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

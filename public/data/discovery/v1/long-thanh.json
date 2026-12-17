@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "destinations": [
+  {
+   "id": "long-thanh",
+   "kind": "airport-area",
+   "region": "south",
+   "parent": null,
+   "name": {
+    "en": "Long Thanh",
+    "ru": "Лонгтхань",
+    "vi": "Long Thành"
+   },
+   "aliases": [
+    "Long Thanh",
+    "Лонгтхань",
+    "LTH"
+   ],
+   "admin": {
+    "current": null,
+    "legacy": "Đồng Nai",
+    "checkedAt": null
+   },
+   "centre": null,
+   "bounds": null,
+   "coverage": "active",
+   "serviceCapability": "operated",
+   "inAtlas": true,
+   "hubs": [
+    {
+     "locale": "en",
+     "url": "https://longthanh.govietstay.com"
+    }
+   ],
+   "priorityOrder": 13
+  }
+ ],
+ "points": [],
+ "community": [],
+ "validUntil": "2027-04-14T23:59:59Z",
+ "attribution": [
+  "Airport coordinates: OurAirports (public domain), https://ourairports.com/data/",
+  "Map data (when the detail map is enabled): © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap"
+ ]
+}

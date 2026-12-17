@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "validUntil": "2027-04-14T23:59:59Z",
+ "counts": {
+  "destinations": 16,
+  "publicPoints": 18,
+  "allPoints": 59,
+  "community": 0
+ },
+ "note": "Consumers must call applyFeedValidity(feed, now) from consumer.mjs at READ time; a cached feed does not stay valid by itself.",
+ "files": {
+  "feed.json": "b99047bdb0ee59ee",
+  "vietnam.json": "f362be687987e835",
+  "da-nang.json": "e2a231f2549697b8",
+  "hoi-an.json": "04bcfca043ed2b04",
+  "ba-na-hills.json": "d8ca41635f206b8b",
+  "hue.json": "2f860fe81b7fd4cf",
+  "chan-may.json": "bcad8666c12ad2a9",
+  "phong-nha.json": "d32dd7b9ebf47a2f",
+  "hanoi.json": "311268be71e6322f",
+  "ha-long.json": "b125a7f6484179e4",
+  "nha-trang.json": "ed15a73846a27ac2",
+  "mui-ne.json": "dcebe0a68e0e3a98",
+  "ho-tram.json": "9b0e8e88a89e40cf",
+  "phu-my.json": "9198285c020d1fab",
+  "long-thanh.json": "fa5fa3c5a6fee4b4",
+  "saigon.json": "ad20c8a9929a6829",
+  "phu-quoc.json": "47745371de06e61c"
+ }
+}

@@ -1,0 +1,922 @@
+{
+ "_note": "All pending: general-knowledge drafts for ChatGPT verification. Never public until sources are added and status is changed.",
+ "defaults": {},
+ "points": [
+  {
+   "id": "hanoi.old-quarter",
+   "slug": "old-quarter",
+   "destination": "hanoi",
+   "area": "Hoan Kiem",
+   "category": "stay-area",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "evening",
+    "independent"
+   ],
+   "bestFor": [
+    "first-timers",
+    "solo",
+    "couples"
+   ],
+   "title": {
+    "en": "Hanoi Old Quarter"
+   },
+   "aliases": [
+    "Phố cổ",
+    "Старый квартал"
+   ],
+   "summary": {
+    "en": "Dense historic district of narrow streets around Hoan Kiem Lake, the most walkable base for first-timers."
+   },
+   "whyVisit": {
+    "en": "Street life, street food and old shophouses within walking distance; easy to reach Hoan Kiem Lake and the night market area."
+   },
+   "practical": {
+    "en": [
+     "Traffic is heavy and pavements are shared with scooters; cross slowly and steadily.",
+     "Evenings and weekends are crowded; weekend evenings around the lake have pedestrian streets (confirm current schedule)."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "with-care",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hanoi Old Quarter",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.hoan-kiem-lake",
+   "slug": "hoan-kiem-lake",
+   "destination": "hanoi",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "photo",
+    "relax"
+   ],
+   "bestFor": [
+    "families",
+    "couples",
+    "seniors",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Hoan Kiem Lake"
+   },
+   "aliases": [
+    "Hồ Hoàn Kiếm",
+    "Озеро Возвращённого меча"
+   ],
+   "summary": {
+    "en": "Small lake in the heart of Hanoi with a walking path and the Ngoc Son temple on an islet."
+   },
+   "whyVisit": {
+    "en": "A calm, free walk in the city centre, good at early morning and evening."
+   },
+   "practical": {
+    "en": [
+     "Ngoc Son Temple has an entrance fee and opening hours: check before going.",
+     "Early morning is cooler and quieter."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 45,
+    "maxMinutes": 90
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hoan Kiem Lake",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.temple-of-literature",
+   "slug": "temple-of-literature",
+   "destination": "hanoi",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "rainy-day",
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers",
+    "seniors",
+    "couples"
+   ],
+   "title": {
+    "en": "Temple of Literature"
+   },
+   "aliases": [
+    "Văn Miếu"
+   ],
+   "summary": {
+    "en": "Vietnam's historic Confucian temple and old university complex, Van Mieu - Quoc Tu Giam."
+   },
+   "whyVisit": {
+    "en": "One of Hanoi's best preserved historic complexes, a good rainy-day and culture stop."
+   },
+   "practical": {
+    "en": [
+     "Dress modestly.",
+     "Check current opening hours and ticket rules before going."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 60,
+    "maxMinutes": 90
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Temple of Literature",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 3,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.ho-chi-minh-complex",
+   "slug": "ho-chi-minh-complex",
+   "destination": "hanoi",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "first-timers",
+    "groups"
+   ],
+   "title": {
+    "en": "Ho Chi Minh Mausoleum complex"
+   },
+   "aliases": [
+    "Lăng Bác"
+   ],
+   "summary": {
+    "en": "Mausoleum, presidential palace grounds and One Pillar Pagoda area around Ba Dinh Square."
+   },
+   "whyVisit": {
+    "en": "Central place of Vietnamese national memory."
+   },
+   "practical": {
+    "en": [
+     "The mausoleum has strict dress and behaviour rules and is closed for maintenance for some weeks each year: confirm dates before planning."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "with-care",
+   "timeNeeded": {
+    "minMinutes": 90,
+    "maxMinutes": 150
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ho Chi Minh Mausoleum complex",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 4,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.water-puppets",
+   "slug": "water-puppets",
+   "destination": "hanoi",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "rainy-day",
+    "family",
+    "evening"
+   ],
+   "bestFor": [
+    "families",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Thang Long Water Puppet Theatre"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Traditional water puppetry performance next to Hoan Kiem Lake."
+   },
+   "whyVisit": {
+    "en": "A short, indoor, family-friendly cultural show."
+   },
+   "practical": {
+    "en": [
+     "Book ahead in high season; performance times vary."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 45,
+    "maxMinutes": 60
+   },
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Thang Long Water Puppet Theatre",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 5,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.train-street",
+   "slug": "train-street",
+   "destination": "hanoi",
+   "area": "Old Quarter",
+   "category": "photo-spot",
+   "subcategory": null,
+   "needs": [
+    "photo"
+   ],
+   "bestFor": [
+    "solo",
+    "couples"
+   ],
+   "title": {
+    "en": "Hanoi Train Street"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Narrow residential street with a railway line and cafes."
+   },
+   "whyVisit": {
+    "en": "Distinctive photo spot."
+   },
+   "practical": {
+    "en": [
+     "Access has been restricted by the authorities at times. Treat as unverified until confirmed; never stand on the track."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "no",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Hanoi Train Street",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 20,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "hanoi.noi-bai-transfer",
+   "slug": "noi-bai-transfer",
+   "destination": "hanoi",
+   "area": null,
+   "category": "support",
+   "subcategory": null,
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers",
+    "families"
+   ],
+   "title": {
+    "en": "Airport to city transfers"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Noi Bai is about 30 km from the Old Quarter; the transfer is the first thing guests ask about."
+   },
+   "whyVisit": {
+    "en": "Plan the ride before landing."
+   },
+   "practical": {
+    "en": [
+     "Pre-book a transfer or use an official metered taxi; confirm the fixed price before you get in."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Airport to city transfers",
+    "near": "hanoi"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 30,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.ha-long-bay",
+   "slug": "ha-long-bay",
+   "destination": "ha-long",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "photo",
+    "cruise-day"
+   ],
+   "bestFor": [
+    "first-timers",
+    "couples",
+    "families"
+   ],
+   "title": {
+    "en": "Ha Long Bay"
+   },
+   "aliases": [
+    "Vịnh Hạ Long",
+    "Бухта Халонг"
+   ],
+   "summary": {
+    "en": "UNESCO-listed bay of limestone islands in Quang Ninh province, visited by boat."
+   },
+   "whyVisit": {
+    "en": "Iconic seascape; the reason most guests come."
+   },
+   "practical": {
+    "en": [
+     "Boat trips depend on weather and may be cancelled in storms.",
+     "Cruise conditions, cabins and operator licences vary widely: choose licensed operators only."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "with-care",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ha Long Bay",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.ha-long-cruise-port",
+   "slug": "ha-long-cruise-port",
+   "destination": "ha-long",
+   "area": null,
+   "category": "cruise-port",
+   "subcategory": "cruise-terminal",
+   "needs": [
+    "cruise-day",
+    "arrival"
+   ],
+   "bestFor": [
+    "cruise-guests"
+   ],
+   "title": {
+    "en": "Ha Long cruise port (Tuan Chau / international terminal)"
+   },
+   "aliases": [
+    "Cảng tàu khách quốc tế Hạ Long"
+   ],
+   "summary": {
+    "en": "Cruise-ship call point for Ha Long Bay. Exact terminal, tender or dock arrangements to be verified per call."
+   },
+   "whyVisit": {
+    "en": "Entry point for shore days from ocean liners."
+   },
+   "practical": {
+    "en": [
+     "Terminal name, dock or tender, and distance to Ha Long Bay boats must be confirmed per ship and season."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Ha Long cruise port (Tuan Chau / international terminal)",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.sun-world-ha-long",
+   "slug": "sun-world-ha-long",
+   "destination": "ha-long",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "family",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "families"
+   ],
+   "title": {
+    "en": "Sun World Ha Long"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Amusement and cable-car complex on the Ha Long waterfront, including the Queen Cable Car."
+   },
+   "whyVisit": {
+    "en": "Rainy-day-tolerant alternative and family option near the bay."
+   },
+   "practical": {
+    "en": [
+     "Check which attractions are open on the day."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Sun World Ha Long",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "ha-long.bai-tho-mountain",
+   "slug": "bai-tho-mountain",
+   "destination": "ha-long",
+   "area": null,
+   "category": "photo-spot",
+   "subcategory": null,
+   "needs": [
+    "photo",
+    "independent"
+   ],
+   "bestFor": [
+    "solo",
+    "couples"
+   ],
+   "title": {
+    "en": "Bai Tho Mountain viewpoint"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Hill above Ha Long with a walkable stair route and a wide view over the bay."
+   },
+   "whyVisit": {
+    "en": "Free-ish viewpoint to see the bay without a boat."
+   },
+   "practical": {
+    "en": [
+     "Steep steps; bring water."
+    ]
+   },
+   "rainyDay": "no",
+   "familyFriendly": "with-care",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "info-only",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Bai Tho Mountain viewpoint",
+    "near": "ha-long"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 11,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phong-nha.phong-nha-cave",
+   "slug": "phong-nha-cave",
+   "destination": "phong-nha",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "families",
+    "first-timers",
+    "groups"
+   ],
+   "title": {
+    "en": "Phong Nha Cave"
+   },
+   "aliases": [
+    "Động Phong Nha"
+   ],
+   "summary": {
+    "en": "River cave entered by boat in Phong Nha-Ke Bang National Park."
+   },
+   "whyVisit": {
+    "en": "The most accessible of the park's caves."
+   },
+   "practical": {
+    "en": [
+     "Access is by boat; river levels in the rainy season can close caves."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 120,
+    "maxMinutes": 180
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Phong Nha Cave",
+    "near": "phong-nha"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 1,
+   "featured": true,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phong-nha.paradise-cave",
+   "slug": "paradise-cave",
+   "destination": "phong-nha",
+   "area": null,
+   "category": "attraction",
+   "subcategory": null,
+   "needs": [
+    "explore",
+    "rainy-day"
+   ],
+   "bestFor": [
+    "families",
+    "seniors",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Paradise Cave"
+   },
+   "aliases": [
+    "Động Thiên Đường"
+   ],
+   "summary": {
+    "en": "Very large dry cave with a wooden walkway, in Phong Nha-Ke Bang National Park."
+   },
+   "whyVisit": {
+    "en": "Dramatic scale; walkable for most visitors."
+   },
+   "practical": {
+    "en": [
+     "Check current ticket, walkway length and electric cart rules."
+    ]
+   },
+   "rainyDay": "yes",
+   "familyFriendly": "yes",
+   "timeNeeded": {
+    "minMinutes": 120,
+    "maxMinutes": 180
+   },
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Paradise Cave",
+    "near": "phong-nha"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 2,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phong-nha.phong-nha-ke-bang",
+   "slug": "phong-nha-ke-bang",
+   "destination": "phong-nha",
+   "area": null,
+   "category": "destination-highlight",
+   "subcategory": null,
+   "needs": [
+    "explore"
+   ],
+   "bestFor": [
+    "groups",
+    "first-timers"
+   ],
+   "title": {
+    "en": "Phong Nha-Ke Bang National Park"
+   },
+   "aliases": [
+    "Vườn quốc gia Phong Nha - Kẻ Bàng"
+   ],
+   "summary": {
+    "en": "UNESCO World Heritage karst national park in Quang Binh province."
+   },
+   "whyVisit": {
+    "en": "Caves, rivers and jungle; one of Vietnam's strongest nature destinations."
+   },
+   "practical": {
+    "en": [
+     "Distances are long; most guests arrive via Dong Hoi."
+    ]
+   },
+   "rainyDay": "partly",
+   "familyFriendly": "with-care",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "advice",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Phong Nha-Ke Bang National Park",
+    "near": "phong-nha"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 3,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": "phong-nha.dong-hoi-transfer",
+   "slug": "dong-hoi-transfer",
+   "destination": "phong-nha",
+   "area": null,
+   "category": "support",
+   "subcategory": null,
+   "needs": [
+    "arrival"
+   ],
+   "bestFor": [
+    "first-timers"
+   ],
+   "title": {
+    "en": "Dong Hoi airport to Phong Nha"
+   },
+   "aliases": [],
+   "summary": {
+    "en": "Dong Hoi Airport is the nearest commercial airport; the road transfer to Phong Nha takes under an hour or so (confirm)."
+   },
+   "whyVisit": {
+    "en": "Plan the transfer in advance; there is little public transport."
+   },
+   "practical": {
+    "en": [
+     "Confirm duration and options with a local source before publishing times."
+    ]
+   },
+   "rainyDay": "unknown",
+   "familyFriendly": "unknown",
+   "timeNeeded": null,
+   "nearbyTransport": [],
+   "supportLevel": "arranged",
+   "emergencyRelevance": "none",
+   "geo": null,
+   "mapQuery": {
+    "text": "Dong Hoi airport to Phong Nha",
+    "near": "phong-nha"
+   },
+   "officialUrl": null,
+   "relatedArticles": [],
+   "relatedProducts": [],
+   "verification": {
+    "status": "pending",
+    "verifiedAt": "2026-12-12",
+    "reviewDays": 180,
+    "sources": [],
+    "verifiedBy": "claude-research"
+   },
+   "locales": {
+    "en": "draft"
+   },
+   "priorityOrder": 10,
+   "featured": false,
+   "updatedAt": "2026-12-12"
+  }
+ ]
+}
