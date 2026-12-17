@@ -1,7 +1,8 @@
 "use client";
 import {createClient} from "@supabase/supabase-js";
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore,type FormEvent} from "react";
-import RevenueBoard from "./RevenueBoard";
+import {draftKey} from "../../../lib/revenue-preview/marketing";
+import RevenueWorkspace from "./RevenueWorkspace";
 import styles from "./revenue.module.css";
 
 // Reuse the isolated staging owner identity, not the production AdminV5 client.
@@ -32,8 +33,8 @@ export default function RevenueOwnerPreview({url,publishableKey}:{url:string;pub
       await db.auth.signOut({scope:"local"}).catch(()=>undefined);
     }finally{form.reset();setBusy(false);}
   }
-  async function logout(){generation.current++;setAllowed(false);await db.auth.signOut({scope:"local"}).catch(()=>undefined);}
-  return allowed?<RevenueBoard logout={()=>void logout()}/>:<main className={styles.login}>
+  async function logout(){generation.current++;setAllowed(false);try{sessionStorage.removeItem(draftKey);}catch{/* Storage is unavailable; all edits were in memory. */}await db.auth.signOut({scope:"local"}).catch(()=>undefined);}
+  return allowed?<RevenueWorkspace logout={()=>void logout()}/>:<main className={styles.login}>
     <small>GOVIETSTAY ADMIN · STAGING</small><h1>Khách cần chốt hôm nay</h1>
     <p>Đăng nhập bằng tài khoản Owner của môi trường thử nghiệm. Không dùng tài khoản production.</p>
     <form method="post" onSubmit={login}><label>Email staging<input ref={email} disabled={!ready} type="email" autoComplete="off" required/></label>

@@ -1,0 +1,27 @@
+.toolTabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 0;border-bottom:1px solid #d5e1d9;margin-bottom:.85rem}
+.toolTabs button,.desk button{min-height:44px;padding:.5rem .72rem;border:1px solid #a9bcb3;border-radius:.6rem;color:#18382f;background:#fff;font:inherit;cursor:pointer}
+.toolTabs button[aria-pressed=true],.desk .primary{color:white;background:#135340;border-color:#135340}
+.desk button:disabled{cursor:not-allowed;opacity:.58}
+.desk{padding:1rem 0;min-width:0}
+.heading h1{margin:.25rem 0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+.heading small{font-weight:750;letter-spacing:.05em;color:#225441}
+.heading p,.notice,.storage{color:#486258;margin:.5rem 0 .7rem}
+.storage,.notice{font-size:.88rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}
+.toolbar label{flex:1 0 min(100%,14rem)}
+.grid{display:grid;gap:.8rem;margin-top:1rem}
+.panel{border:1px solid #c6d6cc;border-radius:.78rem;padding:.8rem;background:white;min-width:0}
+.panel h2,.panel h3{margin:.15rem 0 .45rem;line-height:1.2}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.desk label{display:grid;gap:.25rem;font-weight:650;margin:.55rem 0 0;min-width:0}
+.desk input,.desk select,.desk textarea{box-sizing:border-box;width:100%;padding:.53rem .56rem;min-height:44px;border-radius:.48rem;border:1px solid #a9bcb3;background:white;color:#18382f;font:inherit;font-weight:400}
+.desk textarea{resize:vertical}
+.desk [aria-invalid=true]{border-color:#933126}
+.error{color:#872c23;font-weight:600}
+.state{border-radius:.4rem;padding:.45rem .55rem;background:#f4ecd7;color:#4e3d13;width:fit-content;font-weight:700}
+.state[data-ready=true]{background:#e2f1e8;color:#0e4b38}
+.preview{border:1px solid #d4ddd7;border-radius:.6rem;padding:.7rem;margin:1rem 0;overflow-wrap:anywhere;background:#f8faf7}
+.preview p,.handoff{white-space:pre-wrap;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
+.actions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.75rem}
+.feedback{font-size:.92rem;color:#164d3c;font-weight:650;min-height:1.4em}
+@media(min-width:840px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}

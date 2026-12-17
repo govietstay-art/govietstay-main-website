@@ -7,13 +7,12 @@ const labels:Record<Lane,string>={unanswered:"Chưa trả lời",due:"Đến h�
 const steps:Record<Lane,string>={unanswered:"Đọc yêu cầu và chuẩn bị phản hồi đầu tiên.",due:"Kiểm tra lần trao đổi gần nhất trước khi nhắc.",accepted:"Xác nhận dịch vụ trước khi tạo booking.",review:"Bổ sung bằng chứng, chưa đánh dấu quá hạn."};
 const info = project(samples,AS_OF);
 const time = (s:string) => !Number.isFinite(Date.parse(s))?"Chưa xác minh":new Intl.DateTimeFormat("vi-VN",{ timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false }).format(new Date(s));
-export default function RevenueBoard({logout}:{logout:()=>void}){
+export default function RevenueBoard(){
   const [filter,setFilter]=useState<Lane|"all">("all");
   const filters=["all","unanswered","due","accepted","review"] as const;
   const cards=info.cards.filter(c=>filter==="all"||c.lane===filter);
-  return <main className={styles.shell}>
-    <header className={styles.top}><span>GoVietStay <b>/ Admin</b></span><button type="button" onClick={logout}>Đăng xuất</button></header>
-    <div className={styles.intro}><small>BÀN SALES RU/CIS · BẢN THỬ</small><h1>Khách cần chốt hôm nay</h1><p>Ba nhóm cần xử lý, tách riêng các hồ sơ chưa đủ bằng chứng.</p>
+  return <section aria-labelledby="sales-heading">
+    <div className={styles.intro}><small>BÀN SALES RU/CIS · BẢN THỬ</small><h1 id="sales-heading">Khách cần chốt hôm nay</h1><p>Ba nhóm cần xử lý, tách riêng các hồ sơ chưa đủ bằng chứng.</p>
     <p className={styles.notice}>Chỉ đọc · Dữ liệu giả lập lúc {time(AS_OF)} (giờ Việt Nam). Đây không phải số liệu kinh doanh thật.</p></div>
     <nav aria-label="Lọc danh sách" className={styles.filters}>{filters.map(k=><button type="button" key={k} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{k==="all"?"Tất cả":labels[k]} <strong>{k==="all"?info.cards.length:info.cards.filter(c=>c.lane===k).length}</strong></button>)}</nav>
     <p className={styles.legend}>{samples.length} bản ghi mẫu · {info.unique} yêu cầu riêng biệt · {info.held} không đưa vào danh sách hành động</p>
@@ -22,7 +21,7 @@ export default function RevenueBoard({logout}:{logout:()=>void}){
       {cards.filter(c=>c.lane===k).map(c=><Ticket key={c.ticket.id} card={c}/>)}{!cards.some(c=>c.lane===k)&&<p>Không có hồ sơ mẫu trong nhóm này.</p>}
     </section>)}</div>
     <p className={styles.foot}>Không gửi tin, không tạo booking, không ghi nhận thanh toán. Mọi hồ sơ trên màn hình là ví dụ; chưa đấu dữ liệu thật.</p>
-  </main>;
+  </section>;
 }
 function Ticket({card}:{card:Card}){
   const t=card.ticket;
