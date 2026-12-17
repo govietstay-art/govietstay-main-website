@@ -11,17 +11,27 @@ export default function IntelligencePreview({url,publishableKey}:{url:string;pub
  const [overview,setOverview]=useState<Overview|null>(null);
  const [review,setReview]=useState<ReviewQueue|null>(null);
  const generation=useRef(0);
+ const expiresAt=useRef(0);
+ const expiryTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ function clearExpiry(){if(expiryTimer.current!==null)clearTimeout(expiryTimer.current);expiryTimer.current=null;expiresAt.current=0;}
+ function invalidateExpired(){
+  if(expiresAt.current===0||Date.now()<expiresAt.current)return;
+  clearExpiry();generation.current++;setAllowed(false);setOverview(null);setReview(null);setMessage("Phiên Owner đã hết hạn. Vui lòng đăng nhập lại.");
+  void db.auth.signOut({scope:"local"}).catch(()=>undefined);
+ }
  useEffect(()=>{
   const {data}=db.auth.onAuthStateChange((event)=>{
    if(event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"||event==="USER_UPDATED"){
-    generation.current++;setAllowed(false);setOverview(null);setReview(null);
+    clearExpiry();generation.current++;setAllowed(false);setOverview(null);setReview(null);
    }
   });
-  return()=>{generation.current++;data.subscription.unsubscribe();};
+  window.addEventListener("focus",invalidateExpired);
+  document.addEventListener("visibilitychange",invalidateExpired);
+  return()=>{clearExpiry();generation.current++;data.subscription.unsubscribe();window.removeEventListener("focus",invalidateExpired);document.removeEventListener("visibilitychange",invalidateExpired);};
  },[db]);
  async function login(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(busy)return;
-  setBusy(true);setAllowed(false);setOverview(null);setReview(null);setMessage("");
+  clearExpiry();setBusy(true);setAllowed(false);setOverview(null);setReview(null);setMessage("");
   const form=e.currentTarget, f=new FormData(form), seq=++generation.current;
   try{
    const {data:loginData,error}=await db.auth.signInWithPassword({email:String(f.get("email")||""),password:String(f.get("password")||"")});
@@ -32,38 +42,41 @@ export default function IntelligencePreview({url,publishableKey}:{url:string;pub
    const {data:profile,error:roleError}=await db.from("staff_profiles").select("role,active").eq("auth_user_id",user.id).maybeSingle();
    if(roleError||profile?.role!=="owner"||profile?.active!==true)throw Error("denied");
    if(seq!==generation.current)return;
-   setAllowed(true);setMessage("Đã xác minh tài khoản Owner trên staging. Chưa phê duyệt tri thức.");
    const accessToken=loginData.session?.access_token;
-   if(!accessToken)return;
+   const expires=loginData.session?.expires_at;
+   if(!accessToken||typeof expires!=="number"||!Number.isFinite(expires)||expires*1000<=Date.now())throw Error("denied");
+   expiresAt.current=expires*1000;
+   expiryTimer.current=setTimeout(invalidateExpired,Math.min(expiresAt.current-Date.now(),2147483647));
+   setAllowed(true);setMessage("Đã xác minh tài khoản Owner trên staging. Chưa phê duyệt tri thức.");
    try{
     const [overviewResult,reviewResult]=await Promise.allSettled([
      fetch("/api/admin/central-intelligence/overview",{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"}),
      fetch("/api/admin/central-intelligence/review",{headers:{Authorization:"Bearer "+accessToken},cache:"no-store"})
     ]);
-    if(seq!==generation.current)return;
+    invalidateExpired();if(seq!==generation.current)return;
     const responses=[overviewResult,reviewResult];
     if(responses.some(r=>r.status==="fulfilled"&&(r.value.status===401||r.value.status===403))){
-     setAllowed(false);setOverview(null);setReview(null);setMessage("Phiên Owner không còn hợp lệ.");
+     clearExpiry();setAllowed(false);setOverview(null);setReview(null);setMessage("Phiên Owner không còn hợp lệ.");
      await db.auth.signOut({scope:"local"});return;
     }
     if(overviewResult.status==="fulfilled"&&overviewResult.value.ok){
      try{const value=await overviewResult.value.json() as Overview;
-      if(seq===generation.current&&value.source==="staging-fixture")setOverview(value);
+      invalidateExpired();if(seq===generation.current&&value.source==="staging-fixture")setOverview(value);
      }catch{/* Do not substitute zero. */}
     }
     if(reviewResult.status==="fulfilled"&&reviewResult.value.ok){
      try{const value=await reviewResult.value.json() as ReviewQueue;
-      if(seq===generation.current&&value.source==="knowledge-store"&&Array.isArray(value.candidates))setReview(value);
+      invalidateExpired();if(seq===generation.current&&value.source==="knowledge-store"&&Array.isArray(value.candidates))setReview(value);
      }catch{/* No fixture fallback. */}
     }
    }catch{/* Leave unavailable; never substitute zeros. */}
   }catch{
-   if(seq===generation.current){setAllowed(false);setMessage("Không xác minh được quyền Owner staging. Kiểm tra tài khoản hoặc cấu hình.");}
+   if(seq===generation.current){clearExpiry();setAllowed(false);setOverview(null);setReview(null);setMessage("Không xác minh được quyền Owner staging. Kiểm tra tài khoản hoặc cấu hình.");}
    await db.auth.signOut({scope:"local"}).catch(()=>undefined);
   }finally{form.reset();setBusy(false);}
  }
  async function logout(){
-  generation.current++;setAllowed(false);setOverview(null);setReview(null);setMessage("");
+  clearExpiry();generation.current++;setAllowed(false);setOverview(null);setReview(null);setMessage("");
   await db.auth.signOut({scope:"local"}).catch(()=>undefined);
  }
  return <main style={{maxWidth:960,margin:"0 auto",padding:"24px 18px",color:"#17352e"}}>
