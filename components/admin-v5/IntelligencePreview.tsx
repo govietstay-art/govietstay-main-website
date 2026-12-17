@@ -66,7 +66,7 @@ export default function IntelligencePreview({url,publishableKey}:{url:string;pub
     }
     if(reviewResult.status==="fulfilled"&&reviewResult.value.ok){
      try{const value=await reviewResult.value.json() as ReviewQueue;
-      invalidateExpired();if(seq===generation.current&&value.source==="knowledge-store"&&Array.isArray(value.candidates))setReview(value);
+      invalidateExpired();if(seq===generation.current&&value.source==="staging-fixture"&&Array.isArray(value.candidates))setReview(value);
      }catch{/* No fixture fallback. */}
     }
    }catch{/* Leave unavailable; never substitute zeros. */}
