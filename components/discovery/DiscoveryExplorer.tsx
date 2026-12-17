@@ -6,10 +6,13 @@ import { PRESET_ORDER, type CruiseWindow, cruiseWindow } from "../../lib/discove
 import { uiStrings } from "../../lib/discovery/strings";
 import type { Category, Destination, Locale, PlacePoint } from "../../lib/discovery/types";
 import { ruTelegram } from "../../lib/russia/channels";
+import dynamic from "next/dynamic";
 import Atlas from "./Atlas";
 import CruiseDay from "./CruiseDay";
 import PointCard from "./PointCard";
 import s from "./discovery.module.css";
+
+const DiscoveryMap = dynamic(() => import("./DiscoveryMap"), { ssr: false, loading: () => <div className={s.mapLoading} aria-hidden="true" /> });
 
 export type ExplorerProps = {
   locale: Locale;
@@ -20,8 +23,8 @@ export type ExplorerProps = {
   /** Telegram lead source prefix, e.g. "map" -> /start ru_map_<place> */
   tgSource: string;
   wa: string;
-  /** optional interactive map, lazy and behind a provider; absent = list only */
-  renderMap?: (a: { points: PlacePoint[]; destination: Destination | null; activeId: string | null; onSelect: (id: string) => void; onFail: () => void }) => React.ReactNode;
+  /** NEXT_PUBLIC_DISCOVERY_MAP flag, resolved by the page. Off = list only. */
+  mapEnabled?: boolean;
   initialDestination?: string | null;
   lockDestination?: boolean;
 };
@@ -62,7 +65,8 @@ export default function DiscoveryExplorer(p: ExplorerProps) {
   }, [points, destinations, f, locale]);
   const dm = new Map(destinations.map((d) => [d.id as string, d]));
   const dest = f.destination ? dm.get(f.destination) ?? null : null;
-  const mapOn = !!p.renderMap && !mapFailed;
+  const geoPoints = shown.filter((x) => x.geo && x.geo.precision !== "area");
+  const mapOn = !!p.mapEnabled && !mapFailed && !!dest?.bounds && geoPoints.length > 0;
   const set = (patch: Partial<Filters>) => setF((cur) => ({ ...cur, ...patch }));
   const dirty = f.preset || f.category || f.q || (!p.lockDestination && f.destination);
 
@@ -113,7 +117,9 @@ export default function DiscoveryExplorer(p: ExplorerProps) {
         {mapFailed && <p className={s.warn} role="status">{t.mapFallback}</p>}
         {mapOn && view === "map" && (
           <div className={s.mapBox}>
-            {p.renderMap!({ points: shown, destination: dest, activeId: active, onSelect: (id) => { setActive(id); document.getElementById(`pt-${id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, onFail: () => { setMapFailed(true); setView("list"); } })}
+            <DiscoveryMap points={shown} bounds={dest!.bounds!} locale={locale} activeId={active}
+              onSelect={(id) => { setActive(id); document.getElementById(`pt-${id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }}
+              onFail={() => { setMapFailed(true); setView("list"); }} />
           </div>
         )}
 

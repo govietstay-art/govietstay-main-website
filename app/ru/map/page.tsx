@@ -41,7 +41,7 @@ export default function Page() {
             <h1 className={s.h1}>Карта путешественника по Вьетнаму</h1>
             <p className={ruStyles.lead}>Выберите город и что нужно: прилёт, места, пляжи или помощь. Каждое место открывается в Яндекс Картах, Google Maps или OpenStreetMap. Мы не показываем то, что ещё не проверили.</p>
           </div>
-          <DiscoveryExplorer locale="ru" destinations={adapterDestinations()} points={adapterPoints()} hrefs={adapterHrefs()} tgSource="map" wa={RU_CONTACT.whatsapp} />
+          <DiscoveryExplorer locale="ru" destinations={adapterDestinations()} points={adapterPoints()} hrefs={adapterHrefs()} tgSource="map" wa={RU_CONTACT.whatsapp} mapEnabled={process.env.NEXT_PUBLIC_DISCOVERY_MAP === "on"} />
           <p className={s.pending}>В проверке, пока не показываем: {MAP_PENDING.join(", ")}. Ни одного адреса, телефона или графика мы не выдумываем.</p>
           <p className={ruStyles.small}>Нужен маршрут или трансфер? <a href={ruTg("map", "cta")} {...ruExt} style={{ fontWeight: 700 }}>Напишите в Telegram</a>: уточним детали и подтвердим цену до оплаты.</p>
         </div>
