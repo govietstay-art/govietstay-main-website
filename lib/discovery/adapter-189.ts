@@ -51,3 +51,5 @@ export function adapterPoints(): PlacePoint[] {
 }
 /** Existing GoVietStay page for a legacy point (adapter only). */
 export const adapterHref = (p: PlacePoint): string | undefined => (p as unknown as { _href?: string })._href;
+
+export const adapterHrefs = (): Record<string, string> => Object.fromEntries(adapterPoints().flatMap((p) => { const h = adapterHref(p); return h ? [[p.id, h]] : []; }));
