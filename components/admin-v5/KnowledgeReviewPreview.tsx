@@ -17,8 +17,8 @@ export default function KnowledgeReviewPreview({queue}:{queue:ReviewQueue|null})
   <p>Phê duyệt vẫn khóa cho đến khi quyền và nơi lưu quyết định độc lập được nghiệm thu.</p>
  </div>;
  return <div>
-   <p style={{fontSize:12,fontWeight:700}}>HÀNG CHỜ KIỂM DUYỆT STAGING · CHỈ ĐỌC</p>
-   <p style={{fontSize:13}}>Số ứng viên trong phạm vi được phép đọc: {queue.candidates.length}. Không phải kiến thức đã phê duyệt.</p>
+   <p style={{fontSize:12,fontWeight:700}}>DỮ LIỆU MẪU STAGING · CHỈ ĐỌC</p>
+   <p style={{fontSize:13}}>Số ứng viên mẫu trong phạm vi được phép đọc: {queue.candidates.length}. Không phải hồ sơ thật hoặc kiến thức đã phê duyệt.</p>
    {queue.candidates.length===0?<p>Không có ứng viên trong phạm vi được phép.</p>:<ul style={{paddingLeft:18}}>
      {queue.candidates.map(row=><li key={row.id} style={{marginBottom:8}}><button type="button" aria-pressed={selected===row.id} onClick={()=>setSelected(row.id)} style={{border:"1px solid #8ba29a",borderRadius:6,padding:"6px 8px",textAlign:"left"}}>{labels[row.sourceSet]} · {row.id}</button></li>)}
    </ul>}
