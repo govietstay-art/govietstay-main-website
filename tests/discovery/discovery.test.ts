@@ -77,3 +77,21 @@ test("atlas anchors exist for known destinations and stay inside the drawing", (
 test("adapter invents no coordinates: only airports carry geo", () => {
   for (const p of pts) if (p.geo) assert.equal(p.category, "transport-hub");
 });
+
+import { destinationJsonLd, isIndexable, MIN_INDEXABLE_POINTS } from "../../lib/discovery/pages";
+import { discoveryMapSitemap } from "../../lib/discovery/sitemap";
+
+test("destination pages: gate of 5 verified points, JSON-LD from verified fields only", () => {
+  assert.equal(MIN_INDEXABLE_POINTS, 5);
+  const ok = dests.filter((d) => isIndexable(d, pts, "ru", NOW));
+  assert.deepEqual(ok.map((d) => d.id), ["da-nang"]);
+  assert.equal(isIndexable(ok[0], pts, "ru", Date.parse("2028-01-01")), false); // stale points do not count
+  assert.equal(isIndexable(ok[0], pts, "en", NOW), false); // no reviewed English text
+  const sm = discoveryMapSitemap("https://x.test");
+  assert.ok(sm.every((e) => !/\/(hoi-an|hue|nha-trang|saigon|phu-quoc)$/.test(e.url)));
+  const ld = destinationJsonLd({ url: "https://x.test/ru/map/da-nang", name: "n", lang: "ru", dest: ok[0], points: pts.filter((p) => p.destination === "da-nang"), pointName: (p) => p.slug, pointText: () => undefined, modified: "2026-12-12" });
+  const json = JSON.stringify(ld);
+  assert.doesNotMatch(json, /price|offers|aggregateRating|review/i);
+  assert.match(json, /"latitude":16\.0439/); // sourced airport geo only
+  assert.equal((json.match(/GeoCoordinates/g) ?? []).length, 1);
+});
