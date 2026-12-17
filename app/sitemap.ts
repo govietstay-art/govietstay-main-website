@@ -18,6 +18,7 @@ import { secretGems } from "./secret/data";
 import { POLICY_META, POLICY_ORDER } from "../lib/policies";
 import { policyLocales, policyPath } from "../lib/policyI18n";
 
+import { discoveryMapSitemap } from "../lib/discovery/sitemap";
 import { germanSeoPages } from "./de/seo";
 import { getGermanForEnglish, getEnglishForGerman } from "../lib/seo/germanPairs";
 const BASE_URL = "https://www.govietstay.com";
@@ -349,6 +350,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    // /ru/map/<destination>: only pages that pass the editorial gate (see lib/discovery/pages.ts)
+    ...discoveryMapSitemap(BASE_URL),
     {
       url: `${BASE_URL}/ru/local-point`,
       lastModified: SITE_UPDATED,

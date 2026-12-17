@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
-import RuTravelMap from "../../../components/ru/RuTravelMap";
+import DiscoveryExplorer from "../../../components/discovery/DiscoveryExplorer";
+import { adapterDestinations, adapterHrefs, adapterPoints } from "../../../lib/discovery/adapter-189";
+import Link from "next/link";
+import { pick } from "../../../lib/discovery/l10n";
+import { isIndexable } from "../../../lib/discovery/pages";
+import { RU_CONTACT } from "../../../lib/russia/channels";
 import { RuBar, RuFooter, RuHeader, ruStyles, ruTg, ruExt } from "../../../components/ru/RuShell";
 import { MAP_PENDING } from "../../../lib/russia/map-points";
 import s from "../../../components/ru/travelmap.module.css";
@@ -18,6 +23,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const dests = adapterDestinations();
+  const pts = adapterPoints();
+  const pages = dests.filter((d) => isIndexable(d, pts, "ru"));
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -39,7 +47,13 @@ export default function Page() {
             <h1 className={s.h1}>Карта путешественника по Вьетнаму</h1>
             <p className={ruStyles.lead}>Выберите город и что нужно: прилёт, места, пляжи или помощь. Каждое место открывается в Яндекс Картах, Google Maps или OpenStreetMap. Мы не показываем то, что ещё не проверили.</p>
           </div>
-          <RuTravelMap />
+          <DiscoveryExplorer locale="ru" destinations={dests} points={pts} hrefs={adapterHrefs()} tgSource="map" wa={RU_CONTACT.whatsapp} mapEnabled={process.env.NEXT_PUBLIC_DISCOVERY_MAP === "on"} />
+          {pages.length > 0 && (
+            <nav className={s.pending} aria-label="Карты по направлениям">
+              Карта по направлениям:{" "}
+              {pages.map((d, i) => (<span key={d.id as string}>{i > 0 ? ", " : ""}<Link href={`/ru/map/${d.id}`}><b>{pick(d.name, "ru")}</b></Link></span>))}
+            </nav>
+          )}
           <p className={s.pending}>В проверке, пока не показываем: {MAP_PENDING.join(", ")}. Ни одного адреса, телефона или графика мы не выдумываем.</p>
           <p className={ruStyles.small}>Нужен маршрут или трансфер? <a href={ruTg("map", "cta")} {...ruExt} style={{ fontWeight: 700 }}>Напишите в Telegram</a>: уточним детали и подтвердим цену до оплаты.</p>
         </div>
