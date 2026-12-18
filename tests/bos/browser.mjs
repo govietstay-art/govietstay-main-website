@@ -58,7 +58,7 @@ try {
       await page.getByRole("button",{name:"Chép bài"}).click();
       await nav.getByRole("button",{name:"Cơ hội Sales"}).click();
       await page.getByText("Chưa phải lead · chưa có đồng ý",{exact:true}).waitFor();
-      for (const n of ["Yêu cầu từ website","Chăm sóc & Follow-up","Mở Admin"]) assert.match((await page.getByRole("link",{name:new RegExp(n)}).first().getAttribute("href"))||"",/^https:\/\/www\.govietstay\.com\/admin/);
+      for (const n of ["Yêu cầu từ website","Chăm sóc & Follow-up","Booking · Nhà cung cấp · Tài chính"]) assert.match((await page.getByRole("link",{name:new RegExp(n)}).first().getAttribute("href"))||"",/^https:\/\/www\.govietstay\.com\/admin/);
       await nav.getByRole("button",{name:"Tổng quan"}).click();
       await page.getByText("Chưa tự động nạp · không ghi Backbone",{exact:true}).waitFor();
       const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest("nav")).map((e) => e.tagName + "." + e.className).slice(0, 5));
