@@ -40,7 +40,7 @@ try{
     };
     const openMarketing=()=>page.getByRole("button",{name:"Marketing & bàn giao"}).click();
     await login();
-    if(role==="staff"){await page.getByText("Không xác minh được Owner staging.",{exact:false}).waitFor();assert.equal(await filter.count(),0);assert.equal(await page.getByRole("button",{name:"Marketing & bàn giao"}).count(),0);}
+    if(role==="staff"){await page.getByText("Không xác minh được Owner staging.",{exact:false}).waitFor();assert.equal(await filter.count(),0);assert.equal(await page.getByRole("button",{name:"Marketing & bàn giao"}).count(),0);assert.equal(await page.getByRole("region",{name:"Khách hỏi mẫu từ Marketing"}).count(),0);}
     else{
       await filter.waitFor();assert.equal(await page.locator("details").count(),5);
       assert.deepEqual(await page.locator("section h2 span").allTextContents(),["1","1","1","2"]);
@@ -70,15 +70,60 @@ try{
       await internal.click();await status.getByText("Đã sao chép gói bàn giao; chưa gửi.").waitFor();
       assert.match(await clipboard(),/Synthetic Sales handoff only/);
       await notes.fill("Revised handoff.");assert.equal(await internal.isDisabled(),true);await ready.click();
+      const sales=page.getByRole("region",{name:"Khách hỏi mẫu từ Marketing"});
+      const salesStatus=sales.getByRole("status"), collect=editor.getByRole("button",{name:"Ghi khách hỏi mẫu"});
+      await collect.click();await sales.waitFor();
+      await sales.getByText(/Nguồn mẫu:.*phu-quoc-ru-sample.*EN \/ Telegram/).waitFor();
+      assert.equal(await sales.locator("li").count(),0);
+      const form=sales.getByRole("form",{name:"Ghi một yêu cầu mẫu"});
+      await form.getByRole("button",{name:"Lưu bàn giao mẫu"}).click();
+      await salesStatus.getByText("Chỉ ghi khi khách mẫu đã chủ động hỏi.",{exact:false}).waitFor();
+      assert.equal(await sales.locator("li").count(),0);
+      async function fillInquiry(ref,owner){
+        await form.getByRole("checkbox").check();await form.getByLabel("Mã yêu cầu mẫu").fill(ref);
+        await form.getByLabel("Loại yêu cầu").selectOption("Hỏi báo giá");
+        await form.getByLabel("Nhu cầu cụ thể").selectOption("Phú Quốc · chương trình đi biển");
+        await form.getByLabel("Người phụ trách mẫu").selectOption(owner);
+        await form.getByLabel("Bước tiếp theo").selectOption("Kiểm tra giá và chỗ");
+        const date=form.getByLabel("Hạn xử lý (giờ Việt Nam)");
+        const ictToday=await date.getAttribute("min");
+        assert.match(ictToday,/^\d{4}-\d\d-\d\d$/);await date.fill(ictToday);
+      }
+      await fillInquiry("DEMO-PQ801","Bàn RU/CIS (mẫu)");
+      await form.getByRole("button",{name:"Lưu bàn giao mẫu"}).click();
+      await salesStatus.getByText("Đã thêm bàn giao mẫu: DEMO-PQ801.").waitFor();
+      assert.equal(await sales.locator("li").count(),1);
+      await fillInquiry("demo-pq801","Bàn quốc tế (mẫu)");
+      await form.getByRole("button",{name:"Lưu bàn giao mẫu"}).click();
+      await salesStatus.getByText("Mã yêu cầu đã có.",{exact:false}).waitFor();
+      assert.equal(await sales.locator("li").count(),1);
+      await sales.getByLabel("Lọc người phụ trách").selectOption("Bàn quốc tế (mẫu)");
+      assert.equal(await sales.locator("li").count(),0);
+      await sales.getByLabel("Lọc người phụ trách").selectOption("Bàn RU/CIS (mẫu)");
+      await sales.getByLabel("Lọc theo hạn").selectOption("upcoming");
+      assert.equal(await sales.locator("li").count(),0);
+      await sales.getByLabel("Lọc theo hạn").selectOption("due");
+      await sales.getByRole("button",{name:"Sao chép tóm tắt DEMO-PQ801"}).click();
+      await salesStatus.getByText("Đã sao chép tóm tắt DEMO-PQ801; chưa gửi.").waitFor();
+      const brief=await clipboard();
+      assert.match(brief,/phu-quoc-ru-sample/);assert.match(brief,/EN \/ Telegram/);assert.match(brief,/Bàn RU\/CIS \(mẫu\)/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      if(process.env.EVIDENCE_DIR)await sales.screenshot({path:process.env.EVIDENCE_DIR+"/sales-handoff-"+width+".png"});
+      await openMarketing();
       await editor.getByRole("button",{name:"Tạo bản nháp"}).click();assert.equal(await title.inputValue(),"");
       await choose.selectOption("phu-quoc-ru-sample");assert.equal(await notes.inputValue(),"Revised handoff.");
       await page.getByRole("button",{name:"Khách cần chốt"}).click();await filter.waitFor();assert.equal(await page.locator("details").count(),1);
       await page.reload({waitUntil:"domcontentloaded"});await login();await openMarketing();
       assert.equal(await notes.inputValue(),"Revised handoff.");await editor.getByText("Sẵn sàng bàn giao · Chưa đăng",{exact:true}).waitFor();
+      await page.getByRole("button",{name:"Khách cần chốt"}).click();assert.equal(await sales.locator("li").count(),1);assert.equal(await sales.getByRole("form",{name:"Ghi một yêu cầu mẫu"}).count(),0);
+      await openMarketing();
       if(process.env.EVIDENCE_DIR)await page.screenshot({path:process.env.EVIDENCE_DIR+"/marketing-"+width+".png",fullPage:true});
       await page.getByRole("button",{name:"Đăng xuất"}).click();await page.getByLabel("Email staging").waitFor();assert.equal(await filter.count(),0);
       assert.equal(await page.evaluate(()=>sessionStorage.getItem("gvs-rev01-marketing-drafts-v1")),null);
       assert.equal(await page.evaluate(()=>localStorage.getItem("gvs-rev01-marketing-drafts-v1")),null);
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem("gvs-rev01-sales-handoffs-v1")),null);
+      assert.equal(await page.evaluate(()=>localStorage.getItem("gvs-rev01-sales-handoffs-v1")),null);
+      console.log("PASS explicit lead, dedup, source/owner/due, filters, brief and cleanup",width);
       console.log("PASS Marketing edits, invalid URL, clipboard, local handoff/reload/logout",width);
     }
     assert.deepEqual(actions.slice(0,3),["auth","verify","own-profile"]);assert.deepEqual(external,[]);await ctx.close();console.log("PASS /admin",role,width);

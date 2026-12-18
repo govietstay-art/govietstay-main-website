@@ -1,13 +1,14 @@
 "use client";
 import {useState} from "react";
 import {blank,channels,draftKey,edit,limits,markReady,markets,opener,packageText,restoreDrafts,validate,type Draft,type Field} from "../../../lib/revenue-preview/marketing";
+import {campaignFrom,type Campaign} from "../../../lib/revenue-preview/handoff";
 import styles from "./marketing.module.css";
 
 function readDrafts(){
  try{return restoreDrafts(sessionStorage.getItem(draftKey));}
  catch{return restoreDrafts(null);}
 }
-export default function MarketingDraftDesk(){
+export default function MarketingDraftDesk({startHandoff,invalidateCampaign}:{startHandoff:(c:Campaign)=>void;invalidateCampaign:(id:string)=>void}){
  const [drafts,setDrafts]=useState(readDrafts);
  const [selected,setSelected]=useState(drafts[0].id);
  const [attempted,setAttempted]=useState(false);
@@ -17,6 +18,7 @@ export default function MarketingDraftDesk(){
  const d=drafts.find(item=>item.id===selected)||drafts[0];
  const errors=attempted?validate(d):{};
  const pkg=packageText(d);
+ const campaign=campaignFrom(d);
 
 
  function update(rows:Draft[]){
@@ -25,7 +27,7 @@ export default function MarketingDraftDesk(){
   setDrafts(rows);
  }
  function change(key:Field,value:string){
-  if(d.status==="ready"&&d[key]!==value)setNotice("Đã chỉnh sửa. Cần đánh dấu sẵn sàng lại.");
+  if(d.status==="ready"&&d[key]!==value){invalidateCampaign(d.id);setNotice("Đã chỉnh sửa. Cần đánh dấu sẵn sàng lại.");}
   else setNotice("");
   setManual(null);update(drafts.map(item=>item.id===d.id?edit(item,key,value):item));
  }
@@ -88,6 +90,7 @@ export default function MarketingDraftDesk(){
      <button type="button" onClick={()=>void copy("post")}>Sao chép bài đăng</button>
      <button type="button" className={styles.primary} onClick={ready}>Đánh dấu sẵn sàng bàn giao</button>
      <button type="button" disabled={d.status!=="ready"} onClick={()=>void copy("internal")}>Sao chép gói bàn giao</button>
+     <button type="button" disabled={!campaign} onClick={()=>{if(campaign)startHandoff(campaign);}}>Ghi khách hỏi mẫu</button>
     </div>
     <p className={styles.feedback} role="status">{notice}</p>
     {manual&&pkg&&<label>Nội dung để sao chép thủ công<textarea readOnly rows={6} value={pkg[manual]} onFocus={e=>e.target.select()}/></label>}

@@ -1,6 +1,7 @@
 "use client";
 import {createClient} from "@supabase/supabase-js";
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore,type FormEvent} from "react";
+import {handoffKey} from "../../../lib/revenue-preview/handoff";
 import {draftKey} from "../../../lib/revenue-preview/marketing";
 import RevenueWorkspace from "./RevenueWorkspace";
 import styles from "./revenue.module.css";
@@ -33,7 +34,7 @@ export default function RevenueOwnerPreview({url,publishableKey}:{url:string;pub
       await db.auth.signOut({scope:"local"}).catch(()=>undefined);
     }finally{form.reset();setBusy(false);}
   }
-  async function logout(){generation.current++;setAllowed(false);try{sessionStorage.removeItem(draftKey);}catch{/* Storage is unavailable; all edits were in memory. */}await db.auth.signOut({scope:"local"}).catch(()=>undefined);}
+  async function logout(){generation.current++;setAllowed(false);try{sessionStorage.removeItem(draftKey);sessionStorage.removeItem(handoffKey);}catch{/* Storage is unavailable; all edits were in memory. */}await db.auth.signOut({scope:"local"}).catch(()=>undefined);}
   return allowed?<RevenueWorkspace logout={()=>void logout()}/>:<main className={styles.login}>
     <small>GOVIETSTAY ADMIN · STAGING</small><h1>Khách cần chốt hôm nay</h1>
     <p>Đăng nhập bằng tài khoản Owner của môi trường thử nghiệm. Không dùng tài khoản production.</p>
