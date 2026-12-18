@@ -10,7 +10,6 @@ import {accept, quoteGate, type SalesRecord} from "../../../lib/bos/sales/queue"
 import {buildCareTasks, raiseIssue} from "../../../lib/bos/care/tasks";
 import {collect, claudeLessons} from "../../../lib/bos/knowledge/collect";
 import type {CareTask} from "../../../lib/bos/contract";
-import RealSalesPanel from "./RealSalesPanel";
 import styles from "./bos.module.css";
 
 const TODAY = "2026-12-18"; // fixture clock (ICT); the fixtures are dated around this day
@@ -72,7 +71,9 @@ export default function BosWorkspace({logout}: {logout: () => void}) {
 
     {tab === "International Sales" && <section>
       <h2>Bàn Sales quốc tế</h2><p className={styles.muted}>Một owner, một việc kế tiếp. Chưa gửi cho khách, chưa phải báo giá hay booking.</p>
-      <RealSalesPanel />
+      <div className={styles.card}><strong>Việc thật làm trong Admin hiện có</strong>
+        <p className={styles.muted}>Admin là nơi duy nhất cho khách thật: yêu cầu từ website, lead, báo giá, booking, chăm sóc, thanh toán. Bản BOS này không đọc dữ liệu production và không nhập thông tin đăng nhập production.</p>
+        <p><a href="https://www.govietstay.com/admin" target="_blank" rel="noreferrer">Mở Admin hiện có</a> (đăng nhập tại đó, trong mục “Yêu cầu từ website” và “Chăm sóc / Follow-up”). Bàn giao: chép mã yêu cầu và việc kế tiếp từ danh sách mẫu bên dưới vào Admin.</p></div>
       {!rows.length && <p>Chưa có yêu cầu. Chuyển từ Lead Generation (cần bản nháp chiến dịch đã “sẵn sàng”).</p>}
       {rows.map((r) => <div key={r.ref} className={styles.card}><strong>{r.ref}</strong> · {r.need}<br />Owner: {r.owner} · Việc kế: {r.action} · Hạn: {r.due}<br /><small>Trạng thái: chờ xử lý thủ công · chưa gửi · chưa báo giá</small></div>)}
       <div className={styles.card}><label>Kiểm tra giá trước khi soạn báo giá<select value={rateKind} onChange={(e) => setRateKind(e.target.value as "ok" | "stale")}><option value="ok">Bảng giá hợp lệ (mẫu)</option><option value="stale">Bảng giá hết hạn (mẫu)</option></select></label>

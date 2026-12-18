@@ -19,11 +19,6 @@ try {
       const req = r.request(), url = new URL(req.url()); if (url.origin === origin) return r.continue();
       const headers = {"access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": req.headers()["access-control-request-headers"] || "*"};
       const reply = (b) => r.fulfill({status: 200, headers, contentType: "application/json", body: JSON.stringify(b)});
-      if (url.origin === "https://vscffgnxaexestnayvae.supabase.co") { // production auth only, fixture token; no data endpoint is ever answered
-        if (req.method() === "OPTIONS") return r.fulfill({status: 204, headers});
-        if (url.pathname === "/auth/v1/token") return reply({access_token: jwt, refresh_token: "f", token_type: "bearer", expires_in: 3600, user});
-        if (url.pathname === "/auth/v1/logout") return reply({});
-      }
       if (url.origin === staging) {
         if (req.method() === "OPTIONS") return r.fulfill({status: 204, headers});
         if (url.pathname === "/auth/v1/token") return reply({access_token: jwt, refresh_token: "f", token_type: "bearer", expires_in: 3600, user});
@@ -60,8 +55,7 @@ try {
       await page.getByRole("button", {name: "Chuyển cho Sales"}).first().click(); await status.getByText("Đã chuyển cho Sales", {exact: false}).waitFor();
       await page.getByRole("button", {name: "Chuyển cho Sales"}).first().click(); await status.getByText("duplicate", {exact: false}).waitFor();
       await tab("International Sales").click();
-      await page.getByLabel("Email Admin").fill("fixture@example.invalid"); await page.getByLabel("Mật khẩu", {exact: true}).fill("synthetic-only");
-      await page.getByRole("button", {name: "Tải khách hỏi thật"}).click(); await page.getByText("chưa được bật", {exact: false}).waitFor();
+      await page.getByText("Mở Admin hiện có").waitFor(); assert.equal(await page.getByLabel("Email Admin").count(), 0);
       await page.getByText("chưa gửi", {exact: false}).first().waitFor();
       await page.getByLabel("Kiểm tra giá trước khi soạn báo giá").selectOption("stale"); await page.getByText("stale-rate", {exact: false}).first().waitFor();
       // Care: malformed date rejected without crash.
