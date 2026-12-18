@@ -247,6 +247,21 @@ export default function AdminV5({bosEnabled = false}: {bosEnabled?: boolean} = {
   const [bookingPrefill,setBookingPrefill]=useState<BookingPrefill|null>(null);
   const [inquiryRefresh,setInquiryRefresh]=useState(0);
   const openBooking=(prefill:BookingPrefill|null=null)=>{setBookingPrefill(prefill);setModal("booking");};
+  // BOS Sales queue hands a confirmed customer over as /admin?book_lead=<lead id>: open the existing booking form prefilled
+  // from that lead's website inquiry. The form's own lead_id guard still blocks a second booking for the same lead.
+  useEffect(()=>{
+    if(!staff||!tours.length)return;
+    const params=new URLSearchParams(window.location.search);
+    const leadId=params.get("book_lead");
+    if(!leadId||!/^[0-9a-f-]{36}$/i.test(leadId))return;
+    params.delete("book_lead");
+    window.history.replaceState(null,"",window.location.pathname+(params.toString()?"?"+params.toString():""));
+    (async()=>{
+      const {data:x}=await supabase.from("gvs_public_inquiries").select("id,inquiry_code,lead_id,full_name,whatsapp,tour_date,adults,children,hotel,ref_code,utm_source,language").eq("lead_id",leadId).order("created_at",{ascending:false}).limit(1).maybeSingle();
+      if(x)openBooking({inquiry_id:x.id,lead_id:leadId,label:x.inquiry_code,full_name:x.full_name,whatsapp:x.whatsapp,tour_date:x.tour_date,adults:x.adults,children:x.children,hotel:x.hotel,source:x.ref_code?"partner_qr":x.utm_source||"website",preferred_language:x.language});
+      else openBooking({lead_id:leadId,label:"Lead từ BOS Sales"});
+    })();
+  },[staff,tours.length]);
   const [editingBooking,setEditingBooking]=useState<Booking|null>(null);
   const [saving,setSaving]=useState(false);
 
