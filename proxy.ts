@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from "next/server";
+import {isBosBranch} from "./lib/bos/preview";
 import {getPageLocale} from "./lib/seo/locales";
 import {MAPS_SOURCE_ALIASES,MAPS_LANG_COOKIE,chooseMapsLanding,buildMapsSearch,mapsAttributionCookie} from "./lib/marketing/mapsRouting";
 const SOURCES:Record<string,string>={
@@ -28,9 +29,12 @@ export function proxy(request:NextRequest){
  const requestHeaders=new Headers(request.headers);
  requestHeaders.set("x-govietstay-locale",getPageLocale(pathname));
  // Isolate the staging owner identity screen from site-wide tracking and chrome.
- if(pathname==="/admin/central-intelligence"||pathname==="/admin/central-intelligence/"){
+ const isAdmin=pathname==="/admin"||pathname==="/admin/";
+ const bosPreview=(isAdmin||pathname==="/admin/bos-preview"||pathname==="/admin/bos-preview/"||pathname==="/admin/bos-preview/set-password"||pathname==="/admin/bos-preview/set-password/")&&isBosBranch({VERCEL_ENV:process.env.VERCEL_ENV,VERCEL_GIT_COMMIT_REF:process.env.VERCEL_GIT_COMMIT_REF});
+ if(bosPreview||pathname==="/admin/central-intelligence"||pathname==="/admin/central-intelligence/"){
   requestHeaders.set("x-govietstay-surface","travel-kit");
-  const response=NextResponse.next({request:{headers:requestHeaders}});
+  const opts={request:{headers:requestHeaders}};
+  const response=bosPreview&&isAdmin?NextResponse.rewrite(new URL("/admin/bos-preview",request.url),opts):NextResponse.next(opts);
   response.headers.set("Cache-Control","private, no-store");
   response.headers.set("X-Robots-Tag","noindex, nofollow");
   response.headers.set("Referrer-Policy","no-referrer");
