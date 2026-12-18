@@ -65,3 +65,11 @@ test("growth keeps unknowns; knowledge export is candidate-only and sanitized", 
   assert.ok(k.shared.length >= 3);
   for (const e of k.shared) assert.deepEqual(validateCandidate(e.candidate), []);
 });
+test("malformed dates never crash and are rejected", () => {
+  assert.deepEqual(buildCareTasks({...booking, serviceDate: "2026-99-99"}), []);
+  const t = buildCareTasks(booking)[0];
+  assert.equal(raiseIssue(t, "x", "o", "2026-02-30"), null);
+  const d = leads.decisions.find((x) => x.ok)!;
+  const bad = d.ok ? {...d, salesHandoff: {...d.salesHandoff, due: "2026-02-30", campaignId: undefined}} : d;
+  assert.deepEqual(accept([], bad, [], TODAY), {ok: false, why: "bad-due"});
+});

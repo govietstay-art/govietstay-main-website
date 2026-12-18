@@ -1,0 +1,8 @@
+.login{max-width:28rem;margin:3rem auto;padding:0 1rem}.login label{display:block;margin:.75rem 0}.login input{display:block;width:100%;padding:.6rem;font-size:1rem}
+.shell{width:100%;min-width:0;overflow-x:clip;box-sizing:border-box;max-width:64rem;margin:0 auto;padding:1rem;font-size:15px;line-height:1.45}.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.shell .tabs{max-width:100%;display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 0;margin:0}.tabs button,.btn{min-height:2.75rem;padding:.4rem .8rem;border:1px solid #888;background:#fff;border-radius:.4rem;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#111;color:#fff}.notice{background:#fff7e0;border:1px solid #e0c060;padding:.5rem .7rem;border-radius:.4rem}
+.card{border:1px solid #ccc;border-radius:.5rem;padding:.7rem;margin:.6rem 0}.ok{color:#146c2e}.bad{color:#a11}.muted{color:#555}
+.card input,.card textarea,.card select{display:block;width:100%;box-sizing:border-box;padding:.5rem;font-size:1rem;margin:.25rem 0 .6rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.shell pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f4;padding:.5rem;border-radius:.4rem;max-height:18rem;overflow:auto}
+.shell table{width:100%;border-collapse:collapse}.shell td,.shell th{border-bottom:1px solid #ddd;padding:.3rem;text-align:left;vertical-align:top}
