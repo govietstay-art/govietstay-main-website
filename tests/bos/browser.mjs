@@ -37,21 +37,30 @@ try {
     if (role === "staff") { await page.getByText("Không xác minh được Owner staging.", {exact: false}).waitFor(); assert.equal(await page.getByRole("navigation", {name: "Công cụ BOS"}).count(), 0); }
     else {
       const status = page.getByRole("status");
-      for (const h of ["1 · Giao việc", "2 · Tín hiệu", "3 · Nội dung Marketing", "4 · Cơ hội Sales"]) await page.getByRole("heading", {name: h, exact: false}).waitFor();
-      await page.getByText("THỦ CÔNG", {exact: false}).first().waitFor();
-      assert.equal(await page.locator("input[type=password]").count(), 0, "no credential field after login");
-      // Brief: empty body cannot be marked ready; fill, ready, edit returns to draft.
-      const t0 = page.locator("label:has-text(\"Tiêu đề\") input").first(), b0 = page.locator("label:has-text(\"Nội dung\") textarea").first(), ready = page.getByRole("button", {name: "Đánh dấu sẵn sàng"}).first();
-      assert.equal(await page.locator("label:has-text(\"Tiêu đề\") input").count(), 4);
-      await t0.fill(""); await b0.fill(""); await ready.click(); await status.getByText("Chưa thể đánh dấu", {exact: false}).waitFor();
-      await t0.fill("Фукуок на один день"); await b0.fill("Выберите одну часть острова."); await ready.click();
-      await page.getByText("Sẵn sàng để duyệt · Chưa đăng", {exact: true}).first().waitFor();
-      await t0.fill("Фукуок"); await page.getByText("Nháp · Chưa đăng", {exact: true}).first().waitFor();
-      await page.getByRole("button", {name: "Chép bài"}).first().click();
-      // Opportunity is a draft only; Admin handoff links are present.
-      await page.getByText("pending_inbound_opt_in", {exact: false}).first().waitFor().catch(() => {});
-      for (const n of ["Mở “Yêu cầu từ website”", "Mở Follow-up", "Mở Admin"]) assert.match((await page.getByRole("link", {name: n}).first().getAttribute("href")) || "", /^https:\/\/www\.govietstay\.com\/admin/);
-      await page.getByText("nạp: false", {exact: false}).first().waitFor();
+      await page.getByRole("heading", {name:"Tổng quan tăng trưởng"}).waitFor();
+      assert.equal(await page.locator("input[type=password]").count(),0,"no credential field after login");
+      const nav=page.getByRole("navigation",{name:"Công cụ BOS"});
+      await nav.getByRole("button",{name:"Điều phối AI"}).click();
+      await page.getByText("THỦ CÔNG",{exact:true}).waitFor();
+      await nav.getByRole("button",{name:"Thị trường"}).click();
+      await page.getByRole("heading",{name:"Thị trường & nghiên cứu"}).waitFor();
+      await nav.getByRole("button",{name:"Marketing"}).click();
+      const t0=page.getByLabel("Tiêu đề"),b0=page.getByLabel("Nội dung"),ready=page.getByRole("button",{name:"Đánh dấu sẵn sàng"});
+      assert.equal(await t0.count(),1,"only selected campaign editor open");
+      await t0.fill("");await b0.fill("");await ready.click();await status.getByText("Chưa thể đánh dấu",{exact:false}).waitFor();
+      await t0.fill("Фукуок на один день");await b0.fill("Выберите одну часть острова.");await ready.click();
+      await page.getByText("Sẵn sàng để duyệt · Chưa đăng",{exact:true}).first().waitFor();
+      await page.getByRole("button",{name:/Quốc tế · EN/}).click();
+      assert.match(await t0.inputValue(),/Going ashore/);
+      await page.getByRole("button",{name:/Nga \/ CIS/}).click();
+      assert.equal(await t0.inputValue(),"Фукуок на один день");
+      await t0.fill("Фукуок");await page.getByText("Nháp · Chưa đăng",{exact:true}).first().waitFor();
+      await page.getByRole("button",{name:"Chép bài"}).click();
+      await nav.getByRole("button",{name:"Cơ hội Sales"}).click();
+      await page.getByText("Chưa phải lead · chưa có đồng ý",{exact:true}).waitFor();
+      for (const n of ["Yêu cầu từ website","Chăm sóc & Follow-up","Mở Admin"]) assert.match((await page.getByRole("link",{name:new RegExp(n)}).first().getAttribute("href"))||"",/^https:\/\/www\.govietstay\.com\/admin/);
+      await nav.getByRole("button",{name:"Tổng quan"}).click();
+      await page.getByText("Chưa tự động nạp · không ghi Backbone",{exact:true}).waitFor();
       const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest("nav")).map((e) => e.tagName + "." + e.className).slice(0, 5));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "document wider than viewport at " + width);
       assert.deepEqual(wide, [], "no horizontal overflow at " + width);
