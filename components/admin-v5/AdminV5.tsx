@@ -192,7 +192,7 @@ const GVS_BOOKING_LANGUAGES = [
   ["vi", "Vietnamese"],
 ] as const;
 
-export default function AdminV5() {
+export default function AdminV5({bosEnabled = false}: {bosEnabled?: boolean} = {}) {
   const [loading,setLoading]=useState(true);
   const [session,setSession]=useState<any>(null);
   const [staff,setStaff]=useState<Staff|null>(null);
@@ -779,6 +779,7 @@ export default function AdminV5() {
       <div className="logo">GoVietStay</div><div className="small">Quản lý & Điều hành</div>
       <div className="gva-nav">
         <button className={tab==="dashboard"?"active":""} onClick={()=>setTab("dashboard")}>Tổng quan</button>
+        {bosEnabled&&staff.role==="owner"&&<button type="button" onClick={()=>window.location.assign("/admin/bos")}>GVS-BOS 2027 · Tăng trưởng</button>}
         <button className={tab==="operations"?"active":""} onClick={()=>setTab("operations")}>Điều phối tour</button>
         <button className={tab==="payment_center"?"active":""} onClick={()=>setTab("payment_center")}>Payment Center · Thu tiền</button>
         <button className={tab==="bookings"?"active":""} onClick={()=>setTab("bookings")}>Bookings</button>

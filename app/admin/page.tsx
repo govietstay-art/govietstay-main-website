@@ -10,5 +10,5 @@ export const metadata = {
 };
 
 export default function AdminPage() {
-  return <><AdminV5 /><OwnerPermissionsShortcut /><SeoDeepLink /></>;
+  return <><AdminV5 bosEnabled={process.env.VERCEL_ENV === "production"} /><OwnerPermissionsShortcut /><SeoDeepLink /></>;
 }
