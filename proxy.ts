@@ -30,7 +30,7 @@ export function proxy(request:NextRequest){
  requestHeaders.set("x-govietstay-locale",getPageLocale(pathname));
  // Isolate the staging owner identity screen from site-wide tracking and chrome.
  const isAdmin=pathname==="/admin"||pathname==="/admin/";
- const bosPreview=(isAdmin||pathname==="/admin/bos-preview"||pathname==="/admin/bos-preview/")&&isBosBranch({VERCEL_ENV:process.env.VERCEL_ENV,VERCEL_GIT_COMMIT_REF:process.env.VERCEL_GIT_COMMIT_REF});
+ const bosPreview=(isAdmin||pathname==="/admin/bos-preview"||pathname==="/admin/bos-preview/"||pathname==="/admin/bos-preview/set-password"||pathname==="/admin/bos-preview/set-password/")&&isBosBranch({VERCEL_ENV:process.env.VERCEL_ENV,VERCEL_GIT_COMMIT_REF:process.env.VERCEL_GIT_COMMIT_REF});
  if(bosPreview||pathname==="/admin/central-intelligence"||pathname==="/admin/central-intelligence/"){
   requestHeaders.set("x-govietstay-surface","travel-kit");
   const opts={request:{headers:requestHeaders}};

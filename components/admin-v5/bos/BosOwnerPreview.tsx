@@ -32,12 +32,17 @@ export default function BosOwnerPreview({url, publishableKey}: {url: string; pub
       await db.auth.signOut({scope: "local"}).catch(() => undefined);
     } finally { form.reset(); setBusy(false); }
   }
+  async function sendLink() {
+    const v = email.current?.value.trim() || ""; if (!v) { setError("Nhập email staging trước."); return; }
+    await db.auth.resetPasswordForEmail(v, {redirectTo: location.origin + "/admin/bos-preview/set-password"}).catch(() => undefined);
+    setError("Nếu email đã được cấp quyền, liên kết đặt mật khẩu sẽ được gửi.");
+  }
   async function logout() { generation.current++; setAllowed(false); await db.auth.signOut({scope: "local"}).catch(() => undefined); }
   return allowed ? <BosWorkspace logout={() => void logout()} /> : <main className={styles.login}>
     <small>GOVIETSTAY ADMIN · STAGING</small><h1>BOS 2027 · bản thử</h1>
     <p>Đăng nhập bằng tài khoản Owner của môi trường thử nghiệm. Không dùng tài khoản production.</p>
     <form method="post" onSubmit={login}><label>Email staging<input ref={email} disabled={!ready} type="email" autoComplete="off" required /></label>
     <label>Mật khẩu staging<input ref={password} disabled={!ready} type="password" autoComplete="off" required /></label>
-    <button disabled={!ready || busy}>{busy ? "Đang kiểm tra…" : "Mở bản thử"}</button></form><p role="status">{error}</p>
+    <button disabled={!ready || busy}>{busy ? "Đang kiểm tra…" : "Mở bản thử"}</button> <button type="button" disabled={!ready || busy} onClick={() => void sendLink()}>Gửi email đặt mật khẩu</button></form><p role="status">{error}</p>
   </main>;
 }

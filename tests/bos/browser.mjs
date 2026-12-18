@@ -31,6 +31,7 @@ try {
     const page = await ctx.newPage(); page.setDefaultTimeout(20000);
     const res = await page.goto(origin + "/admin", {waitUntil: "domcontentloaded", timeout: 120000});
     assert.equal(res.status(), 200); assert.match(res.headers()["x-robots-tag"] || "", /noindex/);
+    if (width === 1280 && role === "staff") { await page.goto(origin + "/admin/bos-preview/set-password"); await page.getByText("Liên kết không hợp lệ", {exact: false}).waitFor({timeout: 15000}); await page.goto(origin + "/admin"); await page.getByRole("button", {name: "Gửi email đặt mật khẩu"}).waitFor(); }
     await page.getByLabel("Email staging").fill("fixture@example.invalid"); await page.getByLabel("Mật khẩu staging").fill("synthetic-only");
     await page.getByRole("button", {name: "Mở bản thử"}).click();
     if (role === "staff") { await page.getByText("Không xác minh được Owner staging.", {exact: false}).waitFor(); assert.equal(await page.getByRole("navigation", {name: "Công cụ BOS"}).count(), 0); }
