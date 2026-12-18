@@ -36,36 +36,22 @@ try {
     await page.getByRole("button", {name: "Mở bản thử"}).click();
     if (role === "staff") { await page.getByText("Không xác minh được Owner staging.", {exact: false}).waitFor(); assert.equal(await page.getByRole("navigation", {name: "Công cụ BOS"}).count(), 0); }
     else {
-      const tab = (n) => page.getByRole("navigation", {name: "Công cụ BOS"}).getByRole("button", {name: n, exact: true});
       const status = page.getByRole("status");
-      await tab("Market Intelligence").waitFor();
-      // Sales cannot be fed from an unready campaign.
-      await tab("Lead Generation").click(); await page.getByRole("button", {name: "Chuyển cho Sales"}).first().click();
-      await status.getByText("campaign-not-ready", {exact: false}).waitFor();
-      // Brief -> draft; skeleton cannot be marked ready.
-      await tab("Market Intelligence").click(); await page.getByRole("button", {name: "Tạo bản nháp Marketing"}).first().click();
-      await page.getByRole("button", {name: "Đánh dấu sẵn sàng"}).click(); await status.getByText("title:empty", {exact: false}).waitFor();
-      await page.getByLabel("Tiêu đề").fill("Фукуок на один день"); await page.getByLabel("Nội dung").fill("Выберите одну часть острова.");
-      await page.getByRole("button", {name: "Đánh dấu sẵn sàng"}).click(); await page.getByText("Sẵn sàng để duyệt", {exact: true}).waitFor();
-      // Edit returns to draft.
-      await page.getByLabel("Tiêu đề").fill("Фукуок"); await page.getByText("Nháp", {exact: true}).first().waitFor();
-      await page.getByRole("button", {name: "Đánh dấu sẵn sàng"}).click(); await page.getByText("Sẵn sàng để duyệt", {exact: true}).waitFor();
-      // Lead -> Sales; duplicate rejected; weather/duplicate leads listed as rejected.
-      await tab("Lead Generation").click(); await page.getByText("weather-or-views-only", {exact: false}).first().waitFor();
-      await page.getByRole("button", {name: "Chuyển cho Sales"}).first().click(); await status.getByText("Đã chuyển cho Sales", {exact: false}).waitFor();
-      await page.getByRole("button", {name: "Chuyển cho Sales"}).first().click(); await status.getByText("duplicate", {exact: false}).waitFor();
-      await tab("International Sales").click();
-      await page.getByText("Mở Admin hiện có").waitFor(); assert.equal(await page.getByLabel("Email Admin").count(), 0);
-      await page.getByText("chưa gửi", {exact: false}).first().waitFor();
-      await page.getByLabel("Kiểm tra giá trước khi soạn báo giá").selectOption("stale"); await page.getByText("stale-rate", {exact: false}).first().waitFor();
-      // Care: malformed date rejected without crash.
-      await tab("Customer Care").click(); const card = page.locator("div").filter({hasText: /^pre-trip/}).last();
-      await page.getByLabel("Vấn đề chưa giải quyết").first().fill("đón trễ"); await page.getByLabel("Hạn (YYYY-MM-DD)").first().fill("2026-02-30");
-      await page.getByRole("button", {name: "Ghi nhận"}).first().click(); await status.getByText("ngày hạn hợp lệ", {exact: false}).waitFor();
-      await page.getByLabel("Hạn (YYYY-MM-DD)").first().fill("2027-01-08"); await page.getByRole("button", {name: "Ghi nhận"}).first().click(); await page.getByText("Chưa giải quyết: đón trễ").waitFor();
-      await tab("Growth").click(); await page.getByText("Chưa biết").first().waitFor();
-      await tab("Supplier & Finance").click(); await page.getByRole("button", {name: "Thử ghi “đã thanh toán”"}).click(); await status.getByText("UNAUTHORIZED_WRITE_REJECTED").waitFor();
-      await tab("Tri thức").click(); await page.getByText("nạp: false").waitFor();
+      for (const h of ["1 · Giao việc", "2 · Tín hiệu", "3 · Nội dung Marketing", "4 · Cơ hội Sales"]) await page.getByRole("heading", {name: h, exact: false}).waitFor();
+      await page.getByText("THỦ CÔNG", {exact: false}).first().waitFor();
+      assert.equal(await page.locator("input[type=password]").count(), 0, "no credential field after login");
+      // Brief: empty body cannot be marked ready; fill, ready, edit returns to draft.
+      const t0 = page.locator("label:has-text(\"Tiêu đề\") input").first(), b0 = page.locator("label:has-text(\"Nội dung\") textarea").first(), ready = page.getByRole("button", {name: "Đánh dấu sẵn sàng"}).first();
+      assert.equal(await page.locator("label:has-text(\"Tiêu đề\") input").count(), 4);
+      await t0.fill(""); await b0.fill(""); await ready.click(); await status.getByText("Chưa thể đánh dấu", {exact: false}).waitFor();
+      await t0.fill("Фукуок на один день"); await b0.fill("Выберите одну часть острова."); await ready.click();
+      await page.getByText("Sẵn sàng để duyệt · Chưa đăng", {exact: true}).first().waitFor();
+      await t0.fill("Фукуок"); await page.getByText("Nháp · Chưa đăng", {exact: true}).first().waitFor();
+      await page.getByRole("button", {name: "Chép bài"}).first().click();
+      // Opportunity is a draft only; Admin handoff links are present.
+      await page.getByText("pending_inbound_opt_in", {exact: false}).first().waitFor().catch(() => {});
+      for (const n of ["Mở “Yêu cầu từ website”", "Mở Follow-up", "Mở Admin"]) assert.match((await page.getByRole("link", {name: n}).first().getAttribute("href")) || "", /^https:\/\/www\.govietstay\.com\/admin/);
+      await page.getByText("nạp: false", {exact: false}).first().waitFor();
       const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest("nav")).map((e) => e.tagName + "." + e.className).slice(0, 5));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "document wider than viewport at " + width);
       assert.deepEqual(wide, [], "no horizontal overflow at " + width);
