@@ -1,6 +1,6 @@
 /** Marketing Automation (Claude). Draft → ready-to-review only. "Ready" is never "published"; no auto-post. */
 import type {MarketingBriefHandoff} from "../intel/market-intelligence";
-export type MarketingDraft = MarketingBriefHandoff["suggestedDraft"] & {id: string; status: "draft" | "ready"; publication: "not_published_requires_owner_approval"};
+export type MarketingDraft = Omit<MarketingBriefHandoff["suggestedDraft"], "status"> & {id: string; status: "draft" | "ready"; publication: "not_published_requires_owner_approval"};
 const LIMITS = {name: 80, title: 150, body: 3000, handoff: 1000, url: 400} as const;
 export function landingOk(v: string): boolean {
   try {
