@@ -77,11 +77,23 @@ No new tables, columns, roles, APIs, credentials or dependencies. No user profil
 graph, notifications, auto-translation or AI replies. No invented posts, reviews, member counts or
 activity numbers. No autoplay sound, no WebGL, no web fonts.
 
-## 6. One content change to confirm
+## 6. SEO
 
-The `h1` changes from *"Every journey has a story."* to *"Ask a local. Share a moment. Find what the
-guidebooks skip."* to match the three experiences. Title, description, canonical, OG and the URL are
-untouched. Reverting is one line in `CommunityBoard.tsx` if the Leader prefers the old headline.
+The `h1` stays **"Every journey has a story."** exactly as published. *"Ask a local. Share a moment.
+Find what the guidebooks skip."* sits under it as a supporting line in gold italic, not as a heading.
+Title, description, canonical, OG, the URL and the route structure are untouched. Verified: one `h1`
+with that exact text at 360 / 390 / 768 / 1280 / 1440 px.
+
+## 6b. Ask a Local — how the community starts without fake posts
+
+Five questions guests really ask, drawn on the journey-line motif. Each carries a short answer that
+points at a GoVietStay page that already exists and is already published — `/visa`, `/esim`,
+`/travel`, `/local-food`, `/secret` — plus an "Ask about this" button that opens the composer with
+that question pre-filled as a real member question.
+
+Nothing is attributed to a guest, no post, review, rating or member count is invented, and no new
+factual claim is made: each answer describes where the current information lives rather than
+restating a figure that could go stale. The block is labelled "GoVietStay editorial".
 
 ## 7. Evidence
 

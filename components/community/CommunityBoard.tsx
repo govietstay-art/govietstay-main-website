@@ -41,8 +41,8 @@ type Lang = "vi" | "en";
 const copy = {
   vi: {
     title: "GoVietStay Stories", subtitle: "Người thật. Câu chuyện thật. Việt Nam thật.",
-    eyebrow: "VIỆT NAM, QUA NGƯỜI ĐÃ SỐNG Ở ĐÂY", lead: "Hỏi người địa phương. Kể một khoảnh khắc.",
-    leadEm: "Tìm điều sách hướng dẫn bỏ qua.",
+    eyebrow: "VIỆT NAM, QUA NGƯỜI ĐÃ SỐNG Ở ĐÂY", lead: "Mọi chuyến đi đều có một câu chuyện.",
+    leadEm: "Hỏi người địa phương. Kể một khoảnh khắc. Tìm điều sách hướng dẫn bỏ qua.",
     intro: "Viết vài dòng, chia sẻ một tấm ảnh hoặc hỏi điều bạn đang tò mò. Không cần viết hay. Cứ là chính mình.",
     compose: "Hôm nay bạn muốn chia sẻ điều gì?", question: "Bạn muốn hỏi mọi người điều gì?",
     stories: "Chia sẻ", questions: "Hỏi mọi người", all: "Tất cả", place: "Địa điểm (không bắt buộc)",
@@ -81,11 +81,24 @@ const copy = {
     fab: "Chia sẻ khoảnh khắc", consent: "Tôi chụp tấm ảnh này (hoặc được phép dùng) và người xuất hiện rõ mặt đã đồng ý. Không có mặt trẻ em.",
     consentNeeded: "Hãy xác nhận ô đồng ý trước khi gửi ảnh.", preview: "Xem trước ảnh",
     emptyTitle: "Chưa có bài nào", askLocal: "Hỏi người địa phương",
+    boardTitle: "Những câu hỏi khách hỏi chúng tôi nhiều nhất",
+    boardSub: "Câu trả lời ngắn lấy từ chính các trang hướng dẫn của GoVietStay. Bạn hỏi thêm, đội ngũ địa phương trả lời ngay trong bài.",
+    boardAsk: "Hỏi về điều này", boardGuide: "Mở hướng dẫn",
+    boardQ1: "Tôi có cần visa vào Việt Nam không?",
+    boardA1: "Điều kiện nhập cảnh tùy theo hộ chiếu và có thể thay đổi. Trang visa của GoVietStay giữ điều kiện hiện hành kèm liên kết tới nguồn chính thức để bạn kiểm tra lại trước khi bay.",
+    boardQ2: "Nên dùng SIM hay eSIM, và đăng ký thế nào?",
+    boardA2: "Chúng tôi gom các lựa chọn eSIM và yêu cầu đăng ký vào một trang, để bạn chọn trước khi hạ cánh thay vì xếp hàng ở sân bay.",
+    boardQ3: "Từ sân bay về khách sạn thì đi bằng gì?",
+    boardA3: "Hãy cho chúng tôi số hiệu chuyến bay và tên khách sạn. Đội ngũ ở Đà Nẵng và Phú Quốc sẽ nói rõ cách đón, thời gian và chi phí trước khi bạn đặt.",
+    boardQ4: "Ăn gì ở Đà Nẵng và Hội An?",
+    boardA4: "Trang ẩm thực địa phương của chúng tôi liệt kê những món và quán mà đội ngũ ở đây thực sự ăn, không phải danh sách chép lại.",
+    boardQ5: "Người địa phương đi đâu mà khách du lịch bỏ lỡ?",
+    boardA5: "Bộ hướng dẫn Hidden Vietnam ghi lại những nơi yên tĩnh quanh Đà Nẵng kèm lời khuyên thật: đi lúc nào, mang gì và nên tôn trọng điều gì.",
   },
   en: {
     title: "GoVietStay Stories", subtitle: "Real people. Real stories. Real Vietnam.",
-    eyebrow: "VIETNAM, THROUGH PEOPLE WHO KNOW IT", lead: "Ask a local. Share a moment.",
-    leadEm: "Find what the guidebooks skip.",
+    eyebrow: "VIETNAM, THROUGH PEOPLE WHO KNOW IT", lead: "Every journey has a story.",
+    leadEm: "Ask a local. Share a moment. Find what the guidebooks skip.",
     intro: "Share a thought, a photo or a question. No perfect writing required. Just be yourself.",
     compose: "What's on your mind today?", question: "What would you like to ask?",
     stories: "Stories", questions: "Questions", all: "All posts", place: "Place (optional)",
@@ -124,6 +137,19 @@ const copy = {
     fab: "Share a moment", consent: "I took this photo (or have permission) and anyone clearly shown agrees. No children's faces.",
     consentNeeded: "Please confirm the consent box before sending a photo.", preview: "Photo preview",
     emptyTitle: "No posts yet", askLocal: "Ask a local",
+    boardTitle: "The questions guests ask us most",
+    boardSub: "Short answers drawn from GoVietStay's own guides. Ask your own and the local team replies in the thread.",
+    boardAsk: "Ask about this", boardGuide: "Open the guide",
+    boardQ1: "Do I need a visa for Vietnam?",
+    boardA1: "Entry conditions depend on your passport and do change. Our visa page keeps the current conditions with links to the official sources, so you can check again before you fly.",
+    boardQ2: "SIM or eSIM, and how does registration work?",
+    boardA2: "We keep the eSIM options and what registration asks for on one page, so you can sort it out before landing instead of queueing at the airport.",
+    boardQ3: "How do I get from the airport to my hotel?",
+    boardA3: "Send us your flight number and hotel name. The Da Nang and Phu Quoc team tells you how the pick-up works, how long it takes and what it costs before you book.",
+    boardQ4: "What should I eat in Da Nang and Hoi An?",
+    boardA4: "Our local food page lists the dishes and places the team here actually eats, not a copied ranking.",
+    boardQ5: "Where do locals go that visitors miss?",
+    boardA5: "The Hidden Vietnam guides collect quiet places around Da Nang with honest advice: when to go, what to bring and what to respect.",
   }
 };
 const fmt = (iso: string, lang: Lang) => new Date(iso).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US", {day:"numeric", month:"short", year:"numeric"});
@@ -462,7 +488,8 @@ export default function CommunityBoard({
       <div className={styles.heroGrain} aria-hidden="true" />
       <div className={styles.heroContent}>
         <p className={styles.eyebrow}>{moderation ? t.community : t.eyebrow}</p>
-        <h1>{moderation ? t.adminTitle : <>{t.lead} <em>{t.leadEm}</em></>}</h1>
+        <h1>{moderation ? t.adminTitle : t.lead}</h1>
+        {!moderation && <p className={styles.heroSupport}>{t.leadEm}</p>}
         <p>{moderation ? t.approval : t.intro}</p>
         {feedOpen && <div className={styles.heroActions}>
           <button type="button" className={styles.heroLink} onClick={()=>openComposer("story")}><IconCamera />{t.fab}</button>
@@ -542,6 +569,30 @@ export default function CommunityBoard({
               </button>
             </>}
         </div>}
+
+        {feedOpen && <section id="ask" className={styles.reveal} data-reveal>
+          <div className={styles.sectionHead}>
+            <h2>{t.boardTitle}</h2>
+            <p>{t.boardSub}</p>
+          </div>
+          <ol className={styles.journey}>
+            {([
+              [t.boardQ1, t.boardA1, "/visa", lang === "vi" ? "Visa và nhập cảnh" : "Visa and entry"],
+              [t.boardQ2, t.boardA2, "/esim", lang === "vi" ? "eSIM và dữ liệu" : "eSIM and data"],
+              [t.boardQ3, t.boardA3, "/travel", lang === "vi" ? "Đón sân bay" : "Airport pick-up"],
+              [t.boardQ4, t.boardA4, "/local-food", lang === "vi" ? "Ẩm thực địa phương" : "Local food"],
+              [t.boardQ5, t.boardA5, "/secret", lang === "vi" ? "Hidden Vietnam" : "Hidden Vietnam"],
+            ] as const).map(([q, a, href, label]) => <li className={styles.stop} key={href}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+              <div className={styles.stopActions}>
+                <Link href={href}>{label} →</Link>
+                <button type="button" onClick={()=>openComposer("question", q + "\n\n")}>{t.boardAsk}</button>
+              </div>
+            </li>)}
+          </ol>
+          <p className={styles.finePrint}>{t.editorial}</p>
+        </section>}
 
         {feedOpen && hidden.length > 0 && <section id="hidden" className={styles.reveal} data-reveal>
           <div className={styles.sectionHead}>
