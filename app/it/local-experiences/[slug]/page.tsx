@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ItalySupportFrame from '../../_seo/ItalySupportFrame';
 import { notFound } from 'next/navigation';
 import LocalExperienceDraftPage, { buildExperienceMetadata } from '../../../../components/LocalExperienceDraftPage';
 import { experienceSlugs, getExperience } from '../../../../lib/localExperienceDrafts';
@@ -16,8 +17,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const signature=findSignature(slug);
- if(signature)return <DaNangSignaturePage locale="it" experience={signature}/>;
+ if(signature)return <ItalySupportFrame topic={signature.copies.it.h1}><DaNangSignaturePage locale="it" experience={signature}/></ItalySupportFrame>;
  const draft=getExperience(slug);
  if(!draft)notFound();
- return <LocalExperienceDraftPage locale="it" experience={draft}/>;
+ return <ItalySupportFrame topic={draft.translations.it.name}><LocalExperienceDraftPage locale="it" experience={draft}/></ItalySupportFrame>;
 }
