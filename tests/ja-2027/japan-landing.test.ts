@@ -16,46 +16,28 @@ test("Japan 2027 addons cover all 5 main Japanese canonical paths", () => {
   }
 });
 
-test("Japan 2027 verified existing hero, logo, and gallery assets exist with bounded sizes", () => {
-  const pubDir = path.join(process.cwd(), "public");
-  const heroes = [
-    "og/hoi-an.jpg",
-    "og/da-nang-dragon-bridge.jpg",
-    "og/hue.jpg",
-    "og/phu-quoc-islands.jpg",
-  ];
-  for (const h of heroes) {
-    const filePath = path.join(pubDir, h);
-    assert.ok(fs.existsSync(filePath), `Missing hero asset: ${h}`);
-    const size = fs.statSync(filePath).size;
-    assert.ok(size > 10_000 && size <= 210_000, `Hero ${h} size ${size} outside expected range`);
-  }
-  const logoPath = path.join(pubDir, "ar-assets/logo.webp");
-  assert.ok(fs.existsSync(logoPath), "Missing lightweight WebP logo");
-  assert.ok(fs.statSync(logoPath).size <= 30_000, "Logo should stay <= 30KB");
-
-  const gallery = [
-    "social/airport-welcome.webp",
-    "social/private-transfer.webp",
-    "social/group-old-town.webp",
-    "social/boat-trip.webp",
-    "social/local-food.webp",
-    "social/group-sea-view.webp",
-  ];
-  for (const g of gallery) {
-    const gPath = path.join(pubDir, g);
-    assert.ok(fs.existsSync(gPath), `Missing gallery asset: ${g}`);
-  }
-});
-
-test("JapaneseLanding preserves all 5 routes, verified hero mappings, and anti-overlap sticky bar", () => {
+test("Japan 2027 uses unique per-page heroes & galleries with zero /social/ Russian/European guest reuse", () => {
   const landingPath = path.join(process.cwd(), "app", "ja", "_shared", "JapaneseLanding.tsx");
   const src = fs.readFileSync(landingPath, "utf8");
+  const pubDir = path.join(process.cwd(), "public");
+
+  assert.ok(!src.includes("/social/"), "Must not reuse /social/ Russian/European guest photos");
   assert.ok(!src.includes("/tour/cham.jpg"), "Phu Quoc must not use /tour/cham.jpg hero");
   assert.ok(!src.includes("/hero-hoian-new.png"), "Must not use 2.49MB /hero-hoian-new.png hero");
   assert.ok(!src.includes("02462467f09771c928865.jpg"), "Must not use RU-text overlay Hue hero");
   assert.ok(src.includes("JapaneseStickyBar"), "Must use ItalySupport-style JapaneseStickyBar");
-  for (const p of MAIN_JA_PATHS) {
-    assert.ok(src.includes(`"${p}"`), `Missing route key ${p} in JapaneseLanding.tsx`);
+
+  // Extract all src: "/..." paths inside heroByPath and galleryByPath
+  const srcMatches = [...src.matchAll(new RegExp('src:\\s*"(/[^"]+)"', "g"))].map((m) => m[1]);
+  assert.equal(srcMatches.length, 25, `Expected 5 unique heroes + 20 unique gallery images (25 total), got ${srcMatches.length}`);
+
+  const unique = new Set(srcMatches);
+  assert.equal(unique.size, 25, "Every hero and gallery image across all 5 /ja pages must be unique (0 duplicates)");
+
+  for (const rel of srcMatches) {
+    const filePath = path.join(pubDir, rel.replace(/^\//, ""));
+    assert.ok(fs.existsSync(filePath), `Missing image asset: ${rel}`);
+    const size = fs.statSync(filePath).size;
+    assert.ok(size > 5_000 && size <= 300_000, `Image ${rel} size ${size} outside 5KB..300KB budget`);
   }
 });

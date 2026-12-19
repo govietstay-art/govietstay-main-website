@@ -30,7 +30,7 @@ const EMAIL = "mailto:govietstay@gmail.com";
 const heroByPath: Record<string, { src: string; alt: string; credit?: string }> = {
   "/ja": {
     src: "/og/hoi-an.jpg",
-    alt: "ホイアン旧市街とランタンが灯る中部ベトナムの風景",
+    alt: "夕暮れのホイアン旧市街とトゥボン川に映るランタンの風景",
   },
   "/ja/da-nang": {
     src: "/og/da-nang-dragon-bridge.jpg",
@@ -38,12 +38,12 @@ const heroByPath: Record<string, { src: string; alt: string; credit?: string }> 
     credit: "写真: Daderot (Wikimedia Commons, CC0 1.0)",
   },
   "/ja/hoi-an": {
-    src: "/og/hoi-an.jpg",
-    alt: "夕暮れのホイアン旧市街とトゥボン川沿いの街並み",
+    src: "/taiwan/hoi-an-lantern-river.webp",
+    alt: "夜のトゥボン川に浮かぶホイアンのランタン灯籠流しと小舟",
   },
   "/ja/hue": {
     src: "/og/hue.jpg",
-    alt: "古都フエの王宮と歴史的な建築風景",
+    alt: "古都フエの王宮・午門と静かな夕暮れの歴史建築",
   },
   "/ja/phu-quoc": {
     src: "/og/phu-quoc-islands.jpg",
@@ -85,43 +85,124 @@ const toursByPath: Record<string, Array<{ title: string; meta: string; price: st
   ],
 };
 
-const gallery = [
-  {
-    src: "/social/airport-welcome.webp",
-    alt: "空港到着口での現地スタッフお出迎えの様子",
-    caption: "空港お出迎え・送迎",
-  },
-  {
-    src: "/social/private-transfer.webp",
-    alt: "専用車によるベトナム国内の快適なプライベート移動",
-    caption: "専用車プライベート移動",
-  },
-  {
-    src: "/social/group-old-town.webp",
-    alt: "ホイアン旧市街をゆったり歩く現地散策の雰囲気",
-    caption: "旧市街の落ち着いた散策",
-  },
-  {
-    src: "/social/boat-trip.webp",
-    alt: "透き通った海を進むベトナムの島巡りボート体験",
-    caption: "島巡り・海の一日",
-  },
-  {
-    src: "/social/local-food.webp",
-    alt: "現地ならではのベトナム料理と食体験",
-    caption: "ローカル料理と食文化",
-  },
-  {
-    src: "/social/group-sea-view.webp",
-    alt: "海を望む中部ベトナムの開放的な景色",
-    caption: "海と景色を楽しむ時間",
-  },
-];
+const galleryByPath: Record<string, Array<{ src: string; alt: string; caption: string }>> = {
+  "/ja": [
+    {
+      src: "/taiwan/saigon-river-blue-hour.webp",
+      alt: "夕暮れのホーチミン・サイゴン川と街並みのブルーアワー",
+      caption: "南部ホーチミン・サイゴン川の夕景",
+    },
+    {
+      src: "/taiwan/hue-imperial-city.webp",
+      alt: "古都フエ王宮・午門の荘厳な佇まい",
+      caption: "世界遺産・古都フエの王宮建築",
+    },
+    {
+      src: "/taiwan/mi-quang.webp",
+      alt: "中部ベトナム名物・具だくさんの本場ミークアン",
+      caption: "中部ベトナムの郷土料理・ミークアン",
+    },
+    {
+      src: "/hotels-boutique-stay.webp",
+      alt: "緑豊かな庭を望む落ち着いたベトナムのブティックホテル客室",
+      caption: "落ち着いた滞在空間とゆったりした旅",
+    },
+  ],
+  "/ja/da-nang": [
+    {
+      src: "/og/ba-na-hills.jpg",
+      alt: "青空の下に広がるバーナーヒルズ・ゴールデンブリッジ",
+      caption: "バーナーヒルズ・ゴールデンブリッジ",
+    },
+    {
+      src: "/og/da-nang.jpg",
+      alt: "穏やかなエメラルド色の海が広がるダナン海岸とソンチャ半島",
+      caption: "ダナンの穏やかな海とソンチャ半島",
+    },
+    {
+      src: "/og/marble-mountains.jpg",
+      alt: "五行山（マーブルマウンテン）の静謐な洞窟と仏像",
+      caption: "五行山（マーブルマウンテン）の洞窟寺院",
+    },
+    {
+      src: "/taiwan/guides/massage.webp",
+      alt: "清潔で落ち着いた雰囲気のベトナム現地スパ・マッサージ空間",
+      caption: "旅の疲れを癒やす落ち着いたスパ空間",
+    },
+  ],
+  "/ja/hoi-an": [
+    {
+      src: "/tour/hoi-an-coconut-forest/gallery/hoi-an-ancient-house.webp",
+      alt: "歴史ある木造建築が残るホイアン旧市街の伝統的な古民家",
+      caption: "旧市街に佇む伝統的な古民家建築",
+    },
+    {
+      src: "/tour/hoianmemories.jpg",
+      alt: "ホイアンの歴史を光と水で表現する夜の野外公演ホイアン・メモリーズ",
+      caption: "夜の文化公演・ホイアン・メモリーズ",
+    },
+    {
+      src: "/taiwan/guides/coconut.webp",
+      alt: "水椰子が生い茂るカムタイン・ココナッツ村（バイマウ）",
+      caption: "カムタイン・ココナッツ村の自然体験",
+    },
+    {
+      src: "/taiwan/cham-islands-snorkel.webp",
+      alt: "ホイアン沖・チャム島の透明度の高い海と岩場",
+      caption: "チャム島の澄んだ海とシュノーケリング",
+    },
+  ],
+  "/ja/hue": [
+    {
+      src: "/taiwan/hue-train-coast.webp",
+      alt: "緑豊かな山間の石橋を渡るダナン〜フエ間の景観列車",
+      caption: "山間を抜けるダナン〜フエ景観列車",
+    },
+    {
+      src: "/taiwan/hai-van-pass.webp",
+      alt: "深い緑の尾根を縫うように走るハイヴァン峠の絶景ルート",
+      caption: "ハイヴァン峠の雄大な山岳ドライブ",
+    },
+    {
+      src: "/taiwan/guides/heritage-train.webp",
+      alt: "森に囲まれた橋梁を進む中部ベトナムのヘリテージトレイン",
+      caption: "車窓から景色を楽しむヘリテージトレイン",
+    },
+    {
+      src: "/og/heritage-train.jpg",
+      alt: "古都フエへと続く人気の鉄道ルートと自然の風景",
+      caption: "古都フエへ続くゆったりした鉄道旅",
+    },
+  ],
+  "/ja/phu-quoc": [
+    {
+      src: "/taiwan/guides/pq-cable-car.webp",
+      alt: "エメラルド色の海の上を進むフーコック・ホントムケーブルカー",
+      caption: "海上を渡るホントム・ケーブルカー",
+    },
+    {
+      src: "/taiwan/guides/pq-long-beach.webp",
+      alt: "ヤシの木と白い砂浜がゆるやかに続くフーコックのロングビーチ",
+      caption: "穏やかな波と白砂のロングビーチ",
+    },
+    {
+      src: "/taiwan/guides/pq-snorkel-boat.webp",
+      alt: "サンゴ礁が透けて見えるフーコック南部の海とボートツアー",
+      caption: "南部離島の透明な海とボート体験",
+    },
+    {
+      src: "/taiwan/guides/pq-sunset-town.webp",
+      alt: "黄金色の夕日に包まれるフーコック南部サンセットタウン",
+      caption: "夕暮れのサンセットタウンと港の景色",
+    },
+  ],
+};
 
 export default function JapaneseLanding({ config }: { config: JapaneseLandingConfig }) {
   const url = `https://www.govietstay.com${config.canonicalPath}`;
   const hero = heroByPath[config.canonicalPath] ?? heroByPath["/ja"];
   const tours = toursByPath[config.canonicalPath] ?? toursByPath["/ja"];
+  const gallery = galleryByPath[config.canonicalPath] ?? galleryByPath["/ja"];
   const addon = japan2027AddonsByPath[config.canonicalPath] ?? japan2027AddonsByPath["/ja"];
   const schema = {
     "@context": "https://schema.org",
