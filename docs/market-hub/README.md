@@ -22,6 +22,24 @@ First consumer: `/it` (GVS-IT-2027, ops-hub #34). Built once to be reused by EN,
 4. In the hub `page.tsx`, keep the existing `metadata` (title, description, canonical, hreflang, OG) and compose the blocks. Wrap in `<main className={s.page} lang="…">`.
 5. Add a coverage test like `tests/market-hub/finder.test.ts` (every landing linked once, prices match source) and extend the market's SEO check script.
 
+## South satellites (static HTML: saigon / muine / phumy / longthanh)
+
+| Path (south repo) | Role |
+|---|---|
+| `market-signature.css` | Signature 2027 layer, class-scoped (`html.gvs-signature`). Same look as `ru-signature.css`, reusable by any market. |
+| `market-signature.js` | Floating Telegram/WhatsApp bar fades out while an inline WhatsApp/Telegram link is on screen (no overlap at 360/390). |
+
+Opt a market's pages in: add `class="gvs-signature"` to `<html>`, link `/market-signature.css` + `<script src="/market-signature.js" defer>` before `</head>`, and add `<p class="gvs-market-hub"><a href="https://www.govietstay.com/<market>">…</a></p>` before `</footer>`. No URL, robots, sitemap or schema change.
+
+## Acceptance procedure for any market (Build once – reuse)
+
+1. **Inventory**: all sitemaps (`/sitemap.xml`, `/visa-`, `/stays-`, `/free-esim-`, `/travel-kit-sitemap.xml`, `/local-experiences/sitemap.xml`), South `sitemaps/*.xml` **and** `vercel.json` rewrites (noindex routes are often outside sitemaps).
+2. **Baseline** before changes: `node scripts/market-qa/snaplist.mjs <origin> urls.txt base.json` (Main, on `next start`); South static audit of the HTML files.
+3. Implement with the shared blocks above; market text only in the adapter.
+4. **Verify**: snaplist again and diff (must be 0 metadata diffs, 0 links lost); `CHROME_PATH=… node scripts/market-qa/qa-all.mjs` (360/390/1440); `node scripts/market-qa/contact-overlap.mjs`; existing CI scripts; previews must send `X-Robots-Tag: noindex`.
+5. **Data**: compare displayed prices with Admin (Supabase `tours`, read-only) and Product Registry; list conflicts for CEO instead of changing them (template: `docs/market-hub/it-2027-data-reconciliation.md`).
+6. **Report**: per-URL checklist (template: `docs/market-hub/it-2027-url-checklist.md`) in ops-hub #36 + market issue.
+
 ## Guarantees encoded for /it
 
 - All 30 registry landings appear exactly once in the journey (test), plus eSIM, social, wedding, villas and the four policy pages.
@@ -33,4 +51,5 @@ First consumer: `/it` (GVS-IT-2027, ops-hub #34). Built once to be reused by EN,
 
 - Product Registry (`data/products`) has no `it` locale, so the comparison does not yet show duration/inclusions; adding `it` text to registry products would let `FinderItem` carry them without new logic.
 - Map/Favorites/Planner (RU modules) are not used on `/it` yet: `Atlas.tsx`/`RuTourDiscovery.tsx` contain Russian strings and must be localized through an adapter first.
-- Telegram link has no `start=` attribution (pending owner decision on bot allowlist).
+- Telegram link has no `start=` attribution on Main /it (South Saigon IT uses `it_saigon`); pending owner decision.
+- Travel Kit (shared EN/RU/IT app) keeps its own bottom navigation; no Italian Telegram bar added there.
