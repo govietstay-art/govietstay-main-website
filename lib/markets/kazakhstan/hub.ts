@@ -77,9 +77,9 @@ export const kazakhstanQuickAnswers: HelpTopic[] = [
 
 /* ---------- 3. Destination chooser and comparison (new, extractable) ---------- */
 export const kazakhstanDestinations = [
-  { key: "phuquoc", season: "ЗИМНИЙ ОТДЫХ", title: "Фукуок", text: "Пляж, острова и неспешный отпуск у моря. Для зимних каникул и семей, которым нужно тепло и покой.", href: "/kz/phu-quoc-tours-russian", cta: "Экскурсии на Фукуоке", image: "/tour/phuquoc/tour-05-1.jpg", alt: "Остров на Фукуоке, фото GoVietStay" },
-  { key: "danang", season: "ГОРОД И МОРЕ", title: "Дананг", text: "Город у моря с широкими пляжами, Бана Хиллс и Мраморными горами. Хорошая база для коротких поездок.", href: "/kz/danang-tours-russian", cta: "Экскурсии в Дананге", image: "/tour/bana.jpg", alt: "Золотой мост на Бана Хиллс, фото GoVietStay" },
-  { key: "hoian", season: "ВЕЧЕРА И ТРАДИЦИИ", title: "Хойан и Хюэ", text: "Старый город с фонарями и лодки в кокосовом лесу. Хюэ планируют отдельным днём: туда долгая дорога, поэтому её не совмещают с Хойаном.", href: "/kz/hoi-an-coconut-forest", cta: "Программы в Хойане", image: "/tour/coconut.jpg", alt: "Кокосовый лес в Хойане, фото GoVietStay" },
+  { key: "phuquoc", season: "ЗИМНИЙ ОТДЫХ", title: "Фукуок", text: "Пляж, острова и неспешный отпуск у моря. Для зимних каникул и семей, которым нужно тепло и покой.", href: "/kz/phu-quoc-tours-russian", cta: "Экскурсии на Фукуоке", image: "/og/phu-quoc-sunset.jpg", alt: "Закат над островами Фукуока, фото GoVietStay" },
+  { key: "danang", season: "ГОРОД И МОРЕ", title: "Дананг", text: "Город у моря с широкими пляжами, Бана Хиллс и Мраморными горами. Хорошая база для коротких поездок.", href: "/kz/danang-tours-russian", cta: "Экскурсии в Дананге", image: "/og/da-nang.jpg", alt: "Побережье Дананга, фото GoVietStay" },
+  { key: "hoian", season: "ВЕЧЕРА И ТРАДИЦИИ", title: "Хойан и Хюэ", text: "Старый город с фонарями и лодки в кокосовом лесу. Хюэ планируют отдельным днём: туда долгая дорога, поэтому её не совмещают с Хойаном.", href: "/kz/hoi-an-coconut-forest", cta: "Программы в Хойане", image: "/og/hoi-an.jpg", alt: "Старый город Хойан на закате, фото GoVietStay" },
 ];
 
 export const kazakhstanCompare = {
@@ -227,7 +227,6 @@ export const kazakhstanGuestGallery = [
   { src: "/tour/cham-island/guest-on-island.jpg", alt: "Гости GoVietStay на Чамских островах" },
   { src: "/tour/hoi-an-coconut-forest/gallery/basket-boat-guests.webp", alt: "Гости GoVietStay в корзинной лодке, Хойан" },
   { src: "/happy-travelers/Russian Phu Quoc.jpg", alt: "Гости GoVietStay на Фукуоке" },
-  { src: "/happy-travelers/02462467f09771c928865.jpg", alt: "Гости GoVietStay во время поездки" },
 ];
 
 /* ---------- 7. Per-page native advice (new, unique per URL; no prices, no unverified facts) ---------- */

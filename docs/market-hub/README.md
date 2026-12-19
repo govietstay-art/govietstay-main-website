@@ -57,3 +57,7 @@ Opt a market's pages in: add `class="gvs-signature"` to `<html>`, link `/market-
 ## Second consumer: `/kz` (GVS-KZ-2027, ops-hub #37)
 
 Adapter `lib/markets/kazakhstan/hub.ts`; hub `app/kz/page.tsx`; satellites `app/kz/_seo/KazakhstanPage.tsx`; contact bar `app/kz/_seo/KazakhstanSupport.tsx`. Reports: `kz-2027-report.md`, `kz-2027-url-checklist.md`. Language standard for every market: `native-voice-standard.md`. New QA helpers: `scripts/market-qa/freeze.mjs` (SEO freeze capture/compare against live production) and `shots.mjs` (desktop/mobile screenshots). `HubHero` gained an additive `leadAs="h2"` for markets whose indexed H2 sits under the H1.
+
+## Image uniqueness (mandatory)
+See [image-uniqueness-standard.md](image-uniqueness-standard.md): one product, one photo; no repeats or look-alikes per page/group; verify visually; run scripts/market-qa/image-dups.mjs before release.
+

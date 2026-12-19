@@ -55,14 +55,14 @@ export default function KazakhstanHub(){
       <div className={k.sectionHead}><p className={s.eyebrow}>02 · ФУКУОК</p><h2 className={s.h2}>Resort уже куплен? Выбирайте только нужные активности.</h2><span>3/4 острова, Хон Тхом, закат, кальмары, private и яхта.</span><p className={s.inlineLinks}><a href="/kz/phu-quoc-tours-russian">Все экскурсии →</a></p></div>
       <div className={`${k.feats} ${k.three}`}>
         {cards(featured.slice(4))}
-        <a className={k.feat} href="/kz/phu-quoc-private-sailing"><div className={k.featPhoto}><img src="/tour/phuquoc/tour-08-1.jpg" alt="Частный парусный маршрут на Фукуоке" width={640} height={480} loading="lazy" decoding="async"/><span>ЧАСТНЫЙ МАРШРУТ</span></div><div className={k.featBody}><h3>Частный парусный маршрут</h3><div className={k.featFoot}><strong>{kazakhstanPriceText("phu-quoc-private-sailing")}</strong><b>Смотреть →</b></div></div></a>
+        <a className={k.feat} href="/kz/phu-quoc-private-sailing"><div className={k.featPhoto}><img src="/tour/phuquoc/partner-2026/pq-08.jpg" alt="Частный парусный маршрут на Фукуоке" width={640} height={480} loading="lazy" decoding="async"/><span>ЧАСТНЫЙ МАРШРУТ</span></div><div className={k.featBody}><h3>Частный парусный маршрут</h3><div className={k.featFoot}><strong>{kazakhstanPriceText("phu-quoc-private-sailing")}</strong><b>Смотреть →</b></div></div></a>
       </div>
     </div></section>
 
     <ExperienceFinder id="podbor" items={kazakhstanFinderItems} regions={kazakhstanRegions} formats={kazakhstanFinderFormats} copy={kazakhstanFinderCopy}/>
 
     <section className={s.section} id="family" aria-label="Семья и индивидуальные программы"><div className={`${s.wrap} ${k.family}`}>
-      <div><img src="/happy-travelers/02462467f09771c928865.jpg" alt="Семья на экскурсии с GoVietStay" width={800} height={600} loading="lazy" decoding="async"/></div>
+      <div><img src="/tour/phuquoc/tour-02-2.jpg" alt="Белый пляж на Фукуоке, где удобно отдыхать с детьми" width={800} height={600} loading="lazy" decoding="async"/></div>
       <div><p className={s.eyebrow}>03 · СЕМЬЯ / PRIVATE</p><h2>Сначала скажите, кто едет. Потом строим маршрут.</h2><div className={k.askList}>{["Сколько гостей?","Возраст детей?","Есть старшие родители?","Что любите?","Что точно не хотите?"].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}</div><p className={s.inlineLinks}><a href="/kz/family-tours-danang">Семейные маршруты →</a></p></div>
     </div></section>
 
@@ -95,7 +95,7 @@ export default function KazakhstanHub(){
       <p className={s.inlineLinks}><a href="https://www.govietstay.com/social">Официальные каналы и страница бренда GoVietStay →</a></p>
     </div></section>
 
-    <section className={s.section} aria-label="Связаться"><div className={s.wrap}><div className={k.final}><img src="/tour/cham-island/guest-pickup.jpg" alt="Команда GoVietStay встречает гостей" width={800} height={600} loading="lazy" decoding="async"/><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a className={s.btnWa} href={kazakhstanHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a><p className={k.thanks}>Қош келдіңіз! Ответим в WhatsApp на русском.</p></div></div></div></section>
+    <section className={s.section} aria-label="Связаться"><div className={s.wrap}><div className={k.final}><img src="/tommy/hoi-an-night-hero.png" alt="Набережная Хойана вечером" width={800} height={600} loading="lazy" decoding="async"/><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a className={s.btnWa} href={kazakhstanHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a><p className={k.thanks}>Қош келдіңіз! Ответим в WhatsApp на русском.</p></div></div></div></section>
 
     <KazakhstanSupport whatsappUrl={wa}/>
   </main>

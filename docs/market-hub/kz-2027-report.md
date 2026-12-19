@@ -95,3 +95,13 @@ Everything is in one branch/PR. Revert the PR merge commit (`git revert -m 1 <me
 - Images: hero changed from the airport-welcome photo to the baseline /tour/bana.jpg landscape (no identifiable guests); support-timeline image changed from each-family.webp to /tour/phuquoc/tour-05-1.jpg (beach, no people); group-old-town.webp removed from the guest strip. Remaining people photos in /kz are the ones the indexed baseline page already used (guest strip, family block, final CTA, Ba Na gallery) plus the founder's own portrait. Consent for those baseline photos is not documented in the repo and is left unchanged on purpose (SEO freeze / not new placements); it is the owner's record to keep.
 - Native voice: replaced "Private", "Private и семья", "resort" in new copy with Russian wording; Hue is planned as its own day, not combined with Hoi An; removed new visa figures from the short answer (links to the visa guide and its official sources); removed unverified seasonal-weather claims and the invented Kazakh phrase. Kazakh kept: *Қош келдіңіз*, *Рақмет*, checked against public phrasebooks (Glossika, Preply). No native human reviewer was available; this limitation stands.
 - Gates re-run on the final head: tsc clean, build OK, 10/10 tests, freeze 31/31 = 0 failures, responsive 31x3 clean, contact overlap 0, other markets (IT hub + 2 landings, RU home + 2 pages, EN /travel, home) 0 diffs vs production.
+
+## Image uniqueness fix (post go-live, owner directive 19/12/2026)
+
+- Every one of the 30 satellites now has its own hero (see lib/kazakhstanVisuals.ts); previously all Da Nang pages shared the Golden Bridge and all Phu Quoc pages one beach.
+- Hub finder/directory cards, destination chooser, private-sailing card, family block and final CTA no longer reuse another product's photo.
+- Galleries are filled from a regional pool of real non-identifying scenery, and drop any photo already used as the page hero or a related-card hero.
+- og:image / twitter:image are pinned to the original images (getKazakhstanOgImage), so the SEO freeze still compares 31/31 = 0 failures.
+- Cartoon promo graphic and the airport/pickup guest photos removed from the new placements; kz-2027-images evidence = before (production) vs after for 6 pages.
+- Gates: tsc clean, build OK, 10/10 tests, freeze 31/31, 31x3 responsive, contact overlap 0, image-dups clean on all 30 satellites (no repeated or look-alike photo per page). On the hub the same product appears in both finder and directory with the same photo (accepted); no two different products share a photo.
+- Files touched: Kazakhstan only (lib/kazakhstanVisuals.ts, pp/kz/*, lib/markets/kazakhstan/hub.ts) plus docs and the QA script. No RU/EN/IT file changed.
