@@ -55,10 +55,10 @@ export const kazakhstanHero = {
     "private для семьи",
   ],
   image: {
-    src: "/tour/bana.jpg",
+    src: "/kz/hero-ba-na-golden-bridge.webp",
     alt: "Золотой мост на Бана Хиллс близ Дананга",
     width: 739,
-    height: 1600,
+    height: 554,
     caption: "Золотой мост, Бана Хиллс · фото GoVietStay",
   },
 };
