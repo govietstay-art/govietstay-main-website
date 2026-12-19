@@ -95,6 +95,50 @@ Nothing is attributed to a guest, no post, review, rating or member count is inv
 factual claim is made: each answer describes where the current information lives rather than
 restating a figure that could go stale. The block is labelled "GoVietStay editorial".
 
+## 6c. Hero revision (CEO: the first photo was too dark)
+
+The dark Hoi An night river is replaced by a **bright, naturally lit real GoVietStay photo of Da Nang**
+— the Lady Buddha headland above the bay, daylight, gently warmed (+7 % brightness, +8 % saturation),
+served as WebP with a 760 w variant for phones. The heavy veil over the whole picture is gone:
+readability now comes from a **scrim under the text only**, so the photograph itself stays bright.
+Measured after the change: accessibility 100, contrast audit pass, LCP 2.6 s, performance 65.
+
+## 6d. Signature motion — the journey path
+
+One recognisable brand motion, not decoration: a **lantern-gold travel line draws itself between the
+three doors** with a lantern dot on each stop. Vertical beside the cards on phones, horizontal beneath
+them on desktop, so it is visible on a phone without hovering. It animates on `transform` only, starts
+from `IntersectionObserver`, and is static under `prefers-reduced-motion` (verified: the line's
+computed transform is `none` and every revealed block is fully opaque).
+
+## 6e. Order of the page
+
+The real member feed now sits **directly after the composer**, as acceptance asked. The editorial
+Ask a Local board, Hidden Vietnam, the welcome-film slot and the Google Maps block follow it. When
+there are no posts yet, the empty state offers three useful next steps instead of a dead end.
+
+## 6f. Google Maps — safe, optional, no API
+
+Only for people who actually travelled with GoVietStay, and available to everyone regardless of how
+their trip went:
+
+- **"GoVietStay on Google Maps"** opens the verified Google Business Profile short link the rest of
+  the site already uses (`maps.app.goo.gl/znWBmL8zPKEJqnoW6`), in a new tab with
+  `rel="noopener noreferrer nofollow"`. It is labelled as the profile, **not** as a review form.
+- **"Copy the text I wrote"** copies only what the visitor typed themselves, only when they press it.
+  It is disabled while the composer is empty. No template, no rating, no suggested wording, no AI
+  text, nothing written to the clipboard automatically.
+- Three rules are printed on the block itself: optional and unrelated to posting here; no gift,
+  discount or reward in exchange for a review; you write it yourself and publish with your own
+  Google account.
+- Nothing is sent to Google: no post, no photo, no personal data, no Google identity linking, no
+  tracking, no quota, no selective routing of happy customers, no review gating.
+- No new API, dependency, database object or shared layout change.
+
+If the owner supplies the exact *"Get more reviews"* link from Business Profile, it is a one-constant
+change to point a dedicated "Write a review" button at it. Until then the block deliberately does not
+claim to open a review form.
+
 ## 7. Evidence
 
 `docs/community-2027/evidence/`: before/after at 390 px and 1440 px, and the reduced-motion render.

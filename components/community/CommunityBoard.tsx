@@ -11,6 +11,10 @@ const db = url && key ? createClient(url, key) : null;
 const BUCKET = "gvs-community-images";
 const PLACES = ["Da Nang", "Hoi An", "Hue", "Phu Quoc", "Other Vietnam"] as const;
 const WHATSAPP = "https://wa.me/84937762607";
+/* GoVietStay's own verified Google Business Profile, the same short link the rest of the
+   site already uses. It opens the public profile — it does not claim to be a review form,
+   and nothing is ever posted to Google from here. */
+const kazakhstanMapsProfile = "https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic";
 
 /** Real GoVietStay editorial, passed in from the server page. Never a member post. */
 export type HiddenSpot = { slug: string; number: string; title: string; subtitle: string; area: string; image: string };
@@ -92,6 +96,16 @@ const copy = {
     boardA3: "Hãy cho chúng tôi số hiệu chuyến bay và tên khách sạn. Đội ngũ ở Đà Nẵng và Phú Quốc sẽ nói rõ cách đón, thời gian và chi phí trước khi bạn đặt.",
     boardQ4: "Ăn gì ở Đà Nẵng và Hội An?",
     boardA4: "Trang ẩm thực địa phương của chúng tôi liệt kê những món và quán mà đội ngũ ở đây thực sự ăn, không phải danh sách chép lại.",
+    mapsTitle: "Bạn đã đi cùng GoVietStay?",
+    mapsLead: "Nếu muốn, bạn có thể chia sẻ trải nghiệm thật của mình trên Google Maps. Viết gì là tùy bạn, khen hay chê đều được.",
+    mapsRule1: "Hoàn toàn tự nguyện và không liên quan đến việc bạn đăng bài ở đây.",
+    mapsRule2: "Chúng tôi không tặng quà, giảm giá hay bất kỳ ưu đãi nào để đổi lấy đánh giá.",
+    mapsRule3: "Bạn tự viết bằng lời của mình và đăng bằng tài khoản Google của bạn. Chúng tôi không đăng thay bạn.",
+    mapsOpen: "GoVietStay trên Google Maps",
+    mapsCopy: "Sao chép đoạn tôi vừa viết",
+    mapsCopied: "Đã sao chép đoạn bạn viết. Bạn có thể dán, sửa lại rồi tự đăng nếu muốn.",
+    mapsFine: "Chúng tôi không chuyển bài viết, ảnh hay dữ liệu của bạn sang Google.",
+    mapsPolicy: "Chính sách nội dung của Google",
     boardQ5: "Người địa phương đi đâu mà khách du lịch bỏ lỡ?",
     boardA5: "Bộ hướng dẫn Hidden Vietnam ghi lại những nơi yên tĩnh quanh Đà Nẵng kèm lời khuyên thật: đi lúc nào, mang gì và nên tôn trọng điều gì.",
   },
@@ -148,6 +162,16 @@ const copy = {
     boardA3: "Send us your flight number and hotel name. The Da Nang and Phu Quoc team tells you how the pick-up works, how long it takes and what it costs before you book.",
     boardQ4: "What should I eat in Da Nang and Hoi An?",
     boardA4: "Our local food page lists the dishes and places the team here actually eats, not a copied ranking.",
+    mapsTitle: "Have you travelled with GoVietStay?",
+    mapsLead: "If you'd like, you're welcome to share your honest experience on Google Maps. What you write is entirely yours — good or bad.",
+    mapsRule1: "Completely optional, and unrelated to whether you post here.",
+    mapsRule2: "We never offer gifts, discounts or anything else in return for a review.",
+    mapsRule3: "You write it in your own words and publish it with your own Google account. We never post for you.",
+    mapsOpen: "GoVietStay on Google Maps",
+    mapsCopy: "Copy the text I wrote",
+    mapsCopied: "Your own text is copied. Paste it, edit it and publish it yourself if you want to.",
+    mapsFine: "We do not send your post, photos or any personal data to Google.",
+    mapsPolicy: "Google's content policy",
     boardQ5: "Where do locals go that visitors miss?",
     boardA5: "The Hidden Vietnam guides collect quiet places around Da Nang with honest advice: when to go, what to bring and what to respect.",
   }
@@ -414,7 +438,7 @@ export default function CommunityBoard({
     if (!["image/jpeg","image/png","image/webp"].includes(f.type) || f.size > 5*1024*1024) {
       setMessage(t.smallFile); event.target.value = ""; return;
     }
-    setPicture(f); setMessage("");
+    setPicture(f); setConsent(false); setMessage("");
   }
 
   async function submitComment(postId: string) {
@@ -455,6 +479,15 @@ export default function CommunityBoard({
     setBusy(false); await loadFeed();
   }
 
+  /* Copies only what the visitor has written themselves, and only when they ask.
+     No template, no rating, no AI text, nothing automatic. */
+  async function copyOwnText() {
+    const own = body.trim();
+    if (!own) return;
+    try { await navigator.clipboard.writeText(own); setMessage(t.mapsCopied); }
+    catch { window.prompt(t.mapsCopy, own); }
+  }
+
   async function sharePost(id: string) {
     const shareUrl = window.location.origin + "/community/post/" + id;
     try { await navigator.clipboard.writeText(shareUrl); setMessage(lang === "vi" ? "Đã sao chép liên kết bài viết." : "Story link copied."); }
@@ -482,7 +515,9 @@ export default function CommunityBoard({
 
     <section className={styles.hero} ref={heroRef}>
       <div className={styles.heroMedia} aria-hidden="true">
-        <img src="/community/hero-hoi-an.webp" alt="" width={1068} height={736} fetchPriority="high" decoding="async" />
+        <img src="/community/hero-da-nang.webp"
+          srcSet="/community/hero-da-nang-sm.webp 760w, /community/hero-da-nang.webp 1280w"
+          sizes="100vw" alt="" width={1280} height={687} fetchPriority="high" decoding="async" />
       </div>
       <div className={styles.heroVeil} aria-hidden="true" />
       <div className={styles.heroGrain} aria-hidden="true" />
@@ -501,7 +536,8 @@ export default function CommunityBoard({
       </div>
     </section>
 
-    {feedOpen && <div className={styles.doors}>
+    {feedOpen && <div className={styles.doors} data-reveal>
+      <span className={`${styles.doorsLine} ${styles.reveal}`} data-reveal aria-hidden="true" />
       <button type="button" className={`${styles.door} ${styles.reveal}`} data-reveal onClick={()=>openComposer("story")}>
         <span className={styles.doorMark}><IconCamera /></span>
         <span><b>{t.doorMoment}</b><small>{t.doorMomentSub}</small></span>
@@ -557,60 +593,6 @@ export default function CommunityBoard({
           </label>}
           <p className={styles.finePrint}>{t.autoDraft} {t.approval}</p>
         </form>}
-
-        {feedOpen && welcomeFilm && <div className={`${styles.film} ${styles.reveal}`} data-reveal>
-          {filmPlaying
-            ? <video src={welcomeFilm.src} poster={welcomeFilm.poster} controls autoPlay playsInline preload="none" />
-            : <>
-              <img src={welcomeFilm.poster} alt="" width={1200} height={750} loading="lazy" decoding="async" />
-              <button type="button" className={styles.filmOverlay} onClick={()=>setFilmPlaying(true)}>
-                <span className={styles.filmPlay} aria-hidden="true">▶</span>
-                <span><b>{t.filmTitle}</b><small>{t.filmSub}</small></span>
-              </button>
-            </>}
-        </div>}
-
-        {feedOpen && <section id="ask" className={styles.reveal} data-reveal>
-          <div className={styles.sectionHead}>
-            <h2>{t.boardTitle}</h2>
-            <p>{t.boardSub}</p>
-          </div>
-          <ol className={styles.journey}>
-            {([
-              [t.boardQ1, t.boardA1, "/visa", lang === "vi" ? "Visa và nhập cảnh" : "Visa and entry"],
-              [t.boardQ2, t.boardA2, "/esim", lang === "vi" ? "eSIM và dữ liệu" : "eSIM and data"],
-              [t.boardQ3, t.boardA3, "/travel", lang === "vi" ? "Đón sân bay" : "Airport pick-up"],
-              [t.boardQ4, t.boardA4, "/local-food", lang === "vi" ? "Ẩm thực địa phương" : "Local food"],
-              [t.boardQ5, t.boardA5, "/secret", lang === "vi" ? "Hidden Vietnam" : "Hidden Vietnam"],
-            ] as const).map(([q, a, href, label]) => <li className={styles.stop} key={href}>
-              <h3>{q}</h3>
-              <p>{a}</p>
-              <div className={styles.stopActions}>
-                <Link href={href}>{label} →</Link>
-                <button type="button" onClick={()=>openComposer("question", q + "\n\n")}>{t.boardAsk}</button>
-              </div>
-            </li>)}
-          </ol>
-          <p className={styles.finePrint}>{t.editorial}</p>
-        </section>}
-
-        {feedOpen && hidden.length > 0 && <section id="hidden" className={styles.reveal} data-reveal>
-          <div className={styles.sectionHead}>
-            <h2>{t.hiddenTitle}</h2>
-            <p>{t.hiddenSub}</p>
-          </div>
-          <div className={styles.rail}>
-            {hidden.map(spot => <Link className={styles.railCard} key={spot.slug} href={"/secret/" + spot.slug}>
-              <img src={spot.image} alt="" width={600} height={420} loading="lazy" decoding="async" />
-              <span className={styles.railBody}>
-                <span className={styles.railNum}>{spot.number} · {spot.area}</span>
-                <b>{spot.title}</b>
-                <small>{spot.subtitle}</small>
-              </span>
-            </Link>)}
-          </div>
-          <p className={styles.finePrint}>{t.editorial} · <Link href="/secret">/secret</Link></p>
-        </section>}
 
         {feedOpen && <div className={styles.sectionHead}>
           <h2>{t.feedTitle}</h2>
@@ -688,7 +670,81 @@ export default function CommunityBoard({
           <div className={styles.empty}>
             <b>{moderation?t.moderationEmpty:posts.length?t.emptyFilter:t.emptyTitle}</b>
             {!moderation && !posts.length && <span>{t.empty}</span>}
+            {!moderation && !posts.length && <div className={styles.emptyLinks}>
+              <button type="button" onClick={()=>openComposer("story")}>{t.fab}</button>
+              <Link href="/secret">{t.doorHidden} →</Link>
+              <Link href="/visa">{lang === "vi" ? "Visa và nhập cảnh" : "Visa and entry"} →</Link>
+            </div>}
           </div>}
+
+        {feedOpen && welcomeFilm && <div className={`${styles.film} ${styles.reveal}`} data-reveal>
+          {filmPlaying
+            ? <video src={welcomeFilm.src} poster={welcomeFilm.poster} controls autoPlay playsInline preload="none" />
+            : <>
+              <img src={welcomeFilm.poster} alt="" width={1200} height={750} loading="lazy" decoding="async" />
+              <button type="button" className={styles.filmOverlay} onClick={()=>setFilmPlaying(true)}>
+                <span className={styles.filmPlay} aria-hidden="true">▶</span>
+                <span><b>{t.filmTitle}</b><small>{t.filmSub}</small></span>
+              </button>
+            </>}
+        </div>}
+
+        {feedOpen && <section id="ask" className={styles.reveal} data-reveal>
+          <div className={styles.sectionHead}>
+            <h2>{t.boardTitle}</h2>
+            <p>{t.boardSub}</p>
+          </div>
+          <ol className={styles.journey}>
+            {([
+              [t.boardQ1, t.boardA1, "/visa", lang === "vi" ? "Visa và nhập cảnh" : "Visa and entry"],
+              [t.boardQ2, t.boardA2, "/esim", lang === "vi" ? "eSIM và dữ liệu" : "eSIM and data"],
+              [t.boardQ3, t.boardA3, "/travel", lang === "vi" ? "Đón sân bay" : "Airport pick-up"],
+              [t.boardQ4, t.boardA4, "/local-food", lang === "vi" ? "Ẩm thực địa phương" : "Local food"],
+              [t.boardQ5, t.boardA5, "/secret", lang === "vi" ? "Hidden Vietnam" : "Hidden Vietnam"],
+            ] as const).map(([q, a, href, label]) => <li className={styles.stop} key={href}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+              <div className={styles.stopActions}>
+                <Link href={href}>{label} →</Link>
+                <button type="button" onClick={()=>openComposer("question", q + "\n\n")}>{t.boardAsk}</button>
+              </div>
+            </li>)}
+          </ol>
+          <p className={styles.finePrint}>{t.editorial}</p>
+        </section>}
+
+        {feedOpen && hidden.length > 0 && <section id="hidden" className={styles.reveal} data-reveal>
+          <div className={styles.sectionHead}>
+            <h2>{t.hiddenTitle}</h2>
+            <p>{t.hiddenSub}</p>
+          </div>
+          <div className={styles.rail}>
+            {hidden.map(spot => <Link className={styles.railCard} key={spot.slug} href={"/secret/" + spot.slug}>
+              <img src={spot.image} alt="" width={600} height={420} loading="lazy" decoding="async" />
+              <span className={styles.railBody}>
+                <span className={styles.railNum}>{spot.number} · {spot.area}</span>
+                <b>{spot.title}</b>
+                <small>{spot.subtitle}</small>
+              </span>
+            </Link>)}
+          </div>
+          <p className={styles.finePrint}>{t.editorial} · <Link href="/secret">/secret</Link></p>
+        </section>}
+
+        {feedOpen && <section className={`${styles.maps} ${styles.reveal}`} data-reveal>
+          <h2>{t.mapsTitle}</h2>
+          <p>{t.mapsLead}</p>
+          <ul className={styles.mapsRules}>
+            <li>{t.mapsRule1}</li>
+            <li>{t.mapsRule2}</li>
+            <li>{t.mapsRule3}</li>
+          </ul>
+          <div className={styles.mapsActions}>
+            <a href={kazakhstanMapsProfile} target="_blank" rel="noopener noreferrer nofollow">{t.mapsOpen} ↗</a>
+            <button type="button" disabled={!body.trim()} onClick={()=>void copyOwnText()}>{t.mapsCopy}</button>
+          </div>
+          <p className={styles.finePrint}>{t.mapsFine} <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer nofollow">{t.mapsPolicy} ↗</a></p>
+        </section>}
       </div>
 
       {!moderation && <aside className={styles.aside}>
