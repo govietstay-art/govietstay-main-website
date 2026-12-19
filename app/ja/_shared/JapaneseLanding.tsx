@@ -1,4 +1,6 @@
 import styles from "./JapaneseLanding.module.css";
+import JapaneseStickyBar from "./JapaneseStickyBar";
+import { japan2027AddonsByPath } from "./japan2027Addons";
 
 export type JapaneseLandingConfig = {
   canonicalPath: string;
@@ -25,12 +27,28 @@ const LINE_ADD = "https://line.me/ti/p/VWxCn8-3Tz";
 const LINE_PHONE = "+84 937 762 607";
 const EMAIL = "mailto:govietstay@gmail.com";
 
-const heroByPath: Record<string, string> = {
-  "/ja": "/hero-hoian-new.png",
-  "/ja/da-nang": "/tour/bana.jpg",
-  "/ja/hoi-an": "/hero-hoian-new.png",
-  "/ja/hue": "/happy-travelers/02462467f09771c928865.jpg",
-  "/ja/phu-quoc": "/tour/cham.jpg",
+const heroByPath: Record<string, { src: string; alt: string; credit?: string }> = {
+  "/ja": {
+    src: "/og/hoi-an.jpg",
+    alt: "ホイアン旧市街とランタンが灯る中部ベトナムの風景",
+  },
+  "/ja/da-nang": {
+    src: "/og/da-nang-dragon-bridge.jpg",
+    alt: "夜のダナン・ドラゴンブリッジとハン川沿いの街並み",
+    credit: "写真: Daderot (Wikimedia Commons, CC0 1.0)",
+  },
+  "/ja/hoi-an": {
+    src: "/og/hoi-an.jpg",
+    alt: "夕暮れのホイアン旧市街とトゥボン川沿いの街並み",
+  },
+  "/ja/hue": {
+    src: "/og/hue.jpg",
+    alt: "古都フエの王宮と歴史的な建築風景",
+  },
+  "/ja/phu-quoc": {
+    src: "/og/phu-quoc-islands.jpg",
+    alt: "フーコック島南部のエメラルドグリーンの海と島々の風景",
+  },
 };
 
 const toursByPath: Record<string, Array<{ title: string; meta: string; price: string; href: string }>> = {
@@ -68,18 +86,43 @@ const toursByPath: Record<string, Array<{ title: string; meta: string; price: st
 };
 
 const gallery = [
-  "/happy-travelers/3df6b28f-2fa4-448f-9259-8c9d670ca59c.jpg",
-  "/happy-travelers/02462467f09771c928865.jpg",
-  "/happy-travelers/02e412c4c634476a1e258.jpg",
-  "/happy-travelers/069ebea8-ccc5-4d79-9db3-9f9f8d52e490.jpg",
-  "/happy-travelers/34290908ddf85ca605e97.jpg",
-  "/happy-travelers/phaohoa%20(1).jpg",
+  {
+    src: "/social/airport-welcome.webp",
+    alt: "空港到着口での現地スタッフお出迎えの様子",
+    caption: "空港お出迎え・送迎",
+  },
+  {
+    src: "/social/private-transfer.webp",
+    alt: "専用車によるベトナム国内の快適なプライベート移動",
+    caption: "専用車プライベート移動",
+  },
+  {
+    src: "/social/group-old-town.webp",
+    alt: "ホイアン旧市街をゆったり歩く現地散策の雰囲気",
+    caption: "旧市街の落ち着いた散策",
+  },
+  {
+    src: "/social/boat-trip.webp",
+    alt: "透き通った海を進むベトナムの島巡りボート体験",
+    caption: "島巡り・海の一日",
+  },
+  {
+    src: "/social/local-food.webp",
+    alt: "現地ならではのベトナム料理と食体験",
+    caption: "ローカル料理と食文化",
+  },
+  {
+    src: "/social/group-sea-view.webp",
+    alt: "海を望む中部ベトナムの開放的な景色",
+    caption: "海と景色を楽しむ時間",
+  },
 ];
 
 export default function JapaneseLanding({ config }: { config: JapaneseLandingConfig }) {
   const url = `https://www.govietstay.com${config.canonicalPath}`;
-  const heroImage = heroByPath[config.canonicalPath] ?? "/hero-hoian-new.png";
+  const hero = heroByPath[config.canonicalPath] ?? heroByPath["/ja"];
   const tours = toursByPath[config.canonicalPath] ?? toursByPath["/ja"];
+  const addon = japan2027AddonsByPath[config.canonicalPath] ?? japan2027AddonsByPath["/ja"];
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -112,14 +155,20 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
 
       <header className={styles.nav}>
         <a href="/ja" className={styles.brand} aria-label="GoVietStay 日本語">
-          <img src="/brand/govietstay-official-logo.jpg" alt="GoVietStay" />
+          <img
+            src="/ar-assets/logo.webp"
+            alt="GoVietStay"
+            width={44}
+            height={44}
+            decoding="async"
+          />
           <span><b>GoVietStay</b><small>日本語トラベルガイド</small></span>
         </a>
-        <nav>
-          <a href="/ja/da-nang">ダナン</a>
-          <a href="/ja/hoi-an">ホイアン</a>
-          <a href="/ja/hue">フエ</a>
-          <a href="/ja/phu-quoc">フーコック</a>
+        <nav aria-label="日本語エリアナビゲーション">
+          <a href="/ja/da-nang" aria-current={config.canonicalPath === "/ja/da-nang" ? "page" : undefined}>ダナン</a>
+          <a href="/ja/hoi-an" aria-current={config.canonicalPath === "/ja/hoi-an" ? "page" : undefined}>ホイアン</a>
+          <a href="/ja/hue" aria-current={config.canonicalPath === "/ja/hue" ? "page" : undefined}>フエ</a>
+          <a href="/ja/phu-quoc" aria-current={config.canonicalPath === "/ja/phu-quoc" ? "page" : undefined}>フーコック</a>
           <a className={styles.lineNav} href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
           <a className={styles.navCta} href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
@@ -127,8 +176,16 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
 
       <section className={styles.hero}>
         <div className={styles.heroMedia}>
-          <img src={heroImage} alt={config.title} fetchPriority="high" />
+          <img
+            src={hero.src}
+            alt={hero.alt}
+            width={1200}
+            height={630}
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className={styles.heroOverlay} />
+          {hero.credit && <span className={styles.heroCredit}>{hero.credit}</span>}
         </div>
         <div className={styles.heroCopy}>
           <p>{config.eyebrow}</p>
@@ -163,7 +220,7 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
         <div><b>Email</b><span>govietstay@gmail.com</span><a href={EMAIL}>メール →</a></div>
       </section>
 
-      <section className={styles.quick}>
+      <section className={styles.quick} aria-label="エリア別ガイド">
         <a href="/ja/da-nang"><small>DA NANG</small><b>ダナン</b><span>海・街・中部観光の拠点 →</span></a>
         <a href="/ja/hoi-an"><small>HOI AN</small><b>ホイアン</b><span>旧市街・食・夜の散策 →</span></a>
         <a href="/ja/hue"><small>HUE</small><b>フエ</b><span>王宮・歴史・ハイヴァン峠 →</span></a>
@@ -185,9 +242,55 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
         ))}
       </section>
 
+      <section className={styles.practical} aria-label={addon.title}>
+        <div className={styles.practicalInner}>
+          <div className={styles.practicalHead}>
+            <p className={styles.practicalKicker}>{addon.kicker}</p>
+            <p className={styles.practicalTitle}>{addon.title}</p>
+            <p className={styles.practicalIntro}>{addon.intro}</p>
+          </div>
+          <div className={styles.practicalGrid}>
+            {addon.cards.map((card) => (
+              <div className={styles.practicalCard} key={card.title}>
+                <span className={styles.practicalBadge}>{card.label}</span>
+                <p className={styles.practicalCardTitle}>{card.title}</p>
+                <p className={styles.practicalSummary}>{card.summary}</p>
+                <ul className={styles.practicalList}>
+                  {card.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                {card.source && (
+                  <div className={styles.practicalSource}>
+                    <a href={card.source.href} target="_blank" rel="noopener noreferrer">
+                      公式情報: {card.source.label} ↗
+                    </a>
+                    <span>{card.source.verified}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className={styles.southBridge} aria-label="南部ベトナム日本語ガイド">
+            <p className={styles.southBridgeLabel}>SOUTHERN VIETNAM · ホーチミン・ロンタイン方面の日本語ガイド</p>
+            <div className={styles.southBridgeGrid}>
+              {addon.southLinks.map((item) => (
+                <a className={styles.southCard} href={item.href} key={item.href}>
+                  <small>{item.badge}</small>
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                  <em>ガイドを見る →</em>
+                </a>
+              ))}
+            </div>
+          </div>
+          <p className={styles.trustLine}>{addon.trustLine}</p>
+        </div>
+      </section>
+
       <section className={styles.tours}>
         <div className={styles.heading}>
-          <p>TOURS & PRICES</p>
+          <p>TOURS &amp; PRICES</p>
           <h2>人気ツアーと参考料金</h2>
           <div className={styles.guideBadge}>日本語ガイド付きプライベートツアー対応 · 要事前確認</div>
           <span>表示料金は現在の公開「〜」料金です。子ども料金、ホテル送迎、空き状況、祝日追加料金、ガイド言語、含まれるサービスは予約前に確認します。</span>
@@ -214,7 +317,19 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
           <h2>旅先の雰囲気は、実際の写真で見るのがいちばん早い。</h2>
         </div>
         <div className={styles.photoGrid}>
-          {gallery.map((src, i) => <img key={src} src={src} alt={`ベトナム旅行の様子 ${i + 1}`} loading="lazy" />)}
+          {gallery.map((item) => (
+            <figure className={styles.photoCard} key={item.src}>
+              <img
+                src={item.src}
+                alt={item.alt}
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -243,11 +358,7 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
         </div>
       </section>
 
-      <div className={styles.mobile}>
-        <a href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
-        <a href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
-        <a href={EMAIL}>Email</a>
-      </div>
+      <JapaneseStickyBar lineUrl={LINE_ADD} whatsappUrl={wa} emailUrl={EMAIL} />
     </main>
   );
 }
