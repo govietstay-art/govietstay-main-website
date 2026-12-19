@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChangeEvent, FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient, type User } from "@supabase/supabase-js";
 import styles from "./CommunityBoard.module.css";
 
@@ -10,6 +10,10 @@ const key = process.env.NEXT_PUBLIC_GVS_COMMUNITY_SUPABASE_KEY;
 const db = url && key ? createClient(url, key) : null;
 const BUCKET = "gvs-community-images";
 const PLACES = ["Da Nang", "Hoi An", "Hue", "Phu Quoc", "Other Vietnam"] as const;
+const WHATSAPP = "https://wa.me/84937762607";
+
+/** Real GoVietStay editorial, passed in from the server page. Never a member post. */
+export type HiddenSpot = { slug: string; number: string; title: string; subtitle: string; area: string; image: string };
 
 type Post = {
   id: string;
@@ -37,7 +41,8 @@ type Lang = "vi" | "en";
 const copy = {
   vi: {
     title: "GoVietStay Stories", subtitle: "Người thật. Câu chuyện thật. Việt Nam thật.",
-    eyebrow: "CỘNG ĐỒNG DU LỊCH VIỆT NAM", lead: "Mọi chuyến đi đều có một câu chuyện.",
+    eyebrow: "VIỆT NAM, QUA NGƯỜI ĐÃ SỐNG Ở ĐÂY", lead: "Hỏi người địa phương. Kể một khoảnh khắc.",
+    leadEm: "Tìm điều sách hướng dẫn bỏ qua.",
     intro: "Viết vài dòng, chia sẻ một tấm ảnh hoặc hỏi điều bạn đang tò mò. Không cần viết hay. Cứ là chính mình.",
     compose: "Hôm nay bạn muốn chia sẻ điều gì?", question: "Bạn muốn hỏi mọi người điều gì?",
     stories: "Chia sẻ", questions: "Hỏi mọi người", all: "Tất cả", place: "Địa điểm (không bắt buộc)",
@@ -62,11 +67,25 @@ const copy = {
     loginRequired: "Đăng nhập để chia sẻ hoặc bình luận.", needText: "Hãy viết ít nhất 3 ký tự.",
     tooLong: "Bài viết tối đa 10.000 ký tự.", comments: "Bình luận", view: "Đọc tiếp",
     noTitle: "Không cần đặt tiêu đề, không cần hashtag.", allPlaces: "Mọi địa điểm",
-    autoDraft: "Bản nháp tự lưu trên điện thoại này.", startQuestion: "Tôi muốn hỏi..."
+    autoDraft: "Bản nháp tự lưu trên điện thoại này.", startQuestion: "Tôi muốn hỏi...",
+    doorMoment: "Khoảnh khắc Việt Nam", doorMomentSub: "Một tấm ảnh, một dòng chữ. Chỉ mất 30 giây.",
+    doorAsk: "Hỏi người địa phương", doorAskSub: "Đội ngũ ở Đà Nẵng và Phú Quốc trả lời bạn.",
+    doorHidden: "Việt Nam ít người biết", doorHiddenSub: "Những nơi yên tĩnh, kèm lời khuyên thật.",
+    hiddenTitle: "Việt Nam ít người biết", hiddenSub: "Nội dung biên tập của GoVietStay, không phải bài của khách.",
+    hiddenCta: "Xem điểm đến", editorial: "Biên tập GoVietStay",
+    filmTitle: "Chào mừng đến GoVietStay", filmSub: "Bấm để xem · không có tiếng cho đến khi bạn chọn",
+    filmPending: "Video giới thiệu đang chờ duyệt bản quyền. Khi sẵn sàng sẽ hiện ở đây.",
+    feedTitle: "Cộng đồng đang nói gì", feedSub: "Bài của thành viên hiển thị sau khi được duyệt.",
+    helpTitle: "Cần người thật, không phải bài đăng?", helpSub: "Nhắn cho đội ngũ địa phương trên WhatsApp. Miễn phí, kể cả khi bạn chưa đặt gì.",
+    heroPoint1: "Người thật ở Việt Nam", heroPoint2: "Duyệt trước khi đăng", heroPoint3: "Miễn phí, không cần đặt tour",
+    fab: "Chia sẻ khoảnh khắc", consent: "Tôi chụp tấm ảnh này (hoặc được phép dùng) và người xuất hiện rõ mặt đã đồng ý. Không có mặt trẻ em.",
+    consentNeeded: "Hãy xác nhận ô đồng ý trước khi gửi ảnh.", preview: "Xem trước ảnh",
+    emptyTitle: "Chưa có bài nào", askLocal: "Hỏi người địa phương",
   },
   en: {
     title: "GoVietStay Stories", subtitle: "Real people. Real stories. Real Vietnam.",
-    eyebrow: "VIETNAM TRAVEL COMMUNITY", lead: "Every journey has a story.",
+    eyebrow: "VIETNAM, THROUGH PEOPLE WHO KNOW IT", lead: "Ask a local. Share a moment.",
+    leadEm: "Find what the guidebooks skip.",
     intro: "Share a thought, a photo or a question. No perfect writing required. Just be yourself.",
     compose: "What's on your mind today?", question: "What would you like to ask?",
     stories: "Stories", questions: "Questions", all: "All posts", place: "Place (optional)",
@@ -91,7 +110,20 @@ const copy = {
     loginRequired: "Sign in to post or reply.", needText: "Write at least 3 characters.",
     tooLong: "Up to 10,000 characters per post.", comments: "Replies", view: "Read more",
     noTitle: "No titles or hashtags required.", allPlaces: "Anywhere in Vietnam",
-    autoDraft: "Draft saved automatically on this device.", startQuestion: "I'd like to ask..."
+    autoDraft: "Draft saved automatically on this device.", startQuestion: "I'd like to ask...",
+    doorMoment: "Vietnam Moments", doorMomentSub: "One photo, one line. It takes 30 seconds.",
+    doorAsk: "Ask a Local", doorAskSub: "Our Da Nang and Phu Quoc team answers you.",
+    doorHidden: "Hidden Vietnam", doorHiddenSub: "Quiet places, with honest advice.",
+    hiddenTitle: "Hidden Vietnam", hiddenSub: "GoVietStay editorial guides, not member posts.",
+    hiddenCta: "Open the guide", editorial: "GoVietStay editorial",
+    filmTitle: "Welcome to GoVietStay", filmSub: "Tap to play · no sound until you choose",
+    filmPending: "The welcome clip is waiting for rights clearance. It will appear here once approved.",
+    feedTitle: "What the community is saying", feedSub: "Member posts appear here after review.",
+    helpTitle: "Need a person, not a post?", helpSub: "Message the local team on WhatsApp. Free, even before you book anything.",
+    heroPoint1: "Real people in Vietnam", heroPoint2: "Reviewed before publishing", heroPoint3: "Free, no booking needed",
+    fab: "Share a moment", consent: "I took this photo (or have permission) and anyone clearly shown agrees. No children's faces.",
+    consentNeeded: "Please confirm the consent box before sending a photo.", preview: "Photo preview",
+    emptyTitle: "No posts yet", askLocal: "Ask a local",
   }
 };
 const fmt = (iso: string, lang: Lang) => new Date(iso).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US", {day:"numeric", month:"short", year:"numeric"});
@@ -100,7 +132,22 @@ const userName = (user: User | null) => {
   return typeof raw === "string" && raw.trim() ? raw.trim().slice(0, 60) : "Traveler";
 };
 
-export default function CommunityBoard({ focusPostId, moderation = false }: { focusPostId?: string; moderation?: boolean }) {
+const IconCamera = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.1-2h8.4l1.1 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>;
+const IconChat = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20 12.5c0 3.9-3.6 7-8 7a9.5 9.5 0 0 1-2.6-.35L4.5 20.5l1.1-3.3A6.7 6.7 0 0 1 4 12.5c0-3.9 3.6-7 8-7s8 3.1 8 7Z"/></svg>;
+const IconCompass = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5z"/></svg>;
+const IconHeart = ({filled}: {filled: boolean}) => <svg viewBox="0 0 24 24" width="15" height="15" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.1a4.2 4.2 0 0 1 7.2 2.6C19.2 15.6 12 20 12 20Z"/></svg>;
+
+export default function CommunityBoard({
+  focusPostId,
+  moderation = false,
+  hidden = [],
+  welcomeFilm,
+}: {
+  focusPostId?: string;
+  moderation?: boolean;
+  hidden?: HiddenSpot[];
+  welcomeFilm?: { src: string; poster: string } | null;
+}) {
   const [lang, setLang] = useState<Lang>("en");
   const t = copy[lang];
   const [user, setUser] = useState<User | null>(null);
@@ -116,6 +163,8 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
   const [body, setBody] = useState("");
   const [name, setName] = useState("");
   const [picture, setPicture] = useState<File | null>(null);
+  const [picturePreview, setPicturePreview] = useState("");
+  const [consent, setConsent] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   const [replyPost, setReplyPost] = useState<string | null>(null);
   const [replyText, setReplyText] = useState("");
@@ -126,6 +175,10 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [pendingComments, setPendingComments] = useState<Comment[]>([]);
+  const [filmPlaying, setFilmPlaying] = useState(false);
+  const [composerVisible, setComposerVisible] = useState(true);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const composerRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     setLang(navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en");
@@ -151,6 +204,54 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
       window.localStorage.setItem("gvs-community-draft", JSON.stringify({body, name, kind, place}));
     } catch { /* Draft is optional. */ }
   }, [body, name, kind, place, draftReady]);
+
+  /* Scroll reveals and hero parallax: transform/opacity only, and nothing at all
+     when the visitor asks for reduced motion. */
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (calm.matches || !("IntersectionObserver" in window)) {
+      nodes.forEach(n => { n.dataset.shown = "true"; });
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { (e.target as HTMLElement).dataset.shown = "true"; io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    nodes.forEach(n => io.observe(n));
+
+    let frame = 0;
+    const hero = heroRef.current;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (!hero) return;
+        const y = window.scrollY;
+        if (y < hero.offsetHeight + 120) hero.style.setProperty("--py", (y * 0.16).toFixed(1) + "px");
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, [loading, posts.length, lang]);
+
+  /* Hide the floating button while the composer itself is on screen. */
+  useEffect(() => {
+    const node = composerRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setComposerVisible(e.isIntersecting), { threshold: 0.12 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, [moderation, focusPostId, loading]);
+
+  useEffect(() => {
+    if (!picture) { setPicturePreview(""); return; }
+    const objectUrl = URL.createObjectURL(picture);
+    setPicturePreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [picture]);
 
   useEffect(() => {
     if (!db || !user) { setModerator(false); return; }
@@ -221,6 +322,13 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
 
   const requireLogin = () => { setLoginOpen(true); setMessage(t.loginRequired); };
 
+  const openComposer = (next: "story" | "question", seed?: string) => {
+    setKind(next);
+    if (seed) setBody(seed);
+    composerRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    composerRef.current?.querySelector("textarea")?.focus({ preventScroll: true });
+  };
+
   async function signIn(event: FormEvent) {
     event.preventDefault();
     if (!db || !loginEmail.trim()) return;
@@ -247,6 +355,7 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
     if (!db) return;
     if (body.trim().length < 3) { setMessage(t.needText); return; }
     if (body.length > 10000) { setMessage(t.tooLong); return; }
+    if (picture && !consent) { setMessage(t.consentNeeded); return; }
     if (!user) { requireLogin(); return; }
     setBusy(true); setMessage("");
     let image_path: string | null = null;
@@ -267,7 +376,7 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
     if (moderator && inserted?.id) {
       await db.from("gvs_community_posts").update({status:"published"}).eq("id",inserted.id);
     }
-    setBody(""); setPicture(null); setPlace(""); setKind("story");
+    setBody(""); setPicture(null); setPlace(""); setKind("story"); setConsent(false);
     setMessage(moderator ? t.live : t.postSuccess);
     setBusy(false);
     await loadFeed();
@@ -326,10 +435,12 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
     catch { window.prompt("Copy link",shareUrl); }
   }
 
+  const feedOpen = !moderation && !focusPostId;
+
   return <main className={styles.page}>
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <Link href="/" className={styles.logo}>GoVietStay<span> Stories</span></Link>
+        <Link href="/" className={styles.logo}>GoVietStay<span> Community</span></Link>
         <div className={styles.headerRight}>
           <div className={styles.langPick}>
             <button type="button" className={lang==="vi"?styles.activeLang:""} onClick={()=>setLang("vi")}>VI</button>
@@ -343,20 +454,47 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
       </div>
     </header>
 
-    <section className={styles.hero}>
+    <section className={styles.hero} ref={heroRef}>
+      <div className={styles.heroMedia} aria-hidden="true">
+        <img src="/community/hero-hoi-an.webp" alt="" width={1068} height={736} fetchPriority="high" decoding="async" />
+      </div>
+      <div className={styles.heroVeil} aria-hidden="true" />
+      <div className={styles.heroGrain} aria-hidden="true" />
       <div className={styles.heroContent}>
-        <div className={styles.eyebrow}>{t.eyebrow}</div>
-        <h1>{moderation ? t.adminTitle : t.lead}</h1>
+        <p className={styles.eyebrow}>{moderation ? t.community : t.eyebrow}</p>
+        <h1>{moderation ? t.adminTitle : <>{t.lead} <em>{t.leadEm}</em></>}</h1>
         <p>{moderation ? t.approval : t.intro}</p>
-        {!moderation && <a className={styles.heroLink} href="#write">{t.compose} <span aria-hidden="true">→</span></a>}
+        {feedOpen && <div className={styles.heroActions}>
+          <button type="button" className={styles.heroLink} onClick={()=>openComposer("story")}><IconCamera />{t.fab}</button>
+          <button type="button" className={styles.heroLinkGhost} onClick={()=>openComposer("question", t.startQuestion + " ")}><IconChat />{t.askLocal}</button>
+        </div>}
+        {feedOpen && <p className={styles.heroFoot}>
+          <span>{t.heroPoint1}</span><span>{t.heroPoint2}</span><span>{t.heroPoint3}</span>
+        </p>}
       </div>
     </section>
+
+    {feedOpen && <div className={styles.doors}>
+      <button type="button" className={`${styles.door} ${styles.reveal}`} data-reveal onClick={()=>openComposer("story")}>
+        <span className={styles.doorMark}><IconCamera /></span>
+        <span><b>{t.doorMoment}</b><small>{t.doorMomentSub}</small></span>
+      </button>
+      <button type="button" className={`${styles.door} ${styles.reveal}`} data-reveal onClick={()=>openComposer("question", t.startQuestion + " ")}>
+        <span className={styles.doorMark}><IconChat /></span>
+        <span><b>{t.doorAsk}</b><small>{t.doorAskSub}</small></span>
+      </button>
+      <a className={`${styles.door} ${styles.reveal}`} data-reveal href="#hidden">
+        <span className={styles.doorMark}><IconCompass /></span>
+        <span><b>{t.doorHidden}</b><small>{t.doorHiddenSub}</small></span>
+      </a>
+    </div>}
 
     <div className={styles.layout}>
       <div className={styles.mainColumn}>
         {focusPostId && <Link className={styles.backLink} href="/community">← {t.back}</Link>}
         {moderation && !moderator ? <div className={styles.panel}><p>{user ? t.adminDenied : t.loginRequired}</p><button className={styles.secondaryButton} onClick={()=>setLoginOpen(true)}>{t.signIn}</button></div> : null}
-        {!moderation && !focusPostId && <form id="write" className={styles.composer} onSubmit={publish}>
+
+        {feedOpen && <form id="write" ref={composerRef} className={`${styles.composer} ${styles.reveal}`} data-reveal onSubmit={publish}>
           <div className={styles.composerTop}>
             <div className={styles.avatar}>{(name || userName(user)).trim().charAt(0).toUpperCase()}</div>
             <div><strong>{t.compose}</strong><p>{t.noTitle}</p></div>
@@ -378,17 +516,57 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
           </div></details>
           <div className={styles.composeBottom}>
             <label className={styles.photoButton}>
-              {t.photo}
+              <IconCamera />{t.photo}
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={pickPhoto} />
             </label>
-            {picture && <span className={styles.filename}>{picture.name} <button type="button" onClick={()=>setPicture(null)} aria-label={t.cancel}>×</button></span>}
+            {picture && <span className={styles.filename}>{picture.name} <button type="button" onClick={()=>{setPicture(null);setConsent(false);}} aria-label={t.cancel}>×</button></span>}
             <span className={styles.count}>{body.length}/10000</span>
             <button className={styles.primaryButton} disabled={busy || body.trim().length < 3} type="submit">{busy?t.working:t.publish}</button>
           </div>
+          {picturePreview && <img className={styles.thumb} src={picturePreview} alt={t.preview} />}
+          {picture && <label className={styles.consent}>
+            <input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} />
+            <span>{t.consent}</span>
+          </label>}
           <p className={styles.finePrint}>{t.autoDraft} {t.approval}</p>
         </form>}
 
-        {!moderation && !focusPostId && <div className={styles.filters}>
+        {feedOpen && welcomeFilm && <div className={`${styles.film} ${styles.reveal}`} data-reveal>
+          {filmPlaying
+            ? <video src={welcomeFilm.src} poster={welcomeFilm.poster} controls autoPlay playsInline preload="none" />
+            : <>
+              <img src={welcomeFilm.poster} alt="" width={1200} height={750} loading="lazy" decoding="async" />
+              <button type="button" className={styles.filmOverlay} onClick={()=>setFilmPlaying(true)}>
+                <span className={styles.filmPlay} aria-hidden="true">▶</span>
+                <span><b>{t.filmTitle}</b><small>{t.filmSub}</small></span>
+              </button>
+            </>}
+        </div>}
+
+        {feedOpen && hidden.length > 0 && <section id="hidden" className={styles.reveal} data-reveal>
+          <div className={styles.sectionHead}>
+            <h2>{t.hiddenTitle}</h2>
+            <p>{t.hiddenSub}</p>
+          </div>
+          <div className={styles.rail}>
+            {hidden.map(spot => <Link className={styles.railCard} key={spot.slug} href={"/secret/" + spot.slug}>
+              <img src={spot.image} alt="" width={600} height={420} loading="lazy" decoding="async" />
+              <span className={styles.railBody}>
+                <span className={styles.railNum}>{spot.number} · {spot.area}</span>
+                <b>{spot.title}</b>
+                <small>{spot.subtitle}</small>
+              </span>
+            </Link>)}
+          </div>
+          <p className={styles.finePrint}>{t.editorial} · <Link href="/secret">/secret</Link></p>
+        </section>}
+
+        {feedOpen && <div className={styles.sectionHead}>
+          <h2>{t.feedTitle}</h2>
+          <p>{t.feedSub}</p>
+        </div>}
+
+        {feedOpen && <div className={styles.filters}>
           <div className={styles.switcher}>
             <button className={kindFilter==="all"?styles.selected:""} onClick={()=>setKindFilter("all")}>{t.all}</button>
             <button className={kindFilter==="story"?styles.selected:""} onClick={()=>setKindFilter("story")}>{t.stories}</button>
@@ -404,15 +582,16 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
         {!db && <div className={styles.panel}>{t.setup}</div>}
         {db && loading && <div className={styles.panel}>{t.loading}</div>}
 
-        {db && !loading && (!moderation || moderator) && (moderation?posts:filtered).map(post => <article className={styles.post} key={post.id}>
+        {db && !loading && (!moderation || moderator) && (moderation?posts:filtered).map(post => <article className={`${styles.post} ${styles.reveal}`} data-reveal key={post.id}>
           <div className={styles.postHeading}>
             <div className={styles.avatarSmall}>{post.author_name.charAt(0).toUpperCase()}</div>
             <div className={styles.postAuthor}>
               <strong>{post.author_name}</strong>
-              <div className={styles.meta}>{fmt(post.created_at,lang)}{post.place?" · "+post.place:""} · {post.kind==="question"?t.questions:t.stories}</div>
+              <div className={styles.meta}>{fmt(post.created_at,lang)}{post.place?" · "+post.place:""}</div>
             </div>
             {post.status==="pending" && <span className={styles.pending}>{t.pending}</span>}
           </div>
+          <span className={`${styles.kindTag} ${post.kind==="question"?styles.tagQuestion:styles.tagStory}`}>{post.kind==="question"?t.questions:t.stories}</span>
           <p className={styles.postText}>{post.body}</p>
           {photos[post.id] && <img className={styles.postImage} src={photos[post.id]} alt={"Travel photo shared by "+post.author_name} loading="lazy"/>}
           {moderation ? <div className={styles.modActions}>
@@ -420,7 +599,9 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
             <button disabled={busy} onClick={()=>void moderate("gvs_community_posts",post.id,"rejected")}>{t.reject}</button>
           </div> : <>
             <div className={styles.actions}>
-              <button onClick={()=>void toggleLike(post.id)} disabled={post.status!=="published"} className={likes.some(l=>l.post_id===post.id&&l.user_id===user?.id)?styles.liked:""}>{t.like} ({likes.filter(l=>l.post_id===post.id).length})</button>
+              <button onClick={()=>void toggleLike(post.id)} disabled={post.status!=="published"} className={likes.some(l=>l.post_id===post.id&&l.user_id===user?.id)?styles.liked:""}>
+                <IconHeart filled={likes.some(l=>l.post_id===post.id&&l.user_id===user?.id)} />{t.like} ({likes.filter(l=>l.post_id===post.id).length})
+              </button>
               <button onClick={()=>post.status==="published"?(setReplyPost(replyPost===post.id?null:post.id),setReplyText("")):null}>{t.reply} ({comments[post.id]?.length||0})</button>
               {post.status==="published" && <button onClick={()=>void sharePost(post.id)}>{t.share}</button>}
               {!focusPostId && post.status==="published" && <Link href={"/community/post/"+post.id}>{t.view}</Link>}
@@ -453,19 +634,32 @@ export default function CommunityBoard({ focusPostId, moderation = false }: { fo
           </div>)}
         </section>}
         {db && !loading && (moderation? moderator && !posts.length && !pendingComments.length:!filtered.length) &&
-          <div className={styles.empty}>{moderation?t.moderationEmpty:posts.length?t.emptyFilter:t.empty}</div>}
+          <div className={styles.empty}>
+            <b>{moderation?t.moderationEmpty:posts.length?t.emptyFilter:t.emptyTitle}</b>
+            {!moderation && !posts.length && <span>{t.empty}</span>}
+          </div>}
       </div>
+
       {!moderation && <aside className={styles.aside}>
-        <div className={styles.asideBox}>
+        <div className={`${styles.asideBox} ${styles.reveal}`} data-reveal>
           <h2>{t.tips}</h2>
-          <button onClick={()=>{setKind("story");setBody(t.tip1);window.location.hash="write";}}>{t.tip1}</button>
-          <button onClick={()=>{setKind("story");setBody(t.tip2);window.location.hash="write";}}>{t.tip2}</button>
-          <button onClick={()=>{setKind("question");setBody(t.tip3);window.location.hash="write";}}>{t.tip3}</button>
+          <button onClick={()=>openComposer("story", t.tip1)}>{t.tip1}</button>
+          <button onClick={()=>openComposer("story", t.tip2)}>{t.tip2}</button>
+          <button onClick={()=>openComposer("question", t.tip3)}>{t.tip3}</button>
+        </div>
+        <div className={`${styles.helpBox} ${styles.reveal}`} data-reveal>
+          <h2>{t.helpTitle}</h2>
+          <p>{t.helpSub}</p>
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <p className={styles.asideTagline}>{t.subtitle}</p>
         <Link className={styles.homeLink} href="/">GoVietStay.com</Link>
       </aside>}
     </div>
+
+    {feedOpen && <button type="button" className={`${styles.fab} ${composerVisible?styles.fabHidden:""}`} onClick={()=>openComposer("story")}>
+      <IconCamera />{t.fab}
+    </button>}
 
     {loginOpen && <div className={styles.modalOverlay} role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setLoginOpen(false);}}>
       <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="community-login">
