@@ -1,4 +1,5 @@
 import type {KazakhstanSeoPage} from "../../../lib/kazakhstanSeoPages";
+import Image from "next/image";
 import {buildWhatsappInquiryUrl} from "../../../lib/seo/whatsappInquiry";
 import {kazakhstanPrices,kazakhstanPriceNote} from "../../../lib/kazakhstanPrices";
 import {getKazakhstanVisual,kazakhstanGalleryPool} from "../../../lib/kazakhstanVisuals";
@@ -51,7 +52,7 @@ export default function KazakhstanPage({page,related}:{page:KazakhstanSeoPage;re
           <div className={s.heroActions}><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a><a className={s.btnGhost} href="#price">Цена / условия</a></div>
         </div>
         <div className={s.lpVisual}>
-          <figure className={s.heroFigure}><img src={v.hero} alt={page.h1} width={1200} height={900} fetchPriority="high" decoding="async"/><figcaption>Материалы GoVietStay</figcaption></figure>
+          <figure className={s.heroFigure}><Image src={v.hero} alt={page.h1} width={1200} height={900} priority sizes="(max-width: 900px) 100vw, 600px"/><figcaption>Материалы GoVietStay</figcaption></figure>
           <aside className={s.point}><small>ПОЧЕМУ GOVIETSTAY</small><h3>Мы на стороне поездки, а не авиапакета.</h3><p>Перелёт и отель можно купить в Казахстане. У нас — услуги уже во Вьетнаме.</p><dl><div><dt>Язык</dt><dd>Русская поддержка</dd></div><div><dt>Цена</dt><dd>VND + USD ориентир</dd></div><div><dt>Private</dt><dd>По запросу</dd></div></dl></aside>
         </div>
       </div>
@@ -62,10 +63,10 @@ export default function KazakhstanPage({page,related}:{page:KazakhstanSeoPage;re
     <div className={`${s.wrap} ${s.lpLayout}`}>
       <article className={s.lpArticle}>
         <section className={s.story}><p className={s.eyebrow}>01 · КОРОТКО</p><h2>{page.h1}</h2><p>{page.description}</p></section>
-        {v.gallery.length>0&&<div className={s.lpGallery}>{(v.gallery.length>1?v.gallery.slice(0,-1):v.gallery).map((src,i)=><figure key={src}><img src={src} alt={`${v.label}: фото GoVietStay ${i+1}`} loading="lazy" decoding="async" width={600} height={450}/>{i===0?<figcaption>Материалы GoVietStay</figcaption>:null}</figure>)}</div>}
+        {v.gallery.length>0&&<div className={s.lpGallery}>{(v.gallery.length>1?v.gallery.slice(0,-1):v.gallery).map((src,i)=><figure key={src}><Image src={src} alt={`${v.label}: фото GoVietStay ${i+1}`} loading="lazy" width={600} height={450}sizes="(max-width: 900px) 100vw, 420px" />{i===0?<figcaption>Материалы GoVietStay</figcaption>:null}</figure>)}</div>}
         <section className={s.checkCard}><p className={s.eyebrow}>02 · ПЕРЕД БРОНИРОВАНИЕМ</p><h2>Три вещи, которые стоит уточнить</h2><ul className={s.ticks}><li>Дата и количество гостей</li><li>Что точно входит в цену</li><li>Нужен ли русский гид или private</li></ul></section>
         <section id="price" className={s.story}><p className={s.eyebrow}>03 · ЦЕНА</p><Price k={page.priceKey} whatsappUrl={whatsappUrl}/></section>
-        <section className={s.localCard}><div><p className={s.eyebrowLight}>04 · ЛОКАЛЬНАЯ ПОМОЩЬ</p><h2>Погода и планы могут поменяться уже во Вьетнаме.</h2><span>Именно здесь локальная команда полезнее большого каталога турпакетов.</span><p style={{margin:"14px 0 0"}}><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a></p></div>{v.gallery.length>1&&<img src={v.gallery[v.gallery.length-1]} alt={v.label} loading="lazy" decoding="async" width={600} height={450}/>}</section>
+        <section className={s.localCard}><div><p className={s.eyebrowLight}>04 · ЛОКАЛЬНАЯ ПОМОЩЬ</p><h2>Погода и планы могут поменяться уже во Вьетнаме.</h2><span>Именно здесь локальная команда полезнее большого каталога турпакетов.</span><p style={{margin:"14px 0 0"}}><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a></p></div>{v.gallery.length>1&&<Image src={v.gallery[v.gallery.length-1]} alt={v.label} loading="lazy" width={600} height={450}sizes="(max-width: 900px) 100vw, 420px" />}</section>
         <section className={s.story} aria-label="Совет местной команды"><p className={s.eyebrow}>СОВЕТ МЕСТНОЙ КОМАНДЫ</p><h2>Что мы советуем на практике</h2><p>{extras.tip}</p><h3 style={{marginTop:18,fontSize:19}}>{extras.askTitle}</h3><ul className={s.ticks}>{extras.prepare.map(x=><li key={x}>{x}</li>)}</ul><p className={s.muted}>Страница подготовлена местной командой GoVietStay в Дананге. Обновлено: {updated}.</p></section>
         {page.sections?.map((section,i)=><section className={s.story} key={section.heading}><p className={s.eyebrow}>{String(i+2).padStart(2,"0")} · ПРАКТИЧЕСКАЯ ИНФОРМАЦИЯ</p><h2>{section.heading}</h2>{section.paragraphs.map(paragraph=><p key={paragraph}>{paragraph}</p>)}</section>)}
         {page.sources?.length?<section className={s.officialCard}><h2>Официальные источники</h2>{page.sources.map(source=><p key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></p>)}</section>:null}
@@ -74,7 +75,7 @@ export default function KazakhstanPage({page,related}:{page:KazakhstanSeoPage;re
       <aside className={s.lpAside}><div className={s.stickyCard}><small>ГОСТЯМ ИЗ КАЗАХСТАНА</small><h3>Уже есть билеты и hotel?</h3><p>Пришлите дату, состав группы и название отеля — согласуем условия.</p><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="/kz/vietnam-visa-free-kazakhstan">Виза 30 дней →</a><a href="/ru">Русская версия →</a><a href={kazakhstanGoogleMaps} target="_blank" rel="noopener noreferrer">Отзывы на Google Maps →</a></div></aside>
     </div>
 
-    <section className={s.sectionIvory}><div className={s.wrap}><p className={s.eyebrow}>СМОТРИТЕ ТАКЖЕ</p><h2 className={s.h2}>Связанные страницы</h2><div className={s.relatedGrid}>{related.map(x=>{const z=getKazakhstanVisual(x.slug,x.destination);return <a href={`/kz/${x.slug}`} key={x.slug}><img src={z.hero} alt={x.h1} loading="lazy" decoding="async" width={600} height={400}/><div><small>{x.destination}</small><b>{x.h1}</b><span>Открыть →</span></div></a>})}</div><p className={s.inlineLinks}><a href="/kz">← Все страницы GoVietStay Казахстан</a></p></div></section>
+    <section className={s.sectionIvory}><div className={s.wrap}><p className={s.eyebrow}>СМОТРИТЕ ТАКЖЕ</p><h2 className={s.h2}>Связанные страницы</h2><div className={s.relatedGrid}>{related.map(x=>{const z=getKazakhstanVisual(x.slug,x.destination);return <a href={`/kz/${x.slug}`} key={x.slug}><Image src={z.hero} alt={x.h1} loading="lazy" width={600} height={400}sizes="(max-width: 900px) 100vw, 420px" /><div><small>{x.destination}</small><b>{x.h1}</b><span>Открыть →</span></div></a>})}</div><p className={s.inlineLinks}><a href="/kz">← Все страницы GoVietStay Казахстан</a></p></div></section>
     <KazakhstanSupport whatsappUrl={whatsappUrl}/>
   </main>
 }

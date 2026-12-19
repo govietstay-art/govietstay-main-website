@@ -105,3 +105,7 @@ Everything is in one branch/PR. Revert the PR merge commit (`git revert -m 1 <me
 - Cartoon promo graphic and the airport/pickup guest photos removed from the new placements; kz-2027-images evidence = before (production) vs after for 6 pages.
 - Gates: tsc clean, build OK, 10/10 tests, freeze 31/31, 31x3 responsive, contact overlap 0, image-dups clean on all 30 satellites (no repeated or look-alike photo per page). On the hub the same product appears in both finder and directory with the same photo (accepted); no two different products share a photo.
 - Files touched: Kazakhstan only (lib/kazakhstanVisuals.ts, pp/kz/*, lib/markets/kazakhstan/hub.ts) plus docs and the QA script. No RU/EN/IT file changed.
+
+## Performance (post go-live)
+Production Lighthouse mobile before: /kz 41, /kz/private-tours-danang 39 (LCP 7.6 s), /kz/phu-quoc-three-islands 40 (LCP 7.8 s); RU 58, IT 56. Cause: full-size original JPGs via plain img. Fix: next/image (resized WebP/AVIF) on /kz and satellites; local re-measure 56-58, LCP about 3.4 s, page weight 1.65 -> 1.07 MB. Remaining TBT is GTM/GA, same as RU/IT.
+

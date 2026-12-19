@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import Image from "next/image";
 import {kazakhstanSeoPages} from "../../lib/kazakhstanSeoPages";
 import {getKazakhstanVisual} from "../../lib/kazakhstanVisuals";
 import ExperienceFinder from "../../components/market-hub/ExperienceFinder";
@@ -26,7 +27,7 @@ function CompareTable({t}:{t:{title:string;caption:string;head:string[];rows:str
 
 export default function KazakhstanHub(){
   const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:[{ "@type":"Question",name:"Нужна ли виза во Вьетнам для граждан Казахстана?",acceptedAnswer:{"@type":"Answer",text:"Для обычных паспортов Казахстана опубликовано освобождение до 30 дней на поездку с общим лимитом 90 дней за 180 дней при соблюдении условий. Проверяйте актуальные правила перед вылетом."}},{ "@type":"Question",name:"Куда из Казахстана поехать — в Дананг или на Фукуок?",acceptedAnswer:{"@type":"Answer",text:"Дананг подходит для городского отдыха и поездок в Хойан, Бана Хиллс и Хюэ; Фукуок — для пляжного отдыха и островных программ. Сезон и район отеля влияют на маршрут."}}]};
-  const cards=(slugs:string[])=>slugs.map(slug=>{const p=by(slug);const v=getKazakhstanVisual(p.slug,p.destination);return <a className={k.feat} href={`/kz/${slug}`} key={slug}><div className={k.featPhoto}><img src={v.hero} alt={p.h1} width={640} height={480} loading="lazy" decoding="async"/><span>{p.destination}</span></div><div className={k.featBody}><h3>{p.h1}</h3><p>{p.description}</p><div className={k.featFoot}><strong>{kazakhstanPriceText(slug)}</strong><b>Подробнее →</b></div></div></a>});
+  const cards=(slugs:string[])=>slugs.map(slug=>{const p=by(slug);const v=getKazakhstanVisual(p.slug,p.destination);return <a className={k.feat} href={`/kz/${slug}`} key={slug}><div className={k.featPhoto}><Image src={v.hero} alt={p.h1} width={640} height={480} loading="lazy"sizes="(max-width: 900px) 100vw, 420px" /><span>{p.destination}</span></div><div className={k.featBody}><h3>{p.h1}</h3><p>{p.description}</p><div className={k.featFoot}><strong>{kazakhstanPriceText(slug)}</strong><b>Подробнее →</b></div></div></a>});
   return <main className={s.page} lang="ru-KZ">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
     <a className={s.skip} href="#poezdki">Перейти к экскурсиям и ценам</a>
@@ -40,7 +41,7 @@ export default function KazakhstanHub(){
       <p className={s.eyebrow}>Выбор направления</p>
       <h2 id="kuda-title" className={s.h2}>Куда поехать: море, город или оба варианта</h2>
       <p className={s.lead}>Решите, что для вашей семьи важнее: пляжный отпуск или насыщенные дни с поездками. Сезон и район отеля влияют на маршрут.</p>
-      <div className={k.destGrid}>{kazakhstanDestinations.map(d=><a className={k.dest} href={d.href} key={d.key}><img src={d.image} alt={d.alt} width={640} height={480} loading="lazy" decoding="async"/><div><small>{d.season}</small><h3>{d.title}</h3><p>{d.text}</p><b>{d.cta} →</b></div></a>)}</div>
+      <div className={k.destGrid}>{kazakhstanDestinations.map(d=><a className={k.dest} href={d.href} key={d.key}><Image src={d.image} alt={d.alt} width={640} height={480} loading="lazy"sizes="(max-width: 900px) 100vw, 420px" /><div><small>{d.season}</small><h3>{d.title}</h3><p>{d.text}</p><b>{d.cta} →</b></div></a>)}</div>
       <CompareTable t={kazakhstanCompare}/>
     </div></section>
 
@@ -55,14 +56,14 @@ export default function KazakhstanHub(){
       <div className={k.sectionHead}><p className={s.eyebrow}>02 · ФУКУОК</p><h2 className={s.h2}>Resort уже куплен? Выбирайте только нужные активности.</h2><span>3/4 острова, Хон Тхом, закат, кальмары, private и яхта.</span><p className={s.inlineLinks}><a href="/kz/phu-quoc-tours-russian">Все экскурсии →</a></p></div>
       <div className={`${k.feats} ${k.three}`}>
         {cards(featured.slice(4))}
-        <a className={k.feat} href="/kz/phu-quoc-private-sailing"><div className={k.featPhoto}><img src="/tour/phuquoc/partner-2026/pq-08.jpg" alt="Частный парусный маршрут на Фукуоке" width={640} height={480} loading="lazy" decoding="async"/><span>ЧАСТНЫЙ МАРШРУТ</span></div><div className={k.featBody}><h3>Частный парусный маршрут</h3><div className={k.featFoot}><strong>{kazakhstanPriceText("phu-quoc-private-sailing")}</strong><b>Смотреть →</b></div></div></a>
+        <a className={k.feat} href="/kz/phu-quoc-private-sailing"><div className={k.featPhoto}><Image src="/tour/phuquoc/partner-2026/pq-08.jpg" alt="Частный парусный маршрут на Фукуоке" width={640} height={480} loading="lazy"sizes="(max-width: 900px) 100vw, 420px" /><span>ЧАСТНЫЙ МАРШРУТ</span></div><div className={k.featBody}><h3>Частный парусный маршрут</h3><div className={k.featFoot}><strong>{kazakhstanPriceText("phu-quoc-private-sailing")}</strong><b>Смотреть →</b></div></div></a>
       </div>
     </div></section>
 
     <ExperienceFinder id="podbor" items={kazakhstanFinderItems} regions={kazakhstanRegions} formats={kazakhstanFinderFormats} copy={kazakhstanFinderCopy}/>
 
     <section className={s.section} id="family" aria-label="Семья и индивидуальные программы"><div className={`${s.wrap} ${k.family}`}>
-      <div><img src="/tour/phuquoc/tour-02-2.jpg" alt="Белый пляж на Фукуоке, где удобно отдыхать с детьми" width={800} height={600} loading="lazy" decoding="async"/></div>
+      <div><Image src="/tour/phuquoc/tour-02-2.jpg" alt="Белый пляж на Фукуоке, где удобно отдыхать с детьми" width={800} height={600} loading="lazy"sizes="(max-width: 900px) 100vw, 420px" /></div>
       <div><p className={s.eyebrow}>03 · СЕМЬЯ / PRIVATE</p><h2>Сначала скажите, кто едет. Потом строим маршрут.</h2><div className={k.askList}>{["Сколько гостей?","Возраст детей?","Есть старшие родители?","Что любите?","Что точно не хотите?"].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}</div><p className={s.inlineLinks}><a href="/kz/family-tours-danang">Семейные маршруты →</a></p></div>
     </div></section>
 
@@ -95,7 +96,7 @@ export default function KazakhstanHub(){
       <p className={s.inlineLinks}><a href="https://www.govietstay.com/social">Официальные каналы и страница бренда GoVietStay →</a></p>
     </div></section>
 
-    <section className={s.section} aria-label="Связаться"><div className={s.wrap}><div className={k.final}><img src="/tommy/hoi-an-night-hero.png" alt="Набережная Хойана вечером" width={800} height={600} loading="lazy" decoding="async"/><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a className={s.btnWa} href={kazakhstanHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a><p className={k.thanks}>Қош келдіңіз! Ответим в WhatsApp на русском.</p></div></div></div></section>
+    <section className={s.section} aria-label="Связаться"><div className={s.wrap}><div className={k.final}><Image src="/tommy/hoi-an-night-hero.png" alt="Набережная Хойана вечером" width={800} height={600} loading="lazy"sizes="(max-width: 900px) 100vw, 420px" /><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a className={s.btnWa} href={kazakhstanHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a><p className={k.thanks}>Қош келдіңіз! Ответим в WhatsApp на русском.</p></div></div></div></section>
 
     <KazakhstanSupport whatsappUrl={wa}/>
   </main>
