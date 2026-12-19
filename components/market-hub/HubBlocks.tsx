@@ -32,6 +32,8 @@ export type HeroProps = {
   titleSoft?: string;
   tagline?: string;
   lead: string;
+  /** Render the lead as <h2> when the market keeps an indexed H2 there (default <p>). */
+  leadAs?: "p" | "h2";
   primary: HubLink;
   secondary: HubLink;
   assurances: string[];
@@ -50,7 +52,7 @@ export function HubHero(p: HeroProps) {
             {p.title}
             {p.titleSoft ? <> <em>{p.titleSoft}</em></> : null}
           </h1>
-          <p className={s.heroLead}>{p.lead}</p>
+          {p.leadAs === "h2" ? <h2 className={s.heroLead}>{p.lead}</h2> : <p className={s.heroLead}>{p.lead}</p>}
           <div className={s.heroActions}>
             <a className={s.btnWa} href={p.primary.href} {...ext(p.primary)}>{p.primary.label}</a>
             <a className={s.btnGhost} href={p.secondary.href} {...ext(p.secondary)}>{p.secondary.label}</a>

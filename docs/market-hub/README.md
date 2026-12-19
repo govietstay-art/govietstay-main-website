@@ -53,3 +53,7 @@ Opt a market's pages in: add `class="gvs-signature"` to `<html>`, link `/market-
 - Map/Favorites/Planner (RU modules) are not used on `/it` yet: `Atlas.tsx`/`RuTourDiscovery.tsx` contain Russian strings and must be localized through an adapter first.
 - Telegram link has no `start=` attribution on Main /it (South Saigon IT uses `it_saigon`); pending owner decision.
 - Travel Kit (shared EN/RU/IT app) keeps its own bottom navigation; no Italian Telegram bar added there.
+
+## Second consumer: `/kz` (GVS-KZ-2027, ops-hub #37)
+
+Adapter `lib/markets/kazakhstan/hub.ts`; hub `app/kz/page.tsx`; satellites `app/kz/_seo/KazakhstanPage.tsx`; contact bar `app/kz/_seo/KazakhstanSupport.tsx`. Reports: `kz-2027-report.md`, `kz-2027-url-checklist.md`. Language standard for every market: `native-voice-standard.md`. New QA helpers: `scripts/market-qa/freeze.mjs` (SEO freeze capture/compare against live production) and `shots.mjs` (desktop/mobile screenshots). `HubHero` gained an additive `leadAs="h2"` for markets whose indexed H2 sits under the H1.
