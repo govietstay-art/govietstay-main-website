@@ -23,13 +23,13 @@ export const italyMarketConfig={
     "vnd": baNa.adultPrice,
     "eur": 50.9,
     "label": "Tour standard Bà Nà Hills",
-    "note": "Tariffa standard derivata dalla pagina russa GoVietStay; buffet, transfer, guida italiana e versione privata da confermare per data e pacchetto."
+    "note": "Tariffa standard pubblica GoVietStay, uguale per tutte le lingue. Buffet, transfer, guida italiana e versione privata da confermare per data e pacchetto."
   },
   "cham": {
     "vnd": cham.adultPrice,
     "eur": 31.2,
     "label": "Tour standard Isole Cham",
-    "note": "Tariffa standard derivata dalla pagina russa GoVietStay. Guida italiana e barca privata su richiesta; partenza soggetta al mare."
+    "note": "Tariffa standard pubblica GoVietStay, uguale per tutte le lingue. Guida italiana e barca privata su richiesta; partenza soggetta alle condizioni del mare."
   },
   "hoian": {
     "vnd": 1250000,

@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import ItalySupport from "./_seo/ItalySupport";
 import ExperienceFinder from "../../components/market-hub/ExperienceFinder";
-import {FounderBlock,HelpTopics,HubHero,JourneyStages,PhotoStrip,SupportTimeline} from "../../components/market-hub/HubBlocks";
+import {FounderBlock,HelpTopics,HubHero,JourneyStages,MarketHeader,PhotoStrip,SupportTimeline} from "../../components/market-hub/HubBlocks";
 import s from "../../components/market-hub/MarketHub.module.css";
 import {italyMarketConfig} from "../../lib/italyMarketConfig";
 import {
@@ -25,12 +25,7 @@ export default function ItalyHub(){
   return <main className={s.page} lang="it-IT">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <a className={s.skip} href="#esperienze">Vai a esperienze e prezzi</a>
-    <div className={s.top}><b>ITALIA → VIETNAM</b> · Da Nang · Hoi An · Hue · Phu Quoc<Link href="/travel">English →</Link></div>
-    <header className={s.nav}><div className={`${s.wrap} ${s.navInner}`}>
-      <Link href="/it" className={s.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay" width={40} height={40}/><span><b>GoVietStay</b><small>VIAGGIATORI ITALIANI</small></span></Link>
-      <nav className={s.navLinks} aria-label="Sezioni"><a href="#domande">Prima di partire</a><a href="#viaggio">Organizza</a><a href="#esperienze">Esperienze</a><a href="#chi-siamo">Chi siamo</a></nav>
-      <a className={s.navCta} href={italyHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    </div></header>
+    <MarketHeader home="/it" tagline="ITALIA → VIETNAM" places="Da Nang · Hoi An · Hue · Phu Quoc" whatsappUrl={italyHubWhatsapp} links={[{href:"#domande",label:"Prima di partire"},{href:"#viaggio",label:"Organizza"},{href:"#esperienze",label:"Esperienze"},{href:"#chi-siamo",label:"Chi siamo"}]}/>
 
     <HubHero {...italyHero}/>
 

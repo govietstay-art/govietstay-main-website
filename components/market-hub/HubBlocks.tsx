@@ -2,10 +2,29 @@
  * Server-rendered Market Hub blocks. No market text lives here; adapters
  * supply everything (see lib/markets/italy/hub.ts and docs/market-hub/README.md).
  */
+import Link from "next/link";
 import type { FounderStory, HelpTopic, HubLink, JourneyStage, SupportMoment } from "./types";
 import s from "./MarketHub.module.css";
 
 const ext = (l: { external?: boolean }) => (l.external ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
+/** Shared top bar + sticky header for a market's hub and child pages. */
+export function MarketHeader({ home, tagline, places = "", links, whatsappUrl, brandSub = "VIAGGIATORI ITALIANI", english = { href: "/travel", label: "English →" }, navLabel = "Sezioni" }: {
+  home: string; tagline: string; places?: string; links: HubLink[]; whatsappUrl: string; brandSub?: string; english?: HubLink | null; navLabel?: string;
+}) {
+  return (
+    <>
+      <div className={s.top}><b>{tagline}</b>{places ? ` · ${places}` : ""}{english ? <Link href={english.href}>{english.label}</Link> : null}</div>
+      <header className={s.nav}>
+        <div className={`${s.wrap} ${s.navInner}`}>
+          <Link href={home} className={s.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay" width={40} height={40} /><span><b>GoVietStay</b><small>{brandSub}</small></span></Link>
+          <nav className={s.navLinks} aria-label={navLabel}>{links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
+          <a className={s.navCta} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </header>
+    </>
+  );
+}
 
 export type HeroProps = {
   eyebrow: string;

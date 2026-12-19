@@ -99,6 +99,10 @@ export default function ExperienceFinder({ id, items, regions, formats, copy }: 
             <h3>{copy.compareTitle}{picked.length ? ` (${picked.length}/${COMPARE_MAX})` : ""}</h3>
             {picked.length ? <button type="button" className={s.textBtn} onClick={() => setSelected([])}>{copy.compareClear}</button> : null}
           </div>
+          <div className={s.compareCta}>
+            <a className={s.btnWa} href={waUrl} target="_blank" rel="noopener noreferrer">{copy.inquiryCta}</a>
+            <p>{copy.inquiryHint}</p>
+          </div>
           {picked.length === 0 ? (
             <p className={s.compareEmpty}>{copy.compareEmpty}</p>
           ) : (
@@ -118,10 +122,6 @@ export default function ExperienceFinder({ id, items, regions, formats, copy }: 
               ))}
             </div>
           )}
-          <div className={s.compareCta}>
-            <a className={s.btnWa} href={waUrl} target="_blank" rel="noopener noreferrer">{copy.inquiryCta}</a>
-            <p>{copy.inquiryHint}</p>
-          </div>
         </div>
       </div>
     </section>
