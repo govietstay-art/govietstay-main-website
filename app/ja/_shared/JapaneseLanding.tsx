@@ -53,35 +53,35 @@ const heroByPath: Record<string, { src: string; alt: string; credit?: string }> 
 
 const toursByPath: Record<string, Array<{ title: string; meta: string; price: string; href: string }>> = {
   "/ja": [
-    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "ダナン · 1日", price: "1,550,000 VND〜 / 大人", href: "/tours/ba-na-hills" },
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "ホイアン · 午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/tours/hoi-an-coconut-forest" },
-    { title: "フエ王宮・歴史ツアー", meta: "フエ · 1日", price: "1,450,000 VND〜 / 大人", href: "/travel/hue-day-trip-from-da-nang" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "ダナン / ホイアン · 海", price: "950,000 VND〜 / 大人", href: "/travel/cham-island-snorkeling-guide" },
-    { title: "マーブルマウンテン＆ソンチャ", meta: "ダナン · 半日", price: "850,000 VND〜 / 大人", href: "/" },
-    { title: "フーコック 3島ボート", meta: "フーコック · 1日", price: "820,000 VND〜 / 大人", href: "/tours/phu-quoc" },
+    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "ダナン · 1日", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/ba-na-hills" },
+    { title: "ホイアン旧市街＋ココナッツ村", meta: "ホイアン · 午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
+    { title: "フエ王宮・歴史ツアー", meta: "フエ · 1日", price: "1,450,000 VND〜 / 大人", href: "/ja/tours/hue-day-trip" },
+    { title: "チャム島スピードボート＆シュノーケリング", meta: "ダナン / ホイアン · 海", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
+    { title: "マーブルマウンテン＆ソンチャ", meta: "ダナン · 半日", price: "850,000 VND〜 / 大人", href: "/ja/tours/marble-mountains-son-tra" },
+    { title: "フーコック 3島ボート", meta: "フーコック · 1日", price: "820,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-3" },
   ],
   "/ja/da-nang": [
-    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "1日", price: "1,550,000 VND〜 / 大人", href: "/tours/ba-na-hills" },
-    { title: "マーブルマウンテン＆ソンチャ", meta: "半日", price: "850,000 VND〜 / 大人", href: "/" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/travel/cham-island-snorkeling-guide" },
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/tours/hoi-an-coconut-forest" },
+    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "1日", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/ba-na-hills" },
+    { title: "マーブルマウンテン＆ソンチャ", meta: "半日", price: "850,000 VND〜 / 大人", href: "/ja/tours/marble-mountains-son-tra" },
+    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
+    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
   ],
   "/ja/hoi-an": [
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/tours/hoi-an-coconut-forest" },
-    { title: "バスケットボート＋クッキングクラス", meta: "ローカル体験", price: "900,000 VND〜 / 大人", href: "/" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/travel/cham-island-snorkeling-guide" },
-    { title: "ホイアン・メモリーズショー", meta: "夜の文化体験", price: "2,400,000 VND〜 / 大人", href: "/" },
+    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
+    { title: "バスケットボート＋クッキングクラス", meta: "ローカル体験", price: "900,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest#cooking-consult" },
+    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
+    { title: "ホイアン・メモリーズショー", meta: "夜の文化体験", price: "2,400,000 VND〜 / 大人", href: "/ja/tours/hoi-an-memories" },
   ],
   "/ja/hue": [
-    { title: "フエ王宮・歴史ツアー", meta: "車 · 1日", price: "1,450,000 VND〜 / 大人", href: "/travel/hue-day-trip-from-da-nang" },
-    { title: "フエ王宮＋景観列車", meta: "列車＋観光", price: "1,500,000 VND〜 / 大人", href: "/travel/hue-day-trip-from-da-nang" },
+    { title: "フエ王宮・歴史ツアー", meta: "車 · 1日", price: "1,450,000 VND〜 / 大人", href: "/ja/tours/hue-day-trip" },
+    { title: "フエ王宮＋景観列車", meta: "列車＋観光", price: "1,500,000 VND〜 / 大人", href: "/ja/tours/heritage-train-da-nang-hue" },
   ],
   "/ja/phu-quoc": [
-    { title: "南部フィッシング＆シュノーケリング", meta: "ボート", price: "650,000 VND〜 / 大人", href: "/tours/phu-quoc" },
-    { title: "3島ボート", meta: "島巡り＋シュノーケリング", price: "820,000 VND〜 / 大人", href: "/tours/phu-quoc" },
-    { title: "3島＋ホントム・ケーブルカー", meta: "島巡り＋ケーブルカー", price: "1,600,000 VND〜 / 大人", href: "/tours/phu-quoc" },
-    { title: "4島＋ホントム・ケーブルカー", meta: "人気の1日コース", price: "1,700,000 VND〜 / 大人", href: "/tours/phu-quoc" },
-    { title: "2島＋サンセットBBQ", meta: "午後〜夜", price: "1,550,000 VND〜 / 大人", href: "/tours/phu-quoc" },
+    { title: "南部フィッシング＆シュノーケリング", meta: "ボート", price: "650,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-2" },
+    { title: "3島ボート", meta: "島巡り＋シュノーケリング", price: "820,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-3" },
+    { title: "3島＋ホントム・ケーブルカー", meta: "島巡り＋ケーブルカー", price: "1,600,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-4" },
+    { title: "4島＋ホントム・ケーブルカー", meta: "人気の1日コース", price: "1,700,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#cable-car-trip" },
+    { title: "2島＋サンセットBBQ", meta: "午後〜夜", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#bbq-trip" },
   ],
 };
 
@@ -250,6 +250,7 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
           <a href="/ja/hoi-an" aria-current={config.canonicalPath === "/ja/hoi-an" ? "page" : undefined}>ホイアン</a>
           <a href="/ja/hue" aria-current={config.canonicalPath === "/ja/hue" ? "page" : undefined}>フエ</a>
           <a href="/ja/phu-quoc" aria-current={config.canonicalPath === "/ja/phu-quoc" ? "page" : undefined}>フーコック</a>
+          <a href="/ja/airport-transfer-charter">空港送迎・専用車</a>
           <a className={styles.lineNav} href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
           <a className={styles.navCta} href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>

@@ -232,6 +232,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.93,
       alternates: { languages: { "ja-JP": `${BASE_URL}/ja/phu-quoc` } },
     },
+    ...[
+      "/ja/tours/ba-na-hills",
+      "/ja/tours/cham-island",
+      "/ja/tours/hoi-an-coconut-forest",
+      "/ja/tours/hue-day-trip",
+      "/ja/tours/heritage-train-da-nang-hue",
+      "/ja/tours/marble-mountains-son-tra",
+      "/ja/tours/hoi-an-memories",
+      "/ja/tours/phu-quoc",
+      "/ja/airport-transfer-charter",
+    ].map((path) => ({
+      url: `${BASE_URL}${path}`,
+      lastModified: new Date("2026-12-19T00:00:00.000Z"),
+      changeFrequency: "weekly" as const,
+      priority: 0.88,
+      alternates: { languages: { "ja-JP": `${BASE_URL}${path}` } },
+    })),
     {
       url: `${BASE_URL}/ph`,
       lastModified: new Date("2026-08-27T00:00:00.000Z"),
