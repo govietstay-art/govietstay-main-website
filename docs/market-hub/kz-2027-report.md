@@ -1,4 +1,4 @@
-# GVS-KZ-2027 — delivery report (staging only, not Go Live)
+﻿# GVS-KZ-2027 — delivery report (staging only, not Go Live)
 
 Branch `feat/kz-2027-market-upgrade` · base `origin/main` @ 684012f (after the Italy PRs #217/#218) · ops-hub #37.
 
@@ -77,6 +77,15 @@ Everything is in one branch/PR. Revert the PR merge commit (`git revert -m 1 <me
 | `tests/market-hub/*.test.ts` | 10/10 pass (5 Italy/finder, 5 Kazakhstan) |
 | SEO freeze (31 URLs) | 0 failures |
 | 360/390/1440 (31 URLs) | 200, 1 H1, 0 overflow, 0 JS errors, 0 broken images |
-| Preview noindex | to be confirmed on the Vercel preview URL (see PR) |
+| Preview noindex | confirmed: preview responds `X-Robots-Tag: noindex` (behind Vercel SSO); production `/kz` unchanged (200, branch not merged) |
 | Native-speaker review of ru-KZ copy | **not done** — required before Go Live |
 | Other markets | no file of /ru /en /it /tw /ko /south touched; shared-file edits are additive |
+
+## Final acceptance addendum (2026-12-19)
+
+- CI on PR #219: Vercel deployment, Vercel Preview Comments and build-and-check all pass.
+- GEO/AEO/AI Search: content is server-rendered (verified by plain HTTP fetch, no JS), semantic h1-h3, real tables with scope headers, short Q&A answers, unchanged FAQPage/Article/WebPage JSON-LD, robots.txt allows all crawlers. No schema added (SEO freeze).
+- Images: both identifiable-guest photos are already published by GoVietStay on its own /ru, /social and other pages (same files). Consent itself cannot be verified from the repo: CEO/owner confirmation still required.
+- Not measured: Lighthouse/LCP. Hero is a 137 KB WebP with high fetch priority; all other images lazy.
+- Evidence screenshots: docs/market-hub/evidence/kz-2027/.
+
