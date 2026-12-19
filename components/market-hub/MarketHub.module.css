@@ -284,3 +284,6 @@
   .relatedGrid div{padding:12px 14px 14px}
 }
 @media (prefers-reduced-motion:reduce){.help,.card{transition:none}.help:hover{transform:none}}
+
+/* Additive: indexed H2 rendered in the hero lead position (used only when HubHero leadAs="h2"). */
+.page h2.heroLead{font-family:inherit;font-weight:400;color:#33413a;font-size:16.5px;line-height:1.65;letter-spacing:0}

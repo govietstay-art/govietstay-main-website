@@ -1,22 +1,102 @@
-import type {Metadata} from "next";import {kazakhstanSeoPages} from "../../lib/kazakhstanSeoPages";import {kazakhstanPrices} from "../../lib/kazakhstanPrices";import {kazakhstanGuestPhotos,kazakhstanHubVisuals,getKazakhstanVisual} from "../../lib/kazakhstanVisuals";import styles from "./KazakhstanHub.module.css";
-export const metadata:Metadata={title:{absolute:"Вьетнам из Казахстана: Дананг, Фукуок и экскурсии | GoVietStay"},description:"Вьетнам из Казахстана: как выбрать Дананг или Фукуок, проверить въезд, встретить рейс из Алматы или Астаны и заказать экскурсии с поддержкой на русском.",alternates:{canonical:"https://www.govietstay.com/kz",languages:{"ru-KZ":"https://www.govietstay.com/kz"}},robots:{index:true,follow:true}};
-const wa="https://wa.me/84937762607";const by=(s:string)=>kazakhstanSeoPages.find(p=>p.slug===s);const featured=["ba-na-hills-golden-bridge","cham-island-tour","hoi-an-coconut-forest","hue-from-danang","phu-quoc-three-islands","phu-quoc-four-islands-hon-thom"];
-function price(s:string){const p=by(s);if(!p?.priceKey)return"Запросить цену";const x=kazakhstanPrices[p.priceKey];if(!x)return"Запросить цену";return x.kind==="dual"?x.standardAdult:x.adult}
-export default function KazakhstanHub(){return <main className={styles.page}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:[{ "@type":"Question",name:"Нужна ли виза во Вьетнам для граждан Казахстана?",acceptedAnswer:{"@type":"Answer",text:"Для обычных паспортов Казахстана опубликовано освобождение до 30 дней на поездку с общим лимитом 90 дней за 180 дней при соблюдении условий. Проверяйте актуальные правила перед вылетом."}},{ "@type":"Question",name:"Куда из Казахстана поехать — в Дананг или на Фукуок?",acceptedAnswer:{"@type":"Answer",text:"Дананг подходит для городского отдыха и поездок в Хойан, Бана Хиллс и Хюэ; Фукуок — для пляжного отдыха и островных программ. Сезон и район отеля влияют на маршрут."}}]})}}/><div className={styles.top}><span>ҚАЗАҚСТАН → VIỆT NAM</span><b>Алматы · Астана → Дананг · Фукуок</b><a href="/ru">Русская версия →</a></div><header className={styles.nav}><a href="/kz" className={styles.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay"/><span><b>GoVietStay</b><small>ДЛЯ ГОСТЕЙ ИЗ КАЗАХСТАНА</small></span></a><nav><a href="#danang">Дананг</a><a href="#phuquoc">Фукуок</a><a href="#kz">Перед вылетом</a><a href="#family">Семья</a><a className={styles.cta} href={wa} target="_blank">WhatsApp</a></nav></header>
-<section className={styles.hero}><div className={styles.main}><img src={kazakhstanHubVisuals.hero} alt="Дананг"/><div className={styles.shade}/><div className={styles.copy}><p>ПЕРЕЛЁТ И ОТЕЛЬ УЖЕ КУПЛЕНЫ? ТОГДА НУЖНА ПОМОЩЬ НА МЕСТЕ.</p><h1>Казахстан → Вьетнам. <em>GoVietStay включается после прилёта.</em></h1><h2>Трансфер, экскурсии, частные маршруты и русскоязычная помощь в Дананге и на Фукуоке — без второго турпакета.</h2><div className={styles.actions}><a href="#danang">Экскурсии Дананг</a><a href="#phuquoc">Фукуок</a><a href={wa} target="_blank">WhatsApp</a></div><div className={styles.proof}><span>✓ проверьте условия въезда по паспорту</span><span>✓ окончательная стоимость перед оплатой</span><span>✓ private для семьи</span></div></div></div><div className={styles.mosaic}><a href="/kz/danang-from-almaty"><img src={kazakhstanHubVisuals.danang} alt="Алматы Дананг"/><span><small>АЛМАТЫ / АСТАНА</small><b>Дананг</b></span></a><a href="/kz/hoi-an-coconut-forest"><img src={kazakhstanHubVisuals.hoiAn} alt="Хойан"/><span><small>ЦЕНТРАЛЬНЫЙ ВЬЕТНАМ</small><b>Хойан</b></span></a><a className={styles.wide} href="/kz/phu-quoc-tours-russian"><img src={kazakhstanHubVisuals.phuQuoc} alt="Фукуок"/><span><small>RESORT + ОСТРОВА</small><b>Фукуок</b></span></a></div></section>
-<section className={styles.strip}><a href="/kz/vietnam-visa-free-kazakhstan"><small>ВИЗА</small><b>До 30 дней*</b><span>Проверить условия →</span></a><a href="/kz/danang-from-almaty"><small>АЛМАТЫ</small><b>Дананг</b><span>После прилёта →</span></a><a href="/kz/phu-quoc-from-astana"><small>АСТАНА</small><b>Фукуок</b><span>Resort + transfer →</span></a><a href="/kz/halal-vietnam-danang-phu-quoc"><small>HALAL</small><b>Без догадок</b><span>Что проверить →</span></a></section>
-<section className={styles.section} id="danang"><div className={styles.head}><div><p>01 · ДАНАНГ</p><h2>Только то, что нужно уже во Вьетнаме.</h2></div><span>GoVietStay не конкурирует с казахстанскими агентствами за авиапакет. Наша зона — экскурсии, transfer и помощь после прилёта.</span></div><div className={styles.cards}>{featured.slice(0,4).map(s=>{const p=by(s)!;const v=getKazakhstanVisual(p.slug,p.destination);return <a href={`/kz/${s}`} key={s}><div className={styles.photo}><img src={v.hero} alt={p.h1}/><span>{p.destination}</span></div><div className={styles.body}><h3>{p.h1}</h3><p>{p.description}</p><div><strong>{price(s)}</strong><b>Подробнее →</b></div></div></a>})}</div></section>
-<section className={styles.price}><div><p>ЦЕНЫ ДЛЯ ГОСТЕЙ ИЗ КАЗАХСТАНА</p><h2>Проверяйте актуальный тариф на вашу дату.</h2><span>Основная валюта VND, USD — ориентир. Нужен пример в ₸ — менеджер пересчитает по курсу на день запроса.</span></div><a href="/ru">Сравнить с /ru →</a></section>
-<section className={styles.phu} id="phuquoc"><div><p>02 · ФУКУОК</p><h2>Resort уже куплен? Выбирайте только нужные активности.</h2><span>3/4 острова, Хон Тхом, закат, кальмары, private и яхта.</span><a href="/kz/phu-quoc-tours-russian">Все экскурсии →</a></div><div className={styles.phuCards}>{featured.slice(4).map(s=>{const p=by(s)!;const v=getKazakhstanVisual(p.slug,p.destination);return <a href={`/kz/${s}`} key={s}><img src={v.hero} alt={p.h1}/><div><small>{p.destination}</small><h3>{p.h1}</h3><strong>{price(s)}</strong><b>Смотреть →</b></div></a>})}<a href="/kz/phu-quoc-private-sailing"><img src="/tour/phuquoc/tour-08-1.jpg" alt="Private Фукуок"/><div><small>PRIVATE</small><h3>Частный парусный маршрут</h3><strong>3 250 000 VND</strong><b>Смотреть →</b></div></a></div></section>
-<section className={styles.family} id="family"><div><img src="/happy-travelers/02462467f09771c928865.jpg" alt="Семья"/></div><div><p>03 · СЕМЬЯ / PRIVATE</p><h2>Сначала скажите, кто едет. Потом строим маршрут.</h2>{["Сколько гостей?","Возраст детей?","Есть старшие родители?","Что любите?","Что точно не хотите?"].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}<a href="/kz/family-tours-danang">Семейные маршруты →</a></div></section>
-<section className={styles.section} id="kz"><div className={styles.head}><div><p>04 · ЗАПРОСЫ ИЗ КАЗАХСТАНА</p><h2>Рейс, виза, дети и питание: практические ответы перед поездкой.</h2></div></div><div className={styles.intent}>{["vietnam-from-kazakhstan","danang-from-almaty","danang-from-astana","phu-quoc-from-almaty","phu-quoc-from-astana","vietnam-visa-free-kazakhstan","danang-first-time-kazakhstan","vietnam-with-kids-kazakhstan","halal-vietnam-danang-phu-quoc","danang-or-phu-quoc"].map(s=>{const p=by(s)!;return <a href={`/kz/${s}`} key={s}><small>{p.destination}</small><h3>{p.h1}</h3><p>{p.description}</p><b>Читать →</b></a>})}</div></section>
-<section className={styles.guests}><div className={styles.head}><div><p>05 · РЕАЛЬНЫЕ ГОСТИ</p><h2>Меньше обещаний — больше реальных поездок.</h2></div></div><div>{kazakhstanGuestPhotos.map((x,i)=><figure key={x}><img src={x} alt={`Гость ${i+1}`}/></figure>)}</div></section>
+import type {Metadata} from "next";
+import {kazakhstanSeoPages} from "../../lib/kazakhstanSeoPages";
+import {getKazakhstanVisual} from "../../lib/kazakhstanVisuals";
+import ExperienceFinder from "../../components/market-hub/ExperienceFinder";
+import {FounderBlock,HelpTopics,HubHero,MarketHeader,PhotoStrip,SupportTimeline} from "../../components/market-hub/HubBlocks";
+import s from "../../components/market-hub/MarketHub.module.css";
+import k from "./KazakhstanHub.module.css";
+import KazakhstanSupport from "./_seo/KazakhstanSupport";
+import {
+  kazakhstanCompare,kazakhstanDestinations,kazakhstanFinderCopy,kazakhstanFinderFormats,kazakhstanFinderItems,
+  kazakhstanFormats,kazakhstanFounder,kazakhstanGoogleMaps,kazakhstanGuestGallery,kazakhstanHero,kazakhstanHubWhatsapp,
+  kazakhstanPriceText,kazakhstanQuickAnswers,kazakhstanRegions,kazakhstanSupport,kazakhstanWhatsapp,
+} from "../../lib/markets/kazakhstan/hub";
 
-<section className={styles.section} id="answers"><div className={styles.head}><div><p>06 · ВОПРОСЫ ПЕРЕД ПОЕЗДКОЙ</p><h2>Вьетнам из Казахстана: ответы перед бронированием</h2></div></div><div className={styles.intent}>
-<a href="/kz/vietnam-visa-free-kazakhstan"><small>ВЪЕЗД</small><h3>Нужна ли виза казахстанцам?</h3><p>Для обычного паспорта — опубликованные условия до 30 дней за поездку и общий лимит 90 дней в 180-дневном периоде. Перед вылетом проверьте действующие правила.</p><b>Проверить официальные условия →</b></a>
-<a href="/kz/vietnam-from-kazakhstan"><small>НАПРАВЛЕНИЕ</small><h3>Дананг или Фукуок?</h3><p>Сравните регионы по месяцу поездки, интересам семьи, расстояниям и планам на экскурсии.</p><b>Как выбрать →</b></a>
-<a href="/kz/danang-from-almaty"><small>ПЕРЕЛЁТ ИЗ АЛМАТЫ</small><h3>Как добраться от аэропорта до отеля?</h3><p>Проверяем номер прибывающего рейса, трансфер в Дананг или Хойан и время на отдых.</p><b>Прилёт из Алматы →</b></a>
-<a href="/kz/danang-from-astana"><small>ПЕРЕЛЁТ ИЗ АСТАНЫ</small><h3>Когда планировать экскурсии?</h3><p>Выделите время на паспортный контроль, дорогу и заселение; крупную экскурсию оставьте на другой день.</p><b>Прилёт из Астаны →</b></a>
-</div></section>
-<section className={styles.directory}><div className={styles.head}><div><p>07 · 30 ЦЕЛЕВЫХ СТРАНИЦ</p><h2>Вся карта рынка Kazakhstan.</h2></div></div><div>{[["Экскурсии",kazakhstanSeoPages.filter(p=>p.type==="product")],["Private & transfer",kazakhstanSeoPages.filter(p=>p.type==="private"||p.type==="transfer")],["Алматы / Астана",kazakhstanSeoPages.filter(p=>p.type==="arrival")],["Гайды",kazakhstanSeoPages.filter(p=>p.type==="guide")]].map(([label,items])=><div key={label as string}><h3>{label as string}</h3>{(items as typeof kazakhstanSeoPages).map(p=><a href={`/kz/${p.slug}`} key={p.slug}>{p.h1}<span>→</span></a>)}</div>)}</div></section>
-<section className={styles.final}><img src="/tour/cham-island/guest-pickup.jpg" alt="GoVietStay"/><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a href={wa} target="_blank">WhatsApp GoVietStay</a></div></section><div className={styles.mobile}><a href={wa} target="_blank">💬 WhatsApp</a><a href="/kz/danang-tours-russian">🔥 Дананг</a><a href="/kz/phu-quoc-tours-russian">🏝 Фукуок</a></div></main>}
+// SEO contract unchanged from the indexed version (title, description, canonical, hreflang, robots, FAQPage schema).
+export const metadata:Metadata={title:{absolute:"Вьетнам из Казахстана: Дананг, Фукуок и экскурсии | GoVietStay"},description:"Вьетнам из Казахстана: как выбрать Дананг или Фукуок, проверить въезд, встретить рейс из Алматы или Астаны и заказать экскурсии с поддержкой на русском.",alternates:{canonical:"https://www.govietstay.com/kz",languages:{"ru-KZ":"https://www.govietstay.com/kz"}},robots:{index:true,follow:true}};
+
+const wa=kazakhstanWhatsapp;
+const by=(slug:string)=>kazakhstanSeoPages.find(p=>p.slug===slug)!;
+const featured=["ba-na-hills-golden-bridge","cham-island-tour","hoi-an-coconut-forest","hue-from-danang","phu-quoc-three-islands","phu-quoc-four-islands-hon-thom"];
+const intentSlugs=["vietnam-from-kazakhstan","danang-from-almaty","danang-from-astana","phu-quoc-from-almaty","phu-quoc-from-astana","vietnam-visa-free-kazakhstan","danang-first-time-kazakhstan","vietnam-with-kids-kazakhstan","halal-vietnam-danang-phu-quoc","danang-or-phu-quoc"];
+
+function CompareTable({t}:{t:{title:string;caption:string;head:string[];rows:string[][];link:{href:string;label:string}}}){
+  return <div className={k.tableWrap}><h3>{t.title}</h3><div className={k.scroll}><table className={k.table}><caption>{t.caption}</caption><thead><tr>{t.head.map((h,i)=><th key={i} scope="col">{h||"Критерий"}</th>)}</tr></thead><tbody>{t.rows.map(r=><tr key={r[0]}><th scope="row">{r[0]}</th>{r.slice(1).map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div><p className={k.tableLink}><a href={t.link.href}>{t.link.label}</a></p></div>;
+}
+
+export default function KazakhstanHub(){
+  const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:[{ "@type":"Question",name:"Нужна ли виза во Вьетнам для граждан Казахстана?",acceptedAnswer:{"@type":"Answer",text:"Для обычных паспортов Казахстана опубликовано освобождение до 30 дней на поездку с общим лимитом 90 дней за 180 дней при соблюдении условий. Проверяйте актуальные правила перед вылетом."}},{ "@type":"Question",name:"Куда из Казахстана поехать — в Дананг или на Фукуок?",acceptedAnswer:{"@type":"Answer",text:"Дананг подходит для городского отдыха и поездок в Хойан, Бана Хиллс и Хюэ; Фукуок — для пляжного отдыха и островных программ. Сезон и район отеля влияют на маршрут."}}]};
+  const cards=(slugs:string[])=>slugs.map(slug=>{const p=by(slug);const v=getKazakhstanVisual(p.slug,p.destination);return <a className={k.feat} href={`/kz/${slug}`} key={slug}><div className={k.featPhoto}><img src={v.hero} alt={p.h1} width={640} height={480} loading="lazy" decoding="async"/><span>{p.destination}</span></div><div className={k.featBody}><h3>{p.h1}</h3><p>{p.description}</p><div className={k.featFoot}><strong>{kazakhstanPriceText(slug)}</strong><b>Подробнее →</b></div></div></a>});
+  return <main className={s.page} lang="ru-KZ">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
+    <a className={s.skip} href="#poezdki">Перейти к экскурсиям и ценам</a>
+    <MarketHeader home="/kz" tagline="ҚАЗАҚСТАН → VIỆT NAM" places="Алматы · Астана → Дананг · Фукуок" whatsappUrl={wa} brandSub="ДЛЯ ГОСТЕЙ ИЗ КАЗАХСТАНА" english={{href:"/ru",label:"Русская версия →"}} navLabel="Разделы" links={[{href:"#danang",label:"Дананг"},{href:"#phuquoc",label:"Фукуок"},{href:"#kz",label:"Перед вылетом"},{href:"#family",label:"Семья"}]}/>
+
+    <HubHero {...kazakhstanHero} leadAs="h2"/>
+
+    <HelpTopics id="otvety" eyebrow="Перед вылетом" title="Короткие ответы на вопросы, которые задают чаще всего" intro="Самое важное — в двух-трёх предложениях. Каждая карточка ведёт на страницу, где тема разобрана подробно." topics={kazakhstanQuickAnswers}/>
+
+    <section className={s.section} id="kuda" aria-labelledby="kuda-title"><div className={s.wrap}>
+      <p className={s.eyebrow}>Выбор направления</p>
+      <h2 id="kuda-title" className={s.h2}>Куда поехать: море, город или оба варианта</h2>
+      <p className={s.lead}>Решите, что для вашей семьи важнее: пляжный отпуск или насыщенные дни с поездками. Сезон и район отеля влияют на маршрут.</p>
+      <div className={k.destGrid}>{kazakhstanDestinations.map(d=><a className={k.dest} href={d.href} key={d.key}><img src={d.image} alt={d.alt} width={640} height={480} loading="lazy" decoding="async"/><div><small>{d.season}</small><h3>{d.title}</h3><p>{d.text}</p><b>{d.cta} →</b></div></a>)}</div>
+      <CompareTable t={kazakhstanCompare}/>
+    </div></section>
+
+    <section className={s.sectionIvory} id="poezdki" aria-label="Экскурсии и цены"><div className={s.wrap}>
+      <div className={k.sectionHead} id="danang"><p className={s.eyebrow}>01 · ДАНАНГ</p><h2 className={s.h2}>Только то, что нужно уже во Вьетнаме.</h2><span>GoVietStay не конкурирует с казахстанскими агентствами за авиапакет. Наша зона — экскурсии, transfer и помощь после прилёта.</span></div>
+      <div className={k.feats}>{cards(featured.slice(0,4))}</div>
+    </div></section>
+
+    <section className={s.section} aria-label="Цены"><div className={s.wrap}><div className={k.priceBand}><div><p className={s.eyebrow}>ЦЕНЫ ДЛЯ ГОСТЕЙ ИЗ КАЗАХСТАНА</p><h2>Проверяйте актуальный тариф на вашу дату.</h2><span>Основная валюта VND, USD — ориентир. Нужен пример в ₸ — менеджер пересчитает по курсу на день запроса.</span></div><a href="/ru">Сравнить с /ru →</a></div></div></section>
+
+    <section className={s.sectionIvory} id="phuquoc" aria-label="Фукуок"><div className={s.wrap}>
+      <div className={k.sectionHead}><p className={s.eyebrow}>02 · ФУКУОК</p><h2 className={s.h2}>Resort уже куплен? Выбирайте только нужные активности.</h2><span>3/4 острова, Хон Тхом, закат, кальмары, private и яхта.</span><p className={s.inlineLinks}><a href="/kz/phu-quoc-tours-russian">Все экскурсии →</a></p></div>
+      <div className={`${k.feats} ${k.three}`}>
+        {cards(featured.slice(4))}
+        <a className={k.feat} href="/kz/phu-quoc-private-sailing"><div className={k.featPhoto}><img src="/tour/phuquoc/tour-08-1.jpg" alt="Частный парусный маршрут на Фукуоке" width={640} height={480} loading="lazy" decoding="async"/><span>ЧАСТНЫЙ МАРШРУТ</span></div><div className={k.featBody}><h3>Частный парусный маршрут</h3><div className={k.featFoot}><strong>{kazakhstanPriceText("phu-quoc-private-sailing")}</strong><b>Смотреть →</b></div></div></a>
+      </div>
+    </div></section>
+
+    <ExperienceFinder id="podbor" items={kazakhstanFinderItems} regions={kazakhstanRegions} formats={kazakhstanFinderFormats} copy={kazakhstanFinderCopy}/>
+
+    <section className={s.section} id="family" aria-label="Семья и индивидуальные программы"><div className={`${s.wrap} ${k.family}`}>
+      <div><img src="/happy-travelers/02462467f09771c928865.jpg" alt="Семья на экскурсии с GoVietStay" width={800} height={600} loading="lazy" decoding="async"/></div>
+      <div><p className={s.eyebrow}>03 · СЕМЬЯ / PRIVATE</p><h2>Сначала скажите, кто едет. Потом строим маршрут.</h2><div className={k.askList}>{["Сколько гостей?","Возраст детей?","Есть старшие родители?","Что любите?","Что точно не хотите?"].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}</div><p className={s.inlineLinks}><a href="/kz/family-tours-danang">Семейные маршруты →</a></p></div>
+    </div></section>
+
+    <section className={s.sectionIvory} aria-label="Стандарт и индивидуальная программа"><div className={s.wrap}><CompareTable t={kazakhstanFormats}/></div></section>
+
+    <section className={s.section} id="kz" aria-label="Запросы из Казахстана"><div className={s.wrap}>
+      <div className={k.sectionHead}><p className={s.eyebrow}>04 · ЗАПРОСЫ ИЗ КАЗАХСТАНА</p><h2 className={s.h2}>Рейс, виза, дети и питание: практические ответы перед поездкой.</h2></div>
+      <div className={k.intent}>{intentSlugs.map(slug=>{const p=by(slug);return <a href={`/kz/${slug}`} key={slug}><small>{p.destination}</small><h3>{p.h1}</h3><p>{p.description}</p><b>Читать →</b></a>})}</div>
+    </div></section>
+
+    <PhotoStrip id="gosti" eyebrow="05 · РЕАЛЬНЫЕ ГОСТИ" title="Меньше обещаний — больше реальных поездок." note="Только реальные фото гостей и поездок GoVietStay. Без стоковых картинок и без придуманного отдыха." photos={kazakhstanGuestGallery} link={{href:kazakhstanGoogleMaps,label:"Отзывы на Google Maps",external:true}}/>
+
+    <SupportTimeline id="podderzhka" eyebrow="Прежде всего помощь" title={kazakhstanSupport.title} moments={kazakhstanSupport.moments} image={kazakhstanSupport.image}/>
+
+    <FounderBlock id="o-nas" story={kazakhstanFounder}/>
+
+    <section className={s.section} id="answers" aria-label="Ответы перед бронированием"><div className={s.wrap}>
+      <div className={k.sectionHead}><p className={s.eyebrow}>06 · ВОПРОСЫ ПЕРЕД ПОЕЗДКОЙ</p><h2 className={s.h2}>Вьетнам из Казахстана: ответы перед бронированием</h2></div>
+      <div className={k.intent}>
+        <a href="/kz/vietnam-visa-free-kazakhstan"><small>ВЪЕЗД</small><h3>Нужна ли виза казахстанцам?</h3><p>Для обычного паспорта — опубликованные условия до 30 дней за поездку и общий лимит 90 дней в 180-дневном периоде. Перед вылетом проверьте действующие правила.</p><b>Проверить официальные условия →</b></a>
+        <a href="/kz/vietnam-from-kazakhstan"><small>НАПРАВЛЕНИЕ</small><h3>Дананг или Фукуок?</h3><p>Сравните регионы по месяцу поездки, интересам семьи, расстояниям и планам на экскурсии.</p><b>Как выбрать →</b></a>
+        <a href="/kz/danang-from-almaty"><small>ПЕРЕЛЁТ ИЗ АЛМАТЫ</small><h3>Как добраться от аэропорта до отеля?</h3><p>Проверяем номер прибывающего рейса, трансфер в Дананг или Хойан и время на отдых.</p><b>Прилёт из Алматы →</b></a>
+        <a href="/kz/danang-from-astana"><small>ПЕРЕЛЁТ ИЗ АСТАНЫ</small><h3>Когда планировать экскурсии?</h3><p>Выделите время на паспортный контроль, дорогу и заселение; крупную экскурсию оставьте на другой день.</p><b>Прилёт из Астаны →</b></a>
+      </div>
+    </div></section>
+
+    <section className={s.sectionIvory} aria-label="Все страницы"><div className={s.wrap}>
+      <div className={k.sectionHead}><p className={s.eyebrow}>07 · 30 ЦЕЛЕВЫХ СТРАНИЦ</p><h2 className={s.h2}>Вся карта рынка Kazakhstan.</h2></div>
+      <div className={k.directory}>{[["Экскурсии",kazakhstanSeoPages.filter(p=>p.type==="product")],["Private & transfer",kazakhstanSeoPages.filter(p=>p.type==="private"||p.type==="transfer")],["Алматы / Астана",kazakhstanSeoPages.filter(p=>p.type==="arrival")],["Гайды",kazakhstanSeoPages.filter(p=>p.type==="guide")]].map(([label,items])=><div key={label as string}><h3>{label as string}</h3>{(items as typeof kazakhstanSeoPages).map(p=><a href={`/kz/${p.slug}`} key={p.slug}>{p.h1}<span>→</span></a>)}</div>)}</div>
+      <p className={s.inlineLinks}><a href="https://www.govietstay.com/social">Официальные каналы и страница бренда GoVietStay →</a></p>
+    </div></section>
+
+    <section className={s.section} aria-label="Связаться"><div className={s.wrap}><div className={k.final}><img src="/tour/cham-island/guest-pickup.jpg" alt="Команда GoVietStay встречает гостей" width={800} height={600} loading="lazy" decoding="async"/><div><p>ҚАЗАҚСТАННАН КЕЛДІҢІЗ БЕ?</p><h2>Билеты уже есть? Пришлите дату и название отеля — дальше разберёмся вместе.</h2><a className={s.btnWa} href={kazakhstanHubWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a><p className={k.thanks}>Қош келдіңіз! Ответим в WhatsApp на русском.</p></div></div></div></section>
+
+    <KazakhstanSupport whatsappUrl={wa}/>
+  </main>
+}
