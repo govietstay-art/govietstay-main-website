@@ -16,20 +16,20 @@ export const italyMarketConfig={
   googleMaps:"https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic",
   fx:{
     eurPerVnd:3.28483e-05,
-    label:"Cambio indicativo usato per la visualizzazione il 27/08/2026: 1.000.000 VND ≈ €32,85. Il prezzo ufficiale della prenotazione resta in VND."
+    label:"Il prezzo ufficiale della prenotazione è in VND. L'importo in euro dipende dal cambio del giorno o dalla valuta indicata nel preventivo."
   },
   prices:{
   "bana": {
     "vnd": baNa.adultPrice,
     "eur": 50.9,
     "label": "Tour standard Bà Nà Hills",
-    "note": "Tariffa standard derivata dalla pagina russa GoVietStay; buffet, transfer, guida italiana e versione privata da confermare per data e pacchetto."
+    "note": "Tariffa standard pubblica GoVietStay, uguale per tutte le lingue. Buffet, transfer, guida italiana e versione privata da confermare per data e pacchetto."
   },
   "cham": {
     "vnd": cham.adultPrice,
     "eur": 31.2,
     "label": "Tour standard Isole Cham",
-    "note": "Tariffa standard derivata dalla pagina russa GoVietStay. Guida italiana e barca privata su richiesta; partenza soggetta al mare."
+    "note": "Tariffa standard pubblica GoVietStay, uguale per tutte le lingue. Guida italiana e barca privata su richiesta; partenza soggetta alle condizioni del mare."
   },
   "hoian": {
     "vnd": 1250000,
