@@ -26,3 +26,10 @@ No price, product or policy was changed. Items marked **CEO** need a decision; u
 - Main Italian hub and 30 registry pages: only GoVietStay assets (`/tour`, `/travelers`, `/social`), already declared real in `lib/italyVisuals.ts`.
 - 4 Main local experiences: Wikimedia Commons hotlinks with author/licence records (`lib/daNangSignatureExperiences.ts`) and on-page "immagini illustrative" notice. Loaded on production in a real browser (19/12).
 - South Italian pages: 28 external images/videos (Pexels 14 pages, Pexels video 7, Wikimedia 9) with on-page captions and "Image credits / CC licenses"; loaded on production in a real browser (Long Thanh family-farm sample). Recommendation: when GoVietStay has its own photos for these places, replace hotlinks (performance and dependency), not required for release.
+
+## Release decisions applied (ChatGPT delegated by CEO, ops-hub #34 comment 7859541066, 19/12/2026)
+- Prices: approved adult standard prices kept; no child price published for Ba Na/Cham (guest gives ages/heights, exact price confirmed before payment). Hue Mini App product not treated as identical. Phu Quoc: John's TRIP 3 and CABLE CAR TRIP kept as named; TRIP 4 not merged.
+- Italian guide: on availability, supplement quoted separately (existing wording).
+- **EUR**: no approved current dated rate in code → numeric EUR estimates removed from IT display; VND is the official price with an Italian note that the euro amount depends on the day's rate or quoted currency (row 14 closed).
+- **Google Maps**: official profile `maps.app.goo.gl/znWBmL8zPKEJqnoW6` now used for the general brand review link on all 47 South Italian pages that had it (row 15 closed). Other languages untouched.
+- Deposit/payment/cancellation unchanged; no Telegram payload change; Long Thanh guides stay noindex.

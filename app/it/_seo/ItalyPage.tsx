@@ -19,7 +19,7 @@ const TELEGRAM="https://t.me/govietstay_travel_bot";
 function PriceBox({page,whatsappUrl}:{page:ItalySeoPage;whatsappUrl:string}){
   if(!page.priceKey)return <div className={s.priceCard}><small>PREVENTIVO PRIVATO</small><h3>Prima il vantaggio, poi il prezzo.</h3><p>Mandaci data, persone, hotel e lingua della guida desiderata. Quotiamo solo le componenti che servono davvero.</p><p className={s.muted}>{italyMarketConfig.privateRule}</p><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chiedi su WhatsApp</a></div>;
   const p=italyMarketConfig.prices[page.priceKey];if(!p)return null;
-  return <div className={s.priceCard}><small>{p.label}</small><h3>{nf.format(p.vnd)} VND</h3><p className={s.muted}>circa €{(p.vnd*italyMarketConfig.fx.eurPerVnd).toFixed(1).replace(".",",")} · indicativo</p><p>{p.note}</p><p className={s.same}>✓ Tariffa del pacchetto indicato; guida italiana da confermare a parte</p><em>{italyMarketConfig.priceDisclaimer} {italyMarketConfig.fx.label}</em><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Conferma data e inclusioni</a></div>
+  return <div className={s.priceCard}><small>{p.label}</small><h3>{nf.format(p.vnd)} VND</h3><p className={s.muted}>Prezzo ufficiale in VND · importo in euro secondo il cambio del giorno</p><p>{p.note}</p><p className={s.same}>✓ Tariffa del pacchetto indicato; guida italiana da confermare a parte</p><em>{italyMarketConfig.priceDisclaimer} {italyMarketConfig.fx.label}</em><a className={s.btnWa} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Conferma data e inclusioni</a></div>
 }
 
 export default function ItalyPage({page,related}:{page:ItalySeoPage;related:ItalySeoPage[]}){

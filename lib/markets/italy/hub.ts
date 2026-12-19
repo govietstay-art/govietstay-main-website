@@ -23,7 +23,6 @@ const page = (slug: string): ItalySeoPage => {
   return p;
 };
 const nf = new Intl.NumberFormat("it-IT");
-const eur = (vnd: number) => `circa €${(vnd * italyMarketConfig.fx.eurPerVnd).toFixed(1).replace(".", ",")}`;
 
 export const italyHubWhatsapp = buildWhatsappInquiryUrl(
   "Ciao GoVietStay! Vorrei informazioni per il mio viaggio in Vietnam. Date: ... Persone: ... Destinazioni: ...",
@@ -185,7 +184,7 @@ export const italyFinderItems: FinderItem[] = specs.map((sp) => {
     image: sp.img?.[0] ?? v.hero,
     imageAlt: sp.img?.[1] ?? `${sp.title} — foto GoVietStay`,
     priceText: price ? `da ${nf.format(price.vnd)} VND` : "Preventivo privato",
-    priceSub: price ? `${eur(price.vnd)} · indicativo` : "Quotato su persone, veicolo, guida e durata",
+    priceSub: price ? "Prezzo ufficiale in VND, per adulto" : "Quotato su persone, veicolo, guida e durata",
     summary: p.wiifm,
     points: p.bullets.slice(0, 2),
     note: sp.note ?? price?.note ?? italyMarketConfig.privateRule,

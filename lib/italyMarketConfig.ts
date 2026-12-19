@@ -16,7 +16,7 @@ export const italyMarketConfig={
   googleMaps:"https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic",
   fx:{
     eurPerVnd:3.28483e-05,
-    label:"Cambio indicativo usato per la visualizzazione il 27/08/2026: 1.000.000 VND ≈ €32,85. Il prezzo ufficiale della prenotazione resta in VND."
+    label:"Il prezzo ufficiale della prenotazione è in VND. L'importo in euro dipende dal cambio del giorno o dalla valuta indicata nel preventivo."
   },
   prices:{
   "bana": {

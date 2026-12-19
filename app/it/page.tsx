@@ -36,7 +36,7 @@ export default function ItalyHub(){
     <ExperienceFinder id="esperienze" items={italyFinderItems} regions={italyRegions} formats={italyFormats} copy={italyFinderCopy}/>
 
     <section className={s.section} aria-label="Prezzi e privato"><div className={`${s.wrap} ${s.noteGrid}`}>
-      <div className={s.note} id="prezzi"><p className={s.eyebrow}>Prezzi chiari</p><h2>Stesso prodotto, stesso prezzo. La lingua non deve diventare una tassa.</h2><p>{italyMarketConfig.standardPriceRule} EUR è mostrato solo per orientarti; il prezzo ufficiale della prenotazione resta in VND.</p><small>{italyMarketConfig.priceDisclaimer} {italyMarketConfig.fx.label}</small></div>
+      <div className={s.note} id="prezzi"><p className={s.eyebrow}>Prezzi chiari</p><h2>Stesso prodotto, stesso prezzo. La lingua non deve diventare una tassa.</h2><p>{italyMarketConfig.standardPriceRule} Il prezzo ufficiale della prenotazione è in VND; l&apos;importo in euro dipende dal cambio del giorno o dalla valuta del preventivo.</p><small>{italyMarketConfig.priceDisclaimer} {italyMarketConfig.fx.label}</small></div>
       <div className={s.note} id="privato"><p className={s.eyebrow}>Quando scegliere il privato</p><h2>Privato non significa lusso. Significa che il tuo tempo appartiene a te.</h2><p>Il tour standard resta disponibile allo stesso prezzo English. Il privato lo scegli solo quando ti porta un vantaggio reale: partire quando ha senso, restare di più dove ti piace, saltare ciò che non interessa e adattare il ritmo a bambini o senior.</p><p>{italyMarketConfig.privateRule}</p><p className={s.inlineLinks}><Link href="/it/tour-privato-da-nang">Tour privato Da Nang →</Link><Link href="/it/tour-su-misura-vietnam-centrale">Tour su misura →</Link></p></div>
     </div></section>
 
