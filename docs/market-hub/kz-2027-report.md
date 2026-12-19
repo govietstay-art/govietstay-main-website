@@ -89,3 +89,9 @@ Everything is in one branch/PR. Revert the PR merge commit (`git revert -m 1 <me
 - Not measured: Lighthouse/LCP. Hero is a 137 KB WebP with high fetch priority; all other images lazy.
 - Evidence screenshots: docs/market-hub/evidence/kz-2027/.
 
+
+## Release-gate addendum (final)
+
+- Images: hero changed from the airport-welcome photo to the baseline /tour/bana.jpg landscape (no identifiable guests); support-timeline image changed from each-family.webp to /tour/phuquoc/tour-05-1.jpg (beach, no people); group-old-town.webp removed from the guest strip. Remaining people photos in /kz are the ones the indexed baseline page already used (guest strip, family block, final CTA, Ba Na gallery) plus the founder's own portrait. Consent for those baseline photos is not documented in the repo and is left unchanged on purpose (SEO freeze / not new placements); it is the owner's record to keep.
+- Native voice: replaced "Private", "Private и семья", "resort" in new copy with Russian wording; Hue is planned as its own day, not combined with Hoi An; removed new visa figures from the short answer (links to the visa guide and its official sources); removed unverified seasonal-weather claims and the invented Kazakh phrase. Kazakh kept: *Қош келдіңіз*, *Рақмет*, checked against public phrasebooks (Glossika, Preply). No native human reviewer was available; this limitation stands.
+- Gates re-run on the final head: tsc clean, build OK, 10/10 tests, freeze 31/31 = 0 failures, responsive 31x3 clean, contact overlap 0, other markets (IT hub + 2 landings, RU home + 2 pages, EN /travel, home) 0 diffs vs production.
