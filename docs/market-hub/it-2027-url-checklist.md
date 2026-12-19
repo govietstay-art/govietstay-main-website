@@ -1,6 +1,6 @@
 # GVS-IT-2027 — Italian URL checklist (Main + South)
 
-Generated 19/12/2026 ICT. Main: local production build of `feat/it-2027-hub-p0` (PR #217). South: source of `feat/it-2027-signature` (South PR #51, head `dbd15b3`). Final run 19/12/2026 ~11:00 ICT. Live production crawl not run from this sandbox (hosts blocked); owner Grok/ChatGPT per ops-hub #36.
+Generated 19/12/2026 ICT. Main: local production build of `feat/it-2027-hub-p0` (PR #217). South: source of `feat/it-2027-signature` (South PR #51, head `3c7be93`). Final run 19/12/2026 ~11:00 ICT. Live production crawl not run from this sandbox (hosts blocked); owner Grok/ChatGPT per ops-hub #36.
 
 - **SEO**: title, description, canonical, hreflang, robots, H1, JSON-LD and sitemap membership compared with pre-change baseline: **0 differences on all 105 URLs**; no internal link lost.
 - **QA**: Chrome at 360/390/1440 px: HTTP 200, exactly one H1, no horizontal overflow, no JS errors.
