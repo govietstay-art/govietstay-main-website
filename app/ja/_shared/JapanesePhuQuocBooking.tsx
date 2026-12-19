@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PHU_QUOC_PUBLISHED_RATES } from "../../../lib/phuQuocPublishedRates";
 import styles from "./JapaneseDetail.module.css";
 
@@ -12,12 +12,50 @@ const BOOKABLE_PQ_CODES = [
   { code: "BBQ TRIP", label: "2島＋サンセットBBQ（BBQ TRIP）" },
 ] as const;
 
+// Package anchor (#trip-2 …) -> official tour code, so landing via a hub link or
+// clicking a package card CTA preselects that exact course in the form.
+export const PQ_PACKAGE_HASH_TO_CODE: Record<string, string> = {
+  "trip-2": "TRIP 2",
+  "trip-3": "TRIP 3",
+  "trip-4": "TRIP 4",
+  "cable-car-trip": "CABLE CAR TRIP",
+  "bbq-trip": "BBQ TRIP",
+};
+
 function formatVnd(n: number) {
   return `${n.toLocaleString("ja-JP")} VND`;
 }
 
 export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { initialCode?: string }) {
   const [tourCode, setTourCode] = useState<string>(initialCode);
+
+  useEffect(() => {
+    const applyFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      const code = PQ_PACKAGE_HASH_TO_CODE[id];
+      if (!code) return;
+      setTourCode(code);
+      // Scroll cleanly to the booking form (not the package card) after the course is applied.
+      window.requestAnimationFrame(() => {
+        document.getElementById("pq-booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    };
+    const onClick = (ev: MouseEvent) => {
+      const target = ev.target as Element | null;
+      const link = target?.closest?.("a[data-pq-code]") as HTMLAnchorElement | null;
+      if (!link) return;
+      const code = link.getAttribute("data-pq-code") || "";
+      if (!BOOKABLE_PQ_CODES.some((c) => c.code === code)) return;
+      setTourCode(code);
+    };
+    applyFromHash();
+    window.addEventListener("hashchange", applyFromHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", applyFromHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
   const [tourDate, setTourDate] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);

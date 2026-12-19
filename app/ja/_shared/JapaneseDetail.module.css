@@ -555,6 +555,7 @@
 
 /* Booking Form */
 .bookingBox {
+  scroll-margin-top: 96px;
   margin-top: 34px;
   background: linear-gradient(180deg, #fffdf9 0%, #f6efe2 100%);
   border: 1px solid var(--line);

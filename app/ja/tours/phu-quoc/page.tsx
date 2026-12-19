@@ -213,7 +213,7 @@ export default function Page() {
                     {pkg.bullets.map((b) => <li key={b}>{b}</li>)}
                   </ul>
                   <div className={styles.heroActions}>
-                    <a className={styles.btnWa} href="#pq-booking">このコースをフォームで計算・確認</a>
+                    <a className={styles.btnWa} href="#pq-booking" data-pq-code={pkg.code}>このコースをフォームで計算・確認</a>
                     <a className={styles.btnGhost} href={LINE_ADD} target="_blank" rel="noreferrer">LINEで空き確認</a>
                   </div>
                 </div>
