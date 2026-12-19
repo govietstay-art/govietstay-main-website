@@ -65,6 +65,14 @@ try{
    }
  }
  console.log("PASS: 31 Italian routes, unique metadata, practical content, dual contact, canonical, H1, FAQ and sitemap.");
+ // Market Hub 2027 (/it): journey stages and finder must stay server-rendered and crawlable.
+ const hub=await(await fetch(origin+"/it",{signal:AbortSignal.timeout(30000)})).text();
+ for(const p of registry)assert.ok(hub.includes('href="/it/'+p.slug+'"'),"Hub journey link missing: "+p.slug);
+ for(const extra of ["free-vietnam-esim","payment-policy","cancellation-policy","booking-policy","social"])assert.ok(hub.includes('href="/it/'+extra+'"'),"Hub support link missing: "+extra);
+ for(const id of ['id="domande"','id="prima-di-partire"','id="organizza"','id="esperienze-servizi"','id="esperienze"','id="chi-siamo"'])assert.ok(hub.includes(id),"Hub section missing: "+id);
+ assert.ok((hub.match(/aria-pressed="false"[^>]*>\+ Confronta/g)||[]).length>=12,"Hub finder cards not server-rendered");
+ assert.ok(hub.includes("Scegli il tuo pacchetto Vietnam."),"Hub H1 wording changed");
+ console.log("PASS: Italian hub journey (30 registry + support links), finder SSR and H1 wording.");
  const esim=await fetch(origin+"/it/free-vietnam-esim",{signal:AbortSignal.timeout(30000)});
  assert.equal(esim.status,200,"Italian eSIM route unavailable");
  const esimHtml=await esim.text();
