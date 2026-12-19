@@ -96,6 +96,7 @@ const copy = {
     boardA3: "Hãy cho chúng tôi số hiệu chuyến bay và tên khách sạn. Đội ngũ ở Đà Nẵng và Phú Quốc sẽ nói rõ cách đón, thời gian và chi phí trước khi bạn đặt.",
     boardQ4: "Ăn gì ở Đà Nẵng và Hội An?",
     boardA4: "Trang ẩm thực địa phương của chúng tôi liệt kê những món và quán mà đội ngũ ở đây thực sự ăn, không phải danh sách chép lại.",
+    unseenPhoto: "Bài này có ảnh nhưng tài khoản của bạn không mở được ảnh đang chờ duyệt. Không duyệt khi chưa xem được ảnh.",
     mapsTitle: "Bạn đã đi cùng GoVietStay?",
     mapsLead: "Nếu muốn, bạn có thể chia sẻ trải nghiệm thật của mình trên Google Maps. Viết gì là tùy bạn, khen hay chê đều được.",
     mapsRule1: "Hoàn toàn tự nguyện và không liên quan đến việc bạn đăng bài ở đây.",
@@ -162,6 +163,7 @@ const copy = {
     boardA3: "Send us your flight number and hotel name. The Da Nang and Phu Quoc team tells you how the pick-up works, how long it takes and what it costs before you book.",
     boardQ4: "What should I eat in Da Nang and Hoi An?",
     boardA4: "Our local food page lists the dishes and places the team here actually eats, not a copied ranking.",
+    unseenPhoto: "This post has a photo your account cannot open while it is pending. Do not approve a photo you have not seen.",
     mapsTitle: "Have you travelled with GoVietStay?",
     mapsLead: "If you'd like, you're welcome to share your honest experience on Google Maps. What you write is entirely yours — good or bad.",
     mapsRule1: "Completely optional, and unrelated to whether you post here.",
@@ -225,6 +227,7 @@ export default function CommunityBoard({
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [pendingComments, setPendingComments] = useState<Comment[]>([]);
+  const [unseen, setUnseen] = useState<string[]>([]);
   const [filmPlaying, setFilmPlaying] = useState(false);
   const [composerVisible, setComposerVisible] = useState(true);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -337,6 +340,9 @@ export default function CommunityBoard({
         return [p.id,signedData?.signedUrl||""] as const;
       }));
       setPhotos(Object.fromEntries(signed));
+      /* Fail safe: if the storage policy did not let this moderator open a pending
+         photo, say so and block approval. Rejecting stays available. */
+      setUnseen(signed.filter(([,u]) => !u).map(([id]) => id));
       const {data: awaiting} = await db.from("gvs_community_comments")
         .select("id,post_id,author_id,author_name,body,status,created_at")
         .eq("status","pending").order("created_at",{ascending:true}).limit(100);
@@ -627,10 +633,13 @@ export default function CommunityBoard({
           <span className={`${styles.kindTag} ${post.kind==="question"?styles.tagQuestion:styles.tagStory}`}>{post.kind==="question"?t.questions:t.stories}</span>
           <p className={styles.postText}>{post.body}</p>
           {photos[post.id] && <img className={styles.postImage} src={photos[post.id]} alt={"Travel photo shared by "+post.author_name} loading="lazy"/>}
-          {moderation ? <div className={styles.modActions}>
-            <button disabled={busy} onClick={()=>void moderate("gvs_community_posts",post.id,"published")}>{t.approve}</button>
-            <button disabled={busy} onClick={()=>void moderate("gvs_community_posts",post.id,"rejected")}>{t.reject}</button>
-          </div> : <>
+          {moderation ? <>
+            {unseen.includes(post.id) && <p className={styles.unseen} role="alert">{t.unseenPhoto}</p>}
+            <div className={styles.modActions}>
+              <button disabled={busy || unseen.includes(post.id)} onClick={()=>void moderate("gvs_community_posts",post.id,"published")}>{t.approve}</button>
+              <button disabled={busy} onClick={()=>void moderate("gvs_community_posts",post.id,"rejected")}>{t.reject}</button>
+            </div>
+          </> : <>
             <div className={styles.actions}>
               <button onClick={()=>void toggleLike(post.id)} disabled={post.status!=="published"} className={likes.some(l=>l.post_id===post.id&&l.user_id===user?.id)?styles.liked:""}>
                 <IconHeart filled={likes.some(l=>l.post_id===post.id&&l.user_id===user?.id)} />{t.like} ({likes.filter(l=>l.post_id===post.id).length})
