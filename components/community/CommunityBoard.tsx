@@ -77,7 +77,10 @@ const copy = {
     doorHidden: "Việt Nam ít người biết", doorHiddenSub: "Những nơi yên tĩnh, kèm lời khuyên thật.",
     hiddenTitle: "Việt Nam ít người biết", hiddenSub: "Nội dung biên tập của GoVietStay, không phải bài của khách.",
     hiddenCta: "Xem điểm đến", editorial: "Biên tập GoVietStay",
-    filmTitle: "Chào mừng đến GoVietStay", filmSub: "Bấm để xem · không có tiếng cho đến khi bạn chọn",
+    filmTitle: "Việt Nam, trong 21 giây", filmPlay: "Xem video chào mừng",
+    filmSub: "21 giây · bấm mới phát, không tự chạy, không có tiếng cho đến khi bạn chọn",
+    filmIntro: "Hội An lên đèn, Cầu Vàng trong sương, thuyền thúng, lồng đèn thả trên sông — và những người bạn gặp trên đường.",
+    filmNote: "Video do GoVietStay thực hiện bằng hình ảnh của chính mình. Chỉ tải khi bạn bấm phát.",
     filmPending: "Video giới thiệu đang chờ duyệt bản quyền. Khi sẵn sàng sẽ hiện ở đây.",
     feedTitle: "Cộng đồng đang nói gì", feedSub: "Bài của thành viên hiển thị sau khi được duyệt.",
     helpTitle: "Cần người thật, không phải bài đăng?", helpSub: "Nhắn cho đội ngũ địa phương trên WhatsApp. Miễn phí, kể cả khi bạn chưa đặt gì.",
@@ -144,7 +147,10 @@ const copy = {
     doorHidden: "Hidden Vietnam", doorHiddenSub: "Quiet places, with honest advice.",
     hiddenTitle: "Hidden Vietnam", hiddenSub: "GoVietStay editorial guides, not member posts.",
     hiddenCta: "Open the guide", editorial: "GoVietStay editorial",
-    filmTitle: "Welcome to GoVietStay", filmSub: "Tap to play · no sound until you choose",
+    filmTitle: "Vietnam, in 21 seconds", filmPlay: "Play the welcome film",
+    filmSub: "21 seconds · tap to play, never autoplay, no sound until you choose",
+    filmIntro: "Hoi An after dark, the Golden Bridge in the mist, basket boats, lanterns on the river — and the people you meet along the way.",
+    filmNote: "Filmed and edited by GoVietStay from our own footage. Nothing downloads until you press play.",
     filmPending: "The welcome clip is waiting for rights clearance. It will appear here once approved.",
     feedTitle: "What the community is saying", feedSub: "Member posts appear here after review.",
     helpTitle: "Need a person, not a post?", helpSub: "Message the local team on WhatsApp. Free, even before you book anything.",
@@ -686,17 +692,26 @@ export default function CommunityBoard({
             </div>}
           </div>}
 
-        {feedOpen && welcomeFilm && <div className={`${styles.film} ${styles.reveal}`} data-reveal>
-          {filmPlaying
-            ? <video src={welcomeFilm.src} poster={welcomeFilm.poster} controls autoPlay playsInline preload="none" />
-            : <>
-              <img src={welcomeFilm.poster} alt="" width={1200} height={750} loading="lazy" decoding="async" />
-              <button type="button" className={styles.filmOverlay} onClick={()=>setFilmPlaying(true)}>
-                <span className={styles.filmPlay} aria-hidden="true">▶</span>
-                <span><b>{t.filmTitle}</b><small>{t.filmSub}</small></span>
-              </button>
-            </>}
-        </div>}
+        {feedOpen && welcomeFilm && <section className={styles.reveal} data-reveal aria-labelledby="film-heading">
+          <div className={styles.sectionHead}>
+            <h2 id="film-heading">{t.filmTitle}</h2>
+            <p>{t.filmIntro}</p>
+          </div>
+          {/* Nothing downloads until the visitor presses play: preload="none",
+              poster only, no autoplay and no sound before they choose. */}
+          <div className={styles.film}>
+            {filmPlaying
+              ? <video src={welcomeFilm.src} poster={welcomeFilm.poster} controls autoPlay playsInline preload="none" aria-label={t.filmTitle} />
+              : <>
+                <img src={welcomeFilm.poster} alt="" width={1100} height={619} loading="lazy" decoding="async" />
+                <button type="button" className={styles.filmOverlay} onClick={()=>setFilmPlaying(true)} aria-label={t.filmPlay}>
+                  <span className={styles.filmPlay} aria-hidden="true">▶</span>
+                  <span className={styles.filmLen} aria-hidden="true">21s</span>
+                </button>
+              </>}
+          </div>
+          <p className={styles.finePrint}>{t.filmSub} · {t.filmNote}</p>
+        </section>}
 
         {feedOpen && <section id="ask" className={styles.reveal} data-reveal>
           <div className={styles.sectionHead}>
