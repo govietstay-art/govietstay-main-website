@@ -1,0 +1,29 @@
+GoVietStay Community 2027 — welcome clip: asset + rights manifest (Grok Bot, 20 Dec 2026 ICT)
+
+Assets (source on shared workspace /workspace/gvs-community-2027/)
+- welcome-9x16.mp4   <- govietstay-community-2027-9x16.mp4   1080x1920 21.70s 5,239,012 B  sha256 ac347428b97598b7532c5a6a4bd8aaa2682b0ec3441bcc814b284b054f916203
+- welcome-16x9.mp4   <- govietstay-community-2027-16x9.mp4   1280x720  21.70s 3,762,396 B  sha256 0e79ca9d2f6f17205b3930ae5f69472b0a5899d08edff2fab0b4cfdfc0293dba
+- welcome-poster.webp<- govietstay-community-2027-poster.webp 1280x720        63,490 B     sha256 3884492f3a56c87208fd009be8d4d9f70c49134a7b63f92b79b71b102b6f2550
+- welcome-captions.vtt  English captions timed to the voice placements in vo_report.json
+
+Footage (render_real_video.py)
+1 v_hoian.mp4  <- xhs/src/c05.mp4      GoVietStay Xiaohongshu EP01 Hoi An clip (not among clips flagged third-party)
+2 clip_c421.mp4                        friend clip; dn2d/RESUME.md: "David approved four friend clips, free to use"
+3 v_boat.mp4   <- b3/v10.mp4           basket boat, reused across GoVietStay projects
+4 16:9 pq_doc/src/c6.mov               pq_doc README: "c1-c7 David's real Phu Quoc clips"
+  9:16 dn2d/src/friend/clip_c36a_9x16.mp4  friend clip, same approved set
+5 v_lantern.mp4 <- b3/v04.mp4          Hoi An lantern
+6 video/b3/v01.mp4 @45s                Dragon Bridge
+7 v_pqsun.mp4  <- pq2/src/c4.mp4       Phu Quoc sunset
+Basis: CEO standing rule 13 Dec 2026 — GoVietStay site and social photos/videos are his or his friends', free to use.
+OCR at 1 fps: no third-party watermark or caption in sources or outputs.
+Recognizable people: family on the swing (c6), woman on the Golden Bridge (c36a), lantern guest (v04).
+No signed model release is on file. Open point raised by Claude (issue #40 comment 7878717315): CEO confirmation before public embed.
+
+Music: ambient_score.wav generated procedurally by generate_ambient_music() (numpy synthesis, no external audio).
+final_mix.wav = ducked ambient + voice only (fit residual energy 7e-6). Both outputs' audio correlate 0.9995 with final_mix.wav.
+
+Voice: Chatterbox locally, reference /workspace/video/pq2/voice/ref_b.wav (David Tran's own recording),
+speaker similarity 0.819-0.891. CEO authorized: "lấy giọng anh đó nha" (19 Dec 2026). Cost $0.
+
+Delivery status: the three binary files are NOT on this branch (see Issue #40 report).
