@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CommunityBoard from "../../components/community/CommunityBoard";
+import { secretGems } from "../secret/data";
 
 export const metadata: Metadata = {
   title: "GoVietStay Stories | Real People, Real Stories, Real Vietnam",
@@ -14,6 +15,23 @@ export const metadata: Metadata = {
   },
 };
 
+/* Hidden Vietnam rail: real GoVietStay editorial from /secret, trimmed on the
+   server so the client bundle stays small. Never member content. */
+const light: Record<string, string> = {
+  "hoa-bac": "/community/hoabac.webp",
+  "ghenh-bang": "/community/ghenhbang.webp",
+  "bai-rang": "/community/bairang.webp",
+  "mui-nghe": "/community/muinghe.webp",
+  "ban-co": "/community/banco.webp",
+  "hai-van-quan": "/community/haivanquan.webp",
+  "nui-chua": "/community/nuichua.webp",
+  "san-vooc": "/community/sanvooc.webp",
+  "nam-o": "/community/namo.webp",
+};
+const hidden = secretGems.filter(g => light[g.slug]).slice(0, 6).map(g => ({
+  slug: g.slug, number: g.number, title: g.title, subtitle: g.subtitle, area: g.area, image: light[g.slug],
+}));
+
 export default function CommunityPage() {
-  return <CommunityBoard />;
+  return <CommunityBoard hidden={hidden} />;
 }
