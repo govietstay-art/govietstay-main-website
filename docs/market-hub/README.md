@@ -61,3 +61,12 @@ Adapter `lib/markets/kazakhstan/hub.ts`; hub `app/kz/page.tsx`; satellites `app/
 ## Image uniqueness (mandatory)
 See [image-uniqueness-standard.md](image-uniqueness-standard.md): one product, one photo; no repeats or look-alikes per page/group; verify visually; run scripts/market-qa/image-dups.mjs before release.
 
+## Third consumer: `/de` (GVS-DE-2027, ops-hub #39)
+
+Adapter `lib/markets/germany/hub.ts`; photos `lib/germanVisuals.ts`; verified prices `lib/germanMarketConfig.ts`;
+one renderer for hub and landings `app/de/_shared/GermanLanding.tsx` with `GermanHub.module.css`,
+`GermanBooking.tsx` (reuses the existing `/api/phu-quoc-booking-request` flow, 30 % deposit) and
+`GermanSupport.tsx`. Reports: `de-2027-report.md`, `de-2027-url-checklist.md`.
+The German pages keep their indexed copy in each `app/de/<route>/page.tsx` `config`; the adapter is additive only.
+New for every market: `freeze.mjs` no longer mistakes `<link>` for `<li>` or `<path>` for `<p>`, and a
+Vietnamese `unicode-range` `@font-face` fixes Georgia's missing `ố`/`ế` glyphs in serif headings.
