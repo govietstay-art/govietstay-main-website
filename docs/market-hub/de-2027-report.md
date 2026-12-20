@@ -185,7 +185,7 @@ from the one verified EUR/VND rate already in the repository (`lib/italyMarketCo
 | `image-dups.mjs` | 13 German pages clean; 1 pre-existing repeat on the shared `/de/social` |
 | Visual review, phone and desktop | done by eye on the hub and on four landings, before and after |
 | Lighthouse mobile (see 8a) | performance unchanged, accessibility 96 → **100** |
-| Native-speaker review of the German copy | **not done — required before Go Live** |
+| German editorial review | independent AI review accepted by the owner in place of a native-speaker certificate (see 8b) |
 
 Evidence screenshots (390 px and 1440 px, before from production and after from the preview build):
 `docs/market-hub/evidence/de-2027/`.
@@ -223,12 +223,44 @@ Reading of the numbers:
   (axe `label-content-name-mismatch`) — the label was removed so the visible brand text is the accessible name.
   Production still scores 96 with the same kind of contrast defect in its quick-facts box.
 
+
+### 8b. Independent German editorial review (ops-hub #39, 20/12/2026)
+
+The owner accepted an independent AI editorial review of head `96ba4ab` in place of a human native-speaker
+certification (explicitly recorded as an AI review, not a native-speaker certificate). Verdict: idiomatic,
+consistent Sie-form, 9/10. All corrections it asked for were applied to the **new** copy only — no indexed
+title, description, H1, heading, body text or URL was touched, and no other market changed:
+
+| # | Correction |
+|---|---|
+| 1 | Service promise no longer implies guaranteed German-speaking staff. Quick answer and closing CTA now read „Schreiben Sie uns gern auf Deutsch. Ob eine deutschsprachige Reiseleitung für Ihren Termin verfügbar ist, klären wir vor der Buchung.“ CTA „Wie private Routen laufen“ → „So planen wir Ihre private Tour“. |
+| 2 | Removed the unsupported testimonial in the Hội An tip; removed the unverified „rund zwei Stunden Bootszeit“ on the 3/4-island tip; replaced the absolute „der einzige Weg, der … zuverlässig funktioniert“ with „So lassen sich Ausflüge besser an den Familienrhythmus anpassen.“ |
+| 3 | Language polish: „Nennen Sie uns Ihre Reisedaten, Ihr Hotel und die Anzahl der Mitreisenden“; „wie viele Nächte Sie an welchem Ort verbringen möchten“; „Drei Reiseideen mit ganz unterschiedlichem Charakter“; „Für diese Auswahl wurden keine passenden Reiseinfos gefunden.“; „für Ihren Reisezeitraum“. |
+| 4 | Trust and booking: „Wir helfen Ihnen dann gern weiter.“; the blanket „ohne Sprachzuschlag“ claim removed and the optional German guide separated out; „Kleinkinder (Anzahl)“ with an explicit note that age, height and seat rules are confirmed by the operator and are not optional; the family bullet now reads „Abhol- und Rückkehrzeiten vorab prüfen; bei privaten Ausflügen ist mehr Flexibilität möglich“. |
+| 5 | CTA renamed to „Reiseroute durch Zentralvietnam ansehen →“ so the label matches its destination; the URL is unchanged. |
+
+**Not changed on purpose:** the pre-existing phrase „oft längerer, mehr Komponenten“ on
+`/de/phu-quoc/3-oder-4-inseln` is indexed, frozen copy. It is logged as a minor maintenance item, not a
+launch blocker, and needs explicit approval before it is rewritten.
+
+### 8c. Release checks on the amended head
+
+| Check | Result |
+|---|---|
+| SEO freeze, 14 German URLs vs. production | 0 failures (+90 headings, +548 text, +52 links) |
+| SEO freeze, 9 URLs of other markets | 0 failures, 0 additions |
+| New internal links (9) | all 200, none points into another market; all 12 landings reachable from `/de` |
+| Phú Quốc booking, 3 pages × 9 tour selections | VND total and 30 % deposit match `PHU_QUOC_PUBLISHED_RATES` exactly; payload carries `language: "German"`, `languageKey: "de"` |
+| Booking side effects | none — the request was intercepted and aborted in the browser, so nothing reached the API, Supabase or Admin, and no test booking or test customer was created |
+| Lighthouse mobile, amended head | `/de` 70 / **100** / 77 / 100, LCP 1.5 s, CLS 0 · `/de/phu-quoc/mit-kindern` 67 / **100** / 77 / 100, LCP 1.9 s, CLS 0 |
+| 360 / 390 / 1440, image-dups, contact-overlap, tsc, build, 23/23 tests | all clean |
+
 ---
 
 ## 9. Open items for the owner
 
-1. **Native German review.** Claude cannot replace it. The new copy should be read once by a German native
-   speaker before Go Live.
+1. **Human native-speaker certification** is still worth doing some day; the review that cleared this release
+   was an independent AI editorial review, accepted by the owner and recorded as such.
 2. **Photos of guests.** Germany has no approved guest photo with documented consent, so the German pages
    show none. If you want real German-speaking guests on `/de`, please supply approved files; we will not
    infer nationality from a photo.

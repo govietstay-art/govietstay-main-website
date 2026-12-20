@@ -243,11 +243,11 @@ export default function GermanLanding({ config }: { config: GermanLandingConfig 
               <div className={g.sectionHead}>
                 <p className={s.eyebrow}>WOHIN ZUERST</p>
                 <h2 id="wohin-title" className={s.h2}>
-                  Drei Regionen, die sich sehr unterschiedlich anfühlen
+                  Drei Reiseideen mit ganz unterschiedlichem Charakter
                 </h2>
                 <span>
                   Zentralvietnam und Phú Quốc haben eigene Jahreszeiten und ein eigenes Tempo. Entscheiden Sie zuerst, wie viele
-                  Nächte wohin gehen — danach ordnen sich Hotel, Ausflüge und Transferzeiten fast von selbst.
+                  Nächte Sie an welchem Ort verbringen möchten — danach ordnen sich Hotel, Ausflüge und Transferzeiten fast von selbst.
                 </span>
               </div>
               <div className={g.destGrid}>
@@ -532,7 +532,7 @@ export default function GermanLanding({ config }: { config: GermanLandingConfig 
                   <a className={s.btnWa} href={germanHubWhatsapp} target="_blank" rel="noopener noreferrer">
                     GoVietStay auf WhatsApp
                   </a>
-                  <p className={g.after}>Wir antworten auf Deutsch. Wenn etwas nicht geht, sagen wir Ihnen das auch.</p>
+                  <p className={g.after}>Schreiben Sie uns gern auf Deutsch. Wenn etwas nicht geht, sagen wir Ihnen das auch.</p>
                 </div>
               </div>
             </div>

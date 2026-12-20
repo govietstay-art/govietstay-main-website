@@ -210,7 +210,7 @@ const EXTRAS: Record<string, GermanExtras> = {
     summary:
       "Altstadt, Umgebung, Essen und die richtige Tageszeit. Hội An belohnt Reisende, die weniger abhaken und länger bleiben.",
     points: ["Altstadt am späten Nachmittag und abends", "Reisfelder und Dörfer liegen gleich daneben"],
-    tip: "Nehmen Sie sich für die Altstadt einen zweiten Anlauf vor — morgens früh, wenn die Händler öffnen und die Gassen noch leer sind. Viele Gäste sagen hinterher, das sei ihre liebste Stunde in Vietnam gewesen.",
+    tip: "Nehmen Sie sich für die Altstadt einen zweiten Anlauf vor — morgens früh, wenn die Händler öffnen und die Gassen noch leer sind. Am frühen Morgen erleben Sie die Altstadt aus einer anderen Perspektive.",
     prepare: [
       "Bequeme Schuhe, die Altstadt läuft man ab",
       "Etwas Bargeld für kleine Stände",
@@ -289,7 +289,7 @@ const EXTRAS: Record<string, GermanExtras> = {
     summary:
       "Der Unterschied liegt nicht in der Zahl der Stopps, sondern in der Länge des Tages und in der Seilbahn nach Hòn Thơm. Mit verifizierten Tarifen und direkter Anfrage.",
     points: ["Mehr Stopps bedeuten weniger Zeit pro Stopp", "Die Seilbahn macht den Tag länger, nicht nur voller"],
-    tip: "Mit Kindern unter sechs Jahren ist die kompaktere Variante fast immer die bessere. Der zusätzliche Inselstopp kostet rund zwei Stunden Bootszeit — und die fehlen am Nachmittag genau dann, wenn alle müde sind.",
+    tip: "Mit jüngeren Kindern ist die kürzere Tour oft die angenehmere Wahl. Die zusätzliche Station und die Seilbahn verlängern den Tag; prüfen Sie den Ablauf vorab.",
     prepare: INSEL_PACK,
     askTitle: "Was wir vor der Bestätigung klären",
     essentials: [
@@ -306,8 +306,8 @@ const EXTRAS: Record<string, GermanExtras> = {
     format: "privat",
     summary:
       "Weniger Transfers, mehr echte Pausen. Welche Hotelregion zu kleinen Kindern passt und welche Ausflüge realistisch sind.",
-    points: ["Ein Höhepunkt pro Tag genügt", "Rückkehr ins Hotel sollte immer möglich sein"],
-    tip: "Nennen Sie uns die übliche Schlafenszeit Ihrer Kinder, nicht nur ihr Alter. Wir bauen den Tag um die Pausen herum — das ist der einzige Weg, der bei Familien zuverlässig funktioniert.",
+    points: ["Ein Höhepunkt pro Tag genügt", "Abhol- und Rückkehrzeiten vorab prüfen; bei privaten Ausflügen ist mehr Flexibilität möglich"],
+    tip: "Nennen Sie uns die übliche Schlafenszeit Ihrer Kinder, nicht nur ihr Alter. So lassen sich Ausflüge besser an den Familienrhythmus anpassen.",
     prepare: [
       "Alter und Tagesrhythmus der Kinder",
       "Schwimmhilfe oder Schwimmweste, falls gewohnt",
@@ -445,9 +445,9 @@ export const germanQuickAnswers: HelpTopic[] = [
   {
     question: "Gibt es eine deutschsprachige Begleitung?",
     answer:
-      "Standardtouren werden auf Englisch begleitet. Eine deutschsprachige Begleitung versprechen wir nicht pauschal — wir prüfen sie für Ihr Datum und sagen Ihnen vorher klar, ob sie verfügbar ist. Die Beratung vor und während der Reise läuft auf Deutsch.",
+      "Standardtouren werden auf Englisch begleitet. Schreiben Sie uns gern auf Deutsch. Ob eine deutschsprachige Reiseleitung für Ihren Termin verfügbar ist, klären wir vor der Buchung — sie wird separat angeboten, nie stillschweigend vorausgesetzt.",
     href: "/de/zentralvietnam-private-touren",
-    cta: "Wie private Routen laufen",
+    cta: "So planen wir Ihre private Tour",
   },
   {
     question: "Reisen Sie mit Kindern?",
@@ -466,7 +466,7 @@ export const germanQuickAnswers: HelpTopic[] = [
   {
     question: "Was kostet eine Standardtour?",
     answer:
-      "Für die Phú-Quốc-Bootstouren gelten veröffentlichte Tarife in VND, ohne Sprachzuschlag. Sie wählen die Personenzahl, sehen Gesamtpreis und 30 % Anzahlung und senden eine Anfrage — bezahlt wird erst nach unserer Bestätigung.",
+      "Für die Phú-Quốc-Bootstouren gelten veröffentlichte Tarife in VND für genau das genannte Paket. Sie wählen die Personenzahl, sehen Gesamtpreis und 30 % Anzahlung und senden eine Anfrage — bezahlt wird erst nach unserer Bestätigung. Eine deutschsprachige Reiseleitung wird separat angeboten.",
     href: "/de/phu-quoc/3-oder-4-inseln",
     cta: "Tarife und Anfrage",
   },
@@ -501,7 +501,7 @@ export const germanDestinations = [
 
 export const germanCompare = {
   title: "Zentralvietnam oder Phú Quốc — was passt zu Ihrer Reise?",
-  caption: "Orientierung für die Entscheidung. Wetter und Saison prüfen Sie bitte für Ihre eigenen Daten.",
+  caption: "Orientierung für die Entscheidung. Wetter und Saison prüfen Sie bitte für Ihren Reisezeitraum.",
   head: ["", "Đà Nẵng · Hội An · Huế", "Phú Quốc"],
   rows: [
     ["Charakter", "Kultur, Essen, Geschichte, Stadt und Strand", "Strand, Inseln, Resort und Ruhe"],
@@ -511,7 +511,7 @@ export const germanCompare = {
     ["Zuerst klären", "Welche zwei bis drei Orte Priorität haben", "In welcher Inselregion Ihr Hotel liegt"],
     ["Wetter", "wechselhafter von Oktober bis Januar", "eigene Saison, unabhängig von Zentralvietnam"],
   ],
-  link: { href: "/de/zentralvietnam-reiseplan", label: "Beide in einer Route verbinden →" },
+  link: { href: "/de/zentralvietnam-reiseplan", label: "Reiseroute durch Zentralvietnam ansehen →" },
 };
 
 export const germanFormats = {
@@ -598,7 +598,7 @@ export const germanFinderCopy: FinderCopy = {
   inquiryHint:
     "Programm, Abholzeit, Kindertarif und Begleitsprache bestätigen wir für Ihr Datum schriftlich, bevor Sie etwas bezahlen.",
   emptyResults:
-    "Mit diesen Filtern gibt es nichts. Tippen Sie auf „Alle“ oder schreiben Sie uns — wir antworten auch zu Themen, die hier nicht stehen.",
+    "Für diese Auswahl wurden keine passenden Reiseinfos gefunden. Tippen Sie auf „Alle“ oder schreiben Sie uns — wir antworten auch zu Themen, die hier nicht stehen.",
 };
 
 /* ---------- Support, founder, directory ---------- */
@@ -609,7 +609,7 @@ export const germanSupport: { title: string; moments: SupportMoment[] } = {
     {
       when: "Vor der Reise",
       title: "Erst die ehrliche Einschätzung",
-      text: "Sie schreiben uns Daten, Hotel und wer mitkommt. Wenn eine Route nicht aufgeht, sagen wir das — auch wenn dabei eine Tour weniger herauskommt.",
+      text: "Nennen Sie uns Ihre Reisedaten, Ihr Hotel und die Anzahl der Mitreisenden. Wenn eine Route nicht aufgeht, sagen wir das — auch wenn dabei eine Tour weniger herauskommt.",
     },
     {
       when: "Am Ankunftstag",
@@ -669,7 +669,7 @@ export const germanBookingCopy = {
   dateLabel: "Wunschtermin",
   adultsLabel: "Erwachsene",
   childrenLabel: "Kinder",
-  infantsLabel: "Kleinkinder (ohne Platz)",
+  infantsLabel: "Kleinkinder (Anzahl)",
   nameLabel: "Name",
   contactLabel: "WhatsApp oder Telefon",
   emailLabel: "E-Mail (optional)",
@@ -683,7 +683,7 @@ export const germanBookingCopy = {
   submit: "Verfügbarkeit prüfen und Anfrage senden",
   submitting: "Wird gesendet …",
   footnote:
-    "Standardtouren werden auf Englisch begleitet. Für ein privates Boot, eine deutschsprachige Begleitung oder einen eigenen Ablauf schreiben Sie uns bitte direkt — das rechnen wir einzeln.",
+    "Standardtouren werden auf Englisch begleitet. Für ein privates Boot, eine deutschsprachige Reiseleitung oder einen eigenen Ablauf schreiben Sie uns bitte direkt — das wird separat angeboten und gerechnet. Alters-, Größen- und Sitzplatzregeln für Kinder und Kleinkinder bestätigt der Veranstalter für Ihr Datum; Plätze und Sicherheitsvorgaben sind nicht optional.",
   successTitle: "Anfrage eingegangen — sie wird jetzt geprüft",
   successCode: "Vorgangsnummer",
   successTotal: "Richtwert Gesamtpreis",
@@ -693,7 +693,7 @@ export const germanBookingCopy = {
   errorRequired: "Bitte Name, Kontakt und Wunschtermin angeben.",
   errorGuests: "Bitte mindestens eine erwachsene Person oder ein Kind angeben.",
   errorSend:
-    "Wir konnten die Anfrage nicht bestätigen. Bitte schreiben Sie uns direkt über WhatsApp — dann geht es sofort weiter.",
+    "Wir konnten die Anfrage nicht bestätigen. Bitte schreiben Sie uns direkt über WhatsApp. Wir helfen Ihnen dann gern weiter.",
   errorNetwork: "Die Verbindung hat nicht geklappt. Bitte schreiben Sie uns über WhatsApp.",
   quoteTitle: "Privat, besonders oder außerhalb des Standardprogramms?",
   quoteText:

@@ -116,13 +116,13 @@ export const germanCentralTours: GermanPrice[] = [
 ];
 
 export const germanPriceIntro =
-  "Die hier genannten Beträge sind die veröffentlichten Tarife pro Person für das jeweils genannte Paket — ohne Sprachzuschlag.";
+  "Die hier genannten Beträge sind die veröffentlichten Tarife pro Person für genau das jeweils genannte Paket. Eine deutschsprachige Reiseleitung ist darin nicht enthalten und wird, sofern für Ihren Termin verfügbar, separat angeboten und gerechnet.";
 
 export const germanPriceDisclaimer =
   "Private Programme werden nach Gruppengröße, Fahrzeug, Dauer, Eintritten und Wünschen gerechnet und deshalb einzeln angeboten. Endpreis, Kindertarif, Verfügbarkeit und Leistungen bestätigen wir schriftlich, bevor Sie etwas bezahlen.";
 
 export const germanGuideRule =
-  "Eine deutschsprachige Begleitung ist nicht automatisch enthalten. Wir sagen Ihnen vor der Buchung ehrlich, ob sie für Ihr Datum verfügbar ist — und wenn nicht, dann sagen wir auch das.";
+  "Schreiben Sie uns gern auf Deutsch. Ob eine deutschsprachige Reiseleitung für Ihren Termin verfügbar ist, klären wir vor der Buchung — und wenn sie es nicht ist, dann sagen wir auch das.";
 
 export const germanDepositRule =
   "Für Standardtouren mit veröffentlichtem Tarif rechnen wir mit 30 % Anzahlung nach Verfügbarkeitsprüfung. Über diese Seite wird nichts abgebucht: Sie senden eine Anfrage, wir antworten mit der Bestätigung.";
