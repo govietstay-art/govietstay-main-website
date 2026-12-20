@@ -1,6 +1,15 @@
+import Image from "next/image";
 import type { VietnamSeoPage } from "../../../lib/vietnamSeoPages";
 import { vietnamBusinessConfig } from "../../../lib/vietnamBusinessConfig";
-import { getVietnamVisuals, vietnamReviewScreenshots } from "../../../lib/vietnamVisuals";
+import { getVietnamVisuals, pickVietnamGallery, vietnamGalleryAlt } from "../../../lib/vietnamVisuals";
+import {
+  ContactRow,
+  ItineraryBlock,
+  SameDestinationBlock,
+  ServiceTermsBlock,
+  TrustBlock,
+} from "../_shared/VietnamBlocks";
+import { viPhoneDisplay, viPhoneHref, viSocial } from "../../../lib/markets/vietnam/hub";
 import VietnamConversion from "./VietnamConversion";
 import styles from "./VietnamPage.module.css";
 
@@ -31,7 +40,15 @@ export default function VietnamPage({
   const canonical = `https://www.govietstay.com/vi/${page.slug}`;
   const isBana = page.slug === "tour-ba-na-hills";
   const copy = isBana ? ["Vé tham quan", "Vé cáp treo Bà Nà Hills kèm buffet trưa, không gồm xe hoặc hướng dẫn viên."] : typeCopy[page.type];
-  const visual = getVietnamVisuals(page.slug, page.destination);
+  const visual = getVietnamVisuals(page.slug);
+  // Không ảnh nào xuất hiện hai lần trên một trang: bỏ ảnh đầu của chính trang
+  // và ảnh đầu của các trang liên quan hiển thị bên dưới.
+  const usedOnPage = [visual.hero, ...related.map((r) => getVietnamVisuals(r.slug).hero)];
+  // Lấy 4 ảnh khác nhau: 2 cho dải ảnh, 1 cho khối tour riêng, 1 cho thẻ cạnh bài.
+  // Không ảnh nào xuất hiện hai lần trên cùng một trang.
+  const gallery = pickVietnamGallery(visual.area, usedOnPage, 4);
+  const [galleryA, galleryB, galleryPrivate, galleryAside] = gallery;
+  const stripPhotos = [galleryA, galleryB].filter(Boolean);
 
   const ticketSchema = isBana ? {
     "@context": "https://schema.org",
@@ -107,7 +124,15 @@ export default function VietnamPage({
       </header>
 
       <section className={styles.hero}>
-        <img className={styles.heroPhoto} src={visual.hero} alt={page.h1} fetchPriority="high" />
+        <Image
+          className={styles.heroPhoto}
+          src={visual.hero}
+          alt={visual.alt}
+          width={1600}
+          height={900}
+          priority
+          sizes="100vw"
+        />
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
@@ -134,14 +159,23 @@ export default function VietnamPage({
         </div>
       </section>
 
-      <section className={styles.gallery}>
-        {visual.gallery.map((src, i) => (
-          <div key={src}>
-            <img src={src} alt={`${visual.label} ${i + 1}`} loading="lazy" />
-            {i === 0 ? <span>Ảnh thật từ hệ thống GoVietStay</span> : null}
-          </div>
-        ))}
-      </section>
+      {stripPhotos.length > 0 && (
+        <section className={styles.gallery}>
+          {stripPhotos.map((src, i) => (
+            <div key={src}>
+              <Image
+                src={src}
+                alt={vietnamGalleryAlt[src] ?? "Ảnh điểm đến của GoVietStay"}
+                width={720}
+                height={540}
+                loading="lazy"
+                sizes="(max-width: 760px) 90vw, 360px"
+              />
+              {i === 0 ? <span>Ảnh thật từ hệ thống GoVietStay</span> : null}
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className={styles.scan}>
         <div><small>BẠN NHẬN ĐƯỢC GÌ?</small><b>{copy[0]}</b><p>{page.description}</p></div>
@@ -160,7 +194,14 @@ export default function VietnamPage({
       {privateLike ? (
         <section className={styles.private}>
           <div className={styles.privateImage}>
-            <img src="/happy-travelers/02462467f09771c928865.jpg" alt="Khách GoVietStay" loading="lazy" />
+            <Image
+              src={galleryPrivate ?? visual.hero}
+              alt={vietnamGalleryAlt[galleryPrivate ?? ""] ?? visual.alt}
+              width={720}
+              height={540}
+              loading="lazy"
+              sizes="(max-width: 760px) 90vw, 420px"
+            />
           </div>
           <div className={styles.privateCopy}>
             <p>TOUR RIÊNG GIA ĐÌNH</p>
@@ -219,13 +260,19 @@ export default function VietnamPage({
               <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">Mở Google Reviews ↗</a>
             </div>
             <div className={styles.reviewShots}>
-              {vietnamReviewScreenshots.slice(0, 2).map((src) => (
-                <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer" key={src}>
-                  <img src={src} alt="Google Review của GoVietStay" loading="lazy" />
-                </a>
-              ))}
+              {/* Trước đây chỗ này nhúng ảnh chụp màn hình đánh giá của người khác.
+                  Đã gỡ theo chỉ thị CEO 20/12/2026: dẫn thẳng hồ sơ chính chủ để ai cũng tự kiểm tra được. */}
+              <p>
+                Bên mình không chèn ảnh chụp màn hình đánh giá lên trang. Nhà mình mở thẳng hồ sơ Google Maps
+                của GoVietStay để đọc đánh giá gốc, xem ngày đăng và ảnh do chính khách đăng.
+              </p>
+              <ContactRow compact />
             </div>
           </section>
+
+          <ItineraryBlock page={page} />
+
+          <ServiceTermsBlock page={page} />
 
           <section id="booking" className={styles.booking}>
             <div className={styles.bookingTitle}>
@@ -234,6 +281,10 @@ export default function VietnamPage({
             </div>
             <VietnamConversion page={page} />
           </section>
+
+          <SameDestinationBlock page={page} />
+
+          <TrustBlock />
 
           <section className={styles.terms}>
             <p>ĐIỀU KIỆN ĐẶT DỊCH VỤ · {vietnamBusinessConfig.policyVersion}</p>
@@ -258,7 +309,18 @@ export default function VietnamPage({
 
         <aside>
           <div className={styles.sticky}>
-            <div className={styles.stickyPhoto}><img src={visual.gallery[0]} alt={visual.label} loading="lazy" /></div>
+            {galleryAside ? (
+              <div className={styles.stickyPhoto}>
+                <Image
+                  src={galleryAside}
+                  alt={vietnamGalleryAlt[galleryAside] ?? visual.alt}
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  sizes="320px"
+                />
+              </div>
+            ) : null}
             <small>TRƯỚC KHI ĐẶT</small>
             <h3>Trước khi đặt, bạn nhớ kiểm tra:</h3>
             <ol>
@@ -268,6 +330,8 @@ export default function VietnamPage({
             </ol>
             <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Xem Google Reviews</a>
             <a className={styles.zaloBtn} href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">💬 Hỏi trên Zalo</a>
+            <a className={styles.zaloBtn} href={viPhoneHref}>📞 Gọi {viPhoneDisplay}</a>
+            <a href={viSocial}>Kênh chính thức của GoVietStay →</a>
             {vietnamBusinessConfig.facebookHoTramUrl ? (
               <a className={styles.fb} href={vietnamBusinessConfig.facebookHoTramUrl} target="_blank" rel="noreferrer">Facebook Hồ Tràm Travel</a>
             ) : null}
@@ -280,10 +344,10 @@ export default function VietnamPage({
         <h2>Xem thêm các trang liên quan</h2>
         <div>
           {related.map((item) => {
-            const v = getVietnamVisuals(item.slug, item.destination);
+            const v = getVietnamVisuals(item.slug);
             return (
               <a key={item.slug} href={`/vi/${item.slug}`}>
-                <img src={v.hero} alt={item.h1} loading="lazy" />
+                <Image src={v.hero} alt={v.alt} width={600} height={400} loading="lazy" sizes="(max-width: 760px) 45vw, 260px" />
                 <div><small>{item.destination}</small><b>{item.h1}</b><span>Xem →</span></div>
               </a>
             );
@@ -292,6 +356,7 @@ export default function VietnamPage({
       </section>
 
       <div className={styles.mobile}>
+        <a href={viPhoneHref}>📞 Gọi</a>
         <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">💬 Zalo</a>
         <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Review</a>
         <a href="#booking">📝 Gửi form</a>

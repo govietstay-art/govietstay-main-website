@@ -160,3 +160,15 @@
   .ticketAnswers details p{font-size:16px}
   .mobile a{font-size:15px}
 }
+
+/* === VI 2027: thanh dưới trên điện thoại có thêm nút Gọi, cho vừa một hàng === */
+@media(max-width:980px){
+  .mobile{grid-template-columns:repeat(4,1fr)}
+  .mobile a{padding:13px 3px;font-size:12px;min-height:46px;display:flex;align-items:center;justify-content:center}
+}
+/* Đã gỡ ảnh chụp màn hình đánh giá nên khối này chỉ còn một thẻ: cho nó chiếm trọn chiều ngang
+   thay vì nằm trong dải vuốt ngang bỏ trống. */
+@media(max-width:600px){
+  .reviewGrid{display:block}
+  .reviewCallout{min-height:0}
+}

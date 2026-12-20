@@ -2,14 +2,18 @@
 import type { Metadata } from "next";
 import { vietnamSeoPages } from "../../lib/vietnamSeoPages";
 import { vietnamBusinessConfig } from "../../lib/vietnamBusinessConfig";
+import Image from "next/image";
 import {
+  getVietnamVisuals,
   vietnamComboVisuals,
   vietnamFeaturedProducts,
-  vietnamHubHero,
-  vietnamRealGuests,
-  vietnamReviewScreenshots,
+  vietnamHubVisuals,
 } from "../../lib/vietnamVisuals";
+import { ContactRow, TrustBlock } from "./_shared/VietnamBlocks";
+import VietnamPlanner from "./_shared/VietnamPlanner";
+import { viPhoneDisplay, viPhoneHref, viQuickAnswers, viSocial } from "../../lib/markets/vietnam/hub";
 import styles from "./VietnamHub.module.css";
+import viStyles from "./_shared/Vietnam2027.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Vé Bà Nà + buffet giá tốt | Tour Đà Nẵng, Hội An, Phú Quốc | GoVietStay" },
@@ -67,7 +71,7 @@ export default function VietnamHub() {
 
       <header className={styles.nav}>
         <a className={styles.brand} href="/">
-          <img src="/govietstay-logo.jpg" alt="GoVietStay" />
+          <Image src="/govietstay-logo.jpg" alt="GoVietStay" width={44} height={44} priority />
           <span><b>GoVietStay</b><small>DU LỊCH & HỖ TRỢ TẠI ĐỊA PHƯƠNG</small></span>
         </a>
         <nav>
@@ -76,13 +80,14 @@ export default function VietnamHub() {
           <a href="#private">Đi riêng gia đình</a>
           <a href="#why">Vì sao GoVietStay</a>
           <a href="#review">Khách đã đi</a>
+          <a href={viSocial}>Kênh chính thức</a>
           <a className={styles.zalo} href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">Nhắn Zalo</a>
         </nav>
       </header>
 
       <section className={styles.hero}>
         <div className={styles.heroMain}>
-          <img src={vietnamHubHero.main} alt="Bà Nà Hills - GoVietStay" fetchPriority="high" />
+          <Image src={getVietnamVisuals("").hero} alt={getVietnamVisuals("").alt} width={1600} height={900} priority sizes="100vw" />
           <div className={styles.heroShade} />
           <div className={styles.heroCopy}>
             <p>GIÁ TỪ RÕ RÀNG · ẢNH KHÁCH THẬT · CÓ NGƯỜI HỖ TRỢ TẠI ĐIỂM ĐẾN</p>
@@ -94,6 +99,8 @@ export default function VietnamHub() {
               <a href="/vi/tour-ba-na-hills">Vé Bà Nà + buffet 1.200.000đ</a>
               <a href="#combo">🔥 Xem combo</a>
               <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Xem đánh giá</a>
+              <a href="#thiet-ke-chuyen-di">🧭 Xem lịch phù hợp</a>
+              <a href={viPhoneHref}>📞 Gọi {viPhoneDisplay}</a>
             </div>
             <div className={styles.heroProof}>
               <span>✓ Báo rõ giá trước khi chốt</span>
@@ -105,15 +112,15 @@ export default function VietnamHub() {
 
         <div className={styles.heroMosaic}>
           <a href="/vi/tour-cu-lao-cham" className={styles.visualTile}>
-            <img src={vietnamHubHero.cham} alt="Khách thật tại Cù Lao Chàm" />
+            <Image src={vietnamHubVisuals.destinations.daNang.src} alt={vietnamHubVisuals.destinations.daNang.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 50vw, 300px" />
             <span><small>ĐI BIỂN</small><b>Cù Lao Chàm</b></span>
           </a>
           <a href="/vi/tour-hoi-an-rung-dua" className={styles.visualTile}>
-            <img src={vietnamHubHero.hoiAn} alt="Khách đi thuyền đèn lồng Hội An" />
+            <Image src={vietnamHubVisuals.destinations.hoiAn.src} alt={vietnamHubVisuals.destinations.hoiAn.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 50vw, 300px" />
             <span><small>CHIỀU & TỐI</small><b>Hội An</b></span>
           </a>
           <a href="/vi/tour-3-dao-phu-quoc" className={`${styles.visualTile} ${styles.visualWide}`}>
-            <img src={vietnamHubHero.phuQuoc} alt="Tour đảo Phú Quốc" />
+            <Image src={vietnamHubVisuals.destinations.phuQuoc.src} alt={vietnamHubVisuals.destinations.phuQuoc.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 100vw, 400px" />
             <span><small>BIỂN ĐẢO</small><b>Phú Quốc</b></span>
           </a>
         </div>
@@ -125,6 +132,27 @@ export default function VietnamHub() {
         <a href="/vi/combo-da-nang-3-tour"><b>Combo Đà Nẵng</b><span>Gom tour cho đỡ mất công →</span></a>
         <a href="/vi/tour-rieng-da-nang-gia-dinh"><b>Gia đình đi riêng</b><span>Không ghép khách khác →</span></a>
         <a href="/vi/du-lich-phu-quoc-tu-tuc"><b>Đi Phú Quốc</b><span>Tour đảo · resort · xe →</span></a>
+      </section>
+
+      <VietnamPlanner />
+
+      <section className={styles.section} id="hoi-nhanh" aria-labelledby="hoi-nhanh-title">
+        <div className={styles.sectionHead}>
+          <div>
+            <p>HỎI NHANH TRƯỚC KHI ĐI</p>
+            <h2 id="hoi-nhanh-title">Mấy câu nhà mình hay hỏi nhất</h2>
+          </div>
+          <span>Mỗi câu trả lời gọn trong hai ba dòng, bấm vào là sang trang nói kỹ hơn.</span>
+        </div>
+        <div className={`${viStyles.scope} ${viStyles.qaGrid}`}>
+          {viQuickAnswers.map((qa) => (
+            <article key={qa.q}>
+              <h3>{qa.q}</h3>
+              <p>{qa.a}</p>
+              <a href={qa.href}>{qa.cta} →</a>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className={styles.why} id="why">
@@ -164,7 +192,7 @@ export default function VietnamHub() {
             return (
               <a className={styles.productCard} href={`/vi/${item.slug}`} key={item.slug}>
                 <div className={styles.productImage}>
-                  <img src={item.image} alt={page.h1} loading="lazy" />
+                  <Image src={item.image} alt={item.imageAlt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 90vw, 360px" />
                   <span>{item.tag}</span>
                 </div>
                 <div className={styles.productBody}>
@@ -194,7 +222,7 @@ export default function VietnamHub() {
         <div className={styles.comboCards}>
           {vietnamComboVisuals.map((combo) => (
             <a href={`/vi/${combo.slug}`} key={combo.slug}>
-              <img src={combo.image} alt={combo.title} loading="lazy" />
+              <Image src={combo.image} alt={combo.imageAlt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 90vw, 360px" />
               <div>
                 <small>{combo.kicker}</small>
                 <h3>{combo.title}</h3>
@@ -208,7 +236,7 @@ export default function VietnamHub() {
 
       <section className={styles.privateZone} id="private">
         <div className={styles.privatePhoto}>
-          <img src="/happy-travelers/02462467f09771c928865.jpg" alt="Khách thật GoVietStay" loading="lazy" />
+          <Image src={vietnamHubVisuals.planner.src} alt={vietnamHubVisuals.planner.alt} width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" />
           <div><small>TOUR RIÊNG GIA ĐÌNH</small><b>Nhà mình đi thế nào thì lịch được sắp như thế.</b></div>
         </div>
         <div className={styles.privateCopy}>
@@ -238,8 +266,8 @@ export default function VietnamHub() {
         </div>
 
         <div className={styles.realGuestStrip}>
-          {vietnamRealGuests.map((src, i) => (
-            <div key={src}><img src={src} alt={`Khách GoVietStay ${i+1}`} loading="lazy" /></div>
+          {vietnamHubVisuals.strip.map((ph) => (
+            <div key={ph.src}><Image src={ph.src} alt={ph.alt} width={480} height={600} loading="lazy" sizes="(max-width: 760px) 60vw, 240px" /></div>
           ))}
         </div>
 
@@ -250,16 +278,13 @@ export default function VietnamHub() {
             <p>Mở Google Maps, đọc các đánh giá gần đây và xem GoVietStay xử lý phản hồi của khách như thế nào.</p>
             <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">Mở Google Reviews ↗</a>
           </div>
-          {vietnamReviewScreenshots.map((src) => (
-            <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer" className={styles.reviewShot} key={src}>
-              <img src={src} alt="Ảnh chụp Google Review của GoVietStay" loading="lazy" />
-            </a>
-          ))}
+          {/* Đã gỡ ảnh chụp màn hình đánh giá của người khác theo chỉ thị CEO 20/12/2026.
+              Đánh giá dẫn thẳng hồ sơ Google Maps chính chủ để ai cũng tự kiểm tra được. */}
         </div>
       </section>
 
       <section className={styles.phuQuoc}>
-        <div className={styles.phuImage}><img src="/tour/phuquoc/tour-06-3.jpg" alt="Phú Quốc GoVietStay" loading="lazy" /></div>
+        <div className={styles.phuImage}><Image src="/tour/phuquoc/partner-2026/pq-11.jpg" alt="Du thuyền tham quan neo gần một hòn đảo ở Phú Quốc" width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" /></div>
         <div className={styles.phuCopy}>
           <p>05 · PHÚ QUỐC</p>
           <h2>Ở Phú Quốc, chọn đúng khu lưu trú sẽ tiết kiệm nhiều thời gian đi lại.</h2>
@@ -306,6 +331,8 @@ export default function VietnamHub() {
         </div>
       </section>
 
+      <TrustBlock />
+
       {vietnamBusinessConfig.facebookHoTramUrl ? (
         <section className={styles.facebook}>
           <div>
@@ -318,15 +345,17 @@ export default function VietnamHub() {
       ) : null}
 
       <section className={styles.final}>
-        <img src="/tour/cham-island/guest-pickup.jpg" alt="GoVietStay đón khách" loading="lazy" />
+        <Image src="/tour/phuquoc/partner-2026/pq-10.webp" alt="Chèo ván đứng trên vùng nước nông ở Phú Quốc" width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" />
         <div>
           <p>GOVIETSTAY · HỖ TRỢ TẠI ĐỊA PHƯƠNG</p>
           <h2>Có ngày đi dự kiến rồi? Gửi bên mình số người và nơi muốn đến, mình tư vấn tiếp nhé.</h2>
           <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">Nhắn Zalo cho GoVietStay</a>
+          <ContactRow />
         </div>
       </section>
 
       <div className={styles.mobile}>
+        <a href={viPhoneHref}>📞 Gọi</a>
         <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">💬 Zalo</a>
         <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Review</a>
         <a href="#combo">🔥 Combo</a>
