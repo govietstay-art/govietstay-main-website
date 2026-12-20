@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
 import {db} from "../OwnerPermissionsShortcut";
-import BosWorkspace from "./BosWorkspace";
+import SalesQueue from "./SalesQueue";
 import styles from "./bos.module.css";
 
-// Existing production Admin session only; no separate login, no writes or customer data queries.
+// Existing production Admin session only; no separate login. The work queue talks to the Sales Engine with this session.
 export default function BosOwnerHome(){
  const [state,setState]=useState<"checking"|"owner"|"denied">("checking");
  useEffect(()=>{
@@ -30,6 +30,6 @@ export default function BosOwnerHome(){
   return()=>{alive=false;revision++;data.subscription.unsubscribe();window.removeEventListener("focus",focus);};
  },[]);
  async function logout(){setState("checking");await db.auth.signOut({scope:"local"});location.assign("/admin");}
- if(state==="owner")return <BosWorkspace logout={()=>void logout()}/>;
+ if(state==="owner")return <SalesQueue client={db} env="production" logout={()=>void logout()}/>;
  return <main className={styles.login}><h1>GVS-BOS 2027</h1>{state==="checking"?<p role="status">Đang xác minh quyền Owner…</p>:<><p>Chỉ dành cho tài khoản Owner đang hoạt động. Đăng nhập tại Admin hiện có.</p><a href="/admin">Về Admin đăng nhập</a></>}</main>;
 }
