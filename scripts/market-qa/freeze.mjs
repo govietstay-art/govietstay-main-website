@@ -17,7 +17,8 @@ if (mode === "capture") {
   for (const p of paths) {
     const r = await fetch(a + p, { redirect: "manual", headers });
     const h = await r.text();
-    const blocks = (tag) => [...h.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => strip(m[1])).filter(Boolean);
+    // `<${tag}[^>]*>` also matched <link> for "li" and <path> for "p"; require a space or ">" after the tag name.
+    const blocks = (tag) => [...h.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => strip(m[1])).filter(Boolean);
     out[p] = {
       status: r.status,
       xrobots: r.headers.get("x-robots-tag"),

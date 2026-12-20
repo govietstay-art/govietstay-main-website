@@ -1,0 +1,169 @@
+/* Vietnamese place names (Phú Quốc, Huế, Đà Nẵng) in the brand serif.
+   Georgia has no precomposed Vietnamese glyphs and Chrome then draws a floating accent
+   ("Quô´c"), so only those code points are taken from a serif that does cover them.
+   src: local() only — if none is installed the character simply falls back as before. */
+@font-face{
+  font-family:"GVS Serif VN";
+  src:local("Noto Serif"),local("Constantia"),local("Cambria"),local("Times New Roman");
+  unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01B1,U+1EA0-1EF9,U+20AB;
+  font-display:swap;
+}
+.de :is(h1,h2,h3,h4,caption){font-family:"GVS Serif VN",Georgia,"Noto Serif","Times New Roman",serif!important}
+
+/* German layer on top of the shared Market Hub 2027 styles
+   (components/market-hub/MarketHub.module.css). Scoped CSS module: it cannot reach
+   /ru, /en, /it, /kz, /ja or any other market. Mobile first. */
+
+/* destination chooser */
+.destGrid{display:grid;gap:14px;margin-top:24px}
+.dest{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;border-radius:20px;overflow:hidden;color:#fff!important;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -26px rgba(15,61,48,.8)}
+.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+.dest::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,30,24,.05) 0%,rgba(10,30,24,.3) 34%,rgba(10,30,24,.78) 62%,rgba(10,30,24,.95) 100%)}
+.dest:hover img{transform:scale(1.04)}
+.dest div{padding:18px}
+.dest small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:#e7c993}
+.dest h3{color:#fff!important;font-size:26px;margin:4px 0 6px}
+.dest p{margin:0 0 8px;font-size:14.5px;color:#eef3ef}
+.dest b{font-size:14px;color:#fff}
+
+/* comparison tables */
+.tableWrap{margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.tableWrap h3{padding:16px 18px 4px;font-size:21px}
+.tableWrap caption{caption-side:bottom;text-align:left;padding:10px 18px 14px;font-size:13px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse;font-size:14.5px}
+.table th,.table td{padding:11px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.table thead th{background:var(--ivory);color:var(--green);font-weight:700;border-top:0}
+.table tbody th{width:26%;color:var(--green);font-weight:700;background:#fcfaf5}
+.scroll{overflow-x:auto}
+.tableLink{margin:0;padding:0 18px 16px}
+.tableLink a{font-weight:700;color:var(--green2);text-decoration:none}
+
+/* section heads */
+.sectionHead p.eyebrow{margin-bottom:10px}
+.sectionHead span{display:block;max-width:760px;margin-top:12px;color:var(--muted)}
+
+/* price table on a landing page */
+.priceList{display:grid;gap:12px;margin-top:6px}
+.priceRow{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.priceRow b{font-size:16px;color:var(--green);font-family:"GVS Serif VN",Georgia,"Noto Serif",serif;font-weight:600}
+.priceRow .amounts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:2px}
+.priceRow .amounts strong{font-size:18px;color:var(--ink)}
+.priceRow .amounts span{font-size:14px;color:var(--muted)}
+.priceRow em{font-style:normal;font-size:13.5px;color:var(--muted);line-height:1.5}
+.priceMeta{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* booking request (reuses the existing Phú Quốc flow) */
+.booking{border:1.5px solid var(--gold2);border-radius:22px;background:#fff;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;scroll-margin-top:72px}
+.bookingHead h2{font-size:clamp(22px,5vw,30px);line-height:1.2;margin-bottom:8px!important}
+.bookingHead p{margin:8px 0 0;color:#3d4a43}
+.bookingHead strong{color:var(--green)}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.row label{font-size:13px;font-weight:700;color:var(--green)}
+.row input,.row select,.row textarea{width:100%;min-width:0;max-width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.row textarea{min-height:92px;resize:vertical}
+.row input:focus-visible,.row select:focus-visible,.row textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.calc{display:grid;gap:10px;padding:16px;border-radius:16px;background:var(--ivory);border:1px solid var(--line)}
+.calc div{display:grid;gap:2px}
+.calc span{font-size:14px;color:var(--muted)}
+.calc strong{font-size:21px;color:var(--green);font-family:"GVS Serif VN",Georgia,"Noto Serif",serif;font-weight:600;white-space:nowrap}
+.calc small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);font-family:inherit}
+.submit{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:0;border-radius:999px;background:var(--wa);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.submit:hover{background:#136b3d}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+.formNote{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.formError{margin:0;padding:11px 14px;border-radius:12px;background:#fdf1ef;border:1px solid #e9c6bf;color:#8c2f1c;font-size:14.5px}
+.success{display:grid;gap:7px;padding:18px;border-radius:16px;background:var(--ivory);border:1px solid var(--line)}
+.success p{margin:0}
+.successTitle{font-family:"GVS Serif VN",Georgia,"Noto Serif",serif;font-size:19px;color:var(--green);font-weight:600}
+
+/* quote card for private / non-standard requests */
+.quote{display:grid;gap:10px;padding:20px;border-radius:20px;background:var(--cream);border:1px solid var(--line)}
+.quote h3{font-size:21px}
+.quote p{margin:0;color:#3d4a43}
+.quote a{justify-self:start}
+
+/* official sources */
+.sources{display:grid;gap:10px;margin-top:14px}
+.sources li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);list-style:none}
+.sources small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);min-width:92px}
+.sources a{color:var(--green2);font-weight:650}
+
+/* directory */
+.directory{display:grid;gap:14px;margin-top:22px}
+.directory>div{padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.directory h3{font-size:18px;margin-bottom:8px}
+.directory a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14.5px}
+.directory a span{color:var(--gold2)}
+.directory a:hover{color:var(--green2)}
+
+/* local tip */
+.tip{display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--green);color:#e8efe9}
+.tip h2{color:#fff!important;font-size:clamp(21px,4.8vw,28px);line-height:1.25;margin-bottom:4px!important}
+.tip h3{color:var(--gold2)!important;font-size:15px!important;letter-spacing:.04em;margin-top:6px!important}
+.tip p{margin:0;color:#d6e2da}
+.tip ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+.tip li{display:flex;gap:10px;align-items:baseline;color:#e8efe9;font-size:15px}
+.tip li::before{content:"✓";color:var(--gold2);font-weight:800}
+.tip .updated{font-size:13px;color:#aebfb4}
+
+/* final CTA */
+.final{display:grid;gap:0;border-radius:24px;overflow:hidden;background:var(--green);color:#e8efe9}
+.final img{width:100%;height:220px;object-fit:cover}
+.final>div{padding:26px 22px}
+.final h2{color:#fff!important;font-size:clamp(24px,5.4vw,34px);line-height:1.18;margin:8px 0 18px}
+.final p.kicker{margin:0;color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.16em}
+.final p.after{margin:14px 0 0;font-size:14px;color:#c9d6cd}
+
+@media(min-width:760px){
+  .destGrid{grid-template-columns:repeat(3,1fr)}
+  .dest{min-height:340px}
+  .directory{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking{padding:26px}
+  .final{grid-template-columns:5fr 6fr}
+  .final img{height:100%;min-height:320px}
+  .final>div{padding:40px}
+  .sources small{min-width:110px}
+}
+@media(min-width:1080px){
+  .directory{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:620px){
+  .table{font-size:13.5px}
+  .table th,.table td{padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.dest img{transition:none}.dest:hover img{transform:none}}
+
+/* small helpers used by GermanLanding */
+.updatedLine{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.priceHeading{font-size:clamp(22px,5vw,30px)!important;line-height:1.2}
+.badge{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:var(--ivory);border:1px solid var(--line);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.footer{display:grid;gap:14px;align-items:center}
+.footer img{width:110px;height:auto;border-radius:12px}
+.footer strong{display:block;color:var(--green);font-family:"GVS Serif VN",Georgia,"Noto Serif",serif;font-weight:600}
+.footer span{display:block;font-size:14px;color:var(--muted)}
+@media(min-width:760px){.footer{grid-template-columns:auto 1fr auto}.footer p{margin:0}}
+.microcopy{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.faqMarker summary::after{content:"＋";margin-left:auto;color:var(--gold);display:inline-block;transition:transform .2s}
+.faqMarker details[open] summary::after{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.faqMarker summary::after{transition:none}}
+
+/* content column: lpLayout already carries the vertical rhythm */
+.content{scroll-margin-top:64px}
+/* the hub shows these pages with a photo in the finder, so its related cards stay text-only */
+.relatedHub{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+/* key facts in the sticky sidebar card */
+.essentials{display:grid;gap:8px;margin:12px 0 2px}
+.essentials div{display:grid;gap:1px;padding:9px 12px;border-radius:12px;background:var(--ivory)}
+.essentials dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.essentials dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink)}
+
+/* a11y: the shared support timeline prints its "when" label in champagne gold on a
+   translucent card over the forest green (4.31:1, below AA for 11.5px text).
+   Lightened for the German pages only; the shared block and other markets are untouched. */
+.supportScope ol small{color:#dcbb87}
