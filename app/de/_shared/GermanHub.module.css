@@ -162,3 +162,8 @@
 .essentials div{display:grid;gap:1px;padding:9px 12px;border-radius:12px;background:var(--ivory)}
 .essentials dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .essentials dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink)}
+
+/* a11y: the shared support timeline prints its "when" label in champagne gold on a
+   translucent card over the forest green (4.31:1, below AA for 11.5px text).
+   Lightened for the German pages only; the shared block and other markets are untouched. */
+.supportScope ol small{color:#dcbb87}

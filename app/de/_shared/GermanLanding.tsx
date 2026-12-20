@@ -153,7 +153,8 @@ export default function GermanLanding({ config }: { config: GermanLandingConfig 
 
       <header className={s.nav}>
         <div className={`${s.wrap} ${s.navInner}`}>
-          <Link className={s.brand} href="/de" aria-label="GoVietStay Deutsch">
+          {/* no aria-label: the visible brand text is the accessible name (axe label-content-name-mismatch) */}
+          <Link className={s.brand} href="/de">
             <Image src={OFFICIAL_LOGO} alt="GoVietStay offizielles Logo" width={40} height={40} priority />
             <span>
               <b>GoVietStay</b>
@@ -466,13 +467,15 @@ export default function GermanLanding({ config }: { config: GermanLandingConfig 
             </div>
           </section>
 
-          <SupportTimeline
-            id="hilfe"
-            eyebrow="HILFE ZUERST, VERKAUF DANACH"
-            title={germanSupport.title}
-            moments={germanSupport.moments}
-            image={germanHubVisuals.support}
-          />
+          <div className={g.supportScope}>
+            <SupportTimeline
+              id="hilfe"
+              eyebrow="HILFE ZUERST, VERKAUF DANACH"
+              title={germanSupport.title}
+              moments={germanSupport.moments}
+              image={germanHubVisuals.support}
+            />
+          </div>
 
           <FounderBlock id="ueber-uns" story={germanFounder} />
 

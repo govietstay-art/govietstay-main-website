@@ -167,7 +167,7 @@ from the one verified EUR/VND rate already in the repository (`lib/italyMarketCo
 - The contact bar fades out while an in-page WhatsApp link is on screen, so it never covers a contact button
   (gate: 14 URLs × 3 widths, 0 overlaps).
 - Hero images use `priority` and responsive `sizes`; everything else is lazy.
-- Lighthouse was **not** run (see open items).
+- Lighthouse mobile was run (section 8a).
 
 ---
 
@@ -184,11 +184,44 @@ from the one verified EUR/VND rate already in the repository (`lib/italyMarketCo
 | `contact-overlap.mjs` at 360 / 390 / 1440 | 0 overlaps |
 | `image-dups.mjs` | 13 German pages clean; 1 pre-existing repeat on the shared `/de/social` |
 | Visual review, phone and desktop | done by eye on the hub and on four landings, before and after |
+| Lighthouse mobile (see 8a) | performance unchanged, accessibility 96 → **100** |
 | Native-speaker review of the German copy | **not done — required before Go Live** |
-| Lighthouse mobile | **not run** |
 
 Evidence screenshots (390 px and 1440 px, before from production and after from the preview build):
 `docs/market-hub/evidence/de-2027/`.
+
+
+### 8a. Lighthouse mobile
+
+Lighthouse 13.9.1, mobile form factor, simulated throttling. "Before" is **live production**, "after" is the
+preview build served by `next start` on the same machine. Performance was measured three times per target and
+the median is reported; localhost has no CDN latency, so treat the performance column as indicative and the
+Core Web Vitals as the useful signal.
+
+| URL | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| `/de` before (production) | 70 | 96 | 77 | 100 | 1.1 s | 5.0 s | 0 | 713 KiB |
+| `/de` after | 69 | **100** | 77 | 100 | 1.6 s | 5.2 s | 0 | 942 KiB |
+| `/de/phu-quoc/3-oder-4-inseln` before | 70 | 96 | 77 | 100 | 1.1 s | 4.0 s | 0 | 714 KiB |
+| `/de/phu-quoc/3-oder-4-inseln` after | 70 | **100** | 77 | 100 | 1.5 s | 4.5 s | 0 | 868 KiB |
+
+Reading of the numbers:
+
+- **Performance is unchanged** (70 → 69 / 70 → 70) although the pages are about three times longer and now
+  carry real photography, a finder and a booking form. CLS stays 0.
+- **LCP rises 1.1 s → 1.5–1.6 s** because the hero is now a real photo; before, the hero was a CSS gradient
+  with text and there was no image at all. 1.6 s is still inside Google's "good" band (≤ 2.5 s). The hero is
+  the only eager image, served as WebP/AVIF at a responsive size with `priority`.
+- **TBT is ~4–5 s on both** before and after. It comes from GTM / GA / Yandex Metrica, which load on every
+  page of the site in both versions; nothing in this PR adds third-party JavaScript. This is the single
+  biggest performance item on govietstay.com and it is a site-wide decision, not a German one.
+- **Best practices 77 on both**, from the same third-party cookies.
+- **Accessibility went from 96 to 100.** Two real defects were found by Lighthouse and fixed:
+  the support-timeline "when" label printed champagne gold on the forest-green card (4.31:1, below AA for
+  11.5 px text) — lightened to `#dcbb87` (5.5:1), scoped to the German pages so no other market changes;
+  and the brand link carried an `aria-label` that did not contain its own visible text
+  (axe `label-content-name-mismatch`) — the label was removed so the visible brand text is the accessible name.
+  Production still scores 96 with the same kind of contrast defect in its quick-facts box.
 
 ---
 
@@ -203,11 +236,13 @@ Evidence screenshots (390 px and 1440 px, before from production and after from 
    for all five markets, or leave it — your call.
 4. **No German `/visa` page.** `/visa` exists in EN, TR, PL, NL, RO and UK but not in German, so the German
    pages link the authorities directly. A `/de/visa` would be a new URL and therefore needs approval in #39.
-5. **EUR rate.** One verified rate, dated 2026-12-19, shared with the Italian market. If you want it refreshed
+5. **Third-party JavaScript.** GTM / GA / Yandex cost ~4–5 s of blocking time on every page of the site,
+   German or not. Reducing it would lift every market at once and is worth its own task.
+6. **EUR rate.** One verified rate, dated 2026-12-19, shared with the Italian market. If you want it refreshed
    regularly, that is a separate small task.
-6. **Zentralvietnam booking.** Bà Nà and Chàm have verified rates but no self-service booking, because the
+7. **Zentralvietnam booking.** Bà Nà and Chàm have verified rates but no self-service booking, because the
    existing API only files Phú Quốc bookings. Extending it is possible but is a backend change and was out of scope.
-7. **Local build note (not a site issue).** `scripts/prepare-admin-pi-split.mjs` fails on a Windows checkout
+8. **Local build note (not a site issue).** `scripts/prepare-admin-pi-split.mjs` fails on a Windows checkout
    with `core.autocrlf=true`: it compares against `\n` anchors while the working copy has `\r\n`.
    Vercel builds on Linux and is unaffected. Worth a `.gitattributes` or a CRLF-tolerant comparison some day.
 
