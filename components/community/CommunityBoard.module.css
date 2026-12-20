@@ -179,11 +179,13 @@
 .railNum { position: absolute; top: 12px; left: 14px; font-family: var(--display); font-size: 13px; letter-spacing: .1em; color: var(--gold-soft); }
 
 /* ---------- welcome film ---------- */
-.film { position: relative; border-radius: var(--radius); overflow: hidden; background: #0b1c16; box-shadow: var(--shadow); }
-.film img, .film video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.film { position: relative; border-radius: var(--radius); overflow: hidden; background: #0b1c16; box-shadow: var(--shadow); margin-top: 12px; }
+.film img, .film video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .film img { opacity: .82; }
-.filmOverlay { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 13px; padding: 16px; color: #fff; background: linear-gradient(180deg, transparent 40%, rgba(8, 24, 19, .82)); border: 0; width: 100%; text-align: left; font: inherit; cursor: pointer; }
-.filmPlay { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--moss); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .24s var(--ease); }
+.filmOverlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: #fff; background: radial-gradient(60% 60% at 50% 46%, rgba(8, 24, 19, .34), transparent 70%); border: 0; width: 100%; font: inherit; cursor: pointer; transition: background-color .25s var(--ease); }
+.filmOverlay:hover { background-color: rgba(8, 24, 19, .14); }
+.filmLen { position: absolute; right: 12px; top: 12px; background: rgba(8, 24, 19, .62); color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.filmPlay { flex: 0 0 auto; width: 64px; height: 64px; font-size: 22px; padding-left: 4px; border-radius: 50%; background: #fff; color: var(--moss); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .24s var(--ease); }
 .filmOverlay:hover .filmPlay { transform: scale(1.08); }
 .filmOverlay b { font-family: var(--display); font-size: 18px; display: block; }
 .filmOverlay small { color: #cfdcd5; font-size: 12.8px; }

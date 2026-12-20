@@ -33,5 +33,8 @@ const hidden = secretGems.filter(g => light[g.slug]).slice(0, 6).map(g => ({
 }));
 
 export default function CommunityPage() {
-  return <CommunityBoard hidden={hidden} />;
+  return <CommunityBoard
+    hidden={hidden}
+    welcomeFilm={{ src: "/media/community/welcome.mp4", poster: "/media/community/welcome-poster.webp" }}
+  />;
 }
