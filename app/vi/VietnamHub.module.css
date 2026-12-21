@@ -160,3 +160,29 @@
   .ticketAnswers details p{font-size:16px}
   .mobile a{font-size:15px}
 }
+
+/* === VI 2027: thanh dưới trên điện thoại có thêm nút Gọi, cho vừa một hàng === */
+@media(max-width:980px){
+  .mobile{grid-template-columns:repeat(4,1fr)}
+  .mobile a{padding:13px 3px;font-size:12px;min-height:46px;display:flex;align-items:center;justify-content:center}
+}
+/* Đã gỡ ảnh chụp màn hình đánh giá nên khối này chỉ còn một thẻ: cho nó chiếm trọn chiều ngang
+   thay vì nằm trong dải vuốt ngang bỏ trống. */
+@media(max-width:600px){
+  .reviewGrid{display:block}
+  .reviewCallout{min-height:0}
+}
+
+/* ---- 2027: hero mới nằm trong dòng chảy nên bỏ phần chồng lên của dải lối tắt ---- */
+.quickIntent{margin-top:28px}
+@media(max-width:980px){.quickIntent{margin-top:20px;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.quickIntent{margin-top:16px;grid-template-columns:1fr}.quickIntent a:first-child{border-radius:16px 16px 0 0}.quickIntent a:last-child{border-radius:0 0 16px 16px}}
+
+/* ---- Thanh liên hệ dưới cùng: gọn, ba việc, không che nội dung ---- */
+@media(max-width:980px){
+  .mobile{grid-template-columns:repeat(3,1fr);left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:16px}
+  .mobile a{padding:0 6px;min-height:52px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+  .page{padding-bottom:96px}
+}
+@media(max-width:600px){.page{padding-bottom:100px}.mobile a{font-size:13.5px}}
+@media(max-width:380px){.mobile a{font-size:12.5px;letter-spacing:-.01em}}
