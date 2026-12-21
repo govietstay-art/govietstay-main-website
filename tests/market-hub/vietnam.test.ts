@@ -17,7 +17,7 @@ import { getVietnamItinerary, vietnamItinerarySlugs } from "../../lib/vietnamIti
 import {
   banaExtraServices,
   banaTicketOptions,
-  buildPlannerSuggestions,
+  buildPlannerPlan,
   getSameDestinationLinks,
   getServiceTerms,
   viQuickAnswers,
@@ -111,12 +111,13 @@ test("đã gỡ hết ảnh sai thị trường và ảnh chụp màn hình đá
     ...vietnamVisualSlugs.map((s) => getVietnamVisuals(s).hero),
     ...vietnamGalleryPool["mien-trung"],
     ...vietnamGalleryPool["phu-quoc"],
-    ...Object.values(vietnamHubVisuals.destinations).map((d) => d.src),
     ...vietnamHubVisuals.strip.map((p) => p.src),
-    vietnamHubVisuals.planner.src,
+    vietnamHubVisuals.family.src,
+    vietnamHubVisuals.final.src,
   ];
   for (const f of files) {
     assert.ok(!/happy-travelers|\/travelers\//.test(f), `ảnh khách chưa có hồ sơ đồng ý: ${f}`);
+    assert.ok(!/\/community\//.test(f), `ảnh /community chỉ là dải nhỏ 720px, không dùng làm ảnh trang: ${f}`);
     assert.ok(!/reviews\/|-google\.png/.test(f), `ảnh chụp màn hình đánh giá của người khác: ${f}`);
     assert.ok(fs.existsSync("public" + f), `thiếu file: ${f}`);
   }
@@ -139,11 +140,11 @@ test("kho ảnh phụ không chứa ảnh đầu, và mỗi trang lấy được
 test("hub không hiện ảnh nào hai lần", () => {
   const onHub = [
     getVietnamVisuals("").hero,
-    ...Object.values(vietnamHubVisuals.destinations).map((d) => d.src),
     ...vietnamFeaturedProducts.map((p) => p.image),
     ...vietnamComboVisuals.map((c) => c.image),
     ...vietnamHubVisuals.strip.map((p) => p.src),
-    vietnamHubVisuals.planner.src,
+    vietnamHubVisuals.family.src,
+    vietnamHubVisuals.final.src,
   ];
   const seen = new Set<string>();
   for (const f of onHub) {
@@ -204,25 +205,87 @@ test("câu trả lời ngắn trên hub chỉ dẫn tới trang có thật hoặ
 
 /* ---------- CÔNG CỤ THIẾT KẾ CHUYẾN ĐI ---------- */
 
-test("công cụ chỉ gợi ý trang có thật, không bịa dịch vụ", () => {
-  for (const dest of ["da-nang", "phu-quoc"] as const)
-    for (const pace of ["thong-tha", "nhieu-noi"] as const)
-      for (const days of [2, 4, 6])
-        for (const kids of [false, true])
-          for (const elders of [false, true]) {
-            const out = buildPlannerSuggestions(dest, pace, days, kids, elders);
-            assert.ok(out.length >= 4 && out.length <= 6, `${dest}/${pace}/${days}: ${out.length} gợi ý`);
-            assert.equal(new Set(out.map((x) => x.slug)).size, out.length, "gợi ý bị lặp");
-            for (const x of out) {
-              assert.ok(slugs.includes(x.slug), `gợi ý slug không có thật: ${x.slug}`);
-              const p = vietnamSeoPages.find((y) => y.slug === x.slug)!;
-              assert.equal(
-                p.destination.includes("Phú Quốc"),
-                dest === "phu-quoc",
-                `${dest}: gợi ý ${x.slug} sai vùng`,
-              );
-            }
-          }
+const run = (o: Partial<Parameters<typeof buildPlannerPlan>[0]> = {}) =>
+  buildPlannerPlan({
+    destination: "da-nang", pace: "thong-tha", days: 4, kids: 0, elders: 0,
+    interests: [], concerns: [], budget: "", ...o,
+  });
+
+test("khung lịch có đúng số ngày khách chọn, kể cả 1 và 2 ngày", () => {
+  for (const destination of ["da-nang", "phu-quoc"] as const)
+    for (const days of [1, 2, 3, 4, 5, 6, 7]) {
+      const plan = run({ destination, days });
+      assert.equal(plan.days.length, days, `${destination}/${days} ngày: dựng ${plan.days.length} ngày`);
+      for (const d of plan.days) {
+        assert.ok(d.blocks.length >= 2, `${destination}/${days}: ${d.label} quá ít mốc`);
+        assert.ok(d.title.length > 5, `${destination}/${days}: ${d.label} thiếu tiêu đề`);
+      }
+    }
+});
+
+test("say sóng thì bỏ hẳn ngày đi cano, không chỉ ghi chú", () => {
+  for (const destination of ["da-nang", "phu-quoc"] as const) {
+    const plan = run({ destination, days: 5, interests: ["Biển và bơi lội"], concerns: ["Có người say sóng"] });
+    const text = JSON.stringify(plan.days);
+    assert.ok(!/cano/i.test(text), `${destination}: vẫn còn ngày đi cano dù khách say sóng`);
+    assert.ok(plan.adjustments.some((a) => /say sóng/i.test(a)), `${destination}: không nói đã bỏ ngày nào`);
+  }
+});
+
+test("sở thích thật sự đổi khung lịch", () => {
+  const bien = run({ days: 5, interests: ["Biển và bơi lội"] });
+  const disan = run({ days: 5, interests: ["Phố cổ, di sản"] });
+  assert.notDeepEqual(bien.days.map((d) => d.title), disan.days.map((d) => d.title), "chọn sở thích khác nhau mà lịch y hệt");
+  assert.ok(disan.days.some((d) => /Huế|Hội An/.test(d.title)), "thích di sản mà không có ngày di sản nào");
+});
+
+test("có ông bà hoặc có bé thì khung lịch tự nhẹ đi và nói rõ đã đổi gì", () => {
+  const base = run({ days: 5, pace: "nhieu-noi" });
+  const ongBa = run({ days: 5, pace: "nhieu-noi", elders: 2, concerns: ["Có ông bà, hạn chế đi bộ"] });
+  assert.ok(ongBa.adjustments.length > base.adjustments.length, "không ghi nhận điều chỉnh nào cho ông bà");
+  const coBe = run({ days: 4, kids: 2, concerns: ["Có bé nhỏ, cần nghỉ trưa"] });
+  assert.ok(coBe.adjustments.some((a) => /buổi trưa/i.test(a)), "không giữ buổi trưa cho bé");
+});
+
+test("khung lịch không bao giờ nêu tiền, kể cả khi khách nhập ngân sách", () => {
+  const plan = run({ days: 5, budget: "khoảng 15 triệu cho cả nhà" });
+  const text = JSON.stringify(plan.days) + plan.adjustments.join(" ");
+  assert.ok(!/[0-9][0-9.,]*\s*(đ|vnd|triệu|nghìn)/i.test(text), "khung lịch có nêu con số tiền");
+  assert.ok(/không tự tính tổng tiền/i.test(plan.budgetNote), "không nói rõ là chưa tính được tổng tiền");
+  assert.ok(/15 triệu/.test(plan.budgetNote), "không nhắc lại ngân sách khách nêu");
+  assert.ok(!/đã bao gồm/i.test(text), "không được nói dịch vụ nào đã bao gồm");
+});
+
+test("không có ngân sách thì nói thẳng là chưa tính được", () => {
+  assert.ok(/không tự tính tổng tiền/i.test(run().budgetNote));
+});
+
+test("mọi trang công cụ dẫn sang đều có thật và đúng vùng", () => {
+  for (const destination of ["da-nang", "phu-quoc"] as const)
+    for (const days of [1, 2, 4, 6])
+      for (const pace of ["thong-tha", "nhieu-noi"] as const) {
+        const plan = buildPlannerPlan({ destination, pace, days, kids: 1, elders: 1, interests: [], concerns: [], budget: "" });
+        assert.ok(plan.links.length >= 2, `${destination}/${days}: chỉ ${plan.links.length} trang`);
+        assert.equal(new Set(plan.links.map((x) => x.slug)).size, plan.links.length, "trang bị lặp");
+        for (const x of plan.links) {
+          assert.ok(slugs.includes(x.slug), `trang không có thật: ${x.slug}`);
+          const pg = vietnamSeoPages.find((y) => y.slug === x.slug)!;
+          assert.equal(pg.destination.includes("Phú Quốc"), destination === "phu-quoc", `${destination}: ${x.slug} sai vùng`);
+        }
+      }
+});
+
+test("công cụ có ô email thật và chỉ bắt buộc khi khách chọn nhận qua email", () => {
+  const src = fs.readFileSync("app/vi/_shared/VietnamPlanner.tsx", "utf8");
+  assert.ok(/type="email"/.test(src), "thiếu ô nhập email");
+  assert.ok(/email: email\.trim\(\)/.test(src), "email không được gửi sang hệ thống tư vấn");
+  assert.ok(/required=\{channel === "email"\}/.test(src), "chọn nhận qua email mà không bắt buộc điền email");
+});
+
+test("tin nhắn Zalo có mã yêu cầu thật khi đã gửi xong", () => {
+  const src = fs.readFileSync("app/vi/_shared/VietnamPlanner.tsx", "utf8");
+  assert.ok(/code \? `Chào GoVietStay, mình vừa gửi yêu cầu trên web, mã \$\{code\}/.test(src), "nút Zalo nói kèm mã mà tin nhắn không có mã");
+  assert.ok(/s\.copyBox/.test(src), "không có chỗ cho khách chép tay tin nhắn kèm mã");
 });
 
 test("công cụ không tự tính tiền và không tạo hệ thống lưu trữ riêng", () => {
@@ -230,4 +293,46 @@ test("công cụ không tự tính tiền và không tạo hệ thống lưu tr�
   assert.ok(/sendPublicInquiry/.test(src), "phải dùng lại cổng yêu cầu hiện có");
   assert.ok(!/localStorage|supabase\.|createClient|fetch\("https/.test(src), "không được thêm nơi lưu trữ hay API riêng");
   assert.ok(!/\btotal\s*=|tổng tiền:\s*\$\{/.test(src), "công cụ không được tự tính tổng tiền");
+});
+
+
+/* ---------- KÍCH THƯỚC ẢNH THẬT ---------- */
+
+test("mọi ảnh đầu trang đủ lớn để không bị mờ trên điện thoại", async () => {
+  const sharp = (await import("sharp")).default;
+  for (const slug of vietnamVisualSlugs) {
+    const v = getVietnamVisuals(slug);
+    const m = await sharp("public" + v.hero).metadata();
+    const long = Math.max(m.width ?? 0, m.height ?? 0);
+    assert.ok(long >= 1000, `${slug}: ảnh đầu chỉ ${m.width}x${m.height}, quá nhỏ cho màn hình DPR 2 (${v.hero})`);
+  }
+});
+
+test("ảnh trong kho phụ và trên hub cũng đủ lớn", async () => {
+  const sharp = (await import("sharp")).default;
+  const files = [
+    ...vietnamGalleryPool["mien-trung"],
+    ...vietnamGalleryPool["phu-quoc"],
+    ...vietnamHubVisuals.strip.map((p) => p.src),
+    vietnamHubVisuals.family.src,
+    vietnamHubVisuals.final.src,
+  ];
+  for (const f of files) {
+    const m = await sharp("public" + f).metadata();
+    assert.ok(Math.max(m.width ?? 0, m.height ?? 0) >= 950, `${f}: chỉ ${m.width}x${m.height}`);
+  }
+});
+
+test("alt của ảnh nêu đúng địa danh, không gán quốc tịch cho người trong ảnh", () => {
+  const alts = [
+    ...vietnamVisualSlugs.map((s) => getVietnamVisuals(s).alt),
+    ...Object.values(vietnamGalleryAlt),
+    ...vietnamHubVisuals.strip.map((p) => p.alt),
+    vietnamHubVisuals.family.alt,
+    vietnamHubVisuals.final.alt,
+  ];
+  for (const a of alts) {
+    assert.ok(a.length > 15, `alt quá ngắn: ${a}`);
+    assert.ok(!/người Nga|người Hàn|người Nhật|khách Nga|khách Hàn|khách Kazakh|khách Israel/i.test(a), a);
+  }
 });

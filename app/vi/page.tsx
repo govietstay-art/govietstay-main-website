@@ -10,6 +10,7 @@ import {
   vietnamHubVisuals,
 } from "../../lib/vietnamVisuals";
 import { ContactRow, TrustBlock } from "./_shared/VietnamBlocks";
+import VietnamHero from "./_shared/VietnamHero";
 import VietnamPlanner from "./_shared/VietnamPlanner";
 import { viPhoneDisplay, viPhoneHref, viQuickAnswers, viSocial } from "../../lib/markets/vietnam/hub";
 import styles from "./VietnamHub.module.css";
@@ -85,75 +86,26 @@ export default function VietnamHub() {
         </nav>
       </header>
 
-      <section className={styles.hero}>
-        <div className={styles.heroMain}>
-          <Image src={getVietnamVisuals("").hero} alt={getVietnamVisuals("").alt} width={1600} height={900} priority sizes="100vw" />
-          <div className={styles.heroShade} />
-          <div className={styles.heroCopy}>
-            <p>GIÁ TỪ RÕ RÀNG · ẢNH KHÁCH THẬT · CÓ NGƯỜI HỖ TRỢ TẠI ĐIỂM ĐẾN</p>
-            <h1>Đi chơi theo cách mình thích. <em>Vé, xe hay tour, cần gì cứ hỏi GoVietStay.</em></h1>
-            <h2>
-              Bạn đang tìm vé tham quan, xe riêng hay tour cho cả gia đình? Xem giá và các lựa chọn ngay trên trang. Chỗ nào chưa rõ, cứ nhắn Zalo, bên mình kiểm tra giúp.
-            </h2>
-            <div className={styles.heroActions}>
-              <a href="/vi/tour-ba-na-hills">Vé Bà Nà + buffet 1.200.000đ</a>
-              <a href="#combo">🔥 Xem combo</a>
-              <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Xem đánh giá</a>
-              <a href="#thiet-ke-chuyen-di">🧭 Xem lịch phù hợp</a>
-              <a href={viPhoneHref}>📞 Gọi {viPhoneDisplay}</a>
-            </div>
-            <div className={styles.heroProof}>
-              <span>✓ Báo rõ giá trước khi chốt</span>
-              <span>✓ Gửi yêu cầu trước, xác nhận rồi mới thanh toán</span>
-              <span>✓ Tour riêng không ghép khách</span>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.heroMosaic}>
-          <a href="/vi/tour-cu-lao-cham" className={styles.visualTile}>
-            <Image src={vietnamHubVisuals.destinations.daNang.src} alt={vietnamHubVisuals.destinations.daNang.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 50vw, 300px" />
-            <span><small>ĐI BIỂN</small><b>Cù Lao Chàm</b></span>
-          </a>
-          <a href="/vi/tour-hoi-an-rung-dua" className={styles.visualTile}>
-            <Image src={vietnamHubVisuals.destinations.hoiAn.src} alt={vietnamHubVisuals.destinations.hoiAn.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 50vw, 300px" />
-            <span><small>CHIỀU & TỐI</small><b>Hội An</b></span>
-          </a>
-          <a href="/vi/tour-3-dao-phu-quoc" className={`${styles.visualTile} ${styles.visualWide}`}>
-            <Image src={vietnamHubVisuals.destinations.phuQuoc.src} alt={vietnamHubVisuals.destinations.phuQuoc.alt} width={640} height={480} loading="lazy" sizes="(max-width: 760px) 100vw, 400px" />
-            <span><small>BIỂN ĐẢO</small><b>Phú Quốc</b></span>
-          </a>
-        </div>
-      </section>
+      <VietnamHero
+        slug=""
+        eyebrow="TOUR RIÊNG CHO GIA ĐÌNH VÀ NHÓM NHỎ"
+        title={<>Đi chơi theo cách mình thích. <em>Vé, xe hay tour, cần gì cứ hỏi GoVietStay.</em></>}
+        lead="Bạn đang tìm vé tham quan, xe riêng hay tour cho cả gia đình? Xem giá và các lựa chọn ngay trên trang. Chỗ nào chưa rõ, cứ nhắn Zalo, bên mình kiểm tra giúp."
+        chips={["Báo rõ giá trước khi chốt", "Gửi yêu cầu trước, xác nhận rồi mới thanh toán", "Tour riêng không ghép khách"]}
+        primary={{ href: "#thiet-ke-chuyen-di", label: "Lên lịch cho gia đình" }}
+        secondary={{ href: vietnamBusinessConfig.zaloUrl, label: "Nhắn Zalo", external: true }}
+        proof="GIÁ TỪ RÕ RÀNG · ẢNH KHÁCH THẬT · CÓ NGƯỜI HỖ TRỢ TẠI ĐIỂM ĐẾN"
+      />
 
       <section className={styles.quickIntent}>
-        <a href="/vi/tour-ba-na-hills"><b>Vé Bà Nà + buffet 1.200.000đ</b><span>Giá công bố 1.300.000đ · hỏi ngày còn vé →</span></a>
+        <a href="/vi/tour-ba-na-hills"><b>Vé Bà Nà + buffet 1.200.000đ</b><span>Giá công bố 1.300.000đ, hỏi ngày còn vé →</span></a>
         
-        <a href="/vi/combo-da-nang-3-tour"><b>Combo Đà Nẵng</b><span>Gom tour cho đỡ mất công →</span></a>
+        <a href="/vi/combo-da-nang-3-tour"><b>Combo Đà Nẵng</b><span>Combo nhiều điểm, thuận tiện lên lịch →</span></a>
         <a href="/vi/tour-rieng-da-nang-gia-dinh"><b>Gia đình đi riêng</b><span>Không ghép khách khác →</span></a>
         <a href="/vi/du-lich-phu-quoc-tu-tuc"><b>Đi Phú Quốc</b><span>Tour đảo · resort · xe →</span></a>
       </section>
 
-      <VietnamPlanner />
 
-      <section className={styles.section} id="hoi-nhanh" aria-labelledby="hoi-nhanh-title">
-        <div className={styles.sectionHead}>
-          <div>
-            <p>HỎI NHANH TRƯỚC KHI ĐI</p>
-            <h2 id="hoi-nhanh-title">Mấy câu nhà mình hay hỏi nhất</h2>
-          </div>
-          <span>Mỗi câu trả lời gọn trong hai ba dòng, bấm vào là sang trang nói kỹ hơn.</span>
-        </div>
-        <div className={`${viStyles.scope} ${viStyles.qaGrid}`}>
-          {viQuickAnswers.map((qa) => (
-            <article key={qa.q}>
-              <h3>{qa.q}</h3>
-              <p>{qa.a}</p>
-              <a href={qa.href}>{qa.cta} →</a>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className={styles.why} id="why">
         <div className={styles.whyIntro}>
@@ -163,17 +115,14 @@ export default function VietnamHub() {
         </div>
         <div className={styles.whyGrid}>
           <article>
-            <b>01</b>
             <h3>Nói rõ trước khi nhận cọc</h3>
             <p>Giá bao nhiêu, có xe hay không, giờ đi thế nào — bên mình nói rõ trước khi bạn quyết định.</p>
           </article>
           <article>
-            <b>02</b>
             <h3>Sắp theo người đi</h3>
             <p>Có trẻ nhỏ hoặc người lớn tuổi đi cùng? Mình có thể bàn lại giờ khởi hành và những điểm nên ghé để cả nhà đỡ mệt.</p>
           </article>
           <article>
-            <b>03</b>
             <h3>Có người hỗ trợ tại điểm đến</h3>
             <p>Nếu thời tiết đổi hoặc cần hỏi giờ đón, bạn có thể liên hệ trực tiếp với đội ngũ địa phương.</p>
           </article>
@@ -234,9 +183,12 @@ export default function VietnamHub() {
         </div>
       </section>
 
+      {/* Lên lịch riêng: đặt ngay trước khối tour riêng, sau khi khách đã xem vé và combo. */}
+      <VietnamPlanner />
+
       <section className={styles.privateZone} id="private">
         <div className={styles.privatePhoto}>
-          <Image src={vietnamHubVisuals.planner.src} alt={vietnamHubVisuals.planner.alt} width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" />
+          <Image src={vietnamHubVisuals.family.src} alt={vietnamHubVisuals.family.alt} width={1400} height={1050} loading="lazy" sizes="(max-width: 760px) 92vw, 460px" />
           <div><small>TOUR RIÊNG GIA ĐÌNH</small><b>Nhà mình đi thế nào thì lịch được sắp như thế.</b></div>
         </div>
         <div className={styles.privateCopy}>
@@ -284,7 +236,7 @@ export default function VietnamHub() {
       </section>
 
       <section className={styles.phuQuoc}>
-        <div className={styles.phuImage}><Image src="/tour/phuquoc/partner-2026/pq-11.jpg" alt="Du thuyền tham quan neo gần một hòn đảo ở Phú Quốc" width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" /></div>
+        <div className={styles.phuImage}><Image src="/tour/phuquoc/tour-01-3.jpg" alt="Bãi cát trắng và hàng dừa ở Phú Quốc" width={1920} height={1080} loading="lazy" sizes="(max-width: 760px) 100vw, 620px" /></div>
         <div className={styles.phuCopy}>
           <p>05 · PHÚ QUỐC</p>
           <h2>Ở Phú Quốc, chọn đúng khu lưu trú sẽ tiết kiệm nhiều thời gian đi lại.</h2>
@@ -333,6 +285,26 @@ export default function VietnamHub() {
 
       <TrustBlock />
 
+      <section className={styles.section} id="hoi-nhanh" aria-labelledby="hoi-nhanh-title">
+        <div className={styles.sectionHead}>
+          <div>
+            <p>HỎI NHANH TRƯỚC KHI ĐI</p>
+            <h2 id="hoi-nhanh-title">Mấy câu nhà mình hay hỏi nhất</h2>
+          </div>
+          <span>Mỗi câu trả lời gọn trong hai ba dòng, bấm vào là sang trang nói kỹ hơn.</span>
+        </div>
+        <div className={`${viStyles.scope} ${viStyles.qaGrid}`}>
+          {viQuickAnswers.map((qa) => (
+            <article key={qa.q}>
+              <h3>{qa.q}</h3>
+              <p>{qa.a}</p>
+              <a href={qa.href}>{qa.cta} →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+
       {vietnamBusinessConfig.facebookHoTramUrl ? (
         <section className={styles.facebook}>
           <div>
@@ -345,7 +317,7 @@ export default function VietnamHub() {
       ) : null}
 
       <section className={styles.final}>
-        <Image src="/tour/phuquoc/partner-2026/pq-10.webp" alt="Chèo ván đứng trên vùng nước nông ở Phú Quốc" width={720} height={540} loading="lazy" sizes="(max-width: 760px) 90vw, 420px" />
+        <Image src={vietnamHubVisuals.final.src} alt={vietnamHubVisuals.final.alt} width={1536} height={1024} loading="lazy" sizes="(max-width: 760px) 100vw, 620px" />
         <div>
           <p>GOVIETSTAY · HỖ TRỢ TẠI ĐỊA PHƯƠNG</p>
           <h2>Có ngày đi dự kiến rồi? Gửi bên mình số người và nơi muốn đến, mình tư vấn tiếp nhé.</h2>
@@ -355,10 +327,9 @@ export default function VietnamHub() {
       </section>
 
       <div className={styles.mobile}>
-        <a href={viPhoneHref}>📞 Gọi</a>
-        <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">💬 Zalo</a>
-        <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Review</a>
-        <a href="#combo">🔥 Combo</a>
+        <a href={viPhoneHref}>Gọi</a>
+        <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">Nhắn Zalo</a>
+        <a href="#thiet-ke-chuyen-di">Lên lịch</a>
       </div>
     </main>
   );

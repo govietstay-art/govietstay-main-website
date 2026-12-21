@@ -2,6 +2,8 @@ import Image from "next/image";
 import type { VietnamSeoPage } from "../../../lib/vietnamSeoPages";
 import { vietnamBusinessConfig } from "../../../lib/vietnamBusinessConfig";
 import { getVietnamVisuals, pickVietnamGallery, vietnamGalleryAlt } from "../../../lib/vietnamVisuals";
+import VietnamHero from "../_shared/VietnamHero";
+import vi from "../_shared/Vietnam2027.module.css";
 import {
   ContactRow,
   ItineraryBlock,
@@ -123,41 +125,32 @@ export default function VietnamPage({
         </nav>
       </header>
 
-      <section className={styles.hero}>
-        <Image
-          className={styles.heroPhoto}
-          src={visual.hero}
-          alt={visual.alt}
-          width={1600}
-          height={900}
-          priority
-          sizes="100vw"
-        />
-        <div className={styles.heroShade} />
-        <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <p>{page.destination} · {copy[0].toUpperCase()}</p>
-            <h1>{page.h1}</h1>
-            <h2>{page.hero}</h2>
-            <div className={styles.chips}>{page.focus.split(",").map((x) => <span key={x}>✓ {x.trim()}</span>)}</div>
-            <div className={styles.heroActions}>
-              <a href="#booking">Xem giá & gửi yêu cầu</a>
-              <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Xem đánh giá</a>
-            </div>
-          </div>
+      <VietnamHero
+        slug={page.slug}
+        eyebrow={`${page.destination} · ${copy[0].toUpperCase()}`}
+        title={page.h1}
+        lead={page.hero}
+        chips={page.focus.split(",").map((x) => x.trim()).filter(Boolean)}
+        primary={{ href: "#booking", label: "Xem giá và gửi yêu cầu" }}
+        secondary={{ href: vietnamBusinessConfig.zaloUrl, label: "Nhắn Zalo", external: true }}
+        breadcrumb={[{ label: "Trang Việt Nam", href: "/vi" }]}
+      />
 
-          <aside className={styles.decisionCard}>
-            <small>THÔNG TIN NHANH</small>
-            <h3>{copy[0]}</h3>
-            <p>{copy[1]}</p>
-            <strong>{priceLabel(page)}</strong>
-            {page.slug === "gia-ve-ba-na-hills" && <p>Vé cáp treo không buffet từ 960.000đ/người lớn. Vé cáp treo kèm buffet: 1.200.000đ/người lớn. Giá và tình trạng vé được xác nhận theo ngày đi.</p>}
-            <div><span>Thanh toán</span><b>{isBana ? "Sau khi xác nhận còn vé và giá" : page.depositPercent === 0 ? "Transfer tiêu chuẩn: không cần cọc" : `${page.depositPercent}% sau khi xác nhận`}</b></div>
-            <div><span>Hỗ trợ</span><b>Zalo + đội ngũ tại địa phương</b></div>
-            <div><span>Đi riêng</span><b>Không ghép khách nếu đã chốt tour riêng</b></div>
-          </aside>
+      {/* Thẻ thông tin nhanh: tách khỏi ảnh, không còn đè lên hero. Giữ nguyên từng câu đã index. */}
+      <aside className={`${vi.scope} ${vi.factCard}`} aria-label="Thông tin nhanh">
+        <div className={vi.factHead}>
+          <small>THÔNG TIN NHANH</small>
+          <h3>{copy[0]}</h3>
+          <p>{copy[1]}</p>
+          {page.slug === "gia-ve-ba-na-hills" && <p>Vé cáp treo không buffet từ 960.000đ/người lớn. Vé cáp treo kèm buffet: 1.200.000đ/người lớn. Giá và tình trạng vé được xác nhận theo ngày đi.</p>}
         </div>
-      </section>
+        <strong className={vi.factPrice}>{priceLabel(page)}</strong>
+        <div className={vi.factRows}>
+          <div><span>Thanh toán</span><b>{isBana ? "Sau khi xác nhận còn vé và giá" : page.depositPercent === 0 ? "Transfer tiêu chuẩn: không cần cọc" : `${page.depositPercent}% sau khi xác nhận`}</b></div>
+          <div><span>Hỗ trợ</span><b>Zalo + đội ngũ tại địa phương</b></div>
+          <div><span>Đi riêng</span><b>Không ghép khách nếu đã chốt tour riêng</b></div>
+        </div>
+      </aside>
 
       {stripPhotos.length > 0 && (
         <section className={styles.gallery}>
@@ -259,7 +252,7 @@ export default function VietnamPage({
               <span>Bạn có thể mở Google Maps để xem đánh giá và hình ảnh do khách đã đi chia sẻ.</span>
               <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">Mở Google Reviews ↗</a>
             </div>
-            <div className={styles.reviewShots}>
+            <div className={styles.reviewLinks}>
               {/* Trước đây chỗ này nhúng ảnh chụp màn hình đánh giá của người khác.
                   Đã gỡ theo chỉ thị CEO 20/12/2026: dẫn thẳng hồ sơ chính chủ để ai cũng tự kiểm tra được. */}
               <p>
@@ -356,10 +349,9 @@ export default function VietnamPage({
       </section>
 
       <div className={styles.mobile}>
-        <a href={viPhoneHref}>📞 Gọi</a>
-        <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">💬 Zalo</a>
-        <a href={vietnamBusinessConfig.googleReviewsUrl} target="_blank" rel="noreferrer">⭐ Review</a>
-        <a href="#booking">📝 Gửi form</a>
+        <a href={viPhoneHref}>Gọi</a>
+        <a href={vietnamBusinessConfig.zaloUrl} target="_blank" rel="noreferrer">Nhắn Zalo</a>
+        <a href="#booking">Gửi yêu cầu</a>
       </div>
     </main>
   );

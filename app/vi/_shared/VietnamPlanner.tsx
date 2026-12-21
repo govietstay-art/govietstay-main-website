@@ -10,9 +10,10 @@
  * Phần nào đã có mức xác thực thì nêu đúng mức đó, phần còn lại ghi là chờ báo giá.
  */
 import { useMemo, useState } from "react";
+import type { PlannerSuggestion } from "../../../lib/markets/vietnam/hub";
 import { sendPublicInquiry } from "../../../lib/publicInquiryClient";
 import {
-  buildPlannerSuggestions,
+  buildPlannerPlan,
   plannerConcerns,
   plannerCopy,
   plannerDestinations,
@@ -47,6 +48,7 @@ export default function VietnamPlanner() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [channel, setChannel] = useState("zalo");
+  const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -57,11 +59,11 @@ export default function VietnamPlanner() {
   const toggle = (list: string[], set: (v: string[]) => void, value: string) =>
     set(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
 
-  const suggestions = useMemo(
-    () => buildPlannerSuggestions(dest, pace, days, kids > 0, elders > 0),
-    [dest, pace, days, kids, elders],
+  const plan = useMemo(
+    () => buildPlannerPlan({ destination: dest, pace, days, kids, elders, interests, concerns, budget }),
+    [dest, pace, days, kids, elders, interests, concerns, budget],
   );
-  const kept = suggestions.filter((x) => !dropped.includes(x.slug));
+  const kept = plan.links.filter((x: PlannerSuggestion) => !dropped.includes(x.slug));
   const destLabel = plannerDestinations.find((d) => d.id === dest)!.label;
   const paceLabel = plannerPaces.find((p) => p.id === pace)!.label;
 
@@ -76,15 +78,21 @@ export default function VietnamPlanner() {
     concerns.length ? `Cần lưu ý: ${concerns.join(", ")}` : "",
     hotel.trim() ? `Khách sạn/khu ở: ${hotel.trim()}` : "",
     budget.trim() ? `Ngân sách khách tự nêu: ${budget.trim()}` : "",
-    kept.length ? `Lịch khách giữ lại: ${kept.map((x) => x.label).join(" · ")}` : "",
+    email.trim() ? `Email: ${email.trim()}` : "",
+    `Khung lịch công cụ dựng (${plan.days.length} ngày): ${plan.days.map((d) => `${d.label} — ${d.title}`).join(" | ")}`,
+    plan.adjustments.length ? `Công cụ đã điều chỉnh: ${plan.adjustments.join(" ")}` : "",
+    kept.length ? `Trang khách giữ lại: ${kept.map((x) => x.label).join(" · ")}` : "",
     dropped.length ? `Khách đã bỏ: ${dropped.join(", ")}` : "",
     "Công cụ không tự tính tổng tiền. Cần điều hành xác nhận dịch vụ, ngày và báo giá bằng văn bản.",
     notes.trim(),
   ].filter(Boolean);
 
-  const zaloText = encodeURIComponent(
-    `Chào GoVietStay, nhà mình muốn đi ${destLabel} khoảng ${days} ngày, ${adults} người lớn${kids ? `, ${kids} bé` : ""}${elders ? `, ${elders} ông bà` : ""}. Nhịp đi mong muốn: ${paceLabel}. Nhờ bạn gợi ý lịch và báo tổng tiền cả nhà, ghi riêng phần chưa gồm giúp mình.`,
-  );
+  /** Tin nhắn Zalo. Khi đã có mã yêu cầu thì ghi đúng mã đó vào tin nhắn. */
+  const zaloMessage =
+    (code ? `Chào GoVietStay, mình vừa gửi yêu cầu trên web, mã ${code}. ` : "Chào GoVietStay, ") +
+    `nhà mình muốn đi ${destLabel} khoảng ${days} ngày, ${adults} người lớn${kids ? `, ${kids} bé` : ""}${elders ? `, ${elders} ông bà` : ""}. ` +
+    `Nhịp đi mong muốn: ${paceLabel}. Nhờ bạn gợi ý lịch và báo tổng tiền cả nhà, ghi riêng phần chưa gồm giúp mình.`;
+  const zaloText = encodeURIComponent(zaloMessage);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -92,6 +100,8 @@ export default function VietnamPlanner() {
     if (code) return;
     if (!name.trim() || !phone.trim()) return setError(viFormMessages.needBasics);
     if (kids > 0 && !kidsDetail.trim()) return setError(viFormMessages.needChildInfo);
+    if (channel === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()))
+      return setError("Nhà mình chọn nhận trả lời qua email nên cần điền một địa chỉ email đúng.");
     if (!consent) return setError(viFormMessages.needConsent);
     setSaving(true);
     setError("");
@@ -105,6 +115,7 @@ export default function VietnamPlanner() {
         tour_date: dateUnknown ? "" : date,
         adults,
         children: kids,
+        email: email.trim(),
         hotel: hotel.trim(),
         details: ["Yêu cầu từ công cụ thiết kế chuyến đi gia đình.", ...summaryLines(),
           `Kênh khách muốn nhận trả lời: ${viFormMessages.channels.find((c) => c.id === channel)?.label || channel}`,
@@ -143,9 +154,11 @@ export default function VietnamPlanner() {
           <p>Mã yêu cầu: <strong>{code}</strong></p>
           <p>Đây chưa phải booking. Bên mình xem lịch nhà mình muốn, kiểm tra dịch vụ rồi báo lại tổng tiền và phần chưa gồm bằng văn bản.</p>
           <div className={s.plannerActions}>
-            <a className={s.btnZalo} href={`${viZalo}?text=${zaloText}`} target="_blank" rel="noreferrer">Nhắn Zalo kèm mã</a>
+            <a className={s.btnZalo} href={`${viZalo}?text=${zaloText}`} target="_blank" rel="noreferrer">Nhắn Zalo kèm mã {code}</a>
             <a className={s.btnCall} href={viPhoneHref}>Gọi {viPhoneDisplay}</a>
           </div>
+          <p>Nếu Zalo không tự điền sẵn, nhà mình chép đoạn này gửi sang cũng được:</p>
+          <textarea className={s.copyBox} readOnly rows={3} value={zaloMessage} aria-label="Tin nhắn Zalo kèm mã yêu cầu" />
         </div>
       ) : (
         <form className={s.plannerBody} onSubmit={submit} noValidate>
@@ -241,8 +254,32 @@ export default function VietnamPlanner() {
                 <h3>Lịch gợi ý cho nhà mình</h3>
                 <p>{destLabel} · {days} ngày · {adults} người lớn{kids ? `, ${kids} bé` : ""}{elders ? `, ${elders} ông bà` : ""} · {paceLabel}</p>
               </div>
+              {/* Khung lịch dựng theo đúng số ngày, sở thích và lưu ý nhà mình đã chọn. */}
+              <ol className={s.planDays}>
+                {plan.days.map((d) => (
+                  <li key={d.label}>
+                    <p className={s.planDayHead}><b>{d.label}</b> {d.title}</p>
+                    <ul>
+                      {d.blocks.map((b) => (
+                        <li key={b.when + b.what}><span>{b.when}</span>{b.what}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+
+              {plan.adjustments.length > 0 && (
+                <div className={s.planAdjust}>
+                  <p><b>Bên mình đã sửa khung lịch theo những điều nhà mình nói trước:</b></p>
+                  <ul>
+                    {plan.adjustments.map((a) => <li key={a}>{a}</li>)}
+                  </ul>
+                </div>
+              )}
+
+              <p className={s.planRead}>Đọc thêm trang nào thì bấm vào đây. Bỏ bớt mục nào cũng được, bên mình nhận đúng phần nhà mình giữ lại.</p>
               <ul className={s.suggestions}>
-                {suggestions.map((x) => {
+                {plan.links.map((x: PlannerSuggestion) => {
                   const off = dropped.includes(x.slug);
                   return (
                     <li key={x.slug} data-off={off || undefined}>
@@ -255,17 +292,23 @@ export default function VietnamPlanner() {
                   );
                 })}
               </ul>
+              <p className={s.noPrice}>{plan.budgetNote}</p>
               <p className={s.noPrice}>{plannerCopy.noPrice}</p>
 
               <div className={s.row2}>
                 <label>Họ và tên *<input required value={name} maxLength={160} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="Nguyễn Văn A" /></label>
                 <label>Số điện thoại / Zalo *<input required type="tel" value={phone} maxLength={80} autoComplete="tel" onChange={(e) => setPhone(e.target.value)} placeholder="09xxxxxxxx" /></label>
               </div>
-              <label>{viFormMessages.channelLabel}
-                <select value={channel} onChange={(e) => setChannel(e.target.value)}>
-                  {viFormMessages.channels.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-                </select>
-              </label>
+              <div className={s.row2}>
+                <label>{viFormMessages.channelLabel}
+                  <select value={channel} onChange={(e) => setChannel(e.target.value)}>
+                    {viFormMessages.channels.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  </select>
+                </label>
+                <label>Email {channel === "email" ? "*" : "(nếu muốn nhận bản lịch qua email)"}
+                  <input type="email" value={email} maxLength={160} autoComplete="email" required={channel === "email"} onChange={(e) => setEmail(e.target.value)} placeholder="ten@email.com" />
+                </label>
+              </div>
               <label>Nhà mình muốn nói thêm gì không?<textarea rows={3} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Ví dụ: muốn nghỉ trưa ở khách sạn, không thích đi bộ nhiều..." /></label>
               <label className={s.check}><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Tôi đồng ý để GoVietStay dùng thông tin này để tư vấn và báo giá.</label>
               <label className={s.honeypot} aria-hidden="true">Không điền ô này<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
