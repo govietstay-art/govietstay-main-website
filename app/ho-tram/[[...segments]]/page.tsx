@@ -752,6 +752,12 @@ function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
  const url=publicUrl(locale,slug);
  const message=ru?"Здравствуйте! Хочу уточнить детали поездки. "+title:"Hello, I am planning a trip to Ho Tram. "+title;
  const related=guide && tours[guide.tour];
+ const nextGuide:Record<string,string>={
+  "long-stay":"where-to-live","where-to-live":"cost-of-living","cost-of-living":"getting-here",
+  "getting-here":"where-to-live","weather-and-sea":"local-life","local-life":"weather-and-sea",
+  "destination-comparison":"long-stay","golf-and-resort-planning":"getting-here"
+ };
+ const next=guides.find(g=>g.slug===nextGuide[slug??""]);
  const source=slug==="weather-and-sea" ? ["RNLI","https://rnli.org/water-safety/beach-safety/flags-and-signs"] : slug==="golf-and-resort-planning"?["The Bluffs","https://thebluffshotram.com/rates/"]:null;
  return <main className={styles.page} lang={locale}>
  <JsonLd data={{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:image.src,
@@ -775,7 +781,11 @@ function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
  {copy.sections.map(([heading,body],i)=><section key={heading}><h2>{heading}</h2><p>{body}</p>
  {i===0 && slug==="cost-of-living" && <Budget ru={ru}/>}</section>)}
  {source && <p>{ru?"Подробнее":"Further information"} · <a href={source[1]}>{source[0]}</a></p>}
- <aside>{ru?"Подходящая экскурсия":"A related outing"}<a href={internalHref(locale,related.slug)}>{ru?russianTours[related.slug][0]:related.name} →</a></aside>
+ <aside>{ru?"Дальше по теме":"Continue planning"}
+ {next && <a href={internalHref(locale,next.slug)}>{next[ru?"ru":"en"].title} →</a>}
+ {slug==="golf-and-resort-planning" || slug==="getting-here" ?
+ <a href={whatsappUrl(message)}>{slug==="getting-here"?(ru?"Уточнить стоимость трансфера":"Request a transfer quote"):(ru?"Обсудить поездку на гольф":"Plan a golf trip")} →</a>
+ : <a href={internalHref(locale,related.slug)}>{ru?russianTours[related.slug][0]:related.name} →</a>}</aside>
  </article>}
  {tour && detail && <article className={styles.story}>
  <h2>Как проходит поездка</h2><p>{detail[3]}</p><p>{detail[4]}</p>
@@ -783,7 +793,10 @@ function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
  <p>При выезде из отеля в районе Хо Трама. Суммы указаны во вьетнамских донгах.</p>
  {tour.pilotPricing?.map(row=><div className={styles.rate} key={row.guests}><span>{row.guests.split(" ")[0]} чел.</span><strong>{row.perPersonVnd.toLocaleString("ru-RU")} VND</strong></div>)}
  <p>{detail[5]}</p><p>В цену входит сопровождение на английском языке. Возможность проведения экскурсии на русском языке и возможную доплату уточним на вашу дату до оплаты. Время указано ориентировочно.</p>
- <a href={home+"#trips"}>Все экскурсии →</a></article>}
+ <aside>Укажите дату, отель, число гостей и желаемый язык экскурсии.
+ <a href={whatsappUrl(message)}>Уточнить свободные даты в WhatsApp →</a>
+ <a href={TELEGRAM_URL}>Написать в Telegram →</a></aside>
+ <p><a href={home+"#trips"}>Все экскурсии →</a></p></article>}
  {slug && <Reading ru={ru}/>}
  <footer className={styles.footer}><div><a href={home}>{ru?"Хо Трам":"Ho Tram"}</a><a href={MAIN_SITE+"/social"}>GoVietStay</a></div><div><a href={TELEGRAM_URL}>Telegram</a><a href={whatsappUrl(message)}>WhatsApp</a></div></footer>
  <ContactFloat message={message}/></main>

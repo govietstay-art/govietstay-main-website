@@ -47,7 +47,7 @@ export const guides = [
     "tour": 1,
     "photo": 1,
     "en": {
-      "title": "By the beach or near the market?",
+      "title": "Where to stay in Ho Tram: beach or market?",
       "intro": "In Ho Tram, choose the walk you want to make every day. A beach address helps with sunrise swims when conditions allow. A home near shops can save two rides a day.",
       "sections": [
         [
@@ -65,7 +65,7 @@ export const guides = [
       ]
     },
     "ru": {
-      "title": "У моря или рядом с рынком?",
+      "title": "Где жить в Хо Траме — у моря или у рынка?",
       "intro": "В Хо Траме жильё лучше выбирать по маршруту, который вы будете проходить каждый день. У моря удобно встречать рассвет. Ближе к рынку проще купить продукты и обойтись без двух поездок за день.",
       "sections": [
         [
@@ -211,7 +211,7 @@ export const guides = [
     "tour": 1,
     "photo": 2,
     "en": {
-      "title": "A morning beyond the resorts",
+      "title": "Ho Tram beyond the resorts: a morning at Bình Châu port",
       "intro": "Start at Bình Châu fishing port, make time for breakfast and leave the last part of the morning open for a country lane or a second coffee.",
       "sections": [
         [
@@ -229,7 +229,7 @@ export const guides = [
       ]
     },
     "ru": {
-      "title": "Утро за пределами отеля",
+      "title": "Хо Трам за пределами отеля — утро в порту Биньтяу",
       "intro": "Начните утро в рыбацком порту Биньтяу, спокойно позавтракайте и оставьте время на прогулку по деревне или ещё одну чашку кофе.",
       "sections": [
         [
