@@ -13,7 +13,11 @@ const LOCAL_ROOTS:Record<string,string>={
 export function proxy(request:NextRequest){
  const pathname=request.nextUrl.pathname,parts=pathname.split("/").filter(Boolean);
  const hostname=request.nextUrl.hostname.toLowerCase();
- const localRoot=LOCAL_ROOTS[hostname];
+ // Keep Ho Tram feature previews navigable at clean paths without changing other projects or live aliases.
+ const localPreview = process.env.VERCEL_ENV==="preview" &&
+  process.env.VERCEL_GIT_COMMIT_REF?.startsWith("feat/hotram-") &&
+  hostname.endsWith(".vercel.app");
+ const localRoot=LOCAL_ROOTS[hostname] ?? (localPreview?"/ho-tram":undefined);
 
  if(localRoot){
   // One codebase, separate local-root origin. Public URLs stay clean on the subdomain.

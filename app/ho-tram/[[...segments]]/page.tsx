@@ -76,16 +76,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const hubTitle: Record<HotramLocale, string> = {
     en: "Ho Tram Private Tours, Golf & Luxury Travel | GoVietStay",
-    ru: "Индивидуальные экскурсии Хочам из Лонгтханя и Хошимина | GoVietStay",
+    ru: "Хо Трам, Вьетнам — экскурсии и зимовка | GoVietStay",
     it: "Tour privati a Ho Tram da Long Thanh e Ho Chi Minh City | GoVietStay",
   };
   const hubDescription: Record<HotramLocale, string> = {
     en: "Six private Ho Tram tours, The Bluffs golf travel assistance, luxury resorts and private transfers from Ho Chi Minh City. Independent local concierge.",
-    ru: "Шесть индивидуальных маршрутов по Хочаму с трансфером из отелей, аэропорта Лонгтхань или Хошимина.",
+    ru: "Экскурсии и зимовка в Хо Траме, Вьетнам.",
     it: "Sei esperienze private a Ho Tram con pickup dal resort, dall'aeroporto Long Thanh o da Ho Chi Minh City.",
   };
 
-  const title = local ? local.title + (local.detail?" · Хо Трам":"") + " | GoVietStay" : tour
+  const title = local ? local.title + (local.detail?" · Хо Трам":locale==="ru"&&!route.slug?" — экскурсии и зимовка":"") + " | GoVietStay" : tour
     ? (tour.seoTitle ?? `${tour.name} | Private Ho Tram Tour | GoVietStay`)
     : hubTitle[locale];
   const description = local?.intro ?? (tour ? (tour.seoDescription ?? tour.promise) : hubDescription[locale]);
@@ -642,7 +642,7 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
         </section>
       ) : null}
 
-      {locale==="en" && <Reading ru={false}/>}
+      {locale==="en" && <a className={styles.primary} style={{display:"table",margin:"24px auto"}} href="#guides">Ho Tram guides ↓</a>}
       <section className={styles.pickup}>
         <div>
           <p className={styles.kicker}>PICKUP</p>
@@ -699,6 +699,7 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
         </div>
       </section>
 
+      {locale==="en" && <Reading ru={false}/>}
       <section className={styles.cta}>
         <div>
           <p>PRIVATE REQUEST</p>
@@ -782,7 +783,7 @@ function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
  <p>При выезде из отеля в районе Хо Трама. Суммы указаны во вьетнамских донгах.</p>
  {tour.pilotPricing?.map(row=><div className={styles.rate} key={row.guests}><span>{row.guests.split(" ")[0]} чел.</span><strong>{row.perPersonVnd.toLocaleString("ru-RU")} VND</strong></div>)}
  <p>{detail[5]}</p><p>В цену входит сопровождение на английском языке. Возможность проведения экскурсии на русском языке и возможную доплату уточним на вашу дату до оплаты. Время указано ориентировочно.</p>
- <a href="/ru#trips">Все экскурсии →</a></article>}
+ <a href={home+"#trips"}>Все экскурсии →</a></article>}
  {slug && <Reading ru={ru}/>}
  <footer className={styles.footer}><div><a href={home}>{ru?"Хо Трам":"Ho Tram"}</a><a href={MAIN_SITE+"/social"}>GoVietStay</a></div><div><a href={TELEGRAM_URL}>Telegram</a><a href={whatsappUrl(message)}>WhatsApp</a></div></footer>
  <ContactFloat message={message}/></main>
