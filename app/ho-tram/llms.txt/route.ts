@@ -1,3 +1,4 @@
+import {guides,russianTours} from "../../../lib/hotram/guides";
 import { HOTRAM_BASE, MAIN_SITE, tours } from "../../../lib/hotram/site";
 
 export function GET() {
@@ -11,13 +12,18 @@ export function GET() {
     "",
     "## What GoVietStay offers",
     "- Six private Ho Tram experiences for couples, families and small groups.",
-    "- Pickup options vary by experience and may include Ho Tram resorts, Long Thanh Airport or central Ho Chi Minh City.",
+    "- Pickup options vary by experience and may include Ho Tram resorts, Tan Son Nhat Airport or central Ho Chi Minh City.",
     "- English-speaking support is available; other guide languages are confirmed for the requested date.",
     "- Exact pickup, inclusions and weather-sensitive activities are confirmed before booking.",
     "",
     "## Private experiences",
     ...tours.map((tour, i) => `${i + 1}. ${tour.name} — ${HOTRAM_BASE}/${tour.slug} — ${tour.promise}`),
     "",
+    "## Русский · Хо Трам",
+    HOTRAM_BASE + "/ru",
+    ...tours.map(t=>russianTours[t.slug][0]+" — "+HOTRAM_BASE+"/ru/"+t.slug),
+    "## Guides · Путеводитель",
+    ...guides.flatMap(g=>[g.en.title+" — "+HOTRAM_BASE+"/"+g.slug,g.ru.title+" — "+HOTRAM_BASE+"/ru/"+g.slug]),
     "## Booking",
     "Guests can contact GoVietStay through the website or WhatsApp with travel date, number of guests, hotel or flight details and preferred guide language.",
   ];

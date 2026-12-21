@@ -157,3 +157,23 @@
 .floatWa:focus-visible,.floatTg:focus-visible{outline:3px solid #d5ad63;outline-offset:3px}
 .footer{padding-bottom:110px}
 @media(max-width:540px){.contactFloat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 24px))}.floatWa,.floatTg{font-size:13px;min-height:48px}}
+
+.cover,.reading{max-width:1220px;margin:auto;padding:38px 24px}
+.cover{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%}
+.cover h1,.story h2,.reading h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere}
+.cover h1{font-size:clamp(42px,5.2vw,78px);margin:20px 0}
+.cover .lead{margin:0 0 26px;font-size:clamp(17px,1.45vw,21px)}
+.coast{position:relative;aspect-ratio:1/1.06;border-radius:28px;overflow:hidden;background:#e3ddcd}
+.story{max-width:800px;margin:0 auto;padding:32px 24px 48px;font-size:18px;line-height:1.72;scroll-margin-top:10px}
+.story h2,.reading h2{font-size:clamp(30px,3vw,46px);margin:34px 0 16px}
+.story p{margin:0 0 18px}.story a{text-decoration:underline;text-underline-offset:4px}
+.story aside,.budget{margin-top:32px;padding:clamp(18px,3vw,32px);background:var(--ink);color:var(--paper);border-radius:22px}
+.story aside a,.budget output{display:block;font-size:23px;margin-top:10px}
+.budget h2{margin-top:0}.budget input,.budget select{border:1px solid #ffffff60;border-radius:8px;padding:6px 10px;max-width:100%;background:white;color:var(--ink);font-size:16px}
+.budget label,.rate,.reading a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.budget label{border-color:#ffffff36}.budget input{width:155px}
+.reading>div{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
+.reading a{font-size:19px;line-height:1.35;text-decoration:none;min-height:74px}
+.reading small{display:block;color:var(--green);margin-top:6px}
+.reading a:hover,.reading a:focus-visible{color:var(--green);text-decoration:underline}
+@media(max-width:800px){.cover,.reading>div{grid-template-columns:1fr;gap:0}.cover,.reading{padding:20px}.coast{margin-top:26px;aspect-ratio:1.55}.story{padding:24px 20px;font-size:17px}.reading a{font-size:17px}.budget label{align-items:start;flex-direction:column;gap:4px}.budget input{width:100%}.cover h1{font-size:clamp(34px,9vw,52px)}.header{gap:8px;padding:16px}.brandLogo{width:64px;height:64px}}
