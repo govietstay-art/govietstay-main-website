@@ -155,6 +155,35 @@ ngay. Không thêm cơ sở dữ liệu, kho lưu trữ hay API nào.
 
 ---
 
+## 3b. Chữ nghĩa — những chỗ em giữ nguyên và lý do
+
+Bản rà soát có gợi ý đổi H1 hub thành "Tour riêng cho gia đình và nhóm nhỏ" và đổi câu phụ.
+**Em không đổi H1 và câu phụ.** Lý do: chỉ thị của anh ghi rõ "bảo toàn toàn bộ giá trị SEO hiện hữu",
+mà H1 là yếu tố mạnh nhất trên trang. H1 hiện tại đang được index và đang có thứ hạng.
+
+Thay vào đó em đưa đúng định vị anh muốn vào chỗ khác, ngay trên H1 và không mất gì:
+
+- Dòng trên H1: **"TOUR RIÊNG CHO GIA ĐÌNH VÀ NHÓM NHỎ"** (mới).
+- Nút chính: **"Lên lịch cho gia đình"** (theo đúng gợi ý trong bản rà soát).
+- Nút phụ: **"Nhắn Zalo"**.
+
+Nếu anh muốn đổi hẳn H1 thì em làm được, nhưng đó là một quyết định đánh đổi SEO nên em để anh quyết.
+
+Những chỗ chữ đã sửa, đều là chữ nhỏ không nằm trong phần được index:
+
+| Trước | Sau | Vì sao |
+|---|---|---|
+| "Gom tour cho đỡ mất công →" | "Combo nhiều điểm, thuận tiện lên lịch →" | Câu cũ nghe như đang ngại khách |
+| Thanh dưới: "📞 Gọi · 💬 Zalo · ⭐ Review · 🔥 Combo" | "Gọi · Nhắn Zalo · Lên lịch" | Bỏ emoji, bỏ chữ "Review", còn ba việc |
+| Số trang trí 01 / 02 / 03 ở khối "GoVietStay khác ở đâu" | bỏ | Không mang nghĩa thứ tự |
+
+Ba bước ở khối "Đặt thế nào" vẫn giữ số 01/02/03 vì đó là thứ tự có thật.
+
+Liên kết tới hồ sơ Google của GoVietStay vẫn còn trên mọi trang, nằm trong khối tin cậy,
+nên bỏ nút "Review" ở thanh dưới không làm mất đường dẫn nào.
+
+---
+
 ## 4. Kết quả kiểm thử
 
 Chạy trên bản dựng production tại `http://127.0.0.1:3218`.
@@ -205,3 +234,7 @@ cho bé, nhắc lại ngân sách mà không tự tính tổng tiền. Bỏ tr�
 ## 5. Bằng chứng
 
 `docs/market-hub/evidence/vi-2027/` — 93 ảnh chụp: 31 trang × ba bề ngang 320, 390 và 1440.
+
+Bản xem thử: `https://govietstay-main-website-git-feat-v-20b07f-david-tran-s-projects.vercel.app`
+(có `X-Robots-Tag: noindex`, đang bật bảo vệ của Vercel nên cần mở từ nút xem thử trên PR #229
+hoặc đăng nhập Vercel). Bản đang chạy không bị ảnh hưởng gì cho tới khi anh duyệt.
