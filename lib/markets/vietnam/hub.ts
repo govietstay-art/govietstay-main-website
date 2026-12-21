@@ -205,6 +205,37 @@ export const sameDestinationTitle = (destination: string) =>
   destination.includes("Phú Quốc") ? "Cùng ở Phú Quốc" : "Cùng ở Đà Nẵng – Hội An – Huế";
 
 /* ------------------------------------------------------------------ *
+ * 4b. Số khách — một chỗ duy nhất cho cả trang con, công cụ lịch trình và Admin
+ * ------------------------------------------------------------------ */
+
+/**
+ * Cổng `gvs-public-inquiry` gọi RPC `gvs_submit_public_inquiry`, trong đó có điều kiện
+ * `v_adults + v_children not between 1 and 40 -> raise exception 'invalid inquiry'`.
+ * Nên tổng số khách của một yêu cầu phải nằm trong 1..40. Vượt quá là cổng từ chối
+ * và khách chỉ thấy báo lỗi chung chung, nên phải chặn ngay trên trang.
+ */
+export const VI_MAX_GUESTS = 40;
+
+/**
+ * Bảng lưu yêu cầu chỉ có hai cột `adults` và `children`, không có cột riêng cho
+ * ông bà. Nếu để ông bà ra ngoài thì điều hành đọc thiếu người: nhà 2 người lớn,
+ * 2 ông bà, 1 bé sẽ vào Admin thành 3 khách thay vì 5. Vì vậy ông bà được tính
+ * vào `adults`, còn số ông bà vẫn ghi rõ trong phần mô tả để điều hành biết.
+ */
+export function viGuestCounts(input: { adults: number; elders?: number; children: number }) {
+  const n = (v: unknown) => Math.max(0, Math.floor(Number(v) || 0));
+  const elders = n(input.elders);
+  const adults = n(input.adults) + elders;
+  const children = n(input.children);
+  return { adults, children, elders, total: adults + children };
+}
+
+/** Câu báo khi nhóm vượt sức chứa của một yêu cầu. Không bịa ra dịch vụ mới. */
+export const viTooManyGuests = (total: number) =>
+  `Một yêu cầu trên trang nhận tối đa ${VI_MAX_GUESTS} khách, nhà mình đang điền ${total}. ` +
+  `Đoàn đông hơn thì nhắn Zalo hoặc gọi ${viPhoneDisplay} để bên mình sắp xếp riêng.`;
+
+/* ------------------------------------------------------------------ *
  * 5. Dữ liệu cho công cụ thiết kế chuyến đi
  * ------------------------------------------------------------------ */
 

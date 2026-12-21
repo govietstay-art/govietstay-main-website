@@ -18,6 +18,8 @@ import {
   banaExtraServices,
   banaTicketOptions,
   buildPlannerPlan,
+  VI_MAX_GUESTS,
+  viGuestCounts,
   getSameDestinationLinks,
   getServiceTerms,
   viQuickAnswers,
@@ -334,5 +336,51 @@ test("alt của ảnh nêu đúng địa danh, không gán quốc tịch cho ng�
   for (const a of alts) {
     assert.ok(a.length > 15, `alt quá ngắn: ${a}`);
     assert.ok(!/người Nga|người Hàn|người Nhật|khách Nga|khách Hàn|khách Kazakh|khách Israel/i.test(a), a);
+  }
+});
+
+
+/* ---------- SỐ KHÁCH ---------- */
+
+test("ông bà được tính vào người lớn, không bị bỏ sót khi sang Admin", () => {
+  const g = viGuestCounts({ adults: 2, elders: 2, children: 1 });
+  assert.equal(g.adults, 4, "người lớn gửi sang Admin phải gồm cả ông bà");
+  assert.equal(g.children, 1);
+  assert.equal(g.total, 5, "nhà 2 người lớn + 2 ông bà + 1 bé phải là 5 khách");
+  assert.equal(viGuestCounts({ adults: 2, children: 0 }).total, 2, "không có ông bà thì không đổi");
+  assert.equal(viGuestCounts({ adults: 1, elders: 0, children: 0 }).total, 1);
+});
+
+test("số khách không âm và luôn là số nguyên", () => {
+  const g = viGuestCounts({ adults: -3, elders: 1.7, children: NaN });
+  assert.equal(g.adults, 1);
+  assert.equal(g.children, 0);
+  assert.ok(Number.isInteger(g.total));
+});
+
+test("giới hạn 40 khách đúng bằng giới hạn của cổng gvs_submit_public_inquiry", () => {
+  // RPC: v_adults + v_children not between 1 and 40 -> raise exception 'invalid inquiry'
+  assert.equal(VI_MAX_GUESTS, 40);
+});
+
+test("cả hai form đều chặn vượt 40 khách trước khi gọi cổng", () => {
+  for (const f of ["app/vi/_shared/VietnamPlanner.tsx", "app/vi/_seo/VietnamConversion.tsx"]) {
+    const src = fs.readFileSync(f, "utf8");
+    assert.ok(/viGuestCounts\(/.test(src), `${f}: không dùng chung cách đếm khách`);
+    assert.ok(/VI_MAX_GUESTS/.test(src) && /viTooManyGuests/.test(src), `${f}: không chặn khi vượt ${VI_MAX_GUESTS} khách`);
+    assert.ok(!/max=\{40\}|max=\{39\}|max=\{30\}|max=\{20\}/.test(src), `${f}: còn trần số khách viết cứng, không khớp giới hạn chung`);
+  }
+});
+
+test("công cụ lịch trình gửi người lớn đã gồm ông bà, không gửi biến rời", () => {
+  const src = fs.readFileSync("app/vi/_shared/VietnamPlanner.tsx", "utf8");
+  assert.ok(/adults: guests\.adults/.test(src), "vẫn gửi số người lớn chưa gồm ông bà");
+  assert.ok(/children: guests\.children/.test(src), "số trẻ em không đi qua cách đếm chung");
+  assert.ok(/Tổng số khách: \$\{guests\.total\}/.test(src), "Admin không nhận được tổng số khách");
+});
+
+test("trang tiếng Việt không dùng API booking của thị trường khác", () => {
+  for (const f of ["app/vi/_seo/VietnamConversion.tsx", "app/vi/_shared/VietnamPlanner.tsx", "app/vi/page.tsx"]) {
+    assert.ok(!/phu-quoc-booking-request/.test(fs.readFileSync(f, "utf8")), `${f}: gọi sang API của thị trường khác`);
   }
 });

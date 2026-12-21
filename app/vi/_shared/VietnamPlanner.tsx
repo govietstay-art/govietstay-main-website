@@ -14,6 +14,9 @@ import type { PlannerSuggestion } from "../../../lib/markets/vietnam/hub";
 import { sendPublicInquiry } from "../../../lib/publicInquiryClient";
 import {
   buildPlannerPlan,
+  VI_MAX_GUESTS,
+  viGuestCounts,
+  viTooManyGuests,
   plannerConcerns,
   plannerCopy,
   plannerDestinations,
@@ -64,6 +67,8 @@ export default function VietnamPlanner() {
     [dest, pace, days, kids, elders, interests, concerns, budget],
   );
   const kept = plan.links.filter((x: PlannerSuggestion) => !dropped.includes(x.slug));
+  /** Ông bà tính vào người lớn vì Admin không có cột riêng. Xem viGuestCounts. */
+  const guests = viGuestCounts({ adults, elders, children: kids });
   const destLabel = plannerDestinations.find((d) => d.id === dest)!.label;
   const paceLabel = plannerPaces.find((p) => p.id === pace)!.label;
 
@@ -71,7 +76,9 @@ export default function VietnamPlanner() {
     `Điểm đến: ${destLabel}`,
     `Số ngày dự kiến: ${days}`,
     dateUnknown ? "Ngày đi: chưa chốt, nhờ gợi ý" : date ? `Ngày đi: ${date}` : "Ngày đi: chưa điền",
-    `Thành viên: ${adults} người lớn${kids ? `, ${kids} bé` : ""}${elders ? `, ${elders} ông bà` : ""}`,
+    `Tổng số khách: ${guests.total} người`,
+    `Thành viên: ${adults} người lớn${elders ? `, ${elders} ông bà` : ""}${kids ? `, ${kids} bé` : ""}`,
+    elders ? `Lưu ý số liệu: ${guests.adults} người lớn gửi sang hệ thống đã gồm ${elders} ông bà, vì bảng yêu cầu chỉ có hai cột người lớn và trẻ em.` : "",
     kids > 0 && kidsDetail.trim() ? `Tuổi/chiều cao của bé: ${kidsDetail.trim()}` : "",
     `Nhịp đi mong muốn: ${paceLabel}`,
     interests.length ? `Cả nhà thích: ${interests.join(", ")}` : "",
@@ -99,6 +106,7 @@ export default function VietnamPlanner() {
     if (saving) return setError(viFormMessages.duplicateGuard);
     if (code) return;
     if (!name.trim() || !phone.trim()) return setError(viFormMessages.needBasics);
+    if (guests.total < 1 || guests.total > VI_MAX_GUESTS) return setError(viTooManyGuests(guests.total));
     if (kids > 0 && !kidsDetail.trim()) return setError(viFormMessages.needChildInfo);
     if (channel === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()))
       return setError("Nhà mình chọn nhận trả lời qua email nên cần điền một địa chỉ email đúng.");
@@ -113,8 +121,8 @@ export default function VietnamPlanner() {
         full_name: name.trim(),
         whatsapp: phone.trim(),
         tour_date: dateUnknown ? "" : date,
-        adults,
-        children: kids,
+        adults: guests.adults,
+        children: guests.children,
         email: email.trim(),
         hotel: hotel.trim(),
         details: ["Yêu cầu từ công cụ thiết kế chuyến đi gia đình.", ...summaryLines(),
@@ -196,10 +204,11 @@ export default function VietnamPlanner() {
           {step === 2 && (
             <div className={s.stepBox}>
               <div className={s.row3}>
-                <label>Người lớn<input type="number" min={1} max={30} value={adults} onChange={(e) => setAdults(Math.max(1, Math.min(30, Number(e.target.value) || 1)))} /></label>
-                <label>Trẻ em<input type="number" min={0} max={20} value={kids} onChange={(e) => setKids(Math.max(0, Math.min(20, Number(e.target.value) || 0)))} /></label>
-                <label>Ông bà / người lớn tuổi<input type="number" min={0} max={20} value={elders} onChange={(e) => setElders(Math.max(0, Math.min(20, Number(e.target.value) || 0)))} /></label>
+                <label>Người lớn<input type="number" min={1} max={VI_MAX_GUESTS} value={adults} onChange={(e) => setAdults(Math.max(1, Math.min(VI_MAX_GUESTS - kids - elders, Number(e.target.value) || 1)))} /></label>
+                <label>Trẻ em<input type="number" min={0} max={VI_MAX_GUESTS - 1} value={kids} onChange={(e) => setKids(Math.max(0, Math.min(VI_MAX_GUESTS - adults - elders, Number(e.target.value) || 0)))} /></label>
+                <label>Ông bà / người lớn tuổi<input type="number" min={0} max={VI_MAX_GUESTS - 1} value={elders} onChange={(e) => setElders(Math.max(0, Math.min(VI_MAX_GUESTS - adults - kids, Number(e.target.value) || 0)))} /></label>
               </div>
+              <p className={s.guestTotal}>Tổng cộng {guests.total} khách. Một yêu cầu nhận tối đa {VI_MAX_GUESTS} khách.</p>
               {kids > 0 && (
                 <label>Tuổi hoặc chiều cao từng bé
                   <input value={kidsDetail} maxLength={250} onChange={(e) => setKidsDetail(e.target.value)} placeholder="Ví dụ: 2 bé, 4 tuổi 95cm và 9 tuổi 128cm" />
@@ -252,7 +261,7 @@ export default function VietnamPlanner() {
             <div className={s.stepBox}>
               <div className={s.resultHead}>
                 <h3>Lịch gợi ý cho nhà mình</h3>
-                <p>{destLabel} · {days} ngày · {adults} người lớn{kids ? `, ${kids} bé` : ""}{elders ? `, ${elders} ông bà` : ""} · {paceLabel}</p>
+                <p>{destLabel} · {days} ngày · {guests.total} khách ({adults} người lớn{elders ? `, ${elders} ông bà` : ""}{kids ? `, ${kids} bé` : ""}) · {paceLabel}</p>
               </div>
               {/* Khung lịch dựng theo đúng số ngày, sở thích và lưu ý nhà mình đã chọn. */}
               <ol className={s.planDays}>

@@ -3,8 +3,10 @@ import {useMemo,useState,type FormEvent} from "react";
 import type {VietnamSeoPage} from "../../../lib/vietnamSeoPages";
 import {vietnamBusinessConfig} from "../../../lib/vietnamBusinessConfig";
 import {sendPublicInquiry} from "../../../lib/publicInquiryClient";
+import vi from "../_shared/Vietnam2027.module.css";
 import {
   banaExtraServices,banaTicketNote,banaTicketOptions,viFormMessages,viPhoneDisplay,viPhoneHref,viZaloTemplate,
+  VI_MAX_GUESTS,viGuestCounts,viTooManyGuests,
 } from "../../../lib/markets/vietnam/hub";
 
 type PriceConfig={sellPrice:number;verified:boolean;publishedPrice?:number};
@@ -45,6 +47,8 @@ export default function VietnamConversion({page}:{page:VietnamSeoPage}){
 
   const chosen=banaTicketOptions.find(o=>o.id===ticket)!;
   /** Chỉ tạm tính khi loại vé đang chọn có mức giá đã xác thực. */
+  /** Cùng quy tắc với công cụ lịch trình và với RPC gvs_submit_public_inquiry: tổng 1..40. */
+  const guests=viGuestCounts({adults,children});
   const adultEstimate=useMemo(()=>chosen.unitPriceVnd?chosen.unitPriceVnd*adults:null,[chosen,adults]);
   const toggleExtra=(id:string)=>setExtras(x=>x.includes(id)?x.filter(y=>y!==id):[...x,id]);
 
@@ -53,12 +57,14 @@ export default function VietnamConversion({page}:{page:VietnamSeoPage}){
     if(saving){setError(viFormMessages.duplicateGuard);return;}
     if(inquiryCode)return;
     if(!name.trim()||!phone.trim()){setError(viFormMessages.needBasics);return;}
+    if(guests.total<1||guests.total>VI_MAX_GUESTS){setError(viTooManyGuests(guests.total));return;}
     if(children>0&&!childInfo.trim()){setError(viFormMessages.needChildInfo);return;}
     if(!consent){setError(viFormMessages.needConsent);return;}
     setSaving(true);setError("");
     try{
       const extraLabels=banaExtraServices.filter(s=>extras.includes(s.id)).map(s=>s.label);
       const detail=[
+        "Tổng số khách: "+guests.total+" người ("+adults+" người lớn"+(children?", "+children+" trẻ em":"")+")",
         ticketOnly?"Loại vé khách chọn: "+chosen.label:"Yêu cầu: báo giá tour/dịch vụ theo nhu cầu",
         ticketOnly&&chosen.unitPriceVnd
           ?"Mức vé hiển thị lúc gửi: "+money(chosen.unitPriceVnd)+"/người lớn. Tạm tính vé người lớn: "+money(chosen.unitPriceVnd*adults)+" (chưa gồm trẻ em, xe, hướng dẫn viên)."
@@ -146,8 +152,9 @@ export default function VietnamConversion({page}:{page:VietnamSeoPage}){
             <label>Số điện thoại / Zalo *<input required type="tel" maxLength={80} autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="09xxxxxxxx"/></label>
             <label>Ngày sử dụng {dateUnknown?"":"*"}<input required={!dateUnknown} disabled={dateUnknown} type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>
             <label>Email (nếu có)<input type="email" maxLength={160} value={email} onChange={e=>setEmail(e.target.value)}/></label>
-            <label>Số người lớn *<input type="number" required min={1} max={40} value={adults} onChange={e=>setAdults(Math.max(1,Math.min(40,Number(e.target.value)||1)))}/></label>
-            <label>Số trẻ em<input type="number" min={0} max={39} value={children} onChange={e=>setChildren(Math.max(0,Math.min(39,Number(e.target.value)||0)))}/></label>
+            <label>Số người lớn *<input type="number" required min={1} max={VI_MAX_GUESTS} value={adults} onChange={e=>setAdults(Math.max(1,Math.min(VI_MAX_GUESTS-children,Number(e.target.value)||1)))}/></label>
+            <label>Số trẻ em<input type="number" min={0} max={VI_MAX_GUESTS-1} value={children} onChange={e=>setChildren(Math.max(0,Math.min(VI_MAX_GUESTS-adults,Number(e.target.value)||0)))}/></label>
+            <p className={vi.guestTotal}>Tổng cộng {guests.total} khách. Một yêu cầu nhận tối đa {VI_MAX_GUESTS} khách.</p>
           </div>
 
           <label className="gvi-check"><input type="checkbox" checked={dateUnknown} onChange={e=>{setDateUnknown(e.target.checked);if(e.target.checked)setDate("");}}/> Nhà mình chưa chốt ngày, nhờ bên mình gợi ý</label>

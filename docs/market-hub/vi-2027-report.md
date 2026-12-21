@@ -184,6 +184,64 @@ nên bỏ nút "Review" ở thanh dưới không làm mất đường dẫn nào
 
 ---
 
+## 3c. Số khách — sửa dứt điểm trước khi phát hành
+
+### Lỗi
+
+Công cụ lịch trình thu ba con số rời nhau: người lớn, trẻ em, ông bà. Khi gửi sang hệ thống tư vấn
+thì chỉ gửi `adults` là ô "người lớn", **bỏ sót toàn bộ ông bà**. Nhà 2 người lớn, 2 ông bà, 1 bé
+vào Admin thành 3 khách thay vì 5. Điều hành báo giá và xếp xe theo con số thiếu đó.
+
+### Giới hạn thật của hệ thống
+
+Em đọc thẳng hàm đang chạy trên Supabase, `gvs_submit_public_inquiry`:
+
+```
+v_adults < 0 or v_children < 0 or v_adults + v_children not between 1 and 40
+  -> raise exception 'invalid inquiry'
+```
+
+Nên **tổng số khách của một yêu cầu phải nằm trong 1 đến 40**, và bảng lưu chỉ có hai cột
+`adults` và `children`, không có cột nào cho ông bà.
+
+Đối chiếu với trang trước khi sửa:
+
+| Nơi | Trần đang đặt | Tổng tối đa có thể điền | Hậu quả |
+|---|---|---|---|
+| Công cụ lịch trình | người lớn 30, trẻ 20, ông bà 20 | 70 | Cổng từ chối, khách chỉ thấy báo lỗi chung |
+| Form 30 trang con | người lớn 40, trẻ 39 | 79 | Cổng từ chối, khách chỉ thấy báo lỗi chung |
+
+### Đã sửa
+
+- Thêm một chỗ duy nhất quyết định cách đếm: `VI_MAX_GUESTS = 40` và `viGuestCounts()`
+  trong `lib/markets/vietnam/hub.ts`, có ghi chú dẫn thẳng tới điều kiện của hàm trên.
+- **Ông bà nay tính vào `adults`.** Số ông bà vẫn ghi rõ trong phần mô tả gửi điều hành, kèm một
+  dòng nói thẳng "3 người lớn gửi sang hệ thống đã gồm 1 ông bà, vì bảng yêu cầu chỉ có hai cột".
+- Thêm dòng **"Tổng số khách: N người"** vào yêu cầu gửi về Admin, ở cả công cụ lịch trình và
+  form 30 trang con.
+- Cả hai form chặn ngay trên trang khi tổng vượt 40, kèm câu mời nhắn Zalo hoặc gọi cho đoàn đông.
+  Trần của từng ô nay tính theo số còn lại nên không bao giờ điền được quá 40.
+- Khách nhìn thấy tổng số khách ngay dưới các ô nhập.
+
+### Booking
+
+`/vi` **không gọi** `/api/phu-quoc-booking-request`. Đường dẫn đó chỉ phục vụ `/de`, `/ja` và
+danh mục Phú Quốc. API ấy kẹp mỗi loại khách trong 0–40 nhưng không chặn tổng. Em **không sửa**
+vì sửa là đụng sang thị trường khác, trái với chỉ thị. Ghi lại ở đây để anh biết.
+
+### Kiểm thử
+
+Chạy trên trình duyệt thật, mọi yêu cầu bị chặn trong trình duyệt nên không tạo yêu cầu thật nào.
+
+- Công cụ lịch trình, nhà 2 người lớn + 1 ông bà + 1 bé: gửi đi `adults: 3, children: 1`,
+  tổng 4 khách, kèm dòng tổng và dòng giải thích. Trước khi sửa là `adults: 2`.
+- Điền 40 người lớn rồi thêm 10 trẻ và 10 ông bà: kết quả còn đúng 40 + 0 + 0.
+- Form trang con, điền 40 người lớn rồi thêm 20 trẻ: còn đúng 40 + 0.
+- Gửi một yêu cầu hợp lệ từ `/vi/tour-ba-na-hills`: `VI-BANA-BUFFET`, 2 người lớn, 1 trẻ,
+  `Tổng số khách: 3 người`.
+
+---
+
 ## 4. Kết quả kiểm thử
 
 Chạy trên bản dựng production tại `http://127.0.0.1:3218`.
