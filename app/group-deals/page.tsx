@@ -9,3 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.govietstay.com/group-deals", languages: { ru:"https://www.govietstay.com/ru/group-deals", en:"https://www.govietstay.com/group-deals" } },
 };
 export default function Page() { return <WeeklyGroupDealsLanding locale="en" />; }
+
+// This page shows dates counted from today, so the cached copy is refreshed every hour.
+export const revalidate = 3600;

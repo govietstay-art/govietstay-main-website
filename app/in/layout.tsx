@@ -1,3 +1,4 @@
+import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import type { ReactNode } from "react";
 
 const travelAgencySchema = {
@@ -22,7 +23,7 @@ const websiteSchema = {
   publisher: { "@id": "https://www.govietstay.com/#travel-agency" },
 };
 
-export default function IndiaLayout({ children }: { children: ReactNode }) {
+function IndiaLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(travelAgencySchema) }} />
@@ -30,4 +31,10 @@ export default function IndiaLayout({ children }: { children: ReactNode }) {
       {children}
     </>
   );
+}
+
+export const metadata = rootMetadata;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootDocument locale="en-IN"><IndiaLayout>{children}</IndiaLayout></RootDocument>;
 }

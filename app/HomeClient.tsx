@@ -1997,6 +1997,7 @@ const googleReviewLink = "https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic";
 const GVSLogo = ({ className = "" }: { className?: string }) => (
   <img
     src="/ar-assets/logo.webp"
+    fetchPriority="low"
     alt="GoVietStay"
     className={className}
     onError={(event) => {

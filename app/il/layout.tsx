@@ -1,3 +1,9 @@
+import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import type {Metadata} from "next";
-export const metadata:Metadata={other:{"content-language":"he-IL"}};
-export default function Layout({children}:{children:React.ReactNode}){return <div lang="he-IL" dir="rtl">{children}</div>}
+export const metadata:Metadata={
+  ...rootMetadata,other:{"content-language":"he-IL"}};
+function Layout({children}:{children:React.ReactNode}){return <div lang="he-IL" dir="rtl">{children}</div>}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootDocument locale="he-IL"><Layout>{children}</Layout></RootDocument>;
+}
