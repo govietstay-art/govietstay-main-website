@@ -98,7 +98,7 @@ export default function FoodMap({
       el.textContent = String(index);
       el.setAttribute("aria-label", `${index}. ${place.name}`);
       const active = place.id === selectedId;
-      el.style.cssText = `width:${active ? 38 : 30}px;height:${active ? 38 : 30}px;border-radius:999px;border:2px solid #02100b;font:900 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);background:${active ? "#fde047" : place.pick ? "#34d399" : "#ffffff"};color:#02100b;`;
+      el.style.cssText = `width:${active ? 38 : 30}px;height:${active ? 38 : 30}px;border-radius:999px;border:2px solid #1e2a22;font:900 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);background:${active ? "#d9412b" : place.pick ? "#2e7d57" : "#ffffff"};color:${active || place.pick ? "#ffffff" : "#1e2a22"};`;
       el.addEventListener("click", () => onSelectRef.current(place.id));
       markersRef.current.push(new lib.Marker({ element: el }).setLngLat([place.geo.lng, place.geo.lat]).addTo(m));
       points.push([place.geo.lng, place.geo.lat]);
@@ -123,15 +123,15 @@ export default function FoodMap({
   }, [pins, selectedId, me, state]);
 
   return (
-    <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0b1f17]">
+    <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-[28px] border border-[#e8dcc6] bg-[#efe6d4]">
       <div ref={ref} className="absolute inset-0" aria-label="Food map of Da Nang and Hoi An" aria-busy={state === "loading"} />
       {state === "loading" && (
-        <p role="status" className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-white/60">
+        <p role="status" className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-[#5c6b61]">
           Loading the food map…
         </p>
       )}
       {state === "failed" && (
-        <p role="status" className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center text-sm text-white/70">
+        <p role="status" className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center text-sm text-[#5c6b61]">
           The map could not load. Every place below still opens in Google Maps.
         </p>
       )}

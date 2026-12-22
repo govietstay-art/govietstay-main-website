@@ -9,7 +9,7 @@ const ALLOWED_EVENTS = new Set([
 
 // Phase B events travel as event_name "other" (tracking_events CHECK constraint, no migration).
 // For these, only the keys below are stored; anything else the browser sent is dropped.
-const PHASE_B_EVENTS = new Set(["telegram_click", "product_view", "booking_start", "food_search", "food_open", "food_ask", "food_partner"]);
+const PHASE_B_EVENTS = new Set(["telegram_click", "product_view", "booking_start", "food_search", "food_open", "food_ask", "food_partner", "food_save", "food_list"]);
 // Local Food Finder demand signal: only fixed ids from lib/localFood/finder.ts, never typed text.
 const FOOD_NEEDS = new Set<string>([...NEED_IDS, "unmatched", "name", "all"]);
 const FOOD_PLACES_SET = new Set<string>(PLACE_IDS);
