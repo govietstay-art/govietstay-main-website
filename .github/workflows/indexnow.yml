@@ -1,6 +1,8 @@
 name: GoVietStay IndexNow
 
 on:
+  # Manual run: sends every sitemap URL of www and hotram to all engines.
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -25,9 +27,15 @@ jobs:
           node-version: "20"
 
       - name: Wait for Vercel deployment
+        if: github.event_name == 'push'
         run: sleep 90
 
+      - name: Submit every URL
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow-submit.mjs --all
+
       - name: Submit changed URLs
+        if: github.event_name == 'push'
         env:
           INDEXNOW_BEFORE: ${{ github.event.before }}
           INDEXNOW_AFTER: ${{ github.sha }}
