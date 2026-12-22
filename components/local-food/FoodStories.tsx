@@ -224,7 +224,7 @@ export function AllergyCard() {
               <p className="mt-3 leading-6">{VI_ASK}</p>
               <p className="mt-2 leading-6">{VI_THANKS}</p>
               <p className="mt-4 border-t border-[#e8dcc6] pt-3 text-xs leading-5 text-[#5c6b61]" lang="en">
-                In English: I am allergic to the foods above.{severe ? " Even a tiny amount can be life-threatening." : ""} Please keep them out of my dish, including sauces, dips, cooking oil and garnishes, and please don&apos;t use a pan, frying oil or utensils that touched them. If you are not sure, please tell me. Thank you!
+                {`In English: I am allergic to the foods above.${severe ? " Even a tiny amount can be life-threatening." : ""} Please keep them out of my dish, including sauces, dips, cooking oil and garnishes, and please don't use a pan, frying oil or utensils that touched them. If you are not sure, please tell me. Thank you!`}
               </p>
             </div>
           ) : (
