@@ -5,6 +5,11 @@ import { execFileSync } from "node:child_process";
 const BASE = "https://www.govietstay.com";
 // api.indexnow.org reaches Bing and partners; Yandex keeps its direct endpoint.
 const ENDPOINTS = ["https://yandex.com/indexnow", "https://api.indexnow.org/indexnow"];
+// Direct endpoints from https://www.indexnow.org/searchengines.json: Korea, Czechia, Yep.
+// They only get a warning on failure, because the two above already share URLs with partners.
+const EXTRA_ENDPOINTS = ["https://searchadvisor.naver.com/indexnow", "https://search.seznam.cz/indexnow", "https://indexnow.yep.com/indexnow"];
+// Hosts built from this repository that serve the same key file. Used by --all.
+const ALL_HOSTS = [BASE, "https://hotram.govietstay.com"];
 const MAX_CHANGED_URLS = 500;
 const ROOT = process.cwd();
 
@@ -49,14 +54,14 @@ async function fetchLocs(url) {
 }
 
 // Every sitemap declared in robots.txt, not only /sitemap.xml.
-async function getSitemapUrls() {
-  const res = await fetch(`${BASE}/robots.txt`, { cache: "no-store" });
+async function getSitemapUrls(base = BASE) {
+  const res = await fetch(`${base}/robots.txt`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Cannot load robots.txt: HTTP ${res.status}`);
   const maps = [...(await res.text()).matchAll(/^sitemap:\s*(\S+)/gim)].map((m) => m[1]);
-  const lists = await Promise.all((maps.length ? maps : [`${BASE}/sitemap.xml`]).map(fetchLocs));
+  const lists = await Promise.all((maps.length ? maps : [`${base}/sitemap.xml`]).map(fetchLocs));
   return [...new Set(lists.flat())].filter((u) => {
     try {
-      return new URL(u).host === new URL(BASE).host;
+      return new URL(u).host === new URL(base).host;
     } catch {
       return false;
     }
@@ -163,8 +168,8 @@ async function urlsFromChanges(before, after) {
   return [...urls].slice(0, MAX_CHANGED_URLS);
 }
 
-async function waitForKey(key) {
-  const url = `${BASE}/${key}.txt`;
+async function waitForKey(key, base = BASE) {
+  const url = `${base}/${key}.txt`;
 
   for (let attempt = 1; attempt <= 24; attempt++) {
     try {
@@ -186,14 +191,14 @@ async function waitForKey(key) {
   );
 }
 
-async function postBatch(key, urls) {
+async function postBatch(key, urls, base = BASE) {
   const unique = [...new Set(urls)].filter(Boolean);
   if (!unique.length) {
     console.log("[INFO] No changed page URLs to submit.");
     return;
   }
   const failures = [];
-  for (const endpoint of ENDPOINTS) {
+  for (const endpoint of [...ENDPOINTS, ...EXTRA_ENDPOINTS]) {
     for (let i = 0; i < unique.length; i += 200) {
       const batch = `${new URL(endpoint).host} batch ${i / 200 + 1}`;
       let result = "";
@@ -202,7 +207,7 @@ async function postBatch(key, urls) {
           const res = await fetch(endpoint, {
             method: "POST",
             headers: { "content-type": "application/json; charset=utf-8" },
-            body: JSON.stringify({ host: new URL(BASE).host, key, keyLocation: `${BASE}/${key}.txt`, urlList: unique.slice(i, i + 200) }),
+            body: JSON.stringify({ host: new URL(base).host, key, keyLocation: `${base}/${key}.txt`, urlList: unique.slice(i, i + 200) }),
           });
           // 200 = accepted, 202 = accepted while the key is being verified.
           if (res.status === 200 || res.status === 202) {
@@ -217,7 +222,8 @@ async function postBatch(key, urls) {
         }
         await sleep(30000);
       }
-      if (result) failures.push(`${batch}: ${result}`);
+      if (result && EXTRA_ENDPOINTS.includes(endpoint)) console.log(`[WARN] ${batch}: ${result}`);
+      else if (result) failures.push(`${batch}: ${result}`);
     }
   }
   // One engine failing must not stop the other from being notified.
@@ -231,6 +237,18 @@ async function main() {
 
   let urls = [];
 
+  if (args[0] === "--all") {
+    console.log("[MODE] Every sitemap URL on every host");
+    for (const base of ALL_HOSTS) {
+      const list = await getSitemapUrls(base);
+      console.log(`${new URL(base).host}: ${list.length} URLs`);
+      if (dryRun) continue;
+      await waitForKey(key, base);
+      await postBatch(key, list, base);
+    }
+    return;
+  }
+
   if (args[0] === "--bootstrap") {
     console.log("[MODE] Bootstrap Phu Quoc priority pages");
     const sitemap = await getSitemapUrls();
@@ -242,7 +260,7 @@ async function main() {
     urls = await urlsFromChanges(before, after);
   } else {
     console.log(
-      "Usage: node scripts/indexnow-submit.mjs --bootstrap | --changed <before> <after>",
+      "Usage: node scripts/indexnow-submit.mjs --all | --bootstrap | --changed <before> <after>",
     );
     process.exit(0);
   }
