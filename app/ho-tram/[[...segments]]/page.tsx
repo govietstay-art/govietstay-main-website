@@ -1,4 +1,7 @@
+import { editorial, guides, russianTours } from "../../../lib/hotram/guides";
+import Budget from "./Budget";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import styles from "./HoTram.module.css";
@@ -40,7 +43,7 @@ function resolveRoute(raw: string[] | undefined) {
   if (rest.length > 1) return null;
   const slug = rest[0];
   const tour = slug ? tours.find((item) => item.slug === slug) : undefined;
-  if (slug && !tour) return null;
+  if (slug && !tour && (locale==="it" || !guides.some(g=>g.slug===slug))) return null;
 
   return { locale, slug, tour };
 }
@@ -67,30 +70,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!route) return { robots: { index: false, follow: false } };
 
   const { locale, tour } = route;
-  const canonical = publicUrl(locale, tour?.slug);
-  const isIndexable = localeConfig[locale].indexable;
+  const canonical = publicUrl(locale, route.slug);
+  const isIndexable = localeConfig[locale].indexable && (process.env.VERCEL_ENV!=="preview" || (await headers()).get("host") === "hotram.govietstay.com");
+  const local = locale==="ru" || (route.slug && !tour) ? editorial(locale,route.slug) : undefined;
 
   const hubTitle: Record<HotramLocale, string> = {
     en: "Ho Tram Private Tours, Golf & Luxury Travel | GoVietStay",
-    ru: "Индивидуальные экскурсии Хочам из Лонгтханя и Хошимина | GoVietStay",
+    ru: "Хо Трам, Вьетнам — экскурсии и зимовка | GoVietStay",
     it: "Tour privati a Ho Tram da Long Thanh e Ho Chi Minh City | GoVietStay",
   };
   const hubDescription: Record<HotramLocale, string> = {
     en: "Six private Ho Tram tours, The Bluffs golf travel assistance, luxury resorts and private transfers from Ho Chi Minh City. Independent local concierge.",
-    ru: "Шесть индивидуальных маршрутов по Хочаму с трансфером из отелей, аэропорта Лонгтхань или Хошимина.",
+    ru: "Экскурсии и зимовка в Хо Траме, Вьетнам.",
     it: "Sei esperienze private a Ho Tram con pickup dal resort, dall'aeroporto Long Thanh o da Ho Chi Minh City.",
   };
 
-  const title = tour
+  const title = local ? local.title + (local.detail?" · Хо Трам":locale==="ru"&&!route.slug?" — экскурсии и зимовка":"") + " | GoVietStay" : tour
     ? (tour.seoTitle ?? `${tour.name} | Private Ho Tram Tour | GoVietStay`)
     : hubTitle[locale];
-  const description = tour ? (tour.seoDescription ?? tour.promise) : hubDescription[locale];
+  const description = local?.intro ?? (tour ? (tour.seoDescription ?? tour.promise) : hubDescription[locale]);
 
   return {
     metadataBase: new URL(HOTRAM_BASE),
     title: { absolute: title },
     description,
-    alternates: { canonical, languages: hreflang(tour?.slug) },
+    alternates: { canonical, languages: hreflang(route.slug) },
     robots: {
       index: isIndexable,
       follow: true,
@@ -101,15 +105,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       apple: [{ url: "/hotram-logo.webp", type: "image/webp" }],
     },
     openGraph: {
-      type: "website",
+      type: local?.guide ? "article" : "website",
+      locale: locale==="ru"?"ru_RU":locale==="it"?"it_IT":"en_US",
       url: canonical,
       siteName: "GoVietStay Ho Tram",
       title,
       description,
       images: [
         {
-          url: tour?.visuals?.[0]?.src ?? hubVisuals[0].src,
-          alt: tour?.visuals?.[0]?.alt ?? hubVisuals[0].alt,
+          url: local?.image.src ?? tour?.visuals?.[0]?.src ?? hubVisuals[0].src,
+          alt: local?.title ?? tour?.visuals?.[0]?.alt ?? hubVisuals[0].alt,
         },
       ],
     },
@@ -117,7 +122,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title,
       description,
-      images: [tour?.visuals?.[0]?.src ?? hubVisuals[0].src],
+      images: [local?.image.src ?? tour?.visuals?.[0]?.src ?? hubVisuals[0].src],
     },
   };
 }
@@ -304,6 +309,7 @@ function Hub({ locale }: { locale: HotramLocale }) {
         </div>
       </section>
 
+      {locale==="en" && <Reading ru={false}/>}
       <section className={styles.three}>
         <article>
           <span>01</span>
@@ -636,6 +642,7 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
         </section>
       ) : null}
 
+      {locale==="en" && <a className={styles.primary} style={{display:"table",margin:"24px auto"}} href="#guides">Ho Tram guides ↓</a>}
       <section className={styles.pickup}>
         <div>
           <p className={styles.kicker}>PICKUP</p>
@@ -692,6 +699,7 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
         </div>
       </section>
 
+      {locale==="en" && <Reading ru={false}/>}
       <section className={styles.cta}>
         <div>
           <p>PRIVATE REQUEST</p>
@@ -724,7 +732,72 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
 export default async function HoTramPage({ params }: PageProps) {
   const route = resolveRoute((await params).segments);
   if (!route) notFound();
+  if(route.locale==="ru" || (route.slug && !route.tour)) return <LocalPage locale={route.locale} slug={route.slug}/>;
   return route.tour
     ? <TourPage locale={route.locale} slug={route.tour.slug} />
     : <Hub locale={route.locale} />;
+}
+
+function Reading({ru}:{ru:boolean}){
+ return <section id="guides" className={styles.reading}>
+ <h2>{ru?"Путеводитель по Хо Траму":"Plan your time in Ho Tram"}</h2>
+ <div>{guides.map(g=><a key={g.slug} href={internalHref(ru?"ru":"en",g.slug)}>{g[ru?"ru":"en"].title}<span aria-hidden>→</span></a>)}</div>
+ </section>
+}
+
+function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
+ const ru=locale==="ru";
+ const {guide,tour,copy,detail,image,title,intro}=editorial(locale,slug);
+ const home=internalHref(locale);
+ const url=publicUrl(locale,slug);
+ const message=ru?"Здравствуйте! Хочу уточнить детали поездки. "+title:"Hello, I am planning a trip to Ho Tram. "+title;
+ const related=guide && tours[guide.tour];
+ const nextGuide:Record<string,string>={
+  "long-stay":"where-to-live","where-to-live":"cost-of-living","cost-of-living":"getting-here",
+  "getting-here":"where-to-live","weather-and-sea":"local-life","local-life":"weather-and-sea",
+  "destination-comparison":"long-stay","golf-and-resort-planning":"getting-here"
+ };
+ const next=guides.find(g=>g.slug===nextGuide[slug??""]);
+ const source=slug==="weather-and-sea" ? ["RNLI","https://rnli.org/water-safety/beach-safety/flags-and-signs"] : slug==="golf-and-resort-planning"?["The Bluffs","https://thebluffshotram.com/rates/"]:null;
+ return <main className={styles.page} lang={locale}>
+ <JsonLd data={{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:image.src,
+ ...(guide?{headline:title,inLanguage:locale,dateModified:LAST_REVIEWED,author:{"@type":"Organization",name:"GoVietStay",url:MAIN_SITE}}:{})}}/>
+ {slug && <JsonLd data={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:ru?"Хо Трам":"Ho Tram",item:publicUrl(locale)},{"@type":"ListItem",position:2,name:title,item:url}]}}/>}
+ <header className={styles.header}><a className={styles.brand} href={home}><Image width={100} height={100} src="/hotram-logo.webp" alt="GoVietStay" className={styles.brandLogo}/></a>
+ <LanguageLinks slug={slug}/></header>
+ <section className={styles.cover}>
+ <div><a className={styles.eyebrow} href={home}>{ru?"Хо Трам":"Ho Tram"} · {detail?detail[1]:ru?"Вьетнам":"Vietnam"}</a>
+ <h1>{title}</h1><p className={styles.lead}>{intro}</p>
+ <a className={styles.primary} href={tour?"#prices":guide?"#read":"#trips"}>{tour?"Цены для вашей группы":guide?(ru?"Читать дальше":"Read the guide"):"Выбрать экскурсию"} ↓</a>
+ </div><div className={styles.coast}><Image fill priority sizes="(max-width: 800px) 100vw, 46vw" src={image.src} alt={ru?(detail?.[0]??"Побережье Хо Трама"):image.alt} className={styles.heroImage}/></div>
+ </section>
+ {!slug && <><section className={styles.story}><h2>Где находится Хочам?</h2>
+ <p>Хочам, Хо Трам и Hồ Tràm — названия одного места. На карте ищите Hồ Tràm. Из центра Хошимина на машине обычно закладывают два-три часа. Для первого знакомства удобно провести здесь две ночи. Одно утро посвятите порту, а второй день оставьте для леса и источников.</p>
+ <p>Если вы выбираете место на всю зиму, начните с поездки к рынку и прогулки по жилым улицам. Основатель GoVietStay Дэвид Тран жил в этом районе и работал на гольф-поле The Bluffs. Мы поможем сверить ваши планы с расстояниями и сезоном.</p></section>
+ <Reading ru/>
+ <section id="trips" className={styles.reading}><h2>Индивидуальные экскурсии</h2><div>{tours.map(t=><a key={t.slug} href={internalHref(locale,t.slug)}><div>{russianTours[t.slug][0]}<small>{russianTours[t.slug][1]}</small></div> →</a>)}</div></section></>}
+ {guide && copy && related && <article id="read" className={styles.story}>
+ <small>GoVietStay · {ru?"21 декабря 2026":"21 December 2026"}</small>
+ {copy.sections.map(([heading,body],i)=><section key={heading}><h2>{heading}</h2><p>{body}</p>
+ {i===0 && slug==="cost-of-living" && <Budget ru={ru}/>}</section>)}
+ {source && <p>{ru?"Подробнее":"Further information"} · <a href={source[1]}>{source[0]}</a></p>}
+ <aside>{ru?"Дальше по теме":"Continue planning"}
+ {next && <a href={internalHref(locale,next.slug)}>{next[ru?"ru":"en"].title} →</a>}
+ {slug==="golf-and-resort-planning" || slug==="getting-here" ?
+ <a href={whatsappUrl(message)}>{slug==="getting-here"?(ru?"Уточнить стоимость трансфера":"Request a transfer quote"):(ru?"Обсудить поездку на гольф":"Plan a golf trip")} →</a>
+ : <a href={internalHref(locale,related.slug)}>{ru?russianTours[related.slug][0]:related.name} →</a>}</aside>
+ </article>}
+ {tour && detail && <article className={styles.story}>
+ <h2>Как проходит поездка</h2><p>{detail[3]}</p><p>{detail[4]}</p>
+ <h2 id="prices">Стоимость на человека</h2>
+ <p>При выезде из отеля в районе Хо Трама. Суммы указаны во вьетнамских донгах.</p>
+ {tour.pilotPricing?.map(row=><div className={styles.rate} key={row.guests}><span>{row.guests.split(" ")[0]} чел.</span><strong>{row.perPersonVnd.toLocaleString("ru-RU")} VND</strong></div>)}
+ <p>{detail[5]}</p><p>В цену входит сопровождение на английском языке. Возможность проведения экскурсии на русском языке и возможную доплату уточним на вашу дату до оплаты. Время указано ориентировочно.</p>
+ <aside>Укажите дату, отель, число гостей и желаемый язык экскурсии.
+ <a href={whatsappUrl(message)}>Уточнить свободные даты в WhatsApp →</a>
+ <a href={TELEGRAM_URL}>Написать в Telegram →</a></aside>
+ <p><a href={home+"#trips"}>Все экскурсии →</a></p></article>}
+ {slug && <Reading ru={ru}/>}
+ <footer className={styles.footer}><div><a href={home}>{ru?"Хо Трам":"Ho Tram"}</a><a href={MAIN_SITE+"/social"}>GoVietStay</a></div><div><a href={TELEGRAM_URL}>Telegram</a><a href={whatsappUrl(message)}>WhatsApp</a></div></footer>
+ <ContactFloat message={message}/></main>
 }

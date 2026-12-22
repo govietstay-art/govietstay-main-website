@@ -1,7 +1,7 @@
 export const HOTRAM_BASE = "https://hotram.govietstay.com";
 export const MAIN_SITE = "https://www.govietstay.com";
 export const WHATSAPP_NUMBER = "84937762607";
-export const LAST_REVIEWED = "2026-12-08";
+export const LAST_REVIEWED = "2026-12-21";
 
 export const hubVisuals = [
   {
@@ -59,7 +59,7 @@ export const localeConfig: Record<HotramLocale, {
   indexable: boolean;
 }> = {
   en: { html: "en", path: "", label: "English", indexable: true },
-  ru: { html: "ru", path: "/ru", label: "Русский", indexable: false },
+  ru: { html: "ru", path: "/ru", label: "Русский", indexable: true },
   it: { html: "it-IT", path: "/it", label: "Italiano", indexable: false },
 };
 
@@ -68,13 +68,13 @@ export const ui = {
     eyebrow: "HO TRAM · PRIVATE EXPERIENCES",
     h1: "Six private ways to discover Ho Tram, at your own pace.",
     intro:
-      "Six private Ho Tram experiences with flexible pickup and local support for travelers staying in Ho Tram or arriving from Long Thanh Airport or Ho Chi Minh City.",
+      "Six private Ho Tram experiences with flexible pickup and local support for travelers staying in Ho Tram or arriving from Ho Chi Minh City.",
     principleTitle: "Choose your Ho Tram",
     principle:
       "Nature, local life, sunrise, hidden places, food or a short resort-friendly escape — choose the style that fits your trip.",
     pickupTitle: "Start where you are",
     pickup:
-      "Pickup can be arranged from a Ho Tram resort, Long Thanh Airport or central Ho Chi Minh City. Total timing is confirmed from your real flight, hotel and traffic conditions before booking.",
+      "Pickup can be arranged from a Ho Tram resort, Tân Sơn Nhất Airport or central Ho Chi Minh City. For Long Thành, first verify that commercial service and your flight are confirmed. Total timing is confirmed from your real flight, hotel and traffic conditions before booking.",
     localTitle: "Private by design",
     local:
       "For couples, families and small groups. Flexible timing, no forced shopping stops, and guide language confirmed before booking.",
@@ -97,7 +97,7 @@ export const ui = {
       "Лес, местная жизнь, рассвет, скрытые места, гастрономия или короткая поездка из отеля — выбирайте формат под свой отдых.",
     pickupTitle: "Начинаем там, где вы находитесь",
     pickup:
-      "Возможен трансфер из отеля в Хочаме, аэропорта Лонгтхань или центра Хошимина. Время подтверждается по вашему рейсу, отелю и дорожной ситуации.",
+      "Возможен трансфер из отеля в Хочаме, аэропорта Таншоннят или центра Хошимина. Время подтверждается по вашему рейсу, отелю и дорожной ситуации.",
     localTitle: "Индивидуальный формат",
     local:
       "В первую очередь пары, семьи и небольшие группы. Без обязательных магазинов. Язык гида и включенные услуги подтверждаются до оплаты.",
@@ -161,9 +161,9 @@ export const tours: HotramTour[] = [
     notes: [
       "The forest route is kept light; longer trekking is a different product and is not bundled into this day.",
       "Any weekend or holiday surcharge is confirmed before booking.",
-      "Long Thanh Airport same-day pickup is accepted only when the flight arrives early enough for the full route to remain comfortable.",
+      "Once commercial flights begin, Long Thanh pickup will require that the flight arrives early enough for the full route to remain comfortable.",
     ],
-    pickup: ["Ho Tram resort", "Long Thanh Airport (early arrivals only)", "Central Ho Chi Minh City (full-day quote)"],
+    pickup: ["Ho Tram resort", "Long Thanh Airport (future confirmed flights only)", "Central Ho Chi Minh City (full-day quote)"],
     visuals: [
       {
         src: "https://vietnamtourism.vn/imguploads/tourist/02Binhchau01.jpg",
@@ -198,7 +198,7 @@ export const tours: HotramTour[] = [
     tourFaqs: [
       { q: "Is this a hard trekking tour?", a: "No. The standard version uses a light forest route so the day still has enough time for the coast and mineral springs." },
       { q: "Is mineral bathing included?", a: "Yes. The standard private price includes mineral bathing; the exact ticket category is confirmed for the travel date before booking." },
-      { q: "Can we start directly from Long Thanh Airport?", a: "Sometimes. We only accept same-day airport pickup when the arrival time leaves enough daylight and enough time before the hot-spring facility closes." },
+      { q: "Can we start directly from Long Thanh Airport?", a: "Only once commercial service starts and your flight is confirmed. We only accept same-day airport pickup when the arrival time leaves enough daylight and enough time before the hot-spring facility closes." },
     ],
   },
   {
@@ -544,7 +544,7 @@ export const faqs = [
   },
   {
     q: "Can pickup start at Long Thanh Airport?",
-    a: "Yes, for selected experiences. We confirm the usable schedule from the real flight time, luggage plan and road conditions before accepting the booking.",
+    a: "Only after commercial service begins and your airline confirms your flight to LTH. Check your airport code before arranging a car.",
   },
   {
     q: "Can pickup start in central Ho Chi Minh City?",
@@ -632,7 +632,7 @@ export const travelTimes = {
   head: ["From", "Typical time", "Good to know"],
   rows: [
     ["Central Ho Chi Minh City", "About 2–3 hours", "Weekend and holiday traffic adds time; leave early."],
-    ["Long Thanh International Airport (LTH)", "About 1–1.5 hours", "Confirm your airport first; good for arrivals straight to the coast."],
+    ["Long Thanh International Airport (LTH)", "About 1–1.5 hours", "Future option subject to confirmed commercial service and flight."],
     ["Tan Son Nhat Airport (SGN)", "About 2–3 hours", "Crosses the city; allow a buffer for traffic."],
     ["Phu My cruise port", "About 1–1.5 hours", "Shore days only with a safe return buffer."],
     ["Vung Tau", "About 1–1.5 hours", "Coastal road via Long Hai."],

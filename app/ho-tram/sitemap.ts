@@ -1,3 +1,4 @@
+import {guides} from "../../lib/hotram/guides";
 import type { MetadataRoute } from "next";
 import { LAST_REVIEWED, localeConfig, publicUrl, tours, type HotramLocale } from "../../lib/hotram/site";
 
@@ -24,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: languageAlternates(),
     },
-    ...tours.map((tour) => ({
+    ...[...tours,...guides].map((tour) => ({
       url: publicUrl(locale, tour.slug),
       lastModified: updated,
       changeFrequency: "monthly" as const,
