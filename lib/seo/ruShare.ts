@@ -21,7 +21,7 @@ const titles: Record<string, string> = {
   "/ru/phu-quoc/villy-s-chastnym-basseynom": "Виллы с частным бассейном на Фукуоке: как выбрать",
   "/ru/social": "Официальные каналы и контакты GoVietStay",
   "/ru/vietnam-bez-zabot": "Вьетнам без забот: визы, деньги, eSIM и погода",
-  "/ru/tours/ba-na-hills": "Бана Хиллс утром или вечером | GoVietStay",
+  "/ru/tours/ba-na-hills": "Экскурсия на Бана Хиллс из Дананга: цена и программа",
   "/ru/cruise-port-shore-excursions": "Экскурсии из портов Чан Май и Тьен Са | GoVietStay",
   "/ru/local-experiences/da-nang-city-pulse-discovery": "Индивидуальная обзорная экскурсия по Данангу | GoVietStay",
   "/ru/local-experiences/da-nang-night-bites-city-lights": "Вечерняя экскурсия по Данангу с ужином | GoVietStay",
@@ -32,7 +32,7 @@ const titles: Record<string, string> = {
   "/ru/local-experiences/da-nang-local-flavors-explorer": "Гастрономическая прогулка по Данангу",
   "/ru/visa-vietnam": "Виза во Вьетнам для граждан России и Казахстана",
   "/ru/transfer-danang": "Трансфер в Дананге из аэропорта и между городами",
-  "/ru/hue": "Хюэ из Дананга: цитадель и перевал Хайван",
+  "/ru/hue": "Экскурсия в Хюэ из Дананга: маршрут и как добраться",
   "/ru/tours/cham-island": "Острова Чам из Дананга и Хойана",
   "/ru/local-point": "Помощь на месте во Вьетнаме | GoVietStay",
   "/ru/morskaya-rybalka-danang-phu-quoc": "Морская рыбалка в Дананге и на Фукуоке"
