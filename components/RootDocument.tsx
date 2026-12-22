@@ -158,6 +158,20 @@ export default function RootDocument({
                 logo: "https://www.govietstay.com/govietstay-logo.jpg",
                 image: "https://www.govietstay.com/hero-hoian-new.png",
                 telephone: "+84937762607",
+                // Matches the Google Business Profile listing (name, address, phone, map pin).
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "01 Lê Thanh Nghị, Hòa Cường",
+                  addressLocality: "Hải Châu, Đà Nẵng",
+                  postalCode: "550000",
+                  addressCountry: "VN",
+                },
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: 16.044521,
+                  longitude: 108.2177811,
+                },
+                hasMap: "https://maps.app.goo.gl/znWBmL8zPKEJqnoW6",
                 areaServed: serviceAreas,
                 slogan: "Trusted Local Support",
                 description:
