@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { headers } from "next/headers";
-import HtmlLanguageSync from "../components/HtmlLanguageSync";
-import {isKnownLocale,isRtlLocale} from "../lib/seo/locales";
-import YandexMetrika from "../components/YandexMetrika";
-import MapsWelcome from "../components/marketing/MapsWelcome";
-import "./globals.css";
+import HtmlLanguageSync from "./HtmlLanguageSync";
+import {isRtlLocale} from "../lib/seo/locales";
+import YandexMetrika from "./YandexMetrika";
+import MapsWelcomeEntry from "./marketing/MapsWelcomeEntry";
+import "../app/globals.css";
+
+/**
+ * The shared <html> shell. There is deliberately no app/layout.tsx: each top-level
+ * folder in app/ has its own root layout that passes its language in here. The shell
+ * must never read headers() or cookies(); doing so makes every page render on each
+ * visit instead of being served from the CDN cache.
+ */
 
 const gtmBootstrap = String.raw`(function(w,d){
  w.dataLayer=w.dataLayer||[];
@@ -29,7 +35,7 @@ const gtmBootstrap = String.raw`(function(w,d){
 })(window,document);`;
 
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL("https://www.govietstay.com"),
 
   title: "Private Tours in Da Nang, Hoi An, Hue & Phu Quoc | GoVietStay",
@@ -87,20 +93,22 @@ const travelpayoutsVerificationBootstrap = String.raw`(function () {
   document.head.appendChild(script);
 })();`;
 
-export default async function RootLayout({
+export type RootSurface = "site" | "travel-kit" | "supplier-registration";
+
+export default function RootDocument({
   children,
+  locale = "en",
+  surface = "site",
 }: Readonly<{
   children: React.ReactNode;
+  locale?: string;
+  surface?: RootSurface;
 }>) {
-  const headerList = await headers();
-  const requestedLocale = headerList.get("x-govietstay-locale");
-  const locale = isKnownLocale(requestedLocale) ? requestedLocale! : "en";
   // Travel Kit opts out of site chrome and analytics. Every other route leaves this false.
-  const supplierRegistration = headerList.get("x-govietstay-surface") === "supplier-registration";
-  const travelKit = headerList.get("x-govietstay-surface") === "travel-kit" || supplierRegistration;
+  const supplierRegistration = surface === "supplier-registration";
+  const travelKit = surface === "travel-kit" || supplierRegistration;
   // Russian labels for the shared language footer on /ru pages only; other locales unchanged.
   const ruChrome = String(locale).startsWith("ru");
-  const mapsEntry = headerList.get("x-govietstay-entry") === "google_maps";
 
   return (
     <html
@@ -243,7 +251,7 @@ export default async function RootLayout({
             ]),
           }}
         />}
-        {mapsEntry && !travelKit ? <MapsWelcome locale={locale} /> : null}
+        {!travelKit && ["en", "ru", "zh-TW"].includes(locale) ? <MapsWelcomeEntry locale={locale} /> : null}
         {children}
         {travelKit ? null : <footer
           aria-label={ruChrome ? "Путеводители GoVietStay на разных языках" : "GoVietStay language travel guides"}

@@ -1,6 +1,6 @@
-import { hreflangFor } from "../lib/seo/hreflangClusters";
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type {Metadata} from "next";
-import HomeClient from "./HomeClient";
+import HomeClient from "../HomeClient";
 export const metadata:Metadata={
  title:{absolute:"Private Tours in Da Nang, Hoi An, Hue & Phu Quoc | GoVietStay"},
  description:"GoVietStay provides private tours, airport transfers, attraction tickets and trusted local travel support in Da Nang, Hoi An, Hue & Phu Quoc. WhatsApp 24/7.",

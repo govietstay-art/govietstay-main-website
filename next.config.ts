@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // app/ has one root layout per language, so unmatched URLs need their own 404 page.
+  experimental: { globalNotFound: true },
   // Third-party photos used on /ru pages are fetched once by GoVietStay's own
   // image optimizer and served from govietstay.com (guests' browsers never call
   // Wikimedia or Unsplash directly). Exact paths only.

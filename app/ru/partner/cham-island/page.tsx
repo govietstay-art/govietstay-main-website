@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import PartnerChamHub from "../../../../components/PartnerChamHub";
 
 export const metadata: Metadata = {
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function PartnerChamIslandPage() {
+// PartnerChamHub reads ?partner details with useSearchParams, so this page renders per visit:
+// a cached copy would ship an empty page until JavaScript runs.
+export default async function PartnerChamIslandPage() {
+  await connection();
   return <Suspense fallback={null}><PartnerChamHub /></Suspense>;
 }

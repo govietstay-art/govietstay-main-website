@@ -1,3 +1,4 @@
+import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import type { Metadata } from "next";
 
 // Payment links are shared privately (WhatsApp, Telegram, email). The preview
@@ -8,6 +9,7 @@ const PAY_DESCRIPTION = "Your private GoVietStay booking payment page. Please ch
 const PAY_IMAGE = { url: "/og/govietstay-secure-payment.jpg", width: 1200, height: 630, alt: "GoVietStay" };
 
 export const metadata: Metadata = {
+  ...rootMetadata,
   title: { absolute: PAY_TITLE },
   description: PAY_DESCRIPTION,
   robots: { index: false, follow: false },
@@ -16,6 +18,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: PAY_TITLE, description: PAY_DESCRIPTION, images: [PAY_IMAGE.url] },
 };
 
-export default function PayLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+function PayLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return children;
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootDocument locale="en"><PayLayout>{children}</PayLayout></RootDocument>;
 }

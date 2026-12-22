@@ -10,6 +10,8 @@ await writeFile(harness,`"use client";import {createClient} from '@supabase/supa
 const db=createClient('http://localhost:${port}','local-test-only',{auth:{persistSession:false},global:{headers:{Authorization:'Bearer local-admin'}}});
 db.auth.getSession=async()=>({data:{session:{access_token:'local-admin'}},error:null}) as never;
 export default function Page(){return process.env.NODE_ENV==='development'?<main style={{padding:24}}><p>LOCAL TEST ONLY · Synthetic Admin session · Isolated test database</p><SupplierDirectory supabase={db}/></main>:null;}`);
+await writeFile(new URL('./layout.tsx',harness),`import RootDocument from '../../components/RootDocument';
+export default function Layout({children}:{children:React.ReactNode}){return <RootDocument>{children}</RootDocument>;}`);
 const server=http.createServer((req,res)=>{
  res.setHeader('Access-Control-Allow-Origin',appOrigin);res.setHeader('Access-Control-Allow-Headers','authorization,apikey,content-type,x-client-info,prefer,range,range-unit');res.setHeader('Access-Control-Allow-Methods','GET,POST,PATCH,OPTIONS');
  if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}

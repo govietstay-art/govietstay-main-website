@@ -800,14 +800,14 @@ const localTips: LocalTip[] = [
       "Da Nang is generally comfortable for travelers, but smart planning prevents stress.",
       "Use trusted transport and keep valuables secure in crowded areas.",
       "Keep GoVietStay WhatsApp ready for quick local help.",
-      "GoVietStay support will expand from Da Nang, Hoi An, Hue and Phu Quoc toward Ho Tram in the future.",
+      "GoVietStay supports travelers in Da Nang, Hoi An, Hue and Phu Quoc, and arranges private Ho Tram days on request.",
     ],
     details: [
       "Use Grab or trusted private car for late-night returns and airport transfers.",
       "Keep photos of passport, hotel card and travel insurance saved on your phone.",
       "Ask GoVietStay before choosing expensive seafood restaurants, unknown tours or unclear ticket offers.",
       "For urgent needs, we can help suggest nearby pharmacy, clinic, hospital, police contact direction or hotel communication support.",
-      "We support Da Nang, Hoi An, Hue, Phu Quoc and future Ho Tram travel planning as GoVietStay expands.",
+      "We support Da Nang, Hoi An, Hue, Phu Quoc and Ho Tram travel planning.",
     ],
     bestFor: [
       "First-time Vietnam travelers",
@@ -1997,6 +1997,7 @@ const googleReviewLink = "https://maps.app.goo.gl/znWBmL8zPKEJqnoW6?g_st=ic";
 const GVSLogo = ({ className = "" }: { className?: string }) => (
   <img
     src="/ar-assets/logo.webp"
+    fetchPriority="low"
     alt="GoVietStay"
     className={className}
     onError={(event) => {
@@ -2350,39 +2351,39 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
         <div className="absolute inset-0 bg-black/15" />
 
-        <header className="absolute top-4 left-4 right-4 z-20 rounded-full bg-black/35 backdrop-blur-md border border-white/10 px-5 md:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <GVSLogo className="h-[54px] w-[54px] rounded-full object-contain" />
+        <header className="absolute top-4 left-4 right-4 z-20 rounded-full bg-black/35 backdrop-blur-md border border-white/10 px-3 sm:px-5 lg:px-6 xl:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3">
+            <GVSLogo className="h-11 w-11 sm:h-[54px] sm:w-[54px] rounded-full object-contain" />
             <div>
-              <h2 className="text-white font-bold text-lg md:text-xl">
+              <h2 className="text-white font-bold text-base sm:text-lg md:text-xl">
                 GoVietStay
               </h2>
-              <p className="text-white/70 text-xs">Trusted Local Support</p>
+              <p className="hidden text-xs text-white/70 sm:block">Trusted Local Support</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <a
               href="/ru"
-              className="rounded-full border border-yellow-400/70 bg-black/40 px-3 py-2 text-xs font-bold text-white shadow-sm backdrop-blur transition hover:bg-yellow-400 hover:text-black md:px-4 md:text-sm"
+              className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/70 bg-black/40 px-2.5 py-2 text-xs sm:px-3 font-bold text-white shadow-sm backdrop-blur transition hover:bg-yellow-400 hover:text-black xl:px-4 xl:text-sm"
               aria-label="Russian language page"
             >
               🇷🇺 Русский
             </a>
             <a
               href="/ko"
-              className="rounded-full border border-yellow-400/70 bg-black/40 px-3 py-2 text-xs font-bold text-white shadow-sm backdrop-blur transition hover:bg-yellow-400 hover:text-black md:px-4 md:text-sm"
-              aria-label="Russian language page"
+              className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/70 bg-black/40 px-2.5 py-2 text-xs sm:px-3 font-bold text-white shadow-sm backdrop-blur transition hover:bg-yellow-400 hover:text-black xl:px-4 xl:text-sm"
+              aria-label="Korean language page"
             >한국어</a>
 
-            <nav className="hidden md:flex gap-8 text-white/90 font-medium">
+            <nav className="hidden whitespace-nowrap text-sm font-medium text-white/90 lg:flex lg:gap-4 xl:gap-6 xl:text-base 2xl:gap-8">
               <a href="/travel/da-nang-travel-guide">Da Nang</a>
               <a href="/tours/phu-quoc">Phu Quoc</a>
               <a href="/travel/da-nang-airport-transfer">Airport Transfer</a>
               <a href="/hotels">Hotels</a>
               <a href="/visa">Visa Support</a>
               <a href="/group-deals">Group Deals</a>
-              <a href="#contact">Contact</a>
+              <a href="#contact" className="hidden xl:inline">Contact</a>
             </nav>
           </div>
         </header>
@@ -3542,7 +3543,7 @@ export default function Home() {
                 <div>
                   <h3 className="text-2xl font-bold">Need Help?</h3>
                   <p className="mt-2 text-white/75 leading-relaxed">
-                    Ask GoVietStay for Da Nang, Hoi An, Hue, Phu Quoc and future
+                    Ask GoVietStay for Da Nang, Hoi An, Hue, Phu Quoc and
                     Ho Tram travel support. Tickets, private cars, SIM/eSIM,
                     local food, hotel areas, weather checks and emergency
                     guidance in one place.
@@ -3555,7 +3556,7 @@ export default function Home() {
                   "Da Nang Tours",
                   "Hoi An Tours",
                   "Hue Tours",
-                  "Ho Tram Future",
+                  "Ho Tram Tours",
                   "Local Food",
                   "Weather Check",
                 ].map((item) => (
@@ -3978,7 +3979,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-4 md:p-5 text-sm text-white/45 leading-relaxed">
-            Da Nang • Hoi An • Hue • Phu Quoc • Ho Tram Coming Soon
+            Da Nang • Hoi An • Hue • Phu Quoc • <a href="https://hotram.govietstay.com/">Ho Tram</a>
           </div>
 
           <div className="mt-12 pt-8 border-t border-white/10 text-center text-white/40">
@@ -4567,7 +4568,7 @@ export default function Home() {
                   <div className="mt-7 rounded-2xl bg-[#06251b] p-4 text-white">
                     <p className="font-bold">Need help?</p>
                     <p className="mt-1 text-sm text-white/75">
-                      Da Nang • Hoi An • Hue • Phu Quoc • Ho Tram future support
+                      Da Nang • Hoi An • Hue • Phu Quoc • Ho Tram
                     </p>
                   </div>
                 </div>

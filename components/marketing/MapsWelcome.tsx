@@ -1,7 +1,7 @@
 "use client";
 
 // Shown only on the landing page a Google Maps visitor reaches through /go/maps
-// (proxy.ts sets x-govietstay-entry=google_maps for /, /ru and /tw with utm_source=google_maps).
+// (MapsWelcomeEntry.tsx checks for utm_source=google_maps on /, /ru and /tw).
 // Reuses the existing contact channels; adds no new backend. Clicks are recorded through the
 // existing first-party tracker (event "other") and GTM dataLayer; WhatsApp clicks are also
 // picked up by the tracker's own whatsapp_click handler.
