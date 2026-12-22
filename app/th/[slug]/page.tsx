@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type {Metadata} from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -41,7 +42,7 @@ export const dynamicParams=false;
 export function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  return params.then(({slug})=>{const tour=tours[slug as Slug];if(!tour)return {robots:{index:false}};return {
  title:tour.title+" | GoVietStay",description:tour.intro+" ติดต่อทีมงานเพื่อสอบถามวันเดินทางและราคา",
- alternates:{canonical:"https://www.govietstay.com/th/"+slug,languages:{"th-TH":"https://www.govietstay.com/th/"+slug}},
+ alternates:{canonical:"https://www.govietstay.com/th/"+slug,languages:hreflangFor("https://www.govietstay.com/th/"+slug, {"th-TH":"https://www.govietstay.com/th/"+slug})},
  openGraph:{title:tour.title,description:tour.intro,images:[{url:"https://www.govietstay.com"+tour.image,alt:tour.short}]}
  };});
 }

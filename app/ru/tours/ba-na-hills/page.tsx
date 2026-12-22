@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import BaNaHillsRussianPage from "../../../../components/BaNaHillsRussianPage";
@@ -13,11 +14,11 @@ export const metadata: Metadata = ruShare("/ru/tours/ba-na-hills", {
     "Утренняя или дневная-вечерняя экскурсия в Бана Хиллс с англоговорящим гидом, Золотым мостом и поддержкой GoVietStay.",
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       en: "https://www.govietstay.com/tours/ba-na-hills",
       ru: "https://www.govietstay.com/ru/tours/ba-na-hills",
       "x-default": "https://www.govietstay.com/tours/ba-na-hills",
-    },
+    }),
   },
   openGraph: {
     title: "Бана Хиллс утром или вечером | GoVietStay",

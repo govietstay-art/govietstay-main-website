@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import GermanLanding, { type GermanLandingConfig } from "./_shared/GermanLanding";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Vietnam auf Deutsch: Zentralvietnam & Phú Quốc | GoVietStay",
   description: "Deutschsprachige Reiseinformationen für Đà Nẵng, Hội An, Huế und Phú Quốc. Praktische Planung zuerst, private Reiseoptionen erst danach.",
   keywords: ["Vietnam Reise deutsch", "Zentralvietnam Reise", "Da Nang Sehenswürdigkeiten", "Hoi An Sehenswürdigkeiten", "Phu Quoc Urlaub", "Vietnam private Reise"],
-  alternates: { canonical: "https://www.govietstay.com/de" },
+  alternates: { canonical: "https://www.govietstay.com/de", languages: hreflangFor("https://www.govietstay.com/de") },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",

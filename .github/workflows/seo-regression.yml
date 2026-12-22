@@ -61,6 +61,7 @@ jobs:
       - run: npx tsc --noEmit --pretty false
       - run: npm run build
       - run: node scripts/check-rendered-seo.mjs
+      - run: node --experimental-strip-types scripts/check-hreflang-clusters.mjs
       - run: node scripts/check-hebrew-depth.mjs
       - run: node scripts/check-ru-phu-quoc-content.mjs
       - run: node scripts/check-ru-booking-landing.mjs

@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -17,7 +18,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
     title:{absolute:page.metaTitle+" | GoVietStay"},
     description:page.description,
     keywords:page.keywords,
-    alternates:{canonical,languages:{"pl-PL":canonical}},
+    alternates:{canonical,languages:hreflangFor(canonical, {"pl-PL":canonical})},
     robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1}},
     openGraph:{type:"article",locale:"pl_PL",url:canonical,siteName:"GoVietStay",title:page.metaTitle,description:page.description,images:[{url:lightPreviewImage(BASE+page.hero),alt:page.heroAlt}]},
     twitter:{card:"summary_large_image",title:page.metaTitle,description:page.description,images:[lightPreviewImage(BASE+page.hero)]}

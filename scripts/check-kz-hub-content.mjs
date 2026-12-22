@@ -31,6 +31,6 @@ try{
   for(const amount of amounts)assert.ok(html.includes(amount.replaceAll(" "," ")),"Missing verified product amount "+path+" "+amount);
  }
  const xml=await (await fetch(origin+"/sitemap.xml")).text();
- for(const u of ["/kz","/kz/vietnam-from-kazakhstan"]){const n="<loc>https://www.govietstay.com"+u+"</loc>",i=xml.indexOf(n);assert.ok(i>=0&&xml.slice(i,i+220).includes("<lastmod>2026-09-28"),"Missing selective sitemap date "+u);}
+ for(const u of ["/kz","/kz/vietnam-from-kazakhstan"]){const n="<loc>https://www.govietstay.com"+u+"</loc>",i=xml.indexOf(n);assert.ok(i>=0&&xml.slice(i,xml.indexOf("</url>",i)).includes("<lastmod>2026-09-28"),"Missing selective sitemap date "+u);}
  console.log("PASS: KZ homepage and country guide rendered, intent-specific FAQs, two verified existing base rates and current sitemap dates.");
 }catch(e){console.error(e);console.error(log);process.exitCode=1;}finally{try{if(child.pid)process.kill(-child.pid,"SIGTERM");}catch{child.kill("SIGTERM");}child.stdout.destroy();child.stderr.destroy();}

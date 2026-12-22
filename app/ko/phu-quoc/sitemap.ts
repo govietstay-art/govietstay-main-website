@@ -1,3 +1,4 @@
+import { withHreflang } from "../../../lib/seo/hreflangClusters";
 import type { MetadataRoute } from "next";
 import { koreanPhuQuocGuides } from "../../../lib/koreanPhuQuocGuides";
 
@@ -36,5 +37,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...hub, ...guides];
+  return withHreflang([...hub, ...guides]);
 }

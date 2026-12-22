@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
@@ -8,7 +9,7 @@ export const metadata: Metadata = ruShare("/ru/phu-quoc/gde-ostanovitsya", {
   keywords: ["где остановиться на Фукуоке", "где жить Фукуок", "районы Фукуока", "отели Фукуок какой район"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya",
-    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya" },
+    languages: hreflangFor("https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya", { ru: "https://www.govietstay.com/ru/phu-quoc/gde-ostanovitsya" }),
   },
   robots: {
     index: true,

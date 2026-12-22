@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
@@ -13,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   return{
     title:{absolute:page.title},
     description:page.desc,
-    alternates:{canonical,languages:{"it-IT":canonical}},
+    alternates:{canonical,languages:hreflangFor(canonical, {"it-IT":canonical})},
     robots:{index:true,follow:true},
     openGraph:{type:"article",url:canonical,title:page.title,description:page.desc,locale:"it_IT",siteName:"GoVietStay",images:[{url:lightPreviewImage(image),alt:page.h1}]},twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:[lightPreviewImage(image)]},
     other:{"content-language":"it-IT","applicable-device":"pc,mobile"}

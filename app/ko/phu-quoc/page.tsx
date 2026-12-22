@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import KoreanSerifFont from "../_components/KoreanSerifFont";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       "ko-KR": canonical,
-    },
+    }),
   },
   openGraph: {
     type: "website",

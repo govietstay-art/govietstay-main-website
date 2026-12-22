@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import PhuQuocJohnsCatalog from "../../../components/PhuQuocJohnsCatalog";
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     "Join-in and private Phu Quoc tours with published prices, a GoVietStay booking form, local support and bank transfer instructions and an automatic 30% deposit estimate.",
   alternates: {
     canonical,
-    languages: { en: canonical, ru: russian, "x-default": canonical },
+    languages: hreflangFor(canonical, { en: canonical, ru: russian, "x-default": canonical }),
   },
   openGraph: {
     title: "Phu Quoc Tours | GoVietStay",

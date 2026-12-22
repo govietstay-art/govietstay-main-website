@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     "экскурсия в Императорскую цитадель Хюэ",
     "Кет Ной Зи Сан Мьен Чунг",
   ],
-  alternates: { canonical: URL, languages: { en: EN, ru: URL, "x-default": EN } },
+  alternates: { canonical: URL, languages: hreflangFor(URL, { en: EN, ru: URL, "x-default": EN }) },
   openGraph: {
     type: "website",
     siteName: "GoVietStay",

@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import GermanLanding, { type GermanLandingConfig } from "../_shared/GermanLanding";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Huế Sehenswürdigkeiten & Tagesausflug | GoVietStay",
   description: "Huế Vietnam auf Deutsch: Kaiserstadt, Königsgräber, Pagoden, Aufenthaltsdauer und privater Tagesausflug ab Đà Nẵng oder Hội An.",
   keywords: ["Hue Vietnam", "Hue Vietnam Sehenswürdigkeiten", "Hue Vietnam wie lange", "Hue Vietnam lohnt es sich", "Hue Tagesausflug Da Nang", "Hue Kaiserstadt"],
-  alternates: { canonical: "https://www.govietstay.com/de/hue" },
+  alternates: { canonical: "https://www.govietstay.com/de/hue", languages: hreflangFor("https://www.govietstay.com/de/hue") },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",

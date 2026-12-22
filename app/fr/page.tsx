@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { frenchSeoGuides } from "../../lib/frenchSeoGuides";
@@ -27,10 +28,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       "fr-FR": canonical,
       "x-default": "https://www.govietstay.com",
-    },
+    }),
   },
   openGraph: {
     type: "website",

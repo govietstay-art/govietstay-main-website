@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -31,9 +32,9 @@ export async function generateMetadata({
     keywords: guide.keywords,
     alternates: {
       canonical,
-      languages: {
+      languages: hreflangFor(canonical, {
         "ko-KR": canonical,
-      },
+      }),
     },
     openGraph: {
       type: "article",

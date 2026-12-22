@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import HoiAnLandingPage from "../../../../components/HoiAnLandingPage";
 import JsonLd from "../../../../components/JsonLd";
@@ -9,11 +10,11 @@ export const metadata: Metadata = {
   description: "Лодка-корзина, ужин в Хойане, прогулка по реке Хоай, запуск фонарика и ночной рынок.",
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       en: "https://www.govietstay.com/tours/hoi-an-coconut-forest",
       ru: "https://www.govietstay.com/ru/tours/hoi-an-coconut-forest",
       "x-default": "https://www.govietstay.com/tours/hoi-an-coconut-forest",
-    },
+    }),
   },
   openGraph: {
     title: "Кокосовый лес и вечерний Хойан | GoVietStay",

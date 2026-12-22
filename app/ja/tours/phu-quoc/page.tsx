@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import styles from "../../_shared/JapaneseDetail.module.css";
 import JapaneseStickyBar from "../../_shared/JapaneseStickyBar";
@@ -11,7 +12,7 @@ const EMAIL = "mailto:govietstay@gmail.com";
 export const metadata: Metadata = {
   title: { absolute: "フーコック島ツアー一覧・料金比較・予約リクエスト（日本語） | GoVietStay" },
   description: "フーコック南部の島巡り3島・4島ボート、ホントム・ケーブルカー、サンセットBBQの公式公開料金比較と予約リクエスト。宿泊エリア別の移動感覚・船酔い対策まで日本語で整理。",
-  alternates: { canonical: "https://www.govietstay.com/ja/tours/phu-quoc" },
+  alternates: { canonical: "https://www.govietstay.com/ja/tours/phu-quoc", languages: hreflangFor("https://www.govietstay.com/ja/tours/phu-quoc") },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

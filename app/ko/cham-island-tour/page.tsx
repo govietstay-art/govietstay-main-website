@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import KoreanChamIslandLandingPage from "./KoreanChamIslandLandingPage";
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: canonicalUrl,
-    languages: { "ko-KR": canonicalUrl },
+    languages: hreflangFor(canonicalUrl, { "ko-KR": canonicalUrl }),
   },
   openGraph: {
     type: "website",

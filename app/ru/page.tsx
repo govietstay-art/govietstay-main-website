@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import { PRE_ARRIVAL } from "../../lib/russia/knowledge";
 import type { Metadata } from "next";
@@ -39,7 +40,7 @@ export const metadata: Metadata = ruShare("/ru", {
   ],
   alternates: {
     canonical: CANONICAL,
-    languages: { en: BASE, ru: CANONICAL, "it-IT": `${BASE}/it`, "x-default": BASE },
+    languages: hreflangFor(CANONICAL, { en: BASE, ru: CANONICAL, "it-IT": `${BASE}/it`, "x-default": BASE }),
   },
   openGraph: {
     type: "website",

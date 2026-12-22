@@ -30,14 +30,14 @@ try{
  let sitemap=await (await fetch(origin+"/sitemap.xml")).text();
  for(const slug of ["vietnam-visa-free-kazakhstan","danang-from-almaty","danang-from-astana"]){
   let i=sitemap.indexOf("<loc>https://www.govietstay.com/kz/"+slug+"</loc>");
-  assert.ok(i>=0&&sitemap.slice(i,i+230).includes("<lastmod>2026-09-28"),"Sitemap date missing "+slug);
+  assert.ok(i>=0&&sitemap.slice(i,sitemap.indexOf("</url>",i)).includes("<lastmod>2026-09-28"),"Sitemap date missing "+slug);
  }
  const almatyLoc="<loc>https://www.govietstay.com/kz/phu-quoc-from-almaty</loc>";
  const almatyIndex=sitemap.indexOf(almatyLoc);
- assert.ok(almatyIndex>=0 && sitemap.slice(almatyIndex,almatyIndex+200).includes("2026-10-12"),"KZ Almaty guide sitemap date missing");
+ assert.ok(almatyIndex>=0 && sitemap.slice(almatyIndex,sitemap.indexOf("</url>",almatyIndex)).includes("2026-10-12"),"KZ Almaty guide sitemap date missing");
  const buyerLoc="<loc>https://www.govietstay.com/kz/phu-quoc-tours-russian</loc>";
  const buyerPos=sitemap.indexOf(buyerLoc);
- assert.ok(buyerPos>=0 && sitemap.slice(buyerPos,buyerPos+240).includes("2026-10-12"),"KZ buyer guide sitemap must reflect actual content update");
+ assert.ok(buyerPos>=0 && sitemap.slice(buyerPos,sitemap.indexOf("</url>",buyerPos)).includes("2026-10-12"),"KZ buyer guide sitemap must reflect actual content update");
  console.log("PASS: KZ arrival/visa pages plus Phu Quoc buyer guide, source-backed price paths, FAQ and sitemap.");
 }catch(e){console.error(e);console.error(err);process.exitCode=1;}
 finally{try{if(p.pid)process.kill(-p.pid,"SIGTERM");}catch{p.kill("SIGTERM");}p.stdout.destroy();p.stderr.destroy();}

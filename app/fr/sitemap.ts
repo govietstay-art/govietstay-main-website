@@ -1,10 +1,11 @@
+import { withHreflang } from "../../lib/seo/hreflangClusters";
 import type { MetadataRoute } from "next";
 import { frenchSeoGuides } from "../../lib/frenchSeoGuides";
 
 const BASE_URL = "https://www.govietstay.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  return withHreflang([
     {
       url: `${BASE_URL}/fr`,
       lastModified: new Date("2026-09-15T00:00:00.000Z"),
@@ -32,5 +33,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
-  ];
+  ]);
 }

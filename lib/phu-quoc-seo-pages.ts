@@ -519,6 +519,7 @@ export const phuQuocSeoPages: Record<string, PhuQuocSeoPageData> = {
     related: [
       { label: "Where to Stay in Phu Quoc", href: "/travel/where-to-stay-phu-quoc", text: "Choose a north-island base if the parks are a major priority." },
       { label: "Rach Vem Starfish Beach", href: "/travel/phu-quoc-rach-vem-starfish-beach", text: "A slower nature-focused day in north Phu Quoc." },
+      { label: "VinWonders or Safari?", href: "/travel/phu-quoc-vinwonders-vs-safari", text: "How to choose between the two parks in north Phu Quoc." },
       { label: "Phu Quoc Private Tour", href: "/travel/phu-quoc-private-tour", text: "Build a flexible north-island transfer and sightseeing route." },
       { label: "Phu Quoc Tours", href: "/tours/phu-quoc", text: "See current GoVietStay Phu Quoc tour options." },
     ],

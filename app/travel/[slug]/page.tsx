@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export async function generateMetadata({
     keywords: guide.keywords,
     alternates: {
       canonical,
-      languages: { en: canonical, ...(german ? { "de-DE": `https://www.govietstay.com${german}` } : {}) },
+      languages: hreflangFor(canonical, { en: canonical, ...(german ? { "de-DE": `https://www.govietstay.com${german}` } : {}) }),
     },
     robots: { index: true, follow: true },
     openGraph: {

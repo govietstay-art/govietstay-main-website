@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type {Metadata} from "next";
 import Link from "next/link";
 import ItalySupport from "./_seo/ItalySupport";
@@ -14,7 +15,7 @@ import {
 export const metadata:Metadata={
   title:{absolute:"Pacchetti viaggio Vietnam e tour privati 2026–2027 | GoVietStay"},
   description:"Pacchetti viaggio Vietnam personalizzati, tour privati e itinerari su misura per coppie e famiglie: Da Nang, Hoi An, Hue e Phu Quoc. Guida italiana su richiesta e preventivo trasparente.",
-  alternates:{canonical:"https://www.govietstay.com/it",languages:{"it-IT":"https://www.govietstay.com/it","en":"https://www.govietstay.com","ru":"https://www.govietstay.com/ru","x-default":"https://www.govietstay.com"}},
+  alternates:{canonical:"https://www.govietstay.com/it",languages:hreflangFor("https://www.govietstay.com/it", {"it-IT":"https://www.govietstay.com/it","en":"https://www.govietstay.com","ru":"https://www.govietstay.com/ru","x-default":"https://www.govietstay.com"})},
   robots:{index:true,follow:true},
   openGraph:{type:"website",url:"https://www.govietstay.com/it",title:"GoVietStay Italia | Vietnam fai da te e privato",description:"Volo e hotel li scegli tu. In Vietnam hai un team locale quando serve davvero.",locale:"it_IT",siteName:"GoVietStay",images:[{url:"https://www.govietstay.com/og/hoi-an.jpg",alt:"GoVietStay Italia"}]},
   twitter:{card:"summary_large_image",title:"GoVietStay Italia | Vietnam fai da te e privato",description:"Volo e hotel li scegli tu. In Vietnam hai un team locale quando serve davvero.",images:["https://www.govietstay.com/og/hoi-an.jpg"]}

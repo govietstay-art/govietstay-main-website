@@ -1,9 +1,10 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import JapaneseLanding, { type JapaneseLandingConfig } from "../_shared/JapaneseLanding";
 export const metadata: Metadata = {
   title:{absolute:"ホイアン旅行 日本語ガイド｜旧市街・ココナッツ村・夜観光 | GoVietStay"},
   description:"ホイアン旅行を日本語で計画。旧市街、ランタン、ホアイ川、ココナッツ村、ダナンからの移動、雨季の注意点を現地チームが案内。",
-  alternates:{canonical:"https://www.govietstay.com/ja/hoi-an"},robots:{index:true,follow:true},
+  alternates:{canonical:"https://www.govietstay.com/ja/hoi-an", languages: hreflangFor("https://www.govietstay.com/ja/hoi-an")},robots:{index:true,follow:true},
   openGraph:{type:"article",locale:"ja_JP",url:"https://www.govietstay.com/ja/hoi-an",title:"ホイアン旅行 日本語ガイド | GoVietStay",description:"旧市街と夜の雰囲気を中心に、無理のないホイアン旅程を作る。",siteName:"GoVietStay",images:[{url:"https://www.govietstay.com/og/hoi-an.jpg",alt:"ホイアンのランタンと旧市街"}]}
 };
 const config={

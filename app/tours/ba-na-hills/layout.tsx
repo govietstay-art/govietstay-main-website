@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
     "Ba Na Hills and Golden Bridge tour from Da Nang with clear inclusions, English-language support options and local GoVietStay booking assistance.",
   alternates: {
     canonical: "https://www.govietstay.com/tours/ba-na-hills",
-    languages: { en: "https://www.govietstay.com/tours/ba-na-hills", ru: "https://www.govietstay.com/ru/tours/ba-na-hills", "x-default": "https://www.govietstay.com/tours/ba-na-hills" },
+    languages: hreflangFor("/tours/ba-na-hills"),
   },
   openGraph: {
     type: "website",

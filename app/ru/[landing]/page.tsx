@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
@@ -35,7 +36,7 @@ export async function generateMetadata({
     keywords: landing.keywords,
     alternates: {
       canonical,
-      languages: { ru: canonical },
+      languages: hreflangFor(canonical, { ru: canonical }),
     },
     robots: { index: true, follow: true },
     openGraph: {

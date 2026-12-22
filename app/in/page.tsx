@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import { indiaSeoGuides } from "../../lib/indiaSeoGuides";
 import styles from "./IndiaHub.module.css";
@@ -24,9 +25,9 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://www.govietstay.com/in",
-    languages: {
+    languages: hreflangFor("https://www.govietstay.com/in", {
       "en-IN": "https://www.govietstay.com/in",
-    },
+    }),
   },
   openGraph: {
     type: "website",

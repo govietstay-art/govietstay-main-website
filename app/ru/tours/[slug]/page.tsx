@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: tour.promise,
     alternates: {
       canonical: url,
-      languages: { ru: url },
+      languages: hreflangFor(url, { ru: url }),
     },
     openGraph: {
       title: tour.title,

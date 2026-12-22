@@ -30,7 +30,7 @@ try{
  assert.ok(faq.mainEntity.some(x=>x.name==="Когда сезон поездок на Чамские острова?"),"Missing sea safety in schema");
  const xml=await (await fetch(origin+"/sitemap.xml")).text();
  const n="<loc>https://www.govietstay.com/ru/tours/cham-island</loc>";
- const ix=xml.indexOf(n);assert.ok(ix>=0&&xml.slice(ix,ix+220).includes("<lastmod>2026-09-28"),"Cham sitemap lastmod missing");
+ const ix=xml.indexOf(n);assert.ok(ix>=0&&xml.slice(ix,xml.indexOf("</url>",ix)).includes("<lastmod>2026-09-28"),"Cham sitemap lastmod missing");
  console.log("PASS: Russian Cham buyer questions, price unchanged, visible/schema FAQ, WhatsApp, canonical and sitemap.");
 }catch(e){console.error(e);console.error(stderr);process.exitCode=1;}
 finally{try{if(p.pid)process.kill(-p.pid,"SIGTERM");}catch{p.kill("SIGTERM");}p.stdout.destroy();p.stderr.destroy();}

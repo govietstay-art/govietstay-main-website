@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -30,7 +31,7 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical,
-      languages: { "be-BY": canonical },
+      languages: hreflangFor(canonical, { "be-BY": canonical }),
     },
     robots: { index: true, follow: true },
     openGraph: {

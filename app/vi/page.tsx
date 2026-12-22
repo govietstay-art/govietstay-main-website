@@ -1,4 +1,5 @@
 // GVS-VI-UPGRADE-V1
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import { vietnamSeoPages } from "../../lib/vietnamSeoPages";
 import { vietnamBusinessConfig } from "../../lib/vietnamBusinessConfig";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     "Vé Bà Nà Hills kèm buffet 1.200.000đ/người lớn, tour riêng, combo gia đình, xe và trải nghiệm Đà Nẵng – Hội An – Huế – Phú Quốc. Đặt vé qua form, nhận mã yêu cầu và hỗ trợ Zalo.",
   alternates: {
     canonical: "https://www.govietstay.com/vi",
-    languages: { "vi-VN": "https://www.govietstay.com/vi" },
+    languages: hreflangFor("https://www.govietstay.com/vi", { "vi-VN": "https://www.govietstay.com/vi" }),
   },
   robots: { index: true, follow: true },
 };

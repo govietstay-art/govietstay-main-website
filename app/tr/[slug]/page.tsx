@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata({
   return {
     title: { absolute: page.title },
     description: page.desc,
-    alternates: { canonical, languages: { "tr-TR": canonical } },
+    alternates: { canonical, languages: hreflangFor(canonical, { "tr-TR": canonical }) },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
