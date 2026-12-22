@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 // Russian share copy only. Keep H1, structured data, routes and booking text intact.
 const titles: Record<string, string> = {
   "/ru": "Вьетнам с уверенностью: поддержка на русском | GoVietStay",
-  "/ru/aktualno/bana-hills-in-rain": "Бана Хиллс в дождь: погода и канатная дорога",
   "/ru/aktualno/danang-in-rain": "Что делать в Дананге в дождь: идеи на день без пляжа",
   "/ru/aktualno/first-day-in-danang-after-flight": "Первый день в Дананге после перелёта: спокойный маршрут",
   "/ru/aktualno/hoi-an-two-experiences": "Кокосовый лес и вечерний Хойан за одну поездку",
