@@ -9,6 +9,8 @@ import {
   CITY_LABEL,
   FOOD_PLACES,
   HALAL_LABEL,
+  MICHELIN_LABEL,
+  MICHELIN_SOURCE,
   NEEDS,
   PLACE_IDS,
   TELEGRAM_BOT,
@@ -33,10 +35,11 @@ const VALID_IDS = new Set(PLACE_IDS);
 const CHECKED_LABEL = "22 Dec 2026";
 
 const ROTATING = ["halal", "суши", "清真", "Korean BBQ", "vegan", "pizza", "phở", "плов", "dim sum", "curry", "갈비", "burger", "mì quảng"];
-const POPULAR: NeedId[] = ["halal", "vegetarian", "seafood", "korean", "japanese", "italian"];
+const POPULAR: NeedId[] = ["michelin", "halal", "vegetarian", "seafood", "korean", "indian"];
 
 /** One colour per craving, used on tiles, card strips and stamps. */
 const TONE: Record<NeedId, { bg: string; fg: string }> = {
+  michelin: { bg: "#c8102e", fg: "#ffffff" },
   halal: { bg: "#2e7d57", fg: "#ffffff" },
   vegetarian: { bg: "#7fae4e", fg: "#ffffff" },
   vietnamese: { bg: "#e9a23b", fg: "#1e2a22" },
@@ -92,7 +95,7 @@ const AREAS = [
 ];
 
 function primaryTone(p: FoodPlace) {
-  const n = p.halal ? "halal" : p.needs[0];
+  const n = p.halal ? "halal" : (p.needs.find((x) => x !== "michelin") ?? p.needs[0]);
   return { need: n, ...TONE[n] };
 }
 
@@ -208,7 +211,7 @@ export default function LocalFoodExperience() {
       {/* ---------- top bar ---------- */}
       <header className="mx-auto flex max-w-[1240px] items-center justify-between px-4 pt-4 md:px-8">
         <Link href="/" className="flex items-center gap-2 text-sm font-bold text-[#1e2a22]">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1e2a22] text-base text-[#f6d48b]">G</span>
+          <Image src="/ar-assets/logo.webp" alt="GoVietStay" width={44} height={44} priority className="h-11 w-11 rounded-full border border-[#e8dcc6] bg-white object-cover" />
           <span>
             GoVietStay <span className="font-normal text-[#5c6b61]">· Local Food</span>
           </span>
@@ -321,8 +324,8 @@ export default function LocalFoodExperience() {
               <dd className={`${s.serif} text-2xl font-bold`}>{NEEDS.length}</dd>
             </div>
             <div>
-              <dt className="text-[#5c6b61]">Checked</dt>
-              <dd className={`${s.serif} text-2xl font-bold`}>Dec 2026</dd>
+              <dt className="text-[#5c6b61]">MICHELIN 2026</dt>
+              <dd className={`${s.serif} text-2xl font-bold`}>{NEED_COUNT.michelin}</dd>
             </div>
           </dl>
         </div>
@@ -341,6 +344,7 @@ export default function LocalFoodExperience() {
             <figcaption className={`${s.serif} mt-2 text-center text-lg italic`}>Hoi An by lantern light</figcaption>
           </figure>
           <span className={`${s.stamp} absolute right-8 top-2 rotate-6 text-[#d9412b]`}>Local team · Da Nang</span>
+          <Image src="/ar-assets/logo.webp" alt="" width={96} height={96} className="absolute bottom-10 right-6 h-24 w-24 rotate-[8deg] rounded-full border-4 border-white object-cover shadow-xl" />
         </div>
       </section>
 
@@ -657,6 +661,7 @@ export default function LocalFoodExperience() {
       </section>
 
       <footer className="mx-auto max-w-[1240px] px-4 pb-28 pt-10 text-center text-sm text-[#5c6b61] md:px-8 lg:pb-10">
+        <Image src="/ar-assets/logo.webp" alt="GoVietStay" width={64} height={64} className="mx-auto mb-3 h-16 w-16 rounded-full border border-[#e8dcc6] object-cover" />
         GoVietStay.com · Da Nang · Hoi An · Hue · Places checked {CHECKED_LABEL}. Sources are named on every place.
       </footer>
 
@@ -760,6 +765,7 @@ function PlaceCard({
                     {HALAL_LABEL[place.halal]}
                   </span>
                 )}
+                {place.michelin && <span className={`${s.stamp} text-[#c8102e]`}>★ {MICHELIN_LABEL[place.michelin]} 2026</span>}
                 {place.pick && <span className={`${s.stamp} text-[#d9412b]`}>GoVietStay pick</span>}
                 {place.popular && <span className={`${s.stamp} text-[#4a4e8c]`}>Loved by travelers</span>}
               </div>
@@ -780,6 +786,7 @@ function PlaceCard({
             </button>
           </div>
           <p className="mt-2 text-sm text-[#5c6b61]">📍 {place.address}</p>
+          {place.hours && <p className="mt-1 text-sm text-[#5c6b61]">🕒 {place.hours}</p>}
           {place.note && <p className="mt-1 text-sm text-[#5c6b61]">{place.note}</p>}
           {place.addressCheck && <p className="mt-1 text-sm font-bold text-[#a0682a]">Sources give different addresses. Check the pin in Maps before you go.</p>}
           <div className="mt-4 flex flex-wrap gap-2">
@@ -824,6 +831,14 @@ function PlaceCard({
               {place.source.label}
             </a>{" "}
             · checked {CHECKED_LABEL}
+            {place.michelin && (
+              <>
+                {" · Distinction: "}
+                <a href={MICHELIN_SOURCE.url} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2">
+                  {MICHELIN_SOURCE.label}
+                </a>
+              </>
+            )}
           </p>
         </div>
       </div>

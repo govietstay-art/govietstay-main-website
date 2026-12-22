@@ -17,6 +17,7 @@
 export type City = "da-nang" | "hoi-an";
 
 export type NeedId =
+  | "michelin"
   | "halal"
   | "vegetarian"
   | "vietnamese"
@@ -41,6 +42,12 @@ export type Need = {
 };
 
 export const NEEDS: Need[] = [
+  {
+    id: "michelin",
+    label: "MICHELIN Guide 2026",
+    emoji: "⭐",
+    keywords: ["michelin", "bib gourmand", "мишлен", "мишлэн", "米其林", "미쉐린", "미슐랭", "ミシュラン", "best restaurant", "top restaurant", "award"],
+  },
   {
     id: "halal",
     label: "Halal",
@@ -150,6 +157,10 @@ export type FoodPlace = {
   pick?: boolean;
   /** Named by two or more independent travel guides. */
   popular?: boolean;
+  /** MICHELIN Guide Vietnam 2026 distinction (Da Nang list, June 2026). */
+  michelin?: "star" | "green" | "bib" | "selected";
+  /** Opening hours exactly as the source gives them. */
+  hours?: string;
   /** Sources disagree on the address: open maps by name and ask guests to check. */
   addressCheck?: boolean;
   source: Source;
@@ -169,6 +180,10 @@ const S = {
   vegHa: { label: "VinWonders, vegetarian in Hoi An (Nov 2025)", url: "https://vinwonders.com/en/wonderpedia/news/vegetarian-restaurants-in-hoi-an/", checked: CHECKED },
   hoiana: { label: "Hoiana, Western restaurants in Hoi An (May 2025)", url: "https://www.hoiana.com/blog/western-restaurants-in-hoi-an", checked: CHECKED },
   indianHa: { label: "Hoi An Day Trip, Indian in Hoi An (Oct 2026)", url: "https://hoiandaytrip.com/best-indian-restaurants-in-hoi-an-old-town/", checked: CHECKED },
+  michelin: { label: "MICHELIN Guide 2026 list, Da Nang tourism portal", url: "https://danangfantasticity.com/en/discovery/complete-guide-to-michelin-recognized-restaurants-in-da-nang-2026", checked: CHECKED },
+  michelinAddr: { label: "Visit Da Nang, MICHELIN 2026 with addresses", url: "https://visitdanang.org/michelin-star-restaurants-in-da-nang/", checked: CHECKED },
+  indianDn: { label: "VinWonders, Indian in Da Nang (Nov 2025)", url: "https://vinwonders.com/en/wonderpedia/news/indian-restaurants-in-da-nang/", checked: CHECKED },
+  spinach: { label: "Spinach guide, Tandoori Trails (Dec 2026)", url: "https://spinach.guide/venues/tandoori-trails-238790/", checked: CHECKED },
   gurutto: { label: "Gurutto Vietnam, Fortune", url: "https://en.gurutto-vietnam.com/detail/6514/index.html", checked: CHECKED },
 } satisfies Record<string, Source>;
 
@@ -177,11 +192,11 @@ const HA: City = "hoi-an";
 
 export const FOOD_PLACES: FoodPlace[] = [
   // ---- GoVietStay team picks (original list, coordinates from the live page) ----
-  { id: "dn-my-quang-hong-van", name: "Mỳ Quảng Sứa Hồng Vân", city: DN, area: "Hai Chau", address: "59 Lê Hồng Phong, Hải Châu", cuisine: "Mì Quảng with jellyfish", needs: ["vietnamese"], geo: { lat: 16.06751, lng: 108.2215 }, pick: true, source: S.gvs },
-  { id: "dn-bun-cha-ca-109", name: "Bún Chả Cá 109", city: DN, area: "Hai Chau", address: "109 Nguyễn Chí Thanh, Hải Châu", cuisine: "Fish cake noodle soup", needs: ["vietnamese", "seafood"], note: "Local breakfast", geo: { lat: 16.07128, lng: 108.22139 }, pick: true, source: S.gvs },
-  { id: "dn-bun-cha-ca-hon", name: "Bún Chả Cá Hờn", city: DN, area: "Hai Chau", address: "113/3 Nguyễn Chí Thanh, Hải Châu", cuisine: "Fish cake noodle soup", needs: ["vietnamese", "seafood"], geo: { lat: 16.0715, lng: 108.22125 }, pick: true, popular: true, source: S.gvs },
-  { id: "dn-banh-xeo-ba-duong", name: "Bánh Xèo Bà Dưỡng", city: DN, area: "Hai Chau", address: "K280/23 Hoàng Diệu, Hải Châu", cuisine: "Crispy pancakes", needs: ["vietnamese"], note: "In a small alley", geo: { lat: 16.06258, lng: 108.2162 }, pick: true, popular: true, source: S.gvs },
-  { id: "dn-nam-danh-seafood", name: "Năm Đảnh Seafood", city: DN, area: "Son Tra", address: "K139/H59/38 Trần Quang Khải, Sơn Trà", cuisine: "Local seafood", needs: ["seafood", "vietnamese"], note: "Hidden in an alley", geo: { lat: 16.07089, lng: 108.2415 }, pick: true, popular: true, source: S.gvs },
+  { id: "dn-my-quang-hong-van", name: "Mỳ Quảng Sứa Hồng Vân", city: DN, area: "Hai Chau", address: "59 Lê Hồng Phong, Hải Châu", cuisine: "Mì Quảng with jellyfish", hours: "6:00 to 13:00 (per source)", michelin: "bib", needs: ["vietnamese", "michelin"], geo: { lat: 16.06751, lng: 108.2215 }, pick: true, source: S.gvs },
+  { id: "dn-bun-cha-ca-109", name: "Bún Chả Cá 109", city: DN, area: "Hai Chau", address: "109 Nguyễn Chí Thanh, Hải Châu", cuisine: "Fish cake noodle soup", michelin: "bib", needs: ["vietnamese", "seafood", "michelin"], note: "Local breakfast", geo: { lat: 16.07128, lng: 108.22139 }, pick: true, source: S.gvs },
+  { id: "dn-bun-cha-ca-hon", name: "Bún Chả Cá Hờn", city: DN, area: "Hai Chau", address: "113/3 Nguyễn Chí Thanh, Hải Châu", cuisine: "Fish cake noodle soup", michelin: "bib", needs: ["vietnamese", "seafood", "michelin"], geo: { lat: 16.0715, lng: 108.22125 }, pick: true, popular: true, source: S.gvs },
+  { id: "dn-banh-xeo-ba-duong", name: "Bánh Xèo Bà Dưỡng", city: DN, area: "Hai Chau", address: "K280/23 Hoàng Diệu, Hải Châu", cuisine: "Crispy pancakes", michelin: "selected", needs: ["vietnamese", "michelin"], note: "In a small alley", geo: { lat: 16.06258, lng: 108.2162 }, pick: true, popular: true, source: S.gvs },
+  { id: "dn-nam-danh-seafood", name: "Năm Đảnh Seafood", city: DN, area: "Son Tra", address: "K139/H59/38 Trần Quang Khải, Sơn Trà", cuisine: "Local seafood", michelin: "selected", needs: ["seafood", "vietnamese", "michelin"], note: "Hidden in an alley", geo: { lat: 16.07089, lng: 108.2415 }, pick: true, popular: true, source: S.gvs },
   { id: "dn-cho-con", name: "Chợ Cồn", city: DN, area: "Hai Chau", address: "290 Hùng Vương, Hải Châu", cuisine: "Market food stalls", needs: ["vietnamese"], geo: { lat: 16.06802, lng: 108.21433 }, pick: true, source: S.gvs },
   { id: "ha-cao-lau-thanh", name: "Cao Lầu Thanh", city: HA, area: "Old Town", address: "26 Thái Phiên, Hội An", cuisine: "Cao lầu noodles", needs: ["vietnamese"], geo: { lat: 15.87992, lng: 108.32844 }, pick: true, source: S.gvs },
   { id: "ha-com-ga-ba-buoi", name: "Cơm Gà Bà Buội", city: HA, area: "Old Town", address: "22 Phan Châu Trinh, Hội An", cuisine: "Hoi An chicken rice", needs: ["vietnamese"], geo: { lat: 15.87855, lng: 108.32884 }, pick: true, source: S.gvs },
@@ -191,10 +206,59 @@ export const FOOD_PLACES: FoodPlace[] = [
   { id: "ha-madam-khanh", name: "Madam Khanh", city: HA, area: "Old Town", address: "115 Trần Cao Vân, Hội An", cuisine: "Bánh mì", needs: ["vietnamese"], geo: { lat: 15.88152, lng: 108.32712 }, pick: true, source: S.gvs },
   { id: "dn-limoncello", name: "Limoncello", city: DN, area: "Hai Chau", address: "187 Trần Phú, Hải Châu", cuisine: "Italian", needs: ["italian"], geo: { lat: 16.0662, lng: 108.22322 }, pick: true, source: S.gvs },
   { id: "dn-red-sky", name: "Red Sky Steakhouse", city: DN, area: "Hai Chau", address: "248 Trần Phú, Hải Châu", cuisine: "Steakhouse", needs: ["american"], geo: { lat: 16.06395, lng: 108.2233 }, pick: true, source: S.gvs },
-  { id: "dn-olivias", name: "Olivia’s Prime Steakhouse", city: DN, area: "Hai Chau", address: "74 Bạch Đằng, Hải Châu", cuisine: "Steakhouse", needs: ["american"], geo: { lat: 16.0706, lng: 108.22472 }, pick: true, popular: true, source: S.gvs },
+  { id: "dn-olivias", name: "Olivia’s Prime Steakhouse", city: DN, area: "Hai Chau", address: "74 Bạch Đằng, Hải Châu", cuisine: "Steakhouse", michelin: "selected", needs: ["american", "michelin"], geo: { lat: 16.0706, lng: 108.22472 }, pick: true, popular: true, source: S.gvs },
   { id: "dn-cucina-luca", name: "Cucina Luca", city: DN, area: "An Thuong", address: "05 An Thượng 7, Ngũ Hành Sơn", cuisine: "Italian", needs: ["italian"], geo: { lat: 16.0495, lng: 108.2447 }, pick: true, popular: true, source: S.western },
   { id: "dn-chops", name: "Chops Da Nang", city: DN, area: "An Thuong", address: "An Thượng area, Ngũ Hành Sơn", cuisine: "Burgers", needs: ["american"], geo: { lat: 16.049, lng: 108.2442 }, pick: true, source: S.gvs },
   { id: "dn-my-casa", name: "My Casa", city: DN, area: "Son Tra", address: "53 Morrison, Sơn Trà", cuisine: "Spanish & Mediterranean", needs: ["european"], geo: { lat: 16.07453, lng: 108.23665 }, pick: true, popular: true, source: S.gvs },
+
+  // ---- MICHELIN Guide Vietnam 2026, Da Nang (distinction per the city tourism portal, address per Visit Da Nang) ----
+  { id: "dn-nen", name: "Nén Danang", city: DN, area: "My An", address: "16 Mỹ Đa Tây 2, Ngũ Hành Sơn", cuisine: "Contemporary Vietnamese tasting menu", michelin: "green", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-the-temptation", name: "The Temptation", city: DN, area: "An Hai", address: "125 Hồ Nghinh, An Hải", cuisine: "French contemporary", michelin: "selected", needs: ["european", "michelin"], source: S.michelinAddr },
+  { id: "dn-luk-lak", name: "Luk Lak", city: DN, area: "Hai Chau", address: "28 Bạch Đằng, Hải Châu", cuisine: "Vietnamese classics by the river", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-madame-lan", name: "Madame Lân", city: DN, area: "Hai Chau", address: "4 Bạch Đằng, Hải Châu", cuisine: "Dishes from every region of Vietnam", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-bep-cuon", name: "Bếp Cuốn", city: DN, area: "An Hai", address: "31-33 Trần Bạch Đằng, An Hải", cuisine: "Vietnamese rolls and wraps", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-be-ni-2", name: "Bé Ni 2", city: DN, area: "An Hai", address: "228 Võ Nguyên Giáp, An Hải", cuisine: "Rice dishes by day, shellfish at night", michelin: "bib", hours: "Open 24/7 (per source)", needs: ["seafood", "vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-my-hanh-seafood", name: "Mỹ Hạnh Seafood", city: DN, area: "An Hai", address: "3-5 Võ Nguyên Giáp, An Hải", cuisine: "Beachfront seafood", michelin: "selected", needs: ["seafood", "michelin"], source: S.michelinAddr },
+  { id: "dn-be-man", name: "Bé Mặn", city: DN, area: "Son Tra", address: "Lot 9, Võ Nguyên Giáp, Sơn Trà", cuisine: "Seafood", michelin: "selected", needs: ["seafood", "michelin"], source: S.michelinAddr },
+  { id: "dn-moc-quan", name: "Mộc Quán Seafood", city: DN, area: "An Hai", address: "26 Tô Hiến Thành, An Hải", cuisine: "Seafood, lobster in garlic butter", michelin: "selected", needs: ["seafood", "michelin"], source: S.michelinAddr },
+  { id: "dn-mi-quang-1a", name: "Mì Quảng 1A", city: DN, area: "Hai Chau", address: "1A Hải Phòng, Hải Châu", cuisine: "Mì Quảng with pork, shrimp and chicken", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-mi-quang-co-sau", name: "Mỳ Quảng Cô Sáu", city: DN, area: "An Hai", address: "397 Trần Hưng Đạo, An Hải", cuisine: "Mì Quảng with rice-paper pork belly", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-nu-do-kitchen", name: "Nu Đồ Kitchen", city: DN, area: "My An", address: "11/1 Lưu Quang Thuận, Ngũ Hành Sơn", cuisine: "Four kinds of Mì Quảng", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-bun-cha-ca-ba-hoa", name: "Bún Chả Cá Bà Hoa", city: DN, area: "Hai Chau", address: "27 Lê Hồng Phong, Hải Châu", cuisine: "Fish cake noodle soup", michelin: "selected", needs: ["vietnamese", "seafood", "michelin"], source: S.michelinAddr },
+  { id: "dn-bun-rieu-cua-39", name: "Bún Riêu Cua 39", city: DN, area: "Hai Chau", address: "39 Lê Hồng Phong, Hải Châu", cuisine: "Crab noodle soup", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-ba-dong", name: "Bà Đông", city: DN, area: "Hai Chau", address: "Hải Châu (sources give two addresses)", cuisine: "Noodles with fish-sauce dressing", michelin: "bib", addressCheck: true, needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-banh-canh-yen", name: "Bánh Canh Yến", city: DN, area: "Hai Chau", address: "253 Nguyễn Hoàng, Hải Châu", cuisine: "Thick bánh canh noodle soup", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-bun-bo-ba-thuong", name: "Bún Bò Huế Bà Thương", city: DN, area: "Hai Chau", address: "23 Trần Quốc Toản, Hải Châu", cuisine: "Spicy lemongrass beef noodle soup", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-le-gia-khang", name: "Lê Gia Khang", city: DN, area: "My An", address: "19 Lê Quang Đạo, Ngũ Hành Sơn", cuisine: "Huế-style beef noodle soup", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-bun-bo-ba-roi", name: "Bún Bò Bà Rơi", city: DN, area: "Hoa Cuong", address: "5 Phan Thanh Tài, Hòa Cường", cuisine: "Huế-style beef noodle soup", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-bun-bo-ba-dieu", name: "Bún Bò Bà Diệu", city: DN, area: "Thanh Khe", address: "17 Trần Tống, Thanh Khê", cuisine: "Beef noodle soup", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-banh-xeo-76", name: "Bánh Xèo 76", city: DN, area: "My An", address: "85A Lê Văn Hưu, Ngũ Hành Sơn", cuisine: "Bánh xèo and charcoal-grilled pork", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-banh-xeo-co-ba", name: "Bánh Xèo Tôm Nhảy Cô Ba", city: DN, area: "Hoa Cuong", address: "248 Trưng Nữ Vương, Hòa Cường", cuisine: "Thin bánh xèo with shrimp", michelin: "bib", needs: ["vietnamese", "seafood", "michelin"], source: S.michelinAddr },
+  { id: "dn-nam-hien", name: "Năm Hiền", city: DN, area: "Thanh Khe", address: "46 Phan Thanh, Thanh Khê", cuisine: "Crispy bánh xèo with beef, squid or shrimp", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-banh-beo-banh-dap", name: "Bánh Bèo – Bánh Đập", city: DN, area: "Hai Chau", address: "251 Phan Châu Trinh, Hải Châu", cuisine: "Central Vietnamese rice cakes", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-di-hoa", name: "Dì Hoa", city: DN, area: "Hoa Cuong", address: "62/2A Núi Thành, Hòa Cường", cuisine: "Da Nang rice-paper snacks", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-phu-hong", name: "Phú Hồng", city: DN, area: "Hai Chau", address: "19 Yên Bái, Hải Châu", cuisine: "Grilled pork noodles", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-quan-nhan", name: "Quán Nhân", city: DN, area: "My An", address: "83 Phan Tứ, Ngũ Hành Sơn", cuisine: "Duck porridge", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-co-chu-nho", name: "Cô Chủ Nhỏ", city: DN, area: "My An", address: "36 Phan Tứ, Ngũ Hành Sơn", cuisine: "Duck porridge and poached duck", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-ba-vui", name: "Bà Vui", city: DN, area: "Hai Chau", address: "55 Lê Hồng Phong, Hải Châu", cuisine: "Chicken noodle soup and chicken sticky rice", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-que-xua", name: "Quê Xưa", city: DN, area: "Hoa Cuong", address: "165-167 Núi Thành, Hòa Cường", cuisine: "Local Vietnamese restaurant", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-an-thoi", name: "Ăn Thôi", city: DN, area: "Hai Chau", address: "Hải Châu (sources give two addresses)", cuisine: "Vietnamese home cooking", michelin: "bib", addressCheck: true, needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-thia-go", name: "Thìa Gỗ", city: DN, area: "My An", address: "53 Phan Thúc Duyện, Ngũ Hành Sơn", cuisine: "Phở in clear beef-bone broth", michelin: "bib", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-com-ga-lan", name: "Cơm Gà Lan", city: DN, area: "Hoa Cuong", address: "520 Trưng Nữ Vương, Hòa Cường", cuisine: "Chicken rice", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-shamballa", name: "Shamballa", city: DN, area: "An Hai", address: "277 Trần Hưng Đạo, An Hải", cuisine: "Vegetarian", michelin: "bib", needs: ["vegetarian", "michelin"], source: S.michelinAddr },
+  { id: "dn-ngoc-chi", name: "Ngọc Chi Vegetarian", city: DN, area: "Hoa Cuong", address: "202 Hoàng Diệu, Hòa Cường", cuisine: "Vegetarian Vietnamese", michelin: "bib", needs: ["vegetarian", "vietnamese", "michelin"], source: S.michelinAddr },
+  { id: "dn-rang", name: "Rang", city: DN, area: "My An", address: "384 Võ Nguyên Giáp, Ngũ Hành Sơn", cuisine: "Indian, known for biryani", michelin: "bib", needs: ["indian", "michelin"], source: S.michelinAddr },
+  { id: "dn-indian-aroma", name: "Indian Aroma", city: DN, area: "My An", address: "69 Hoài Thanh, Ngũ Hành Sơn", cuisine: "Northern Indian", michelin: "bib", needs: ["indian", "michelin"], source: S.michelinAddr },
+
+  // ---- Indian (more) ----
+  { id: "dn-tandoori-trails", name: "Tandoori Trails", city: DN, area: "An Thuong", address: "52 An Thượng 29, Ngũ Hành Sơn", cuisine: "North & South Indian: tandoori, biryani, dosa", hours: "11:00 to 23:30 daily (per source)", note: "The GoVietStay team ate here in December 2026", pick: true, needs: ["indian"], source: S.spinach },
+  { id: "dn-himalaya", name: "Himalaya Indian Restaurant", city: DN, area: "An Thuong", address: "12 An Thượng 5, Ngũ Hành Sơn", cuisine: "Indian, vegetarian and vegan friendly", needs: ["indian", "vegetarian"], source: S.indianDn },
+  { id: "dn-gujarat", name: "Gujarat Indian Restaurant", city: DN, area: "My An", address: "39-41 Đỗ Bá, Ngũ Hành Sơn", cuisine: "100% vegetarian Indian (per source)", needs: ["indian", "vegetarian"], source: S.indianDn },
+  { id: "dn-mumtaz", name: "Mumtaz Indian Restaurant", city: DN, area: "An Thuong", address: "4 An Thượng 6, Ngũ Hành Sơn", cuisine: "Indian", halal: "options", note: "Described as halal by the source; please confirm", needs: ["indian", "halal"], source: S.indianDn },
+  { id: "dn-maharaja", name: "Maharaja Indian Restaurant", city: DN, area: "An Thuong", address: "9 An Thượng 2, Ngũ Hành Sơn", cuisine: "North Indian", needs: ["indian", "vegetarian"], source: S.indianDn },
+  { id: "dn-vedas-kitchen", name: "Veda’s Kitchen", city: DN, area: "An Thuong", address: "29 An Thượng 3, Ngũ Hành Sơn", cuisine: "Indian", needs: ["indian"], source: S.indianDn },
+  { id: "dn-patakka", name: "Patakka Indian Restaurant", city: DN, area: "My An", address: "73 Trần Bạch Đằng, Ngũ Hành Sơn", cuisine: "Indian", needs: ["indian", "vegetarian"], source: S.indianDn },
+  { id: "dn-maazi", name: "MAAZI Da Nang", city: DN, area: "Hai Chau", address: "264 Trần Phú, Hải Châu", cuisine: "Indian", needs: ["indian"], source: S.indianDn },
 
   // ---- Halal (wording per source; confirm before going) ----
   { id: "dn-yalla-halal", name: "Yalla Halal Restaurant", city: DN, area: "An Hai", address: "393 Trần Hưng Đạo, An Hải", cuisine: "Arabic & Vietnamese", needs: ["halal", "middle-eastern", "vietnamese"], halal: "certified", note: "Halal Vietnam certificate valid to May 2027 (per source)", source: S.halalNavi },
@@ -254,9 +318,9 @@ export const FOOD_PLACES: FoodPlace[] = [
   // ---- Italian & European ----
   { id: "dn-pizza-4ps", name: "Pizza 4P’s", city: DN, area: "Hai Chau", address: "8 Hoàng Văn Thụ, Hải Châu", cuisine: "Neapolitan-style pizza", needs: ["italian"], popular: true, source: S.foodtrippers },
   { id: "dn-torino", name: "Torino Restaurant & Bakery", city: DN, area: "An Thuong", address: "164 Châu Thị Vĩnh Tế, Ngũ Hành Sơn", cuisine: "Italian", needs: ["italian"], source: S.foodtrippers },
-  { id: "dn-si-dining", name: "Si Dining", city: DN, area: "Khue My", address: "1 Giang Châu 2, Ngũ Hành Sơn", cuisine: "Italian fine dining", needs: ["italian", "european"], source: S.western },
-  { id: "dn-le-comptoir", name: "Le Comptoir", city: DN, area: "My An", address: "16 Chế Lan Viên, Ngũ Hành Sơn", cuisine: "French", needs: ["european"], source: S.western },
-  { id: "dn-la-maison-1888", name: "La Maison 1888", city: DN, area: "Son Tra", address: "InterContinental, Sơn Trà Peninsula", cuisine: "French fine dining", needs: ["european"], source: S.foodtrippers },
+  { id: "dn-si-dining", name: "Si Dining", city: DN, area: "Khue My", address: "1 Giang Châu 2, Ngũ Hành Sơn", cuisine: "Italian fine dining", michelin: "selected", needs: ["italian", "european", "michelin"], source: S.western },
+  { id: "dn-le-comptoir", name: "Le Comptoir", city: DN, area: "My An", address: "16 Chế Lan Viên, Ngũ Hành Sơn", cuisine: "French", michelin: "selected", needs: ["european", "michelin"], source: S.western },
+  { id: "dn-la-maison-1888", name: "La Maison 1888", city: DN, area: "Son Tra", address: "InterContinental, Sơn Trà Peninsula", cuisine: "French fine dining", michelin: "star", needs: ["european", "michelin"], source: S.foodtrippers },
   { id: "dn-the-gypsy", name: "The Gypsy", city: DN, area: "Hai Chau", address: "Rooftop, New Orient Hotel, 20 Đống Đa, Hải Châu", cuisine: "Modern Mediterranean", needs: ["european"], source: S.western },
   { id: "dn-caliz", name: "Cáliz Wine Bar", city: DN, area: "An Thuong", address: "47-49 An Thượng 3, Ngũ Hành Sơn", cuisine: "Spanish wine bar & tapas", needs: ["european"], source: S.western },
   { id: "dn-seedeats", name: "seedeats", city: DN, area: "An Hai", address: "139 Chính Hữu, An Hải", cuisine: "Mediterranean healthy brunch", needs: ["european", "coffee"], source: S.western },
@@ -290,7 +354,7 @@ export const FOOD_PLACES: FoodPlace[] = [
   // ---- More Vietnamese & coffee ----
   { id: "dn-mi-quang-ba-mua", name: "Mì Quảng Bà Mua", city: DN, area: "An Thuong", address: "40 Ngũ Hành Sơn, Bắc Mỹ Phú", cuisine: "Mì Quảng", needs: ["vietnamese"], source: S.foodtrippers },
   { id: "dn-com-ga-a-hai", name: "Cơm Gà A Hải", city: DN, area: "Hai Chau", address: "94-100 Thái Phiên, Hải Châu", cuisine: "Chicken rice", needs: ["vietnamese"], source: S.foodtrippers },
-  { id: "dn-bep-hen", name: "Bếp Hên", city: DN, area: "Hai Chau", address: "47 Lê Hồng Phong, Hải Châu", cuisine: "Vietnamese home cooking", needs: ["vietnamese"], source: S.foodtrippers },
+  { id: "dn-bep-hen", name: "Bếp Hên", city: DN, area: "Hai Chau", address: "47 Lê Hồng Phong, Hải Châu", cuisine: "Vietnamese home cooking", michelin: "selected", needs: ["vietnamese", "michelin"], source: S.foodtrippers },
   { id: "dn-noi-cafe", name: "Nối Cafe", city: DN, area: "Hai Chau", address: "K113/18 Nguyễn Chí Thanh, Hải Châu", cuisine: "Egg coffee", needs: ["coffee"], source: S.foodtrippers },
   { id: "dn-gold-star", name: "Gold Star Coffee", city: DN, area: "Hai Chau", address: "16 Thái Phiên, Hải Châu", cuisine: "Coffee", needs: ["coffee"], source: S.foodtrippers },
   { id: "dn-brewman", name: "Brewman Coffee Concept", city: DN, area: "Hai Chau", address: "21 Thái Phiên, Hải Châu", cuisine: "Specialty coffee", needs: ["coffee"], source: S.foodtrippers },
@@ -306,6 +370,14 @@ export const HALAL_LABEL: Record<HalalLevel, string> = {
   options: "Halal options",
   reported: "Halal reported by visitors",
 };
+
+export const MICHELIN_LABEL: Record<NonNullable<FoodPlace["michelin"]>, string> = {
+  star: "MICHELIN Star",
+  green: "MICHELIN Green Star",
+  bib: "MICHELIN Bib Gourmand",
+  selected: "MICHELIN Selected",
+};
+export const MICHELIN_SOURCE = S.michelin;
 
 export const CITY_LABEL: Record<City, string> = { "da-nang": "Da Nang", "hoi-an": "Hoi An" };
 
@@ -324,7 +396,7 @@ export function normalize(text: string) {
 const NEED_INDEX = NEEDS.map((n) => ({ id: n.id, words: n.keywords.map(normalize).filter((w) => w.length > 1) }));
 
 /** Generic food words: they pick a need but say nothing about a specific place name. */
-const NEED_WORDS = new Set(["food", "restaurant", "cafe", "halal", "vegan", "pizza", "burger", "sushi", "pho", "bbq", "korean", "japanese", "chinese", "indian", "italian", "seafood", "coffee", "taco", "tacos", "mexican"]);
+const NEED_WORDS = new Set(["food", "restaurant", "cafe", "halal", "vegan", "pizza", "burger", "sushi", "pho", "bbq", "korean", "japanese", "chinese", "indian", "italian", "seafood", "coffee"]);
 
 /** Which needs a free-text query asks for. Short words must match a whole word. */
 export function needsFromQuery(query: string): NeedId[] {
@@ -367,11 +439,12 @@ export function searchPlaces({ query, needs, city }: SearchInput): SearchResult 
   const qWords = q.split(" ").filter((w) => w.length > 1);
   const nameHit = (p: FoodPlace) => {
     const n = normalize(`${p.name} ${p.cuisine}`).replace(/-/g, " ");
-    return qWords.length > 0 && qWords.some((w) => !NEED_WORDS.has(w) && n.includes(w)) ? 10 : 0;
+    const words = ` ${n} `;
+    return qWords.filter((w) => !NEED_WORDS.has(w) && (w.length > 2 ? n.includes(w) : words.includes(` ${w} `))).length * 6;
   };
   const rank = (p: FoodPlace) =>
     nameHit(p) +
-    (p.halal === "certified" && active.includes("halal") ? 4 : 0) + (p.pick ? 2 : 0) + (p.popular ? 1 : 0) + (p.addressCheck ? -1 : 0);
+    (p.halal === "certified" && active.includes("halal") ? 4 : 0) + (p.pick ? 2 : 0) + (p.michelin ? 1.5 : 0) + (p.popular ? 1 : 0) + (p.addressCheck ? -1 : 0);
   places = [...places].sort((a, b) => rank(b) - rank(a));
   return { places, matchedNeeds: active, matchedByName, unmatched };
 }
