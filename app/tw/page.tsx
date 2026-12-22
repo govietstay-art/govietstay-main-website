@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["越南自由行", "峴港自由行", "富國島自由行", "越南包車", "峴港包車", "越南機場接送", "越南親子旅遊", "越南私人行程", "胡志明市自由行", "美奈"],
-  alternates: { canonical: CANONICAL, languages: { "zh-TW": CANONICAL } },
+  alternates: { canonical: CANONICAL, languages: hreflangFor(CANONICAL, { "zh-TW": CANONICAL }) },
   openGraph: {
     type: "website",
     locale: "zh_TW",

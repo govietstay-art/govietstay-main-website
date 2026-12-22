@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type {Metadata} from "next";
 import Image from "next/image";
 import {kazakhstanSeoPages} from "../../lib/kazakhstanSeoPages";
@@ -14,7 +15,7 @@ import {
 } from "../../lib/markets/kazakhstan/hub";
 
 // SEO contract unchanged from the indexed version (title, description, canonical, hreflang, robots, FAQPage schema).
-export const metadata:Metadata={title:{absolute:"Вьетнам из Казахстана: Дананг, Фукуок и экскурсии | GoVietStay"},description:"Вьетнам из Казахстана: как выбрать Дананг или Фукуок, проверить въезд, встретить рейс из Алматы или Астаны и заказать экскурсии с поддержкой на русском.",alternates:{canonical:"https://www.govietstay.com/kz",languages:{"ru-KZ":"https://www.govietstay.com/kz"}},robots:{index:true,follow:true}};
+export const metadata:Metadata={title:{absolute:"Вьетнам из Казахстана: Дананг, Фукуок и экскурсии | GoVietStay"},description:"Вьетнам из Казахстана: как выбрать Дананг или Фукуок, проверить въезд, встретить рейс из Алматы или Астаны и заказать экскурсии с поддержкой на русском.",alternates:{canonical:"https://www.govietstay.com/kz",languages:hreflangFor("https://www.govietstay.com/kz", {"ru-KZ":"https://www.govietstay.com/kz"})},robots:{index:true,follow:true}};
 
 const wa=kazakhstanWhatsapp;
 const by=(slug:string)=>kazakhstanSeoPages.find(p=>p.slug===slug)!;

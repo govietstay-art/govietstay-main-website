@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import JsonLd from "../../../components/JsonLd";
@@ -64,10 +65,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       en: canonical,
       ru: `${BASE_URL}/ru/cruise-port-shore-excursions`,
-    },
+    }),
   },
   robots: { index: true, follow: true },
   openGraph: {

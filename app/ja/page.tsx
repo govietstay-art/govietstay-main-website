@@ -1,10 +1,11 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import JapaneseLanding, { type JapaneseLandingConfig } from "./_shared/JapaneseLanding";
 
 export const metadata: Metadata = {
   title: { absolute: "ベトナム旅行 日本語ガイド｜ダナン・ホイアン・フエ・フーコック | GoVietStay" },
   description: "日本からベトナム旅行を計画する方向けの現地ガイド。ダナン、ホイアン、フエ、フーコックの移動、天候、旅程、プライベートツアー、空港送迎を現地チームが案内します。",
-  alternates: { canonical: "https://www.govietstay.com/ja" },
+  alternates: { canonical: "https://www.govietstay.com/ja", languages: hreflangFor("https://www.govietstay.com/ja") },
   robots: { index: true, follow: true },
   openGraph: { type: "website", locale: "ja_JP", url: "https://www.govietstay.com/ja", title: "GoVietStay 日本語｜ベトナム現地旅行サポート", description: "ダナン・ホイアン・フエ・フーコックを無理なくつなぐ日本語旅行ガイド。", siteName: "GoVietStay", images: [{ url: "https://www.govietstay.com/brand/govietstay-official-logo.jpg", alt: "GoVietStay" }] }
 };

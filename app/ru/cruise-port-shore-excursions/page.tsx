@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
@@ -68,10 +69,10 @@ export const metadata: Metadata = ruShare("/ru/cruise-port-shore-excursions", {
   ],
   alternates: {
     canonical,
-    languages: {
+    languages: hreflangFor(canonical, {
       en: `${BASE_URL}/en/cruise-port-shore-excursions`,
       ru: canonical,
-    },
+    }),
   },
   robots: { index: true, follow: true },
   openGraph: {

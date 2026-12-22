@@ -19,6 +19,7 @@ import { POLICY_META, POLICY_ORDER } from "../lib/policies";
 import { policyLocales, policyPath } from "../lib/policyI18n";
 
 import { germanSeoPages } from "./de/seo";
+import { withHreflang } from "../lib/seo/hreflangClusters";
 import { getGermanForEnglish, getEnglishForGerman } from "../lib/seo/germanPairs";
 const BASE_URL = "https://www.govietstay.com";
 const SITE_UPDATED = new Date("2026-08-22T00:00:00.000Z");
@@ -552,6 +553,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "phu-quoc-with-family",
     "phu-quoc-itinerary-3d2n-4d3n",
     "best-time-to-visit-phu-quoc",
+    "where-to-stay-phu-quoc",
+    "phu-quoc-private-tour",
+    "phu-quoc-snorkeling",
+    "phu-quoc-sunset-town",
+    "phu-quoc-vinwonders-vs-safari",
+    "phu-quoc-rach-vem-starfish-beach",
   ].map((slug) => ({
     url: `${BASE_URL}/travel/${slug}`,
     lastModified: new Date("2026-09-11T00:00:00.000Z"),
@@ -642,7 +649,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: connectLanguages },
   }));
 
-  return [
+  return withHreflang([
     ...corePages,
     ...policyPages,
     ...connectPages,
@@ -662,5 +669,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...germanPages,
     ...arabicPages,
     ...secretPages,
-  ];
+  ]);
 }

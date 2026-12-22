@@ -1,3 +1,4 @@
+import { hreflangFor } from "../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import JsonLd from "./JsonLd";
 import { chinaMarketConfig } from "../lib/chinaMarketConfig";
@@ -29,7 +30,7 @@ faq:[["可以在船邊接送嗎？","不一定。須遵守港口安保與通行�
 quote:"提供以下資料，取得私人行程報價",details:"船名／日期／港口／抵港時間／最晚登船時間／成人與兒童人數／語言／想去的景點",qr:"使用 LINE 聯繫在地團隊。",drive:"車程僅供規劃參考，受天氣、交通及港口手續影響。",review:"查看在地團隊評價"
 }};
 export function cruiseMetadata(m: keyof typeof copy): Metadata {
-const c=copy[m];return {title:{absolute:c.title},description:c.desc,alternates:{canonical:base+paths[m],languages},robots:{index:true,follow:true},openGraph:{title:c.title,description:c.desc,url:base+paths[m],type:"website",locale:m==="cn"?"zh_CN":"zh_TW",siteName:"GoVietStay",images:[base+"/tour/cruise.jpg"]}};
+const c=copy[m];return {title:{absolute:c.title},description:c.desc,alternates:{canonical:base+paths[m],languages:hreflangFor(base+paths[m],languages)},robots:{index:true,follow:true},openGraph:{title:c.title,description:c.desc,url:base+paths[m],type:"website",locale:m==="cn"?"zh_CN":"zh_TW",siteName:"GoVietStay",images:[base+"/tour/cruise.jpg"]}};
 }
 export default function Cruise2027({market}:{market:keyof typeof copy}){
 const c=copy[market],cn=market==="cn";

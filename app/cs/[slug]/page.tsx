@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type {Metadata} from "next";
 import Image from "next/image";
@@ -11,7 +12,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
  if(!p)return {robots:{index:false}};
  const url=BASE+"/cs/"+p.slug;
  const imageUrl=p.image.startsWith("https://")?p.image:BASE+p.image;
- return {title:{absolute:p.title+" | GoVietStay"},description:p.meta,alternates:{canonical:url,languages:{"cs-CZ":url}},robots:{index:true,follow:true},openGraph:{type:"article",locale:"cs_CZ",url,title:p.title,description:p.meta,siteName:"GoVietStay",images:[{url:lightPreviewImage(imageUrl),alt:p.imageAlt}]},twitter:{card:"summary_large_image",title:p.title,description:p.meta,images:[lightPreviewImage(imageUrl)]}};
+ return {title:{absolute:p.title+" | GoVietStay"},description:p.meta,alternates:{canonical:url,languages:hreflangFor(url, {"cs-CZ":url})},robots:{index:true,follow:true},openGraph:{type:"article",locale:"cs_CZ",url,title:p.title,description:p.meta,siteName:"GoVietStay",images:[{url:lightPreviewImage(imageUrl),alt:p.imageAlt}]},twitter:{card:"summary_large_image",title:p.title,description:p.meta,images:[lightPreviewImage(imageUrl)]}};
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const p=getCzechGuide(slug);if(!p)notFound();

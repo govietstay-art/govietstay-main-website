@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import GermanLanding, { type GermanLandingConfig } from "../../_shared/GermanLanding";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Phú Quốc mit Kindern: Familienurlaub | GoVietStay",
   description: "Phú Quốc mit Kindern: Hotelregion, Strand, Safari, Inseln, Pausen und private Tagesplanung für Familien mit Baby oder Kleinkind.",
   keywords: ["Phu Quoc mit Kindern", "Phu Quoc mit Kleinkind", "Phu Quoc mit Baby", "Phu Quoc Familienurlaub", "Phu Quoc Familie"],
-  alternates: { canonical: "https://www.govietstay.com/de/phu-quoc/mit-kindern", languages: { "de-DE": "https://www.govietstay.com/de/phu-quoc/mit-kindern", en: "https://www.govietstay.com/travel/phu-quoc-with-family" } },
+  alternates: { canonical: "https://www.govietstay.com/de/phu-quoc/mit-kindern", languages: hreflangFor("https://www.govietstay.com/de/phu-quoc/mit-kindern", { "de-DE": "https://www.govietstay.com/de/phu-quoc/mit-kindern", en: "https://www.govietstay.com/travel/phu-quoc-with-family" }) },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",

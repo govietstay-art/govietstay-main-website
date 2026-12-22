@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import { RuBar, RuFooter, ruStyles } from "../../../../components/ru/RuShell";
@@ -18,7 +19,7 @@ export const metadata: Metadata = ruShare("/ru/tours/phu-quoc", {
   description: seoDescription,
   alternates: {
     canonical,
-    languages: { en: english, ru: canonical, "x-default": english },
+    languages: hreflangFor(canonical, { en: english, ru: canonical, "x-default": english }),
   },
   openGraph: {
     title: seoTitle,

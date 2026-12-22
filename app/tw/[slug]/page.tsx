@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ogImage = guide.slug.startsWith("phu-quoc") ? "https://www.govietstay.com/og/phu-quoc.jpg" : topicPreviewImageUrl(guide.slug,guide.title);
   return {
     title: guide.title, description: guide.description, keywords: guide.keywords,
-    alternates: { canonical, languages: { "zh-TW": canonical } },
+    alternates: { canonical, languages: hreflangFor(canonical, { "zh-TW": canonical }) },
     openGraph: { type:"article", locale:"zh_TW", url:canonical, siteName:"GoVietStay", title:guide.title, description:guide.description,
       images:[{url:ogImage,width:1200,height:630,alt:`${guide.h1} - GoVietStay`}] },
     twitter:{card:"summary_large_image",title:guide.title,description:guide.description,images:[ogImage]},

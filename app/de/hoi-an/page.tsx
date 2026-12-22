@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import GermanLanding, { type GermanLandingConfig } from "../_shared/GermanLanding";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Hội An Sehenswürdigkeiten & Tipps | GoVietStay",
   description: "Hội An Sehenswürdigkeiten auf Deutsch: Altstadt, beste Tageszeit, Umgebung, Essen und sinnvolle Kombinationen ab Đà Nẵng.",
   keywords: ["Hoi An Sehenswürdigkeiten", "Hoi An Altstadt Sehenswürdigkeiten", "Hoi An Umgebung", "Hoi An Tagesausflug", "Da Nang Hoi An Sehenswürdigkeiten", "Hoi An Sightseeing"],
-  alternates: { canonical: "https://www.govietstay.com/de/hoi-an" },
+  alternates: { canonical: "https://www.govietstay.com/de/hoi-an", languages: hreflangFor("https://www.govietstay.com/de/hoi-an") },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",

@@ -125,7 +125,8 @@ try{
  }
  for (const [path,otherLang] of [["/cn","zh-TW"],["/ko","ru"],["/tr","en"],["/ph","en"]]) {
    const source=html[routes.findIndex(row=>row[0]===path)];
-   assert.ok(!hasSeoLink(source,"alternate",{hrefLang:otherLang}),path+": nonreciprocal "+otherLang+" alternate still declared");
+   // Market homepages form one reciprocal group (lib/seo/hreflangClusters.ts); full check: check-hreflang-clusters.mjs.
+   assert.ok(hasSeoLink(source,"alternate",{hrefLang:otherLang}),path+": missing "+otherLang+" homepage alternate");
  }
  console.log(`PASS: ${routes.length} server-rendered locale routes, canonical, sitemap and local food OG.`);
 }catch(error){console.error(error);console.error("Server tail: "+output.slice(-2000));process.exitCode=1;

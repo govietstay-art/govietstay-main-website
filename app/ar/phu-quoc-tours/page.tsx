@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import ArabicTourCatalogPage from "../_components/ArabicTourCatalogPage";
 
@@ -6,7 +7,7 @@ const url = "https://www.govietstay.com/ar/phu-quoc-tours";
 export const metadata: Metadata = {
   title: "جولات فو كوك 2026–2027 | 10 رحلات وأسعار | GoVietStay",
   description: "قارن 10 جولات فو كوك: 3 جزر، 4 جزر وهون ثوم، غروب وصيد الحبار، يخت فاخر، شمال الجزيرة والمزيد. أسعار مرجعية ودعم واتساب.",
-  alternates: { canonical: url },
+  alternates: { canonical: url, languages: hreflangFor(url) },
   openGraph: {
     title: "جولات فو كوك | احجز جولة يومية مع GoVietStay",
     description: "10 تجارب فو كوك في صفحة واحدة مع الأسعار المرجعية، التوقيت وما يناسب العائلات.",

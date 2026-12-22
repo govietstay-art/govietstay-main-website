@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JapaneseDetailPage from "../../_shared/JapaneseDetailPage";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: page.seoTitle },
     description: page.seoDescription,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflangFor(url) },
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",

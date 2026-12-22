@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     "Central Vietnam heritage train",
     "Kết nối di sản miền Trung",
   ],
-  alternates: { canonical: URL, languages: { en: URL, ru: RUSSIAN_URL, "x-default": URL } },
+  alternates: { canonical: URL, languages: hreflangFor(URL, { en: URL, ru: RUSSIAN_URL, "x-default": URL }) },
   openGraph: {
     type: "website",
     url: URL,

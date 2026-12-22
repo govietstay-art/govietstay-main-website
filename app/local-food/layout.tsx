@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://www.govietstay.com/local-food",
+    languages: hreflangFor("/local-food"),
   },
   openGraph: {
     title: "Da Nang & Hoi An Local Food Guide | GoVietStay",

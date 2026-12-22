@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import HoiAnLandingPage from "../../../components/HoiAnLandingPage";
 
@@ -6,11 +7,11 @@ export const metadata: Metadata = {
   description: "Basket boat, Hoi An local dinner, Hoai River lantern boat and night market with GoVietStay.",
   alternates: {
     canonical: "https://www.govietstay.com/tours/hoi-an-coconut-forest",
-    languages: {
+    languages: hreflangFor("https://www.govietstay.com/tours/hoi-an-coconut-forest", {
       en: "https://www.govietstay.com/tours/hoi-an-coconut-forest",
       ru: "https://www.govietstay.com/ru/tours/hoi-an-coconut-forest",
       "x-default": "https://www.govietstay.com/tours/hoi-an-coconut-forest",
-    },
+    }),
   },
   openGraph: {
     type: "website",

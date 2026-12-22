@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import { ruShare } from "@/lib/seo/ruShare";
 import type { Metadata } from "next";
 import PhuQuocLanding from "../_shared/PhuQuocLanding";
@@ -8,7 +9,7 @@ export const metadata: Metadata = ruShare("/ru/phu-quoc/individualnye-ekskursii"
   keywords: ["индивидуальные экскурсии Фукуок", "частные экскурсии Фукуок", "русский гид Фукуок", "private tour Phu Quoc"],
   alternates: {
     canonical: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii",
-    languages: { ru: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii" },
+    languages: hreflangFor("https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii", { ru: "https://www.govietstay.com/ru/phu-quoc/individualnye-ekskursii" }),
   },
   robots: {
     index: true,

@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import KoreanSerifFont from "./_components/KoreanSerifFont";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["다낭 자유여행", "다낭 현지투어", "다낭 투어", "푸꾸옥 자유여행", "참섬 투어", "바나힐 투어", "호이안 투어", "다낭 공항픽업", "다낭 가족여행", "베트남 무비자", "다낭 한국어 상담"],
-  alternates: { canonical: CANONICAL, languages: { "ko-KR": CANONICAL } },
+  alternates: { canonical: CANONICAL, languages: hreflangFor(CANONICAL, { "ko-KR": CANONICAL }) },
   openGraph: {
     type: "website",
     locale: "ko_KR",

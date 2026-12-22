@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -78,7 +79,7 @@ export function buildPhuQuocMetadata(data: PhuQuocSeoPageData): Metadata {
     ],
     alternates: {
       canonical,
-      languages: { en: canonical },
+      languages: hreflangFor(canonical, { en: canonical }),
     },
     robots: { index: true, follow: true },
     openGraph: {

@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import GermanLanding, { type GermanLandingConfig } from "../_shared/GermanLanding";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Phú Quốc Urlaub 2026/27: Tipps & Highlights | GoVietStay",
   description: "Phú Quốc Urlaub auf Deutsch: Sehenswürdigkeiten, beste Regionen, Reisezeit, Inselerlebnisse und Planung für Paare und Familien.",
   keywords: ["Phu Quoc Urlaub", "Phu Quoc Sehenswürdigkeiten", "Phu Quoc Ausflüge", "Phu Quoc auf eigene Faust", "Phu Quoc Geheimtipps", "Phu Quoc deutsch"],
-  alternates: { canonical: "https://www.govietstay.com/de/phu-quoc" },
+  alternates: { canonical: "https://www.govietstay.com/de/phu-quoc", languages: hreflangFor("https://www.govietstay.com/de/phu-quoc") },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",

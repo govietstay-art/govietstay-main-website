@@ -1,3 +1,4 @@
+import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { italyMarketConfig } from "../../lib/italyMarketConfig";
@@ -12,7 +13,7 @@ const whatsapp = (topic = "liburan Vietnam") => "https://wa.me/84937762607?text=
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
-  alternates: { canonical: url, languages: { "id-ID": url } },
+  alternates: { canonical: url, languages: hreflangFor(url, { "id-ID": url }) },
   robots: { index: true, follow: true },
   openGraph: { type: "website", url, title, description, locale: "id_ID", siteName: "GoVietStay", images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "Suasana malam di Hoi An, Vietnam" }] },
   twitter: { card: "summary_large_image", title, description, images: ["https://www.govietstay.com/og/hoi-an.jpg"] },

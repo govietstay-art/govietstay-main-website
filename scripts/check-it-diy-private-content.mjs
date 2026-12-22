@@ -32,7 +32,7 @@ try{
   const r=await fetch(origin+path,{signal:AbortSignal.timeout(30000)});assert.equal(r.status,200,"Broken related link "+path);
  }
  const xml=await(await fetch(origin+"/sitemap.xml")).text();
- for(const [path] of pages){let i=xml.indexOf("<loc>https://www.govietstay.com"+path+"</loc>");assert.ok(i>=0&&xml.slice(i,i+500).includes("<lastmod>2026-09-28"),"Missing updated sitemap entry "+path);}
+ for(const [path] of pages){let i=xml.indexOf("<loc>https://www.govietstay.com"+path+"</loc>");assert.ok(i>=0&&xml.slice(i,xml.indexOf("</url>",i)).includes("<lastmod>2026-09-28"),"Missing updated sitemap entry "+path);}
  console.log("PASS: four Italian DIY/private landings, 24 visible/schema FAQs, related routes, canonicals and selective sitemap updates.");
 }catch(e){console.error(e);console.error(stderr);process.exitCode=1;}
 finally{try{if(child.pid)process.kill(-child.pid,"SIGTERM");}catch{child.kill("SIGTERM");}child.stdout.destroy();child.stderr.destroy();}

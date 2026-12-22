@@ -38,11 +38,11 @@ try{
  const xml=await(await fetch(origin+"/sitemap.xml")).text();
  for(const slug of ["guida-in-italiano-vietnam-centrale","itinerario-vietnam-centrale","foresta-di-cocco-hoi-an","tour-3-isole-phu-quoc","tour-4-isole-hon-thom"]){
   const i=xml.indexOf("<loc>https://www.govietstay.com/it/"+slug+"</loc>");
-  assert.ok(i>=0&&xml.slice(i,i+500).includes(slug.startsWith("tour-")?"2026-12-07":"2026-09-28"),"Updated Italian sitemap date missing "+slug);
+  assert.ok(i>=0&&xml.slice(i,xml.indexOf("</url>",i)).includes(slug.startsWith("tour-")?"2026-12-07":"2026-09-28"),"Updated Italian sitemap date missing "+slug);
  }
  const carLoc="<loc>https://www.govietstay.com/it/auto-privata-phu-quoc</loc>";
  const carPos=xml.indexOf(carLoc);
- assert.ok(carPos>=0&&xml.slice(carPos,carPos+210).includes("2026-10-12"),"Italian private car sitemap date missing");
+ assert.ok(carPos>=0&&xml.slice(carPos,xml.indexOf("</url>",carPos)).includes("2026-10-12"),"Italian private car sitemap date missing");
  const registry=JSON.parse(src.split("export const italySeoPages:ItalySeoPage[] = ")[1].split(";\n\nexport const getItalyPage")[0]);
  assert.equal(registry.length,30,"Italian registry must contain 30 landings");
  for(const key of ["slug","title","desc"])assert.equal(new Set(registry.map(p=>p[key])).size,registry.length,"Duplicate Italian "+key);
