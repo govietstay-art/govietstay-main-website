@@ -1,8 +1,10 @@
+import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import type { Metadata } from "next";
 import RussianInternalLinks from "../../components/RussianInternalLinks";
 import RuSavePage from "../../components/ru/RuSavePage";
 
 export const metadata: Metadata = {
+  ...rootMetadata,
   title: "Экскурсии во Вьетнаме с поддержкой на русском",
   description:
     "Туры в Дананге, Хойане, Хюэ и на Фукуоке с понятной программой, подтверждённой ценой и поддержкой GoVietStay на русском языке.",
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RussianLayout({
+function RussianLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -43,4 +45,8 @@ export default function RussianLayout({
       <RuSavePage />
     </div>
   );
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootDocument locale="ru"><RussianLayout>{children}</RussianLayout></RootDocument>;
 }

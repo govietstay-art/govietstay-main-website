@@ -50,3 +50,6 @@ export default function Page() {
     </div>
   );
 }
+
+// This page shows dates counted from today, so the cached copy is refreshed every hour.
+export const revalidate = 3600;

@@ -1,7 +1,9 @@
+import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  ...rootMetadata,
   title: "Da Nang & Hoi An Food Guide: What & Where to Eat | GoVietStay",
   description:
     "What to eat in Da Nang and Hoi An: Mi Quang, Cao Lau, Banh Xeo, chicken rice and seafood, with local restaurant addresses and map directions.",
@@ -49,7 +51,7 @@ const placesJsonLd = {
   })),
 };
 
-export default function LocalFoodLayout({
+function LocalFoodLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -61,4 +63,8 @@ export default function LocalFoodLayout({
       {children}
     </>
   );
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootDocument locale="en"><LocalFoodLayout>{children}</LocalFoodLayout></RootDocument>;
 }

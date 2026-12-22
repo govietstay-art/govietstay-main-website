@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import vm from "node:vm";
-const root=await readFile("app/layout.tsx","utf8");
+const root=await readFile("components/RootDocument.tsx","utf8");
 const yandex=await readFile("components/YandexMetrika.tsx","utf8");
 const tracking=await readFile("public/govietstay-partner-tracking.js","utf8");
 const home=await readFile("app/HomeClient.tsx","utf8");
