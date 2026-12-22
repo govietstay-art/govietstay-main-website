@@ -22,6 +22,7 @@ import PhuQuocSalesHub from "./PhuQuocSalesHub";
 import SupplierDirectory from "./SupplierDirectory";
 import PublicInquiryPanel from "./PublicInquiryPanel";
 import ConversionEventsCard from "./ConversionEventsCard";
+import FoodDemandCard from "./FoodDemandCard";
 
 const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
@@ -881,6 +882,7 @@ export default function AdminV5({bosEnabled = false}: {bosEnabled?: boolean} = {
         </div>
         <div className="gva-card" style={{marginBottom:15}}><h3>Trang tạo lượt truy cập</h3><div className="gva-table-wrap"><table className="gva-table"><thead><tr><th>Trang</th><th>Lượt xem</th><th>WhatsApp</th><th>Đối tác</th></tr></thead><tbody>{breakdown.map((r:any)=><tr key={r.path}><td>{r.path}</td><td>{r.page_views}</td><td>{r.whatsapp_clicks}</td><td>{r.partner_visits}</td></tr>)}{!breakdown.length&&<tr><td colSpan={4}>Chưa có dữ liệu trong kỳ</td></tr>}</tbody></table></div></div>
         <ConversionEventsCard supabase={supabase} days={days}/>
+        <FoodDemandCard supabase={supabase} days={days}/>
         <div className="gva-analytics-grid">
           <AnalyticsCard title="Quốc gia" rows={analytics.country} labelTitle="Country" />
           <AnalyticsCard title="Nguồn traffic" rows={analytics.source} labelTitle="Source" />

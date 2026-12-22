@@ -1,10 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import FoodFinder from "../../components/local-food/FoodFinder";
 
 const whatsapp =
   "https://wa.me/84937762607?text=Hi%20GoVietStay%2C%20I%20need%20local%20food%20recommendations%20in%20Da%20Nang%20or%20Hoi%20An.";
+
+const networkWhatsapp =
+  "https://wa.me/84937762607?text=" +
+  encodeURIComponent(
+    "Xin chào GoVietStay, nhà hàng của tôi muốn tham gia GoVietStay Food Network (giảm 10% cho khách GoVietStay). / Hello GoVietStay, my restaurant would like to join the GoVietStay Food Network (10% off for GoVietStay guests)."
+  );
+
+function trackNetwork(channel: string) {
+  try {
+    if (navigator.doNotTrack === "1" || localStorage.getItem("gvs_analytics_optout") === "1") return;
+    const t = (window as unknown as { GoVietStayTracking?: { event: (n: string, e: { metadata: Record<string, string> }) => void } }).GoVietStayTracking;
+    t?.event("other", { metadata: { event: "food_partner", event_version: "b1", channel } });
+  } catch {
+    /* never break the page */
+  }
+}
 
 const img = (name: string) => `/local-food/${name}`;
 
@@ -14,18 +31,6 @@ function mapLink(q: string) {
 
 function dirLink(lat: number, lng: number) {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-}
-
-function distanceKm(a: number, b: number, c: number, d: number) {
-  const R = 6371;
-  const dLat = ((c - a) * Math.PI) / 180;
-  const dLng = ((d - b) * Math.PI) / 180;
-  const x =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos((a * Math.PI) / 180) *
-      Math.cos((c * Math.PI) / 180) *
-      Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
 }
 
 const sections = [
@@ -72,16 +77,6 @@ const sections = [
     ],
   },
 ];
-
-const allPlaces = sections.flatMap((s) =>
-  s.places.map(([name, address, note, lat, lng]) => ({
-    name: String(name),
-    address: String(address),
-    note: String(note),
-    lat: Number(lat),
-    lng: Number(lng),
-  }))
-);
 
 const journey = [
   {
@@ -135,14 +130,6 @@ export default function LocalFoodPage() {
   const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [status, setStatus] = useState("idle");
 
-  const nearby = useMemo(() => {
-    if (!loc) return [];
-    return allPlaces
-      .map((p) => ({ ...p, distance: distanceKm(loc.lat, loc.lng, p.lat, p.lng) }))
-      .sort((a, b) => a.distance - b.distance)
-      .slice(0, 5);
-  }, [loc]);
-
   function findMe() {
     if (!navigator.geolocation) return setStatus("unsupported");
     setStatus("loading");
@@ -150,6 +137,7 @@ export default function LocalFoodPage() {
       (p) => {
         setLoc({ lat: p.coords.latitude, lng: p.coords.longitude });
         setStatus("ready");
+        document.getElementById("food-finder")?.scrollIntoView({ behavior: "smooth", block: "start" });
       },
       () => setStatus("denied"),
       { enableHighAccuracy: true, timeout: 10000 }
@@ -182,9 +170,6 @@ export default function LocalFoodPage() {
                 <Link href="/" className="rounded-full bg-black/45 px-4 py-2 text-sm text-emerald-200 backdrop-blur">
                   ← Back to GoVietStay
                 </Link>
-                <span className="rounded-full border border-emerald-300/40 bg-emerald-400/15 px-4 py-2 text-sm text-emerald-200 backdrop-blur">
-                  GoVietStay Local Food V2.6
-                </span>
               </div>
 
               <h1 className="mt-6 text-4xl font-black leading-[0.93] tracking-tight md:text-7xl">
@@ -208,8 +193,8 @@ export default function LocalFoodPage() {
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full bg-emerald-400 px-6 py-3 text-center font-black text-black">
                   WhatsApp GoVietStay
                 </a>
-                <a href="#food-guide" className="rounded-full border border-white/25 bg-black/20 px-6 py-3 text-center font-bold backdrop-blur">
-                  View Food Guide
+                <a href="#food-finder" className="rounded-full border border-white/25 bg-black/20 px-6 py-3 text-center font-bold backdrop-blur">
+                  Find Food Now
                 </a>
               </div>
             </div>
@@ -221,7 +206,7 @@ export default function LocalFoodPage() {
                     <span className="text-3xl">📍</span>
                     <div>
                       <h2 className="text-xl font-black">Local food in Da Nang &amp; Hoi An</h2>
-                      <p className="text-sm text-white/60">Location-based suggestions</p>
+                      <p className="text-sm text-white/60">Search by what you want to eat</p>
                     </div>
                   </div>
                   <span className="rounded-full bg-emerald-400 px-2 py-1 text-xs font-black text-black">
@@ -230,32 +215,27 @@ export default function LocalFoodPage() {
                 </div>
 
                 <p className="mt-4 text-sm leading-6 text-white/72">
-                  Allow location access and we’ll show the closest places from our Da Nang and Hoi An list.
+                  Halal, vegan, Japanese, Korean, Chinese, Indian, Italian, burgers and local dishes: search in your own
+                  language, or let us sort the list by distance from where you are.
                 </p>
 
-                <button onClick={findMe} className="mt-5 w-full rounded-full bg-emerald-400 px-5 py-4 font-black text-black">
+                <a href="#food-finder" className="mt-5 block w-full rounded-full bg-emerald-400 px-5 py-4 text-center font-black text-black">
+                  🔎 Search Food
+                </a>
+                <button onClick={findMe} className="mt-3 w-full rounded-full border border-white/25 px-5 py-3 font-bold">
                   📍 Show The Closest Places
                 </button>
 
-                <p className="mt-3 text-center text-xs text-white/50">We respect your privacy.</p>
+                <p className="mt-3 text-center text-xs text-white/50">Your location stays on your phone. We never save it.</p>
 
                 {status === "loading" && <p className="mt-4 text-sm text-white/60">Finding your location...</p>}
                 {status === "denied" && <p className="mt-4 text-sm text-white/60">Location blocked. Send us your hotel name on WhatsApp.</p>}
-
-                {nearby.length > 0 && (
-                  <div className="mt-5 space-y-2">
-                    {nearby.slice(0, 3).map((p) => (
-                      <a key={p.name} href={dirLink(p.lat, p.lng)} target="_blank" rel="noopener noreferrer" className="block rounded-2xl bg-white/10 p-3 text-sm hover:bg-white/15">
-                        <b>{p.name}</b>
-                        <span className="block text-white/60">{p.distance.toFixed(1)} km · {p.address}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
           </div>
         </section>
+
+        <FoodFinder me={loc} onLocate={findMe} locating={status} />
 
         <section className="mt-7">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-emerald-300">
@@ -398,6 +378,29 @@ export default function LocalFoodPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        <section id="food-network" className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.05] p-6 md:p-9">
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-emerald-300">For restaurant owners</p>
+          <h2 className="mt-2 text-2xl font-black md:text-4xl">Join the GoVietStay Food Network</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-white/75 md:text-base">
+            Travelers from Russia, Kazakhstan, Italy, Taiwan, Korea, Germany and many other countries use this guide to
+            choose where to eat. Network restaurants give GoVietStay guests 10% off, and we send our guests to you.
+          </p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={networkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackNetwork("whatsapp")}
+              className="rounded-full bg-emerald-400 px-6 py-3 text-center font-black text-black"
+            >
+              Apply on WhatsApp
+            </a>
+            <Link href="/cooperate" onClick={() => trackNetwork("form")} className="rounded-full border border-white/25 px-6 py-3 text-center font-bold">
+              Partner form
+            </Link>
           </div>
         </section>
 
