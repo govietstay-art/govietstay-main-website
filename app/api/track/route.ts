@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { NEED_IDS, PLACE_IDS } from "../../../lib/localFood/finder";
 
 const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BI1rIhiGB5cEUyJbnKGI5w_kCMI--oV";
@@ -8,7 +9,13 @@ const ALLOWED_EVENTS = new Set([
 
 // Phase B events travel as event_name "other" (tracking_events CHECK constraint, no migration).
 // For these, only the keys below are stored; anything else the browser sent is dropped.
-const PHASE_B_EVENTS = new Set(["telegram_click", "product_view", "booking_start"]);
+const PHASE_B_EVENTS = new Set(["telegram_click", "product_view", "booking_start", "food_search", "food_open", "food_ask", "food_partner", "food_save", "food_list", "food_allergy"]);
+// Local Food Finder demand signal: only fixed ids from lib/localFood/finder.ts, never typed text.
+const FOOD_NEEDS = new Set<string>([...NEED_IDS, "unmatched", "name", "all"]);
+const FOOD_PLACES_SET = new Set<string>(PLACE_IDS);
+const FOOD_CITIES = new Set(["all", "da-nang", "hoi-an"]);
+const FOOD_ACTIONS = new Set(["directions", "maps", "ask", "fullscreen", "copy"]);
+const FOOD_CHANNELS = new Set(["whatsapp", "telegram", "form"]);
 // Fixed identifiers only: no free text (link_text, title) is stored for these events.
 // Product ids = tours.slug.
 const PHASE_B_PRODUCTS = new Set(["ba-na-hills","cham-island","hoi-an-coconut","hoi-an-memory","hue-day-tour","linh-ung-marble-hoi-an","airport-transfer","phu-quoc","phu-quoc-3-islands","phu-quoc-3-islands-cable-car","phu-quoc-4-islands","phu-quoc-airport-private-car","phu-quoc-north-island","phu-quoc-safari","phu-quoc-south-island","phu-quoc-sunset-squid-fishing","phu-quoc-vinwonders","phu-quoc-vinwonders-safari"]);
@@ -41,6 +48,18 @@ function phaseBMetadata(meta: Record<string, unknown>) {
     const sp = safeStart(meta.start_param);
     if (sp) out.start_param = sp;
   }
+  if (ev.startsWith("food_")) {
+    const need = String(meta.need ?? "");
+    if (FOOD_NEEDS.has(need)) out.need = need;
+    const city = String(meta.city ?? "");
+    if (FOOD_CITIES.has(city)) out.city = city;
+    const place = String(meta.place ?? "");
+    if (FOOD_PLACES_SET.has(place)) out.place = place;
+    const action = String(meta.action ?? "");
+    if (FOOD_ACTIONS.has(action)) out.action = action;
+    const channel = String(meta.channel ?? "");
+    if (FOOD_CHANNELS.has(channel)) out.channel = channel;
+  }
   if (ev === "booking_start") {
     const fc = safeFormCode(meta.form_code);
     if (fc) out.form_code = fc;
@@ -55,7 +74,7 @@ const UTM_MEDIUMS = new Set(["cpc","organic","social","referral","email","partne
 // Campaign / start_param tokens: first token a known prefix, every other token from a controlled
 // vocabulary (or a 1-4 digit number such as a year). Personal names are not in the vocabulary.
 const ID_PREFIX = new Set(["zh","vi","ja","fr","gvs","ru","it","tw","ko","kr","de","cn","en","kz","by","tk","web","travel","search","brand","gmaps","maps","partner","ads","pmax","social","email","general","launch","promo","phu","danang","hoi","ba","cham","hue","esim","visa","ig","fb","tg","wa","threads","yandex","google","cruise","transfer","new","links"]);
-const ID_VOCAB = new Set(["akt","in","rain","sunset","town","fishing","first","after","flight","status","bana","russian","or","english","two","experiences","support","for","kazakhstan","guests","how","get","from","moscow","minsk","almaty","visa","money","weather","safety","arrival","explore","phrases","planner","checklist","book","final","hero","header","bar","tg","aktualno","an","ba","basseynom","bites","book","booking","cancellation","cham","chan","chastnym","checklist","city","coconut","cruise","da","danang","deals","ekskursii","esim","excursions","experiences","final","forest","fr","free","from","gde","group","hans","hant","help","heritage","hero","hills","hoi","hon","hue","individualnye","island","ja","kruiznye","landing","lights","local","longthanh","may","medovyy","mesyats","minsk","morskaya","muine","na","nang","nhatrang","night","ostanovitsya","partner","payment","pervyy","phu","phumy","planner","point","policy","port","pq","privacy","quoc","raz","rybalka","s","sa","saigon","shared","shore","snorkling","social","thom","tien","tools","tours","train","transport","vetname","vi","vietnam","villy","vo","zh","kit","esim","visa","home","hero","header","bar","help","community","custom","final","assistant","tours","tour","catalog","booking","phu","quoc","danang","hoi","an","ba","na","hills","cham","island","hue","cruise","transfer","airport","private","car","group","launch","promo","winter","summer","spring","autumn","newyear","ny","retarget","remarketing","video","post","story","reel","bio","link","links","bot","qr","brand","search","maps","ads","pmax","cpc","jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec","general","new","travel","social","email","partner","web","site","ru","it","tw","ko","kr","de","cn","en","kz","by","tk","gvs","faq","footer","menu","modal","float","sticky","button","cta","form","thanks","guide","guides","local","point","weather","safari","vinwonders","sunset","squid","fishing","north","south","coconut","forest","night","memory","linh","ung","marble","three","islands","cable","meta","mshare","ig","fb","tg","wa","threads","yandex","google","dzen","vk","ok"]);
+const ID_VOCAB = new Set(["food","akt","in","rain","sunset","town","fishing","first","after","flight","status","bana","russian","or","english","two","experiences","support","for","kazakhstan","guests","how","get","from","moscow","minsk","almaty","visa","money","weather","safety","arrival","explore","phrases","planner","checklist","book","final","hero","header","bar","tg","aktualno","an","ba","basseynom","bites","book","booking","cancellation","cham","chan","chastnym","checklist","city","coconut","cruise","da","danang","deals","ekskursii","esim","excursions","experiences","final","forest","fr","free","from","gde","group","hans","hant","help","heritage","hero","hills","hoi","hon","hue","individualnye","island","ja","kruiznye","landing","lights","local","longthanh","may","medovyy","mesyats","minsk","morskaya","muine","na","nang","nhatrang","night","ostanovitsya","partner","payment","pervyy","phu","phumy","planner","point","policy","port","pq","privacy","quoc","raz","rybalka","s","sa","saigon","shared","shore","snorkling","social","thom","tien","tools","tours","train","transport","vetname","vi","vietnam","villy","vo","zh","kit","esim","visa","home","hero","header","bar","help","community","custom","final","assistant","tours","tour","catalog","booking","phu","quoc","danang","hoi","an","ba","na","hills","cham","island","hue","cruise","transfer","airport","private","car","group","launch","promo","winter","summer","spring","autumn","newyear","ny","retarget","remarketing","video","post","story","reel","bio","link","links","bot","qr","brand","search","maps","ads","pmax","cpc","jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec","general","new","travel","social","email","partner","web","site","ru","it","tw","ko","kr","de","cn","en","kz","by","tk","gvs","faq","footer","menu","modal","float","sticky","button","cta","form","thanks","guide","guides","local","point","weather","safari","vinwonders","sunset","squid","fishing","north","south","coconut","forest","night","memory","linh","ung","marble","three","islands","cable","meta","mshare","ig","fb","tg","wa","threads","yandex","google","dzen","vk","ok"]);
 function vocabOk(s: string) {
   const parts = s.split(/[_-]/);
   if (!ID_PREFIX.has(parts[0])) return false;

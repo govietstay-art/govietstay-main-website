@@ -1,6 +1,7 @@
 import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
+import { FOOD_PLACES } from "../../lib/localFood/finder";
 
 export const metadata: Metadata = {
   ...rootMetadata,
@@ -25,28 +26,27 @@ export const metadata: Metadata = {
   twitter:{card:"summary_large_image",images:["/og/local-food-my-quang.jpg"]},
 };
 
-const places = [
-  ["Mỳ Quảng Sứa Hồng Vân", "59 Lê Hồng Phong, Hải Châu", "Da Nang"],
-  ["Bún Chả Cá 109", "109 Nguyễn Chí Thanh, Hải Châu", "Da Nang"],
-  ["Bánh Xèo Bà Dưỡng", "K280/23 Hoàng Diệu, Hải Châu", "Da Nang"],
-  ["Năm Đảnh Seafood", "K139/H59/38 Trần Quang Khải, Sơn Trà", "Da Nang"],
-  ["Cao Lầu Thanh", "26 Thái Phiên", "Hoi An"],
-  ["Cơm Gà Bà Buội", "22 Phan Châu Trinh", "Hoi An"],
-  ["White Rose Restaurant", "533 Hai Bà Trưng", "Hoi An"],
-  ["Bánh Mì Phượng", "2B Phan Châu Trinh", "Hoi An"],
-];
+const listed = FOOD_PLACES.filter((p) => !p.addressCheck);
 
 const placesJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Local food in Da Nang and Hoi An",
-  itemListElement: places.map(([name, streetAddress, addressLocality], index) => ({
+  name: "Where to eat in Da Nang and Hoi An",
+  numberOfItems: listed.length,
+  itemListElement: listed.map((p, index) => ({
     "@type": "ListItem",
     position: index + 1,
     item: {
-      "@type": "Restaurant",
-      name,
-      address: { "@type": "PostalAddress", streetAddress, addressLocality, addressCountry: "VN" },
+      "@type": p.id === "dn-cho-con" ? "FoodEstablishment" : p.needs.includes("coffee") && p.needs.length === 1 ? "CafeOrCoffeeShop" : "Restaurant",
+      name: p.name,
+      servesCuisine: p.cuisine,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: p.address,
+        addressLocality: p.city === "hoi-an" ? "Hoi An" : "Da Nang",
+        addressCountry: "VN",
+      },
+      ...(p.geo ? { geo: { "@type": "GeoCoordinates", latitude: p.geo.lat, longitude: p.geo.lng } } : {}),
     },
   })),
 };
