@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import s from "./LocalFood.module.css";
 import { useSavedPlaces } from "./savedStore";
+import { track } from "./track";
+import { AllergyCard, FoodPhilosophy, VietnamRegions } from "./FoodStories";
 import {
   CITY_LABEL,
   FOOD_PLACES,
@@ -57,17 +59,6 @@ const TONE: Record<NeedId, { bg: string; fg: string }> = {
 };
 
 const NEED_COUNT: Record<string, number> = Object.fromEntries(NEEDS.map((n) => [n.id, FOOD_PLACES.filter((p) => p.needs.includes(n.id)).length]));
-
-type Tracker = { event: (name: string, extra: { metadata: Record<string, string> }) => void };
-function track(event: string, md: Record<string, string>) {
-  try {
-    if (navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) return;
-    if (localStorage.getItem("gvs_analytics_optout") === "1") return;
-    (window as unknown as { GoVietStayTracking?: Tracker }).GoVietStayTracking?.event("other", { metadata: { event, event_version: "b1", ...md } });
-  } catch {
-    /* tracking never breaks the page */
-  }
-}
 
 const img = (n: string) => `/local-food/${n}`;
 
@@ -314,6 +305,10 @@ export default function LocalFoodExperience() {
             })}
           </div>
 
+          <a href="#food-allergies" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#fdecea] px-4 py-2 text-sm font-bold text-[#b2321f] hover:bg-[#fbd9d4]">
+            🛡️ Food allergy? Get a card in Vietnamese to show the staff →
+          </a>
+
           <dl className="mt-7 grid max-w-lg grid-cols-3 gap-3 border-t border-[#e8dcc6] pt-5 text-sm">
             <div>
               <dt className="text-[#5c6b61]">Places</dt>
@@ -527,6 +522,17 @@ export default function LocalFoodExperience() {
           </div>
         )}
       </section>
+
+      <FoodPhilosophy />
+      <AllergyCard />
+      <VietnamRegions
+        onFind={(q) => {
+          setNeed(null);
+          setSavedOnly(false);
+          setQuery(q);
+          goResults();
+        }}
+      />
 
       {/* ---------- one day of eating ---------- */}
       <section className="mx-auto max-w-[1240px] px-4 pt-14 md:px-8" aria-labelledby="journey-title">

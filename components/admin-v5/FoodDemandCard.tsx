@@ -28,7 +28,7 @@ export default function FoodDemandCard({supabase,days}:{supabase:SupabaseClient;
    const {data,error}=await supabase.from("tracking_events")
      .select("metadata")
      .eq("event_name","other").eq("is_bot",false)
-     .in("metadata->>event",["food_search","food_open","food_ask","food_partner","food_save","food_list"])
+     .in("metadata->>event",["food_search","food_open","food_ask","food_partner","food_save","food_list","food_allergy"])
      .gte("occurred_at",since).order("occurred_at",{ascending:false}).limit(LIMIT);
    if(!live)return;
    if(error)setErr(error.message||"Không đọc được dữ liệu");else setRows((data||[]) as Row[]);
@@ -38,7 +38,7 @@ export default function FoodDemandCard({supabase,days}:{supabase:SupabaseClient;
  },[supabase,days]);
 
  const ev=(k:string)=>rows.filter(r=>r.metadata?.event===k);
- const searches=ev("food_search"),opens=ev("food_open"),asks=ev("food_ask"),partners=ev("food_partner"),saves=ev("food_save"),lists=ev("food_list");
+ const searches=ev("food_search"),opens=ev("food_open"),asks=ev("food_ask"),partners=ev("food_partner"),saves=ev("food_save"),lists=ev("food_list"),allergy=ev("food_allergy");
  const list=(items:readonly (readonly [string,number])[])=>items.length?items.map(([k,v])=>`${k}: ${v}`).join(" · "):"—";
 
  return <div className="gva-card" style={{marginBottom:15}}>
@@ -55,6 +55,7 @@ export default function FoodDemandCard({supabase,days}:{supabase:SupabaseClient;
    <tr><td>Hỏi GoVietStay (WhatsApp / Telegram)</td><td><b>{asks.length}</b></td><td>{list(tally(asks,r=>r.metadata?.need,NEED_LABEL))}</td></tr>
    <tr><td>Khách lưu quán (tim)</td><td><b>{saves.length}</b></td><td>{list(tally(saves,r=>r.metadata?.place,PLACE_LABEL))}</td></tr>
    <tr><td>Khách gửi danh sách quán đã lưu</td><td><b>{lists.length}</b></td><td>{list(tally(lists,r=>r.metadata?.channel,{}))}</td></tr>
+   <tr><td>Khách dùng thẻ dị ứng (không lưu loại dị ứng)</td><td><b>{allergy.length}</b></td><td>{list(tally(allergy,r=>r.metadata?.action,{fullscreen:"mở toàn màn hình",copy:"chép chữ tiếng Việt",ask:"nhờ hỏi quán"}))}</td></tr>
    <tr><td>Nhà hàng bấm đăng ký mạng lưới</td><td><b>{partners.length}</b></td><td>{list(tally(partners,r=>r.metadata?.channel,{}))}</td></tr>
   </tbody></table></div>}
  </div>;
