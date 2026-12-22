@@ -5,6 +5,16 @@ const WA = "https://wa.me/84937762607?text=" + encodeURIComponent(
   "Hello GoVietStay. I am planning a Vietnam trip. My dates / guests / hotel are:"
 );
 
+const HO_TRAM = "https://hotram.govietstay.com";
+const HO_TRAM_LINKS = [
+  ["/forest-ocean-hot-spring", "PRIVATE DAY", "Forest, ocean and hot spring"],
+  ["/a-day-as-a-local", "PRIVATE DAY", "A day as a local"],
+  ["/sunrise-to-sunset", "PRIVATE DAY", "Sunrise to sunset"],
+  ["/getting-here", "TRANSPORT", "Getting to Ho Tram from the city or airport"],
+  ["/weather-and-sea", "PLANNING", "Ho Tram weather and sea conditions"],
+  ["/", "ALL EXPERIENCES", "See all six private Ho Tram experiences"],
+];
+
 export default function EnglishSeoGuidePage({
   guide,
   related,
@@ -111,6 +121,24 @@ export default function EnglishSeoGuidePage({
               <img src="https://images.pexels.com/photos/31768458/pexels-photo-31768458.jpeg?cs=srgb&amp;w=1100" alt="The wide beachfront at Ho Tram with the pier and coastal landscape" loading="lazy" />
               <figcaption>Ho Tram beachfront · Photo: <a href="https://www.pexels.com/photo/aerial-view-of-h-tram-beach-vietnam-31768458/" target="_blank" rel="noopener noreferrer">Kushie In Vietnam / Pexels</a></figcaption>
             </figure>
+          </div>
+        </section>
+      )}
+
+      {isHoTram && (
+        <section className={styles.related} aria-label="Private Ho Tram experiences">
+          <div className={styles.relatedHead}>
+            <p className={styles.kicker}>GOVIETSTAY HO TRAM</p>
+            <h2>Private Ho Tram tours and transfers</h2>
+          </div>
+          <div className={styles.relatedGrid}>
+            {HO_TRAM_LINKS.map(([href, tag, label]) => (
+              <a href={HO_TRAM + href} key={href}>
+                <small>{tag}</small>
+                <strong>{label}</strong>
+                <span>Open →</span>
+              </a>
+            ))}
           </div>
         </section>
       )}
