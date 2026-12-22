@@ -277,6 +277,18 @@ export default async function RootLayout({
             <a href="/de" hrefLang="de-DE" style={{ color: "#315c51" }}>Deutsch</a>
             <a href="/fr" hrefLang="fr-FR" style={{ color: "#315c51" }}>Français</a>
             <a href="/ja" hrefLang="ja-JP" style={{ color: "#315c51" }}>日本語</a>
+            <a href="/ko" hrefLang="ko-KR" style={{ color: "#315c51" }}>한국어</a>
+            <a href="/tw" hrefLang="zh-TW" style={{ color: "#315c51" }}>繁體中文（台灣）</a>
+            <a href="/cn" hrefLang="zh-CN" style={{ color: "#315c51" }}>简体中文</a>
+            <a href="/kz" hrefLang="ru-KZ" style={{ color: "#315c51" }}>Русский (Казахстан)</a>
+            <a href="/vi" hrefLang="vi-VN" style={{ color: "#315c51" }}>Tiếng Việt</a>
+            <a href="/il" hrefLang="he-IL" style={{ color: "#315c51" }}>עברית</a>
+            <a href="/ar" hrefLang="ar" style={{ color: "#315c51" }}>العربية</a>
+            <a href="/tr" hrefLang="tr-TR" style={{ color: "#315c51" }}>Türkçe</a>
+            <a href="/th" hrefLang="th-TH" style={{ color: "#315c51" }}>ไทย</a>
+            <a href="/mn" hrefLang="mn" style={{ color: "#315c51" }}>Монгол</a>
+            <a href="/ph" hrefLang="en-PH" style={{ color: "#315c51" }}>English (Philippines)</a>
+            <a href="/in" hrefLang="en-IN" style={{ color: "#315c51" }}>English (India)</a>
           </nav>
         </footer>}
         {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261212-phase-b-privacy" defer></script>}

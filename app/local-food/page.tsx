@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 const whatsapp =
-  "https://wa.me/84937762607?text=Hi%20GoVietStay%2C%20I%20need%20local%20food%20recommendations%20near%20me.";
+  "https://wa.me/84937762607?text=Hi%20GoVietStay%2C%20I%20need%20local%20food%20recommendations%20in%20Da%20Nang%20or%20Hoi%20An.";
 
 const img = (name: string) => `/local-food/${name}`;
 
@@ -121,6 +121,15 @@ const areas = [
   ["Near Hoi An Old Town", "Cao Lầu Thanh\nBà Buội\nBánh Mì Phượng", img("hoi-an-food.jpg")],
 ];
 
+const dishes = [
+  ["Mì Quảng", "Wide rice noodles with a small amount of rich broth, herbs, peanuts and rice crackers. The signature noodle dish of the Da Nang and Quang Nam area."],
+  ["Bún Chả Cá", "Rice vermicelli soup with fried or steamed fish cake, a common Da Nang breakfast."],
+  ["Bánh Xèo", "A crispy turmeric rice pancake with shrimp and pork, rolled with herbs in rice paper and dipped in a thick sauce."],
+  ["Cao Lầu", "Chewy noodles with sliced pork, greens and crunchy croutons, closely tied to Hoi An."],
+  ["Cơm Gà Hội An", "Hoi An chicken rice: shredded chicken over yellow rice with herbs, onion and chilli sauce."],
+  ["White Rose Dumplings", "Delicate steamed rice-paper dumplings, a Hoi An speciality usually filled with shrimp."],
+];
+
 export default function LocalFoodPage() {
   const [open, setOpen] = useState("Hoi An Local Food");
   const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null);
@@ -211,7 +220,7 @@ export default function LocalFoodPage() {
                   <div className="flex items-center gap-3">
                     <span className="text-3xl">📍</span>
                     <div>
-                      <h2 className="text-xl font-black">Find food near me</h2>
+                      <h2 className="text-xl font-black">Local food in Da Nang &amp; Hoi An</h2>
                       <p className="text-sm text-white/60">Location-based suggestions</p>
                     </div>
                   </div>
@@ -221,11 +230,11 @@ export default function LocalFoodPage() {
                 </div>
 
                 <p className="mt-4 text-sm leading-6 text-white/72">
-                  Allow location access and we’ll show the closest local food near you.
+                  Allow location access and we’ll show the closest places from our Da Nang and Hoi An list.
                 </p>
 
                 <button onClick={findMe} className="mt-5 w-full rounded-full bg-emerald-400 px-5 py-4 font-black text-black">
-                  📍 Find Food Near Me
+                  📍 Show The Closest Places
                 </button>
 
                 <p className="mt-3 text-center text-xs text-white/50">We respect your privacy.</p>
@@ -294,12 +303,24 @@ export default function LocalFoodPage() {
           </div>
         </section>
 
+        <section className="mt-9">
+          <h2 className="text-3xl font-black leading-tight md:text-5xl">What to eat in Da Nang and Hoi An</h2>
+          <dl className="mt-5 grid gap-4 md:grid-cols-2">
+            {dishes.map(([dish, text]) => (
+              <div key={dish} className="rounded-3xl border border-white/10 bg-white/[0.06] p-5">
+                <dt className="text-lg font-black text-emerald-200">{dish}</dt>
+                <dd className="mt-2 text-sm leading-6 text-white/75">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section id="food-guide" className="mt-9">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-emerald-300">
             Choose By Location
           </p>
           <h2 className="mt-3 max-w-4xl text-3xl font-black leading-tight md:text-5xl">
-            Find the best food near popular areas.
+            Where to eat in Da Nang and Hoi An, area by area.
           </h2>
 
           <div className="mt-5 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible">
@@ -320,7 +341,7 @@ export default function LocalFoodPage() {
               const active = open === section.title;
               return (
                 <div key={section.title} className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] backdrop-blur">
-                  <button onClick={() => setOpen(active ? "" : section.title)} className="relative flex w-full items-center justify-between overflow-hidden p-5 text-left md:p-7">
+                  <button aria-expanded={active} onClick={() => setOpen(active ? "" : section.title)} className="relative flex w-full items-center justify-between overflow-hidden p-5 text-left md:p-7">
                     <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${section.cover})` }} />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/35" />
                     <div className="relative">
@@ -331,8 +352,8 @@ export default function LocalFoodPage() {
                     <span className="relative text-3xl">{active ? "−" : "+"}</span>
                   </button>
 
-                  {active && (
-                    <div className="grid gap-3 border-t border-white/10 bg-emerald-950/20 p-4 md:grid-cols-2 md:p-6 lg:grid-cols-3">
+                  {(
+                    <div className={`${active ? "grid" : "hidden"} gap-3 border-t border-white/10 bg-emerald-950/20 p-4 md:grid-cols-2 md:p-6 lg:grid-cols-3`}>
                       {section.places.map(([name, address, note, lat, lng]) => (
                         <article
                           key={String(name)}
