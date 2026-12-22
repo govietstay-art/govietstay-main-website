@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Da Nang & Hoi An Local Food Guide",
+  title: "Da Nang & Hoi An Food Guide: What & Where to Eat | GoVietStay",
   description:
-    "A practical local food guide for Da Nang and Hoi An with dishes, restaurants and map directions.",
+    "What to eat in Da Nang and Hoi An: Mi Quang, Cao Lau, Banh Xeo, chicken rice and seafood, with local restaurant addresses and map directions.",
   robots: {
     index: true,
     follow: true,
@@ -21,8 +21,42 @@ export const metadata: Metadata = {
   twitter:{card:"summary_large_image",images:["/og/local-food-my-quang.jpg"]},
 };
 
+const places = [
+  ["Mỳ Quảng Sứa Hồng Vân", "59 Lê Hồng Phong, Hải Châu", "Da Nang"],
+  ["Bún Chả Cá 109", "109 Nguyễn Chí Thanh, Hải Châu", "Da Nang"],
+  ["Bánh Xèo Bà Dưỡng", "K280/23 Hoàng Diệu, Hải Châu", "Da Nang"],
+  ["Năm Đảnh Seafood", "K139/H59/38 Trần Quang Khải, Sơn Trà", "Da Nang"],
+  ["Cao Lầu Thanh", "26 Thái Phiên", "Hoi An"],
+  ["Cơm Gà Bà Buội", "22 Phan Châu Trinh", "Hoi An"],
+  ["White Rose Restaurant", "533 Hai Bà Trưng", "Hoi An"],
+  ["Bánh Mì Phượng", "2B Phan Châu Trinh", "Hoi An"],
+];
+
+const placesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Local food in Da Nang and Hoi An",
+  itemListElement: places.map(([name, streetAddress, addressLocality], index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Restaurant",
+      name,
+      address: { "@type": "PostalAddress", streetAddress, addressLocality, addressCountry: "VN" },
+    },
+  })),
+};
+
 export default function LocalFoodLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

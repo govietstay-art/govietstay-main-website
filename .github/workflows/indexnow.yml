@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  notify-yandex:
-    name: Notify Yandex IndexNow
+  notify-engines:
+    name: Notify IndexNow (Bing, Yandex)
     runs-on: ubuntu-latest
 
     steps:
@@ -27,7 +27,7 @@ jobs:
       - name: Wait for Vercel deployment
         run: sleep 90
 
-      - name: Submit changed URLs to Yandex
+      - name: Submit changed URLs
         env:
           INDEXNOW_BEFORE: ${{ github.event.before }}
           INDEXNOW_AFTER: ${{ github.sha }}

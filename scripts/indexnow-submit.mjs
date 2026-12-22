@@ -3,7 +3,9 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const BASE = "https://www.govietstay.com";
-const ENDPOINT = "https://yandex.com/indexnow";
+// api.indexnow.org reaches Bing and partners; Yandex keeps its direct endpoint.
+const ENDPOINTS = ["https://yandex.com/indexnow", "https://api.indexnow.org/indexnow"];
+const MAX_CHANGED_URLS = 500;
 const ROOT = process.cwd();
 
 function sleep(ms) {
@@ -40,20 +42,44 @@ function decodeXml(value) {
     .replaceAll("&#39;", "'");
 }
 
-async function getSitemapUrls() {
-  const res = await fetch(`${BASE}/sitemap.xml`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Cannot load sitemap.xml: HTTP ${res.status}`);
+async function fetchLocs(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Cannot load ${url}: HTTP ${res.status}`);
+  return [...(await res.text()).matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((m) => decodeXml(m[1].trim()));
+}
 
-  const xml = await res.text();
-  return [...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
-    .map((m) => decodeXml(m[1].trim()))
-    .filter((u) => {
-      try {
-        return new URL(u).host === new URL(BASE).host;
-      } catch {
-        return false;
-      }
-    });
+// Every sitemap declared in robots.txt, not only /sitemap.xml.
+async function getSitemapUrls() {
+  const res = await fetch(`${BASE}/robots.txt`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Cannot load robots.txt: HTTP ${res.status}`);
+  const maps = [...(await res.text()).matchAll(/^sitemap:\s*(\S+)/gim)].map((m) => m[1]);
+  const lists = await Promise.all((maps.length ? maps : [`${BASE}/sitemap.xml`]).map(fetchLocs));
+  return [...new Set(lists.flat())].filter((u) => {
+    try {
+      return new URL(u).host === new URL(BASE).host;
+    } catch {
+      return false;
+    }
+  });
+}
+
+// app/kz/[slug]/page.tsx -> "/kz": resolved against the sitemaps below.
+function dynamicPrefix(file) {
+  const match = file.replaceAll("\\", "/").match(/^app\/(.+?)\/\[+[^/]*\]+\/(?:.*\/)?page\.(tsx|ts|jsx|js)$/);
+  if (!match) return null;
+  const parts = match[1].split("/").filter((p) => !/^\(.*\)$/.test(p));
+  return parts.length ? `/${parts.join("/")}` : null;
+}
+
+const MARKET_FILES = [
+  [/taiwan/i, "/tw"], [/israel/i, "/il"], [/kazakh|kzland|kz-/i, "/kz"], [/ital(y|ia)/i, "/it"],
+  [/china|chinese/i, "/cn"], [/philippin/i, "/ph"], [/korea/i, "/ko"], [/japan/i, "/ja"], [/german/i, "/de"],
+];
+
+function marketPrefixes(file) {
+  const f = file.replaceAll("\\", "/");
+  if (!/^(lib|components)\//.test(f)) return [];
+  return MARKET_FILES.filter(([re]) => re.test(f)).map(([, prefix]) => prefix);
 }
 
 function priorityPhuQuoc(urls) {
@@ -121,21 +147,20 @@ async function urlsFromChanges(before, after) {
     ),
   );
 
-  const taiwanChange = files.some((f) =>
-    /^(app\/tw\/|lib\/taiwan|lib\/taiwanSeoGuides\.ts$)/.test(f.replaceAll("\\", "/")),
-  );
+  const prefixes = new Set(files.flatMap((f) => [dynamicPrefix(f), ...marketPrefixes(f)]).filter(Boolean));
+  if (files.some((f) => /^app\/tw\//.test(f.replaceAll("\\", "/")))) prefixes.add("/tw");
 
-  if (taiwanChange) {
-    const sitemap = await getSitemapUrls();
-    for (const u of sitemap.filter((x) => /^\/tw(\/|$)/.test(new URL(x).pathname)).slice(0, 100)) urls.add(u);
+  // Only public, indexable URLs: anything outside the sitemaps (admin, pay, noindex) is dropped.
+  const sitemap = await getSitemapUrls();
+  const listed = new Set(sitemap.map((u) => u.replace(/\/$/, "")));
+  for (const u of [...urls]) if (!listed.has(u.replace(/\/$/, ""))) urls.delete(u);
+  for (const u of sitemap) {
+    const path = new URL(u).pathname;
+    if ([...prefixes].some((p) => path === p || path.startsWith(`${p}/`))) urls.add(u);
   }
+  if (sharedPhuQuocChange) for (const u of priorityPhuQuoc(sitemap)) urls.add(u);
 
-  if (sharedPhuQuocChange) {
-    const sitemap = await getSitemapUrls();
-    for (const u of priorityPhuQuoc(sitemap)) urls.add(u);
-  }
-
-  return [...urls];
+  return [...urls].slice(0, MAX_CHANGED_URLS);
 }
 
 async function waitForKey(key) {
@@ -167,59 +192,42 @@ async function postBatch(key, urls) {
     console.log("[INFO] No changed page URLs to submit.");
     return;
   }
-
-  console.log(`[INFO] Submitting ${unique.length} URL(s) to Yandex IndexNow...`);
-
-  for (let i = 0; i < unique.length; i += 200) {
-    const urlList = unique.slice(i, i + 200);
-    const payload = {
-      host: new URL(BASE).host,
-      key,
-      keyLocation: `${BASE}/${key}.txt`,
-      urlList,
-    };
-
-    let accepted = false;
-
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "content-type": "application/json; charset=utf-8" },
-        body: JSON.stringify(payload),
-      });
-
-      const body = await res.text();
-
-      if (res.status === 200) {
-        console.log(`[OK] Yandex accepted batch ${i / 200 + 1}: HTTP 200`);
-        accepted = true;
-        break;
-      }
-
-      if (res.status === 202) {
-        console.log(
-          `[INFO] Yandex accepted key verification: HTTP 202. Retrying shortly...`,
-        );
+  const failures = [];
+  for (const endpoint of ENDPOINTS) {
+    for (let i = 0; i < unique.length; i += 200) {
+      const batch = `${new URL(endpoint).host} batch ${i / 200 + 1}`;
+      let result = "";
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "content-type": "application/json; charset=utf-8" },
+            body: JSON.stringify({ host: new URL(BASE).host, key, keyLocation: `${BASE}/${key}.txt`, urlList: unique.slice(i, i + 200) }),
+          });
+          // 200 = accepted, 202 = accepted while the key is being verified.
+          if (res.status === 200 || res.status === 202) {
+            console.log(`[OK] ${batch}: HTTP ${res.status}`);
+            result = "";
+            break;
+          }
+          result = `HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+          if (res.status !== 429 && res.status < 500) break;
+        } catch (error) {
+          result = error.message;
+        }
         await sleep(30000);
-        continue;
       }
-
-      throw new Error(
-        `Yandex IndexNow failed: HTTP ${res.status}${body ? ` - ${body}` : ""}`,
-      );
-    }
-
-    if (!accepted) {
-      console.log(
-        "[INFO] Yandex still returns HTTP 202. The key is queued for verification.",
-      );
+      if (result) failures.push(`${batch}: ${result}`);
     }
   }
+  // One engine failing must not stop the other from being notified.
+  if (failures.length) throw new Error(failures.join("; "));
 }
 
 async function main() {
   const key = getKey();
-  const args = process.argv.slice(2);
+  const dryRun = process.argv.includes("--dry-run");
+  const args = process.argv.slice(2).filter((a) => a !== "--dry-run");
 
   let urls = [];
 
@@ -241,6 +249,11 @@ async function main() {
 
   if (!urls.length) {
     console.log("[INFO] Nothing to submit.");
+    return;
+  }
+
+  if (dryRun) {
+    console.log(urls.join("\n"));
     return;
   }
 
