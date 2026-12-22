@@ -114,8 +114,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: BASE_URL + "/ru/phu-quoc/from-minsk",
-      lastModified: new Date("2026-10-11T00:00:00.000Z"),
-      changeFrequency: "monthly" as const,
+      lastModified: new Date("2026-12-22T00:00:00.000Z"),
+      changeFrequency: "weekly" as const,
       priority: 0.87,
       alternates: { languages: { "ru-BY": BASE_URL + "/ru/phu-quoc/from-minsk" } },
     },

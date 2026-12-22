@@ -1402,7 +1402,7 @@ const RAW_GUIDES = [
   },
   {
     "slug": "ho-tram-travel-guide",
-    "title": "Ho Tram Travel Guide 2026–2027 | Beaches, Stay & Things to Do",
+    "title": "Ho Tram Travel Guide 2026–2027 | Beaches, Tours & Things to Do",
     "h1": "Ho Tram Travel Guide 2026–2027: beaches, forest, hot springs and a slower escape",
     "description": "Plan a Ho Tram beach escape from Ho Chi Minh City: where to stay, Ho Coc Beach, Binh Chau hot springs, seafood, transport, weather and a realistic 2-day itinerary.",
     "keywords": [
@@ -1509,10 +1509,10 @@ const RAW_GUIDES = [
         ]
       },
       {
-        "title": "GoVietStay's approach to future Ho Tram support",
+        "title": "Private Ho Tram days with GoVietStay",
         "body": [
-          "GoVietStay currently focuses its established travel services on Da Nang, Hoi An, Hue and Phu Quoc. We are developing our Ho Tram destination knowledge step by step, starting with practical information that helps travelers make good decisions.",
-          "For Ho Tram, contact us with your dates, guest count and intended hotel if you would like to discuss future planning options. Specific Ho Tram tour, transfer or hotel services are subject to confirmation; we will not present an unverified product as bookable."
+          "GoVietStay arranges six private Ho Tram experiences, from a forest, ocean and hot-spring day to a morning with local fishing and farming families. Routes, timing and pickup are described on our Ho Tram website, hotram.govietstay.com.",
+          "Send your dates, guest count and hotel to get a plan. Pickup from your Ho Tram resort or Ho Chi Minh City, availability and the final price are confirmed in writing before you book or pay."
         ]
       }
     ],
@@ -1522,7 +1522,7 @@ const RAW_GUIDES = [
       "Check sea flags, wind and forecast close to departure",
       "Choose only one excursion on a 1-night stay",
       "Verify current prices, entry terms and child policies",
-      "Do not assume Ho Tram services are confirmed until quoted"
+      "Get tour and transfer prices confirmed in writing"
     ],
     "faqs": [
       {
@@ -1554,8 +1554,8 @@ const RAW_GUIDES = [
         "a": "A car or pre-arranged transfer is useful because many beachfront hotels and attractions are spread out. Your choice depends on the resort location and daily plans."
       },
       {
-        "q": "Does GoVietStay currently operate confirmed Ho Tram tours?",
-        "a": "GoVietStay is building its Ho Tram information and future support. Do not assume a tour or transfer is available until the team confirms that specific service and price."
+        "q": "Can I book a private Ho Tram tour with GoVietStay?",
+        "a": "Yes, on request. Six private Ho Tram experiences are listed on hotram.govietstay.com. Availability, pickup and the final price are confirmed for your date before you book or pay."
       }
     ],
     "related": [
@@ -1563,14 +1563,14 @@ const RAW_GUIDES = [
       "da-nang-travel-guide",
       "central-vietnam-itinerary"
     ],
-    "primaryHref": "/travel/phu-quoc-travel-guide",
-    "primaryLabel": "Compare with Phu Quoc"
+    "primaryHref": "https://hotram.govietstay.com/",
+    "primaryLabel": "See private Ho Tram experiences"
   }
 ];
 
 export const englishSeoGuides: EnglishSeoGuide[] = RAW_GUIDES.map((guide) => ({
   ...guide,
-  updated: guide.slug === "ho-tram-travel-guide" ? "2026-10-12" : "2026-08-26",
+  updated: guide.slug === "ho-tram-travel-guide" ? "2026-12-22" : "2026-08-26",
 }));
 
 export function getEnglishSeoGuide(slug: string) {

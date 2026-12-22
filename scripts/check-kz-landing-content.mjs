@@ -13,7 +13,7 @@ try{
  for(let i=0;i<75;i++){if(p.exitCode!==null)throw Error("Server exited: "+err);try{let r=await fetch(origin+"/kz/vietnam-visa-free-kazakhstan",{signal:AbortSignal.timeout(2200)});if(r.ok){up=true;break;}}catch{}await sleep(500);}
  assert.ok(up,"KZ preview not ready: "+err);
  for(const [route,phrases,minFaq] of [
-  ["/kz/vietnam-visa-free-kazakhstan",["Нужна ли казахстанцам виза во Вьетнам?","90 дней в течение 180","evisa.gov.vn","FAQPage"],6],
+  ["/kz/vietnam-visa-free-kazakhstan",["Нужна ли казахстанцам виза во Вьетнам?","90 дней в течение 180","evisa.gov.vn","prearrival.immigration.gov.vn","FAQPage"],7],
   ["/kz/danang-from-almaty",["Из Алматы в Дананг","Как заказать трансфер из аэропорта Дананга","FAQPage"],4],
   ["/kz/danang-from-astana",["Из Астаны в Дананг","Есть ли прямой рейс Астана","FAQPage"],3],
   ["/kz/phu-quoc-tours-russian",["Экскурсии на Фукуоке: 3–4 острова","Как понять реальную цену","Всегда ли в экскурсиях есть русскоговорящий гид?","FAQPage"],5],
@@ -28,9 +28,9 @@ try{
   assert.ok(faq && faq.mainEntity.length>=minFaq,"Missing source-aligned FAQ JSON-LD: "+route);
  }
  let sitemap=await (await fetch(origin+"/sitemap.xml")).text();
- for(const slug of ["vietnam-visa-free-kazakhstan","danang-from-almaty","danang-from-astana"]){
+ for(const [slug,date] of [["vietnam-visa-free-kazakhstan","2026-12-22"],["danang-from-almaty","2026-09-28"],["danang-from-astana","2026-09-28"]]){
   let i=sitemap.indexOf("<loc>https://www.govietstay.com/kz/"+slug+"</loc>");
-  assert.ok(i>=0&&sitemap.slice(i,sitemap.indexOf("</url>",i)).includes("<lastmod>2026-09-28"),"Sitemap date missing "+slug);
+  assert.ok(i>=0&&sitemap.slice(i,sitemap.indexOf("</url>",i)).includes("<lastmod>"+date),"Sitemap date missing "+slug);
  }
  const almatyLoc="<loc>https://www.govietstay.com/kz/phu-quoc-from-almaty</loc>";
  const almatyIndex=sitemap.indexOf(almatyLoc);
