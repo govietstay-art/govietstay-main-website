@@ -2,6 +2,7 @@
 // Local Food Finder demand: what guests look for on /local-food (need ids only, never typed text).
 // Same storage as Phase B: tracking_events, event_name="other", metadata.event = food_*.
 import {useEffect,useState} from "react";
+import type {SupabaseClient} from "@supabase/supabase-js";
 import {NEEDS,FOOD_PLACES} from "../../lib/localFood/finder";
 
 type Row={metadata:Record<string,string>|null};
@@ -15,7 +16,7 @@ function tally(rows:Row[],pick:(r:Row)=>string|undefined,label:Record<string,str
  return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,top).map(([k,v])=>[label[k]||k,v] as const);
 }
 
-export default function FoodDemandCard({supabase,days}:{supabase:any;days:number}){
+export default function FoodDemandCard({supabase,days}:{supabase:SupabaseClient;days:number}){
  const [rows,setRows]=useState<Row[]>([]);
  const [err,setErr]=useState("");
  const [loading,setLoading]=useState(true);
