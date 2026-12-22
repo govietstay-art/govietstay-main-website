@@ -117,7 +117,7 @@ export const NEEDS: Need[] = [
     id: "american",
     label: "Burgers, BBQ & steak",
     emoji: "🍔",
-    keywords: ["american", "burger", "hamburger", "american bbq", "smokehouse", "texas", "steak", "steakhouse", "ribs", "wings", "fried chicken", "diner", "fries", "америк", "бургер", "стейк", "барбекю", "hamburger", "bistecca", "americano", "amerikanisch", "汉堡", "漢堡", "牛排", "美式", "버거", "스테이크", "ハンバーガー", "ステーキ", "do my"],
+    keywords: ["american", "burger", "hamburger", "american bbq", "smokehouse", "texas", "steak", "steakhouse", "ribs", "wings", "fried chicken", "diner", "fries", "mexican", "taco", "tacos", "burrito", "мексик", "тако", "messicano", "mexikanisch", "墨西哥", "멕시코", "タコス", "америк", "бургер", "стейк", "барбекю", "hamburger", "bistecca", "americano", "amerikanisch", "汉堡", "漢堡", "牛排", "美式", "버거", "스테이크", "ハンバーガー", "ステーキ", "do my"],
   },
   {
     id: "coffee",
@@ -323,6 +323,9 @@ export function normalize(text: string) {
 
 const NEED_INDEX = NEEDS.map((n) => ({ id: n.id, words: n.keywords.map(normalize).filter((w) => w.length > 1) }));
 
+/** Generic food words: they pick a need but say nothing about a specific place name. */
+const NEED_WORDS = new Set(["food", "restaurant", "cafe", "halal", "vegan", "pizza", "burger", "sushi", "pho", "bbq", "korean", "japanese", "chinese", "indian", "italian", "seafood", "coffee", "taco", "tacos", "mexican"]);
+
 /** Which needs a free-text query asks for. Short words must match a whole word. */
 export function needsFromQuery(query: string): NeedId[] {
   const q = normalize(query);
@@ -348,7 +351,11 @@ export function searchPlaces({ query, needs, city }: SearchInput): SearchResult 
   let places = active.length ? inCity.filter((p) => active.some((n) => p.needs.includes(n))) : inCity;
   let matchedByName = false;
   if (q && !fromText.length) {
-    const byName = inCity.filter((p) => normalize(`${p.name} ${p.cuisine}`).includes(q));
+    const words = q.split(" ").filter((w) => w.length > 1);
+    const byName = inCity.filter((p) => {
+      const hay = normalize(`${p.name} ${p.cuisine}`).replace(/-/g, " ");
+      return hay.includes(q) || (words.length > 0 && words.every((w) => hay.includes(w)));
+    });
     if (byName.length) {
       places = needs.length ? byName.filter((p) => needs.some((n) => p.needs.includes(n))) : byName;
       matchedByName = true;
@@ -357,7 +364,13 @@ export function searchPlaces({ query, needs, city }: SearchInput): SearchResult 
     }
   }
   const unmatched = Boolean(q) && !fromText.length && !matchedByName;
+  const qWords = q.split(" ").filter((w) => w.length > 1);
+  const nameHit = (p: FoodPlace) => {
+    const n = normalize(`${p.name} ${p.cuisine}`).replace(/-/g, " ");
+    return qWords.length > 0 && qWords.some((w) => !NEED_WORDS.has(w) && n.includes(w)) ? 10 : 0;
+  };
   const rank = (p: FoodPlace) =>
+    nameHit(p) +
     (p.halal === "certified" && active.includes("halal") ? 4 : 0) + (p.pick ? 2 : 0) + (p.popular ? 1 : 0) + (p.addressCheck ? -1 : 0);
   places = [...places].sort((a, b) => rank(b) - rank(a));
   return { places, matchedNeeds: active, matchedByName, unmatched };

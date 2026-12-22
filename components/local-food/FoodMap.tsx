@@ -14,11 +14,13 @@ export default function FoodMap({
   selectedId,
   onSelect,
   me,
+  onFail,
 }: {
   pins: Pin[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   me: { lat: number; lng: number } | null;
+  onFail?: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
@@ -26,9 +28,11 @@ export default function FoodMap({
   const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const onSelectRef = useRef(onSelect);
+  const onFailRef = useRef(onFail);
   useEffect(() => {
     onSelectRef.current = onSelect;
-  }, [onSelect]);
+    onFailRef.current = onFail;
+  }, [onSelect, onFail]);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -40,6 +44,7 @@ export default function FoodMap({
       mapRef.current?.remove();
       mapRef.current = null;
       setState("failed");
+      onFailRef.current?.();
     };
     const timer = setTimeout(fail, 15000);
     import("maplibre-gl")

@@ -48,6 +48,7 @@ export default function FoodFinder({ me, onLocate, locating }: { me: { lat: numb
   const [need, setNeed] = useState<NeedId | null>(null);
   const [city, setCity] = useState<City | "all">("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const [mapFailed, setMapFailed] = useState(false);
   const filterKey = `${query}|${need}|${city}`;
   const [paging, setPaging] = useState({ key: filterKey, n: PAGE });
   const shown = paging.key === filterKey ? paging.n : PAGE;
@@ -119,7 +120,7 @@ export default function FoodFinder({ me, onLocate, locating }: { me: { lat: numb
         <div className="flex gap-2">
           <input
             id="food-q"
-            type="search"
+            type="text"
             inputMode="search"
             enterKeyHint="search"
             autoComplete="off"
@@ -136,7 +137,7 @@ export default function FoodFinder({ me, onLocate, locating }: { me: { lat: numb
         </div>
       </form>
 
-      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Popular searches">
+      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Popular searches">
         {NEEDS.map((n) => {
           const on = need === n.id;
           return (
@@ -189,9 +190,17 @@ export default function FoodFinder({ me, onLocate, locating }: { me: { lat: numb
       )}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
-        <div className="order-1 h-[280px] md:h-[360px] lg:sticky lg:top-4 lg:order-2 lg:h-[620px]">
-          <FoodMap pins={pins} selectedId={selected} onSelect={select} me={me} />
-        </div>
+        {onMap > 0 && !mapFailed ? (
+          <div className="order-1 h-[280px] md:h-[360px] lg:sticky lg:top-4 lg:order-2 lg:h-[620px]">
+            <FoodMap pins={pins} selectedId={selected} onSelect={select} me={me} onFail={() => setMapFailed(true)} />
+          </div>
+        ) : (
+          <p className="order-1 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm leading-6 text-white/70 lg:order-2 lg:self-start">
+            {mapFailed
+              ? "The map could not load on this connection. Every place still opens in Google Maps."
+              : "These places are not pinned on our map yet. Tap “Open in Maps” on any place for directions."}
+          </p>
+        )}
 
         <div className="order-2 lg:order-1">
           {places.length === 0 ? (
