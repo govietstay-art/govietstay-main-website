@@ -338,7 +338,10 @@ export const phuQuocSeoPages: Record<string, PhuQuocSeoPageData> = {
       { label: "Vinpearl travel guide — Rach Vem", href: "https://vinpearl.com/en/check-in-rach-vem-phu-quoc-in-the-starfish-season", note: "Season, location and access overview." },
       { label: "Vinpearl travel guide — Starfish Beach", href: "https://vinpearl.com/en/starfish-beach-phu-quoc-your-dream-like-vacation", note: "Dry-season and first-visit planning notes." },
     ],
-    related: commonRelated,
+    related: [
+      { label: "VinWonders or Safari?", href: "/travel/phu-quoc-vinwonders-vs-safari", text: "How to choose between the two parks in north Phu Quoc." },
+      ...commonRelated,
+    ],
   },
 
   "where-to-stay-phu-quoc": {
@@ -431,7 +434,10 @@ export const phuQuocSeoPages: Record<string, PhuQuocSeoPageData> = {
     sources: [
       { label: "Vinpearl travel guide — Phu Quoc itinerary", href: "https://vinpearl.com/en/phu-quoc-itinerary", note: "Destination-area context for north, west coast and south-island planning." },
     ],
-    related: commonRelated,
+    related: [
+      { label: "VinWonders or Safari?", href: "/travel/phu-quoc-vinwonders-vs-safari", text: "How to choose between the two parks in north Phu Quoc." },
+      ...commonRelated,
+    ],
   },
 
   "phu-quoc-vinwonders-vs-safari": {
@@ -519,7 +525,6 @@ export const phuQuocSeoPages: Record<string, PhuQuocSeoPageData> = {
     related: [
       { label: "Where to Stay in Phu Quoc", href: "/travel/where-to-stay-phu-quoc", text: "Choose a north-island base if the parks are a major priority." },
       { label: "Rach Vem Starfish Beach", href: "/travel/phu-quoc-rach-vem-starfish-beach", text: "A slower nature-focused day in north Phu Quoc." },
-      { label: "VinWonders or Safari?", href: "/travel/phu-quoc-vinwonders-vs-safari", text: "How to choose between the two parks in north Phu Quoc." },
       { label: "Phu Quoc Private Tour", href: "/travel/phu-quoc-private-tour", text: "Build a flexible north-island transfer and sightseeing route." },
       { label: "Phu Quoc Tours", href: "/tours/phu-quoc", text: "See current GoVietStay Phu Quoc tour options." },
     ],
