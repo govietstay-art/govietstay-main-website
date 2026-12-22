@@ -124,7 +124,14 @@ export default function FoodMap({
 
   return (
     <div className="relative h-full min-h-[300px] w-full overflow-hidden rounded-[28px] border border-[#e8dcc6] bg-[#efe6d4]">
-      <div ref={ref} className="absolute inset-0" aria-label="Food map of Da Nang and Hoi An" aria-busy={state === "loading"} />
+      {/* Inline position: maplibre-gl.css sets .maplibregl-map { position: relative } outside any CSS layer,
+          which beats Tailwind's layered "absolute inset-0" and collapsed the map to 0 px high. */}
+      <div
+        ref={ref}
+        style={{ position: "absolute", inset: 0 }}
+        aria-label="Food map of Da Nang and Hoi An"
+        aria-busy={state === "loading"}
+      />
       {state === "loading" && (
         <p role="status" className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-[#5c6b61]">
           Loading the food map…
