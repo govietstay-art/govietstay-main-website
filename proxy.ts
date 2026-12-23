@@ -72,6 +72,8 @@ function mapsEntry(request:NextRequest){
  return response;
 }
 export const config={
- // HTML only. Exclude API routes, static assets, XML sitemaps and robots.
- matcher:["/((?!api/|_next/|favicon.ico|robots.txt|.*\\..*).*)"],
+ // Only the routes that use what this file does. Every public page is prerendered with its
+ // own locale and surface (components/RootDocument.tsx), so running here for them changed
+ // nothing in the page and cost CPU on each view. Paths with a dot stay excluded, as before.
+ matcher:["/go","/go/((?!.*\\.).*)","/admin/central-intelligence","/admin/suppliers"],
 };
