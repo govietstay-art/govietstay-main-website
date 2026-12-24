@@ -34,3 +34,11 @@
 .gvsb .svc ul{margin:8px 0;padding-left:18px;font-size:14px;display:grid;gap:3px}
 .gvsb .svc .svp{font-weight:700;margin-top:6px}
 .gvsb .svc .svb{font-size:14px}
+.gvsb .tkwa{margin-top:10px}
+/* Route cards (hero): fixes seen on QA screenshots of f7bb60d.
+   A generic .gvsb .rt rule centred the card text; images did not fill the card width;
+   on phones the cruise card image overflowed its 110px column onto the text. */
+.gvsb .rt2 .rc .rt,.gvsb .rt2 .rship .rt{align-items:flex-start;text-align:left}
+.gvsb .rt2 .rc .rimg{width:100%;align-self:stretch}
+.gvsb .rt2 .rship .rimg{position:relative;width:100%;height:100%;min-height:96px;aspect-ratio:auto;align-self:stretch}
+.gvsb .rt2 .rship .rimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

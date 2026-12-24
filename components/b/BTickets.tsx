@@ -62,6 +62,7 @@ export default function BTickets() {
         ))}
       </ul>
       <p className="src">Tap a ticket for prices. GoVietStay confirms the latest rate before you pay.</p>
+      <p className="tkwa"><a className="go" href="https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20to%20book%20attraction%20tickets%20and%20need%20local%20support." target="_blank" rel="noopener noreferrer">Book tickets on WhatsApp →</a></p>
       {sel ? (
         <div className="tkov" role="dialog" aria-modal="true" aria-labelledby="tk-title" onClick={close}>
           <div className="tkp" onClick={(e) => e.stopPropagation()}>
