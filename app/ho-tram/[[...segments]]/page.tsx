@@ -1,5 +1,6 @@
 import { editorial, guides, russianTours } from "../../../lib/hotram/guides";
 import Budget from "./Budget";
+import { B_HOTRAM } from "../../../components/b/bHotram";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
@@ -182,7 +183,8 @@ function ContactFloat({ message }: { message: string }) {
   );
 }
 
-function Hub({ locale }: { locale: HotramLocale }) {
+// Structured data of the Ho Tram hub, shared with the design B page.
+function hubSchema(locale: HotramLocale) {
   const copy = ui[locale];
   const allFaqs = locale === "en" ? [...faqs, ...moreFaqs] : faqs;
   const canonical = publicUrl(locale);
@@ -250,7 +252,15 @@ function Hub({ locale }: { locale: HotramLocale }) {
         includesAttraction: places.map((place) => ({ "@type": "TouristAttraction", name: place.name, description: place.detail })),
       }] : []),
     ],
-  };
+  };  return schema;
+}
+
+function Hub({ locale }: { locale: HotramLocale }) {
+  const copy = ui[locale];
+  const allFaqs = locale === "en" ? [...faqs, ...moreFaqs] : faqs;
+  const canonical = publicUrl(locale);
+  const schema = hubSchema(locale);
+
 
   return (
     <main className={styles.page} lang={localeConfig[locale].html}>
@@ -498,12 +508,9 @@ function Hub({ locale }: { locale: HotramLocale }) {
   );
 }
 
-function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
-  const tour = tours.find((item) => item.slug === slug);
-  if (!tour) notFound();
-  const copy = ui[locale];
+// Structured data of a Ho Tram tour page, shared with the design B page.
+function tourSchema(locale: HotramLocale, tour: (typeof tours)[number]) {
   const canonical = publicUrl(locale, tour.slug);
-
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -543,7 +550,17 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
         ],
       },
     ],
-  };
+  };  return schema;
+}
+
+function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
+  const tour = tours.find((item) => item.slug === slug);
+  if (!tour) notFound();
+  const copy = ui[locale];
+  const canonical = publicUrl(locale, tour.slug);
+
+  const schema = tourSchema(locale, tour);
+
 
   return (
     <main className={styles.page} lang={localeConfig[locale].html}>
@@ -732,6 +749,12 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
 export default async function HoTramPage({ params }: PageProps) {
   const route = resolveRoute((await params).segments);
   if (!route) notFound();
+  // Design B for the English pages that have one; metadata (above) and structured data unchanged.
+  const B = route.locale === "en" ? B_HOTRAM[route.slug ?? ""] : undefined;
+  if (B) {
+    const data = !route.slug ? [hubSchema("en")] : route.tour ? [tourSchema("en", route.tour)] : localSchemas("en", route.slug);
+    return <>{data.map((d, i) => <JsonLd key={i} data={d} />)}<B /></>;
+  }
   if(route.locale==="ru" || (route.slug && !route.tour)) return <LocalPage locale={route.locale} slug={route.slug}/>;
   return route.tour
     ? <TourPage locale={route.locale} slug={route.tour.slug} />
@@ -743,6 +766,17 @@ function Reading({ru}:{ru:boolean}){
  <h2>{ru?"Путеводитель по Хо Траму":"Plan your time in Ho Tram"}</h2>
  <div>{guides.map(g=><a key={g.slug} href={internalHref(ru?"ru":"en",g.slug)}>{g[ru?"ru":"en"].title}<span aria-hidden>→</span></a>)}</div>
  </section>
+}
+
+// Structured data of a Ho Tram guide or Russian tour page, shared with the design B page.
+function localSchemas(locale:HotramLocale,slug?:string){
+ const ru=locale==="ru";
+ const {guide,tour,image,title,intro}=editorial(locale,slug);
+ const url=publicUrl(locale,slug);
+ const out:unknown[]=[{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:image.src,
+ ...(guide?{headline:title,inLanguage:locale,dateModified:LAST_REVIEWED,author:{"@type":"Organization",name:"GoVietStay",url:MAIN_SITE}}:{})}];
+ if(slug)out.push({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:ru?"Хо Трам":"Ho Tram",item:publicUrl(locale)},{"@type":"ListItem",position:2,name:title,item:url}]});
+ return out;
 }
 
 function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
@@ -760,9 +794,7 @@ function LocalPage({locale,slug}:{locale:HotramLocale;slug?:string}){
  const next=guides.find(g=>g.slug===nextGuide[slug??""]);
  const source=slug==="weather-and-sea" ? ["RNLI","https://rnli.org/water-safety/beach-safety/flags-and-signs"] : slug==="golf-and-resort-planning"?["The Bluffs","https://thebluffshotram.com/rates/"]:null;
  return <main className={styles.page} lang={locale}>
- <JsonLd data={{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:image.src,
- ...(guide?{headline:title,inLanguage:locale,dateModified:LAST_REVIEWED,author:{"@type":"Organization",name:"GoVietStay",url:MAIN_SITE}}:{})}}/>
- {slug && <JsonLd data={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:ru?"Хо Трам":"Ho Tram",item:publicUrl(locale)},{"@type":"ListItem",position:2,name:title,item:url}]}}/>}
+ {localSchemas(locale,slug).map((d,i)=><JsonLd key={i} data={d}/>)}
  <header className={styles.header}><a className={styles.brand} href={home}><Image width={100} height={100} src="/hotram-logo.webp" alt="GoVietStay" className={styles.brandLogo}/></a>
  <LanguageLinks slug={slug}/></header>
  <section className={styles.cover}>

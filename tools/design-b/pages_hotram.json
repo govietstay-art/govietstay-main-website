@@ -1,0 +1,92 @@
+[
+ {
+  "name": "BHtADayAsALocal",
+  "mock": "sat/hotram/a-day-as-a-local.html",
+  "route": "/a-day-as-a-local",
+  "slug": "a-day-as-a-local"
+ },
+ {
+  "name": "BHtCostOfLiving",
+  "mock": "sat/hotram/cost-of-living.html",
+  "route": "/cost-of-living",
+  "slug": "cost-of-living"
+ },
+ {
+  "name": "BHtDestinationComparison",
+  "mock": "sat/hotram/destination-comparison.html",
+  "route": "/destination-comparison",
+  "slug": "destination-comparison"
+ },
+ {
+  "name": "BHtForestOceanHotSpring",
+  "mock": "sat/hotram/forest-ocean-hot-spring.html",
+  "route": "/forest-ocean-hot-spring",
+  "slug": "forest-ocean-hot-spring"
+ },
+ {
+  "name": "BHtGettingHere",
+  "mock": "sat/hotram/getting-here.html",
+  "route": "/getting-here",
+  "slug": "getting-here"
+ },
+ {
+  "name": "BHtGolfAndResortPlanning",
+  "mock": "sat/hotram/golf-and-resort-planning.html",
+  "route": "/golf-and-resort-planning",
+  "slug": "golf-and-resort-planning"
+ },
+ {
+  "name": "BHtHiddenHoTramExpedition",
+  "mock": "sat/hotram/hidden-ho-tram-expedition.html",
+  "route": "/hidden-ho-tram-expedition",
+  "slug": "hidden-ho-tram-expedition"
+ },
+ {
+  "name": "BHtHoTramResortDiscovery",
+  "mock": "sat/hotram/ho-tram-resort-discovery.html",
+  "route": "/ho-tram-resort-discovery",
+  "slug": "ho-tram-resort-discovery"
+ },
+ {
+  "name": "BHtHome",
+  "mock": "sat/hotram/index.html",
+  "route": "/",
+  "slug": ""
+ },
+ {
+  "name": "BHtLocalLife",
+  "mock": "sat/hotram/local-life.html",
+  "route": "/local-life",
+  "slug": "local-life"
+ },
+ {
+  "name": "BHtLongStay",
+  "mock": "sat/hotram/long-stay.html",
+  "route": "/long-stay",
+  "slug": "long-stay"
+ },
+ {
+  "name": "BHtOmakaseHoTram",
+  "mock": "sat/hotram/omakase-ho-tram.html",
+  "route": "/omakase-ho-tram",
+  "slug": "omakase-ho-tram"
+ },
+ {
+  "name": "BHtSunriseToSunset",
+  "mock": "sat/hotram/sunrise-to-sunset.html",
+  "route": "/sunrise-to-sunset",
+  "slug": "sunrise-to-sunset"
+ },
+ {
+  "name": "BHtWeatherAndSea",
+  "mock": "sat/hotram/weather-and-sea.html",
+  "route": "/weather-and-sea",
+  "slug": "weather-and-sea"
+ },
+ {
+  "name": "BHtWhereToLive",
+  "mock": "sat/hotram/where-to-live.html",
+  "route": "/where-to-live",
+  "slug": "where-to-live"
+ }
+]
