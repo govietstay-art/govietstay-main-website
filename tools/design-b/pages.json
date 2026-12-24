@@ -69,6 +69,10 @@
    [
     "(<section class=\"part\" id=\"book\">)",
     "<!--slot:details-->\\1"
+   ],
+   [
+    "(<a role=\"listitem\" href=\"https://www\\.govietstay\\.com/vi\" lang=\"vi\">Ti\u1ebfng Vi\u1ec7t</a>)",
+    "\\1<a role=\"listitem\" href=\"https://www.govietstay.com/ar/phu-quoc-tours\" lang=\"ar\" dir=\"rtl\">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a>"
    ]
   ],
   "skip": [

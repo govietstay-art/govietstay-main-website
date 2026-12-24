@@ -29,3 +29,11 @@ for p in PAGES:
             c,n=re.subn(r'href=\{"/'+lg+r'"\}( lang=)',lambda m:'href={"'+u+'"}'+m.group(1),c)
             print('  lang',lg,u,n)
         open(cf,'w').write(c)
+
+# CSS module names in a Next build are "CommunityBoard-module__<hash>__<name>", not "CommunityBoard_<name>" as in the
+# mock's SSR snapshot: rewrite those attribute selectors so they match both.
+import glob as _g
+for cf in _g.glob(os.path.join(REPO,'components/b/pages/BCommunity/*.css')):
+    c=open(cf).read()
+    c2=re.sub(r'\[class\*="CommunityBoard_([A-Za-z]+)"\]',lambda m:':is([class$="__%s"],[class*="__%s "],[class$="CommunityBoard_%s"],[class*="CommunityBoard_%s "])'%((m.group(1),)*4),c)
+    if c2!=c: open(cf,'w').write(c2); print('community css selectors fixed')

@@ -1,6 +1,7 @@
-/* /community in B on phones (coordinator 25/12 00:15): VI/EN and Sign in stay on one line. The B wrapper's
-   "min-width:0; overflow-wrap:anywhere" let these small controls shrink and break. */
-.gvsb #comm-app [class*="CommunityBoard_headerInner"]{justify-content:flex-end}
-.gvsb #comm-app [class*="CommunityBoard_headerRight"]{flex:none;margin-left:auto;flex-wrap:nowrap}
-.gvsb #comm-app [class*="CommunityBoard_headerRight"] *{white-space:nowrap;overflow-wrap:normal;min-width:auto}
-.gvsb #comm-app [class*="CommunityBoard_langPick"]{flex:none}
+/* /community in B on phones: VI/EN and Sign in stay on one line. Next builds name module classes
+   "CommunityBoard-module__<hash>__<name>", so the selectors match the end of the class name. */
+.gvsb #comm-app [class$="__headerInner"]{justify-content:flex-end;flex-wrap:nowrap}
+.gvsb #comm-app [class$="__headerRight"]{flex:none;margin-left:auto;flex-wrap:nowrap}
+.gvsb #comm-app [class$="__headerRight"] *,.gvsb #comm-app [class$="__langPick"] *{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-width:auto}
+.gvsb #comm-app [class$="__langPick"]{flex:none;display:flex;flex-direction:row}
+.gvsb #comm-app [class$="__ghostButton"]{white-space:nowrap}
