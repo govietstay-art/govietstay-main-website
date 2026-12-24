@@ -23,11 +23,11 @@ const cards: Card[] = [
     body: "A morning of easy, safe team games among the trees, rest time and a group lunch, planned around your group's abilities. For companies, families and friends traveling together.",
     ask: "Hello GoVietStay, I would like a quote for a Ho Tram forest team day. Group size, date and hotel are:" },
   { n: "06", time: "Morning", title: "Guided Tam Bo forest hike",
-    body: "A morning hike in the Binh Chau–Phuoc Buu Nature Reserve toward Tam Bo, a low forested peak of about 114 m. Only with a reserve-authorized guide on a permitted route; we confirm the route, length and difficulty before quoting.",
+    body: "A morning hike in the Binh Chau–Phuoc Buu Nature Reserve toward Tam Bo, a low forested peak. Only with a reserve-authorized guide on a permitted route; we confirm the route, length and difficulty before quoting.",
     ask: "Hello GoVietStay, I am interested in a guided Tam Bo forest hike near Ho Tram. Our date, group size, fitness level and hotel are:" },
-  { n: "07", time: "Early morning", title: "Fishing on a licensed boat",
-    body: "We only arrange a fishing trip on a boat that is licensed to carry visitors, with a captain's go-ahead on the day. Until we confirm one for your date, we suggest the Binh Chau fishing port at sunrise, below, which needs no boat.",
-    ask: "Hello GoVietStay, I am interested in an early-morning fishing trip from Ho Tram. Our date, group size and hotel are:" },
+  { n: "07", time: "Not open for booking yet", title: "Sea fishing trip (in preparation)",
+    body: "A concept we are still checking: we will only offer sea fishing on a boat licensed to carry visitors, with insurance and life jackets confirmed. Until then, the Binh Chau fishing port at sunrise, below, shows the fishing life from the shore.",
+    ask: "Hello GoVietStay, I am interested in the Binh Chau fishing port at sunrise. Our date, group size and hotel are:", cta: "Ask about the port visit" },
   { n: "08", time: "Full day", title: "The Bluffs golf, seafood and hot springs",
     body: "18 holes at The Bluffs, a local seafood lunch, the coastal road toward Ho Coc and Binh Chau's mineral pools before your ride back. Tee time on request.",
     ask: "", href: "/golf-and-resort-planning#bluffs-golf-day", cta: "See the golf day" },
@@ -59,11 +59,27 @@ export default function HtMore() {
           </article>
         ))}
       </div>
+      <div className="HoTram_grid htm-who" aria-label="Trips for two kinds of travelers">
+        <article className="HoTram_card">
+          <div className="HoTram_cardTop"><span>For your parents</span><small>3 days, 2 nights</small></div>
+          <h3>An unhurried Ho Tram trip for your parents</h3>
+          <p>A private car from Ho Chi Minh City (roughly two to three hours), a calm beach morning, a seafood lunch and, if they like, the mineral pools at Binh Chau. We keep walking short, plan shade and rest stops, and can keep a birthday or anniversary surprise between you and us.</p>
+          <a className="HoTram_primary" href={WA("Hello GoVietStay, I would like to plan a relaxed Ho Tram trip for my parents. Their ages, how far they walk comfortably, our dates and any celebration are:")} target="_blank" rel="noreferrer" style={{ marginTop: "auto" }}>Plan it with us</a>
+        </article>
+        <article className="HoTram_card">
+          <div className="HoTram_cardTop"><span>Short on time</span><small>2–3 days</small></div>
+          <h3>A quiet weekend without flying</h3>
+          <p>For a real break from Ho Chi Minh City: private transfers both ways, quiet beaches, local seafood, the mineral pools or a round at The Bluffs. Planned around your schedule; 2027 entry and course rates are confirmed in your quote.</p>
+          <a className="HoTram_primary" href={WA("Hello GoVietStay, I would like a quiet 2–3 day Ho Tram break from Ho Chi Minh City. Our dates, group size and what we enjoy are:")} target="_blank" rel="noreferrer" style={{ marginTop: "auto" }}>Ask for a quote</a>
+        </article>
+      </div>
       <div className="htm-faq">
         <h3>Good to know</h3>
         <dl>
           <dt>Is it private?</dt><dd>Your car and driver are private. Venue guides and activities may be shared with other guests unless we confirm a private guide for you.</dd>
           <dt>Can children join?</dt><dd>Usually yes. Send each child&apos;s age, height and weight; ride eligibility and child prices depend on the venue&apos;s rules.</dd>
+          <dt>Can you plan for older parents who can&apos;t walk far?</dt><dd>Yes: a private air-conditioned car, flat stops, shade and restroom breaks, and a flexible return time.</dd>
+          <dt>Where can I go for a quiet 2–3 day break from Ho Chi Minh City without flying?</dt><dd>Ho Tram: quiet beaches, seafood and mineral springs, roughly two to three hours by private car from central Ho Chi Minh City, depending on traffic.</dd>
           <dt>What if it rains?</dt><dd>The venue decides what runs safely. We suggest an indoor or shorter plan, or another day.</dd>
         </dl>
       </div>

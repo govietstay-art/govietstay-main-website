@@ -14,3 +14,4 @@
 .gvsb .htm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
 .gvsb .htm-two ul{padding-left:18px;display:grid;gap:4px}
 @media(max-width:640px){.gvsb .htm-two{grid-template-columns:1fr}.gvsb .htm-day li{grid-template-columns:1fr;gap:2px}}
+.gvsb .htm-who{margin-top:18px}
