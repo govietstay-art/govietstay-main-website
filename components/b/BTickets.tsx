@@ -57,6 +57,7 @@ export default function BTickets() {
             <button type="button" className="tkb" onClick={() => { setSel(t); setForm(empty); setAsking(false); }}>
               {t.title.replace(/ Tickets$/, "")}
             </button>
+            <span className="tkd">{t.description}</span>
           </li>
         ))}
       </ul>

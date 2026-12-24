@@ -5,6 +5,7 @@ import BTourDialog from "../../components/b/BTourDialog";
 import BJourney from "../../components/b/BJourney";
 import BTickets from "../../components/b/BTickets";
 import BGuestGallery from "../../components/b/BGuestGallery";
+import BServices from "../../components/b/BServices";
 import { ReviewCarousel } from "../../components/social/ReviewWidgets";
 import "../../components/b/BExtras.css";
 export const metadata:Metadata={
@@ -20,6 +21,7 @@ export const metadata:Metadata={
 export default function Page(){return <>
   <BHome slots={{
     tickets:<BTickets/>,
+    services:<BServices/>,
     gallery:<BGuestGallery/>,
     reviews:<div className="brev"><ReviewCarousel/></div>,
   }}/>
