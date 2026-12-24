@@ -43,3 +43,5 @@
 .gvsb .HoTram_floatTg span::before{content:"Chat 24/7";font-size:13px;font-weight:800}
 .gvsb .HoTram_floatTg span::after{content:none}
 }
+/* QA 25/12 00:49: the image fills the hero and story frames (the live site uses Next Image "fill"). */
+.gvsb .HoTram_heroVisual>.HoTram_heroImage,.gvsb .HoTram_visualFrame>.HoTram_visualImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
