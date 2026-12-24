@@ -45,3 +45,10 @@
 }
 /* QA 25/12 00:49: the image fills the hero and story frames (the live site uses Next Image "fill"). */
 .gvsb .HoTram_heroVisual>.HoTram_heroImage,.gvsb .HoTram_visualFrame>.HoTram_visualImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* QA 25/12 01:09: design B turns the dark tour fact box and the cost calculator into light cards,
+   so their text (white on the live site) must turn dark too. */
+.gvsb .HoTram_factBox,.gvsb .HoTram_factBox b,.gvsb .HoTram_factBox div,.gvsb .HoTram_budget,.gvsb .HoTram_budget h2,.gvsb .HoTram_budget h3,.gvsb .HoTram_budget p,.gvsb .HoTram_budget label,.gvsb .HoTram_budget output,.gvsb .HoTram_budget span{color:#1e2a22!important}
+.gvsb .HoTram_factBox small{opacity:1!important;color:#4f5f55!important}
+.gvsb .HoTram_factBox p{opacity:1!important;color:#4f5f55!important;border-top-color:#e8dcc6!important}
+.gvsb .HoTram_budget label{border-color:#e8dcc6!important}
+.gvsb .HoTram_budget input,.gvsb .HoTram_budget select{border-color:#cdbf9f!important;background:#fff!important;color:#1e2a22!important}
