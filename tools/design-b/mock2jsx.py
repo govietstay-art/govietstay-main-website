@@ -1,0 +1,169 @@
+"""Convert a B mock page (static HTML) into a Next.js server component + scoped CSS.
+- href -> data-live-href when present (real site URL), made root-relative for www
+- local images -> /b/img/...
+- inline <script> -> returned separately (run with next/script)
+Usage: mock2jsx.py <mock.html> <out_dir> <ComponentName> <scope_class>
+"""
+import re,sys,json,os,html
+from html.parser import HTMLParser
+SRC,OUT,NAME,SCOPE=sys.argv[1:5]
+WWW='https://www.govietstay.com'
+ATTR={'class':'className','for':'htmlFor','srcset':'srcSet','tabindex':'tabIndex','readonly':'readOnly','maxlength':'maxLength',
+ 'minlength':'minLength','referrerpolicy':'referrerPolicy','fetchpriority':'fetchPriority','playsinline':'playsInline','autoplay':'autoPlay',
+ 'colspan':'colSpan','rowspan':'rowSpan','datetime':'dateTime','enterkeyhint':'enterKeyHint','inputmode':'inputMode','autocomplete':'autoComplete',
+ 'novalidate':'noValidate','allowfullscreen':'allowFullScreen','crossorigin':'crossOrigin','accesskey':'accessKey','contenteditable':'contentEditable',
+ 'spellcheck':'spellCheck','frameborder':'frameBorder','viewbox':'viewBox','stroke-width':'strokeWidth','stroke-linecap':'strokeLinecap',
+ 'stroke-linejoin':'strokeLinejoin','fill-rule':'fillRule','clip-rule':'clipRule','stroke-dasharray':'strokeDasharray','stroke-dashoffset':'strokeDashoffset',
+ 'stop-color':'stopColor','stop-opacity':'stopOpacity','font-size':'fontSize','font-weight':'fontWeight','text-anchor':'textAnchor','xlink:href':'xlinkHref',
+ 'xmlns:xlink':'xmlnsXlink','preserveaspectratio':'preserveAspectRatio','marker-end':'markerEnd','dominant-baseline':'dominantBaseline','charset':'charSet',
+ 'formaction':'formAction','http-equiv':'httpEquiv','srclang':'srcLang','usemap':'useMap','fill-opacity':'fillOpacity','stroke-opacity':'strokeOpacity',
+ 'letter-spacing':'letterSpacing','vector-effect':'vectorEffect','gradientunits':'gradientUnits','gradienttransform':'gradientTransform','pathlength':'pathLength','startoffset':'startOffset','text-decoration':'textDecoration','refx':'refX','refy':'refY','markerwidth':'markerWidth','markerheight':'markerHeight','markerunits':'markerUnits','patternunits':'patternUnits','stddeviation':'stdDeviation','text-rendering':'textRendering','shape-rendering':'shapeRendering','paint-order':'paintOrder'}
+BOOL={'open','hidden','required','disabled','defer','async','loop','muted','controls','multiple','novalidate','playsinline','autoplay','allowfullscreen','readonly','reversed','itemscope'}
+SVGTAG={'textpath':'textPath','lineargradient':'linearGradient','radialgradient':'radialGradient','clippath':'clipPath','foreignobject':'foreignObject','fegaussianblur':'feGaussianBlur','feoffset':'feOffset','femerge':'feMerge','femergenode':'feMergeNode','fecolormatrix':'feColorMatrix','animatetransform':'animateTransform','animatemotion':'animateMotion','fedropshadow':'feDropShadow'}
+VOID={'area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr'}
+def jstr(v): return json.dumps(v,ensure_ascii=False)
+def style_obj(st):
+    o=[]
+    for d in re.split(r';(?![^(]*\))',st):
+        if ':' not in d: continue
+        k,v=d.split(':',1);k=k.strip();v=v.strip()
+        if not k: continue
+        if k.startswith('--'): key=jstr(k)
+        else: key=re.sub(r'-([a-z])',lambda m:m.group(1).upper(),k.lower()); key=key if not key.startswith('Ms') else key
+        o.append(f'{key}:{jstr(v)}')
+    return '{{'+','.join(o)+'}}'
+def img(p):
+    if p.startswith(('http','data:','/','#')): return p
+    p=re.sub(r'^(\.\./)+','',p)
+    return '/b/'+p
+MOCKROOT=os.path.dirname(os.path.abspath(SRC))
+_canon={}
+import csv
+HOSTS={'www':'https://www.govietstay.com','hotram':'https://hotram.govietstay.com','phumy':'https://phumy.govietstay.com','longthanh':'https://longthanh.govietstay.com','muine':'https://muine.govietstay.com','saigon':'https://saigon.govietstay.com'}
+MAP={}
+for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(SRC)),'ACCEPTANCE-170.csv'),encoding='utf-8')):
+    if r['preview']:
+        u=r['url'];u=u if u.startswith('http') else HOSTS.get(r['site'],WWW)+u
+        MAP[os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(SRC)),r['preview']))]=u
+def canon_of(rel):
+    path,_,frag=rel.partition('#')
+    fp=os.path.normpath(os.path.join(MOCKROOT,path))
+    if fp in _canon: c=_canon[fp]
+    else:
+        c=MAP.get(fp)
+        if not c and fp.endswith('.html') and os.path.exists(fp):
+            t=open(fp,encoding='utf-8',errors='ignore').read(20000)
+            m=re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"',t) or re.search(r'<link[^>]+href="([^"]+)"[^>]+rel="canonical"',t)
+            c=m.group(1) if m else None
+        _canon[fp]=c
+    return (c+('#'+frag if frag else '')) if c else None
+UNRESOLVED=[]
+TL=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tour_links.json')))
+def link(attrs):
+    h=attrs.get('href');lv=attrs.pop('data-live-href',None)
+    if lv: h=lv
+    elif h and not h.startswith(('http','/','#','mailto:','tel:')) and attrs.get('rel')!='icon':
+        if h.endswith(('.webp','.png','.jpg','.svg','.ico')): h=img(h)
+        else:
+            c=canon_of(h)
+            b=os.path.basename(h.split('#')[0])
+            if not c and h.startswith(('tours/','../tours/')) and TL.get(b): c=TL[b]
+            if c: h=c
+            else: UNRESOLVED.append(h)
+    if h and h.startswith(WWW): h=h[len(WWW):] or '/'
+    if h is not None: attrs['href']=h
+class P(HTMLParser):
+    def __init__(s): super().__init__(convert_charrefs=False);s.o=[];s.scripts=[];s.styles=[];s.mode=None;s.buf=''
+    def handle_starttag(s,t,a):
+        if t in('script','style'): s.mode=t;s.buf='';s.cur=dict(a);return
+        d={k:(v if v is not None else '') for k,v in a}
+        if t=='a' or 'href' in d: link(d)
+        for k in ('src','poster','data-src'):
+            if k in d: d[k]=img(d[k])
+        if 'srcset' in d: d['srcset']=', '.join(' '.join([img(x.strip().split(' ')[0])]+x.strip().split(' ')[1:]) for x in d['srcset'].split(','))
+        out=[]
+        for k,v in d.items():
+            kl=k.lower()
+            if kl.startswith('on'): continue
+            if kl=='style': out.append('style='+style_obj(v));continue
+            if t=='input' and kl=='value': out.append('defaultValue='+'{'+jstr(v)+'}');continue
+            if kl=='checked': out.append('defaultChecked');continue
+            if kl=='selected': continue
+            if t=='textarea' and kl=='value': continue
+            name=ATTR.get(kl,k if (kl.startswith(('data-','aria-')) or kl in('viewBox',)) else kl)
+            if kl in BOOL and v=='': out.append(name);continue
+            out.append(f'{name}={{{jstr(html.unescape(v))}}}')
+        t=SVGTAG.get(t,t)
+        s.o.append(f'<{t}'+(' '+' '.join(out) if out else '')+(' />' if t in VOID else '>'))
+    def handle_startendtag(s,t,a):
+        s.handle_starttag(t,a)
+        if t not in VOID: s.o.append(f'</{SVGTAG.get(t,t)}>')
+    def handle_endtag(s,t):
+        if t in('script','style'):
+            (s.scripts if t=='script' else s.styles).append((s.cur,s.buf));s.mode=None;return
+        if t in VOID: return
+        s.o.append(f'</{SVGTAG.get(t,t)}>')
+    def handle_data(s,d):
+        if s.mode: s.buf+=d;return
+        if d.strip()=='' : s.o.append(' ' if d else '');return
+        s.o.append('{'+jstr(html.unescape(d))+'}')
+    def handle_entityref(s,n):
+        if s.mode: s.buf+='&'+n+';';return
+        s.o.append('{'+jstr(html.unescape('&'+n+';'))+'}')
+    def handle_charref(s,n):
+        if s.mode: s.buf+='&#'+n+';';return
+        s.o.append('{'+jstr(html.unescape('&#'+n+';'))+'}')
+    def handle_comment(s,c): pass
+src=open(SRC,encoding='utf-8').read()
+head_styles=re.findall(r'<style[^>]*>(.*?)</style>',src[:src.find('<body')],re.S)
+body=src[src.find('<body'):]
+body=body[body.find('>')+1:body.rfind('</body>')]
+p=P();p.feed(body)
+jsx=''.join(p.o)
+def scope_css(css):
+    css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
+    out=[];i=0
+    def sc(sel):
+        r=[]
+        for x in sel.split(','):
+            x=x.strip()
+            if not x: continue
+            if x in(':root','html','body','html,body'): r.append('.'+SCOPE);continue
+            x=re.sub(r'^(html|body|:root)\b','.'+SCOPE,x)
+            if x.startswith('.'+SCOPE): r.append(x)
+            elif x.startswith('html.') or x.startswith('html '): r.append(x)
+            else: r.append('.'+SCOPE+' '+x)
+        return ','.join(r)
+    def walk(c):
+        res='';i=0
+        while i<len(c):
+            j=c.find('{',i)
+            if j<0: break
+            sel=c[i:j].strip();depth=1;k=j+1
+            while depth and k<len(c):
+                if c[k]=='{':depth+=1
+                elif c[k]=='}':depth-=1
+                k+=1
+            inner=c[j+1:k-1]
+            if sel.startswith('@media') or sel.startswith('@supports') or sel.startswith('@container'): res+=sel+'{'+walk(inner)+'}'
+            elif sel.startswith('@'): res+=sel+'{'+inner+'}'
+            else: res+=sc(sel)+'{'+inner+'}'
+            i=k
+        return res
+    return walk(css)
+css='\n'.join(scope_css(x) for x in head_styles+[b for a,b in p.styles])
+os.makedirs(OUT,exist_ok=True)
+open(os.path.join(OUT,NAME+'.css'),'w',encoding='utf-8').write(css)
+scripts=[(i,b.replace('src=\\"img/','src=\\"/b/img/').replace('"img/','"/b/img/').replace("'img/","'/b/img/")) for i,b in [(a.get('id') or f'{NAME.lower()}-s{n}',b) for n,(a,b) in enumerate(p.scripts) if b.strip() and a.get('type','text/javascript') in('text/javascript','module','')]]
+tsx=f'''/* eslint-disable @next/next/no-img-element */
+/* Generated from the B mock by tools/actual/mock2jsx.py. Edit the generator data, not this file by hand. */
+import Script from "next/script";
+import "./{NAME}.css";
+export default function {NAME}() {{
+  return (<div className="{SCOPE}">
+{jsx}
+'''+''.join(f'<Script id={jstr(i)} strategy="afterInteractive" dangerouslySetInnerHTML={{{{__html:{jstr(b)}}}}} />\n' for i,b in scripts)+'''</div>);
+}
+'''
+open(os.path.join(OUT,NAME+'.tsx'),'w',encoding='utf-8').write(tsx)
+print('unresolved',sorted(set(UNRESOLVED)));print('jsx',len(jsx),'css',len(css),'scripts',len(scripts))

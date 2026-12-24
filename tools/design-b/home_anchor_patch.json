@@ -1,0 +1,151 @@
+{
+  "source": "ops-hub @76af353 design/homepage-2027/home-b.html",
+  "sourceBlob": "996b96755a04aa36868e05f98d74e999dc597910",
+  "edits": [
+    {
+      "group": "anchors",
+      "from": "<section class=\"w sec\" aria-labelledby=\"h-j\">",
+      "to": "<section class=\"w sec\" id=\"journey-gift\" aria-labelledby=\"h-j\">",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<a class=\"row\" href=\"secret/index.html\" data-live=\"/secret\">",
+      "to": "<a class=\"row\" id=\"secret-local\" href=\"secret/index.html\" data-live=\"/secret\">",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<figure class=\"polaroid founder\">",
+      "to": "<figure class=\"polaroid founder\" id=\"founder\">",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<div class=\"guests\">",
+      "to": "<div class=\"guests\" id=\"travelers\">",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<figure class=\"polaroid\"><img src=\"img/s-airport.webp\"",
+      "to": "<figure class=\"polaroid\" id=\"happy-travelers\"><img src=\"img/s-airport.webp\"",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<div class=\"local\">",
+      "to": "<div class=\"local\" id=\"local-tips\">",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<p class=\"q\">“10/10 service.",
+      "to": "<p class=\"q\" id=\"google-reviews\">“10/10 service.",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<p class=\"ey\">Before you book</p>",
+      "to": "<p class=\"ey\" id=\"english-seo-guides\">Before you book</p>",
+      "expectedCount": 1
+    },
+    {
+      "group": "anchors",
+      "from": "<div class=\"fmeta\"><span>Da Nang office:",
+      "to": "<div class=\"fmeta\" id=\"govietstay-yandex-business-info\"><span>Da Nang office:",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "<span class=\"stamp st-ok\">Book now</span>",
+      "to": "<span class=\"stamp st-ok\">Explore tours</span>",
+      "expectedCount": 2
+    },
+    {
+      "group": "copy",
+      "from": "A private day from your port, back before all aboard.",
+      "to": "A private day ashore, planned around your ship’s all-aboard time.",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "Choose your port and hours ashore. We plan backwards from your all-aboard time, with a safe return to the ship.",
+      "to": "Choose your port and hours ashore. We plan backward from your all-aboard time and allow extra time for traffic, weather, and port procedures.",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "Your day ashore, planned backwards from all-aboard.",
+      "to": "Your day ashore, planned backward from all-aboard.",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "Six days our team would book for you.",
+      "to": "Six favorite day tours",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "When port access is authorised",
+      "to": "When port access is authorized",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "Hanoi programmes are not listed yet.",
+      "to": "Hanoi programs are not listed yet.",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "3 islands for snorkelling and value; 4 islands with Hon Thom for the full south-island day.",
+      "to": "Choose three islands for snorkeling and a simpler day. Choose four islands with Hon Thom for a fuller day that includes the cable car. Sea conditions and the confirmed itinerary matter.",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "GoVietStay team member helping travellers",
+      "to": "GoVietStay team member helping travelers",
+      "expectedCount": 1
+    },
+    {
+      "group": "copy",
+      "from": "give travellers one trusted local contact",
+      "to": "give travelers one trusted local contact",
+      "expectedCount": 1
+    }
+  ],
+  "checks": {
+    "allEditsExact": true,
+    "oldAnchorsRestored": true,
+    "allOriginalMockIdsPreserved": true,
+    "noNewDuplicateIDs": true,
+    "h1Unchanged": true,
+    "titleUnchanged": true,
+    "linksUnchanged": true,
+    "pricesUnchanged": true,
+    "scriptUnchanged": true,
+    "stylesUnchanged": true,
+    "imagesUnchanged": true
+  },
+  "oldAnchors": [
+    "journey-gift",
+    "secret-local",
+    "founder",
+    "experiences",
+    "central-vietnam-tours",
+    "phu-quoc-tours",
+    "travelers",
+    "happy-travelers",
+    "tickets",
+    "local-tips",
+    "google-reviews",
+    "contact",
+    "english-seo-guides",
+    "govietstay-yandex-business-info"
+  ],
+  "originalMockIdCount": 53,
+  "patchedMockIdCount": 62
+}
