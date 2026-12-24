@@ -11,7 +11,7 @@ import { PHU_QUOC_PUBLISHED_RATES } from "../../lib/phuQuocPublishedRates";
 import { isBookableDate, lastBookableDate, vietnamToday } from "../../lib/tourDate";
 import { attemptDone, attemptIdFor } from "../../lib/bookingRequestId";
 import { bookingWriteMode } from "../../lib/bookingWrites";
-import { isLiveBookingHost } from "../../lib/liveHosts";
+import { bookingModeFor } from "../../lib/liveHosts";
 import { buildInquiryPayload, dedupeKey, estimate, validate } from "../../lib/enTourInquiry";
 
 const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
@@ -115,9 +115,7 @@ test("Duplicate guard: same guest, tour, date and party give the same key; a dif
   assert.match(form, /rememberedCode\(key\)/, "a repeat within 30 minutes shows the first code instead of saving again");
 });
 
-test("Preview guard: only the named live hosts save; previews and local runs save nothing", async () => {
-  for (const h of ["www.govietstay.com", "govietstay.com", "hotram.govietstay.com"]) assert.ok(isLiveBookingHost(h), h);
-  for (const h of ["govietstay-git-claude-x.vercel.app", "localhost", "preview.govietstay.com", "www.govietstay.com.evil.test"]) assert.ok(!isLiveBookingHost(h), h);
+test("Browser guard: a preview address gets a test code; a public address that may not save gets an error; neither calls the network", async () => {
   const g = globalThis as unknown as { window?: unknown; fetch: typeof fetch };
   const realFetch = g.fetch, realWindow = g.window;
   let called = 0;
@@ -128,6 +126,10 @@ test("Preview guard: only the named live hosts save; previews and local runs sav
     const r = await sendPublicInquiry({ ...buildInquiryPayload(EN_TOUR_BY_CODE["DN-BANA"], guest, "/tours/ba-na-hills") });
     assert.match(r.inquiry_code, /^TEST-NOT-SAVED-/);
     assert.equal(r.test, true);
+    for (const h of ["partners.govietstay.com", "hotram.govietstay.com"]) { // hotram without its own build
+      g.window = { location: { hostname: h, search: "" } };
+      await assert.rejects(sendPublicInquiry({ ...buildInquiryPayload(EN_TOUR_BY_CODE["DN-BANA"], guest, "/tours/ba-na-hills") }), /WhatsApp/, h);
+    }
     assert.equal(called, 0);
   } finally { g.fetch = realFetch; g.window = realWindow; }
 });
@@ -143,20 +145,36 @@ test("Booking routes answer a Vercel preview with a test code after validation a
   }
 });
 
-test("Server write guard: live only for production on a named host, a clear error otherwise, test codes on previews", () => {
-  const env = process.env as Record<string, string | undefined>, old = { e: env.VERCEL_ENV, v: env.VERCEL };
-  const mode = (e: string | undefined, host: string, v?: string) => {
-    if (e === undefined) delete env.VERCEL_ENV; else env.VERCEL_ENV = e;
-    if (v === undefined) delete env.VERCEL; else env.VERCEL = v;
-    return bookingWriteMode({ headers: { get: (n) => (n === "host" ? host : null) } });
-  };
-  assert.equal(mode("production", "www.govietstay.com", "1"), "live");
-  assert.equal(mode("production", "govietstay-main-website.vercel.app", "1"), "refused");
-  assert.equal(mode("preview", "www.govietstay.com", "1"), "test");
-  assert.equal(mode(undefined, "localhost:3000"), "test");
-  assert.equal(mode(undefined, "www.govietstay.com", "1"), "refused", "on Vercel without VERCEL_ENV: error, never a fake code");
-  if (old.e === undefined) delete env.VERCEL_ENV; else env.VERCEL_ENV = old.e;
-  if (old.v === undefined) delete env.VERCEL; else env.VERCEL = old.v;
+test("Who may save: domain + build + branch, for the routes and the browser alike", () => {
+  const HT = "feature/hotram-root-foundation";
+  const cases: [string, string | undefined, string | undefined, string][] = [
+    ["www.govietstay.com", "production", "main", "live"],
+    ["govietstay.com", "production", "main", "live"],
+    ["hotram.govietstay.com", "preview", HT, "live"],
+    ["hotram.govietstay.com", "preview", "claude/other", "refused"],
+    ["hotram.govietstay.com", "production", "main", "refused"],
+    ["govietstay-main-website-git-feature-hotram-root-foundation.vercel.app", "preview", HT, "test"],
+    ["partners.govietstay.com", "preview", "feature/hotel-partner-v3-workflow", "refused"],
+    ["www.govietstay.com", "preview", "claude/other", "refused"],
+    ["govietstay-git-claude-x.vercel.app", "preview", "claude/x", "test"],
+    ["govietstay-main-website.vercel.app", "production", "main", "refused"],
+    ["www.govietstay.com.evil.test", "preview", HT, "test"],
+    ["localhost:3000", undefined, undefined, "test"],
+    ["localhost:3000", "development", undefined, "test"],
+  ];
+  const env = process.env as Record<string, string | undefined>;
+  const old = { VERCEL_ENV: env.VERCEL_ENV, VERCEL: env.VERCEL, VERCEL_GIT_COMMIT_REF: env.VERCEL_GIT_COMMIT_REF };
+  const put = (v: Record<string, string | undefined>) => { for (const k of Object.keys(v)) if (v[k] === undefined) delete env[k]; else env[k] = v[k]; };
+  const mode = (host: string) => bookingWriteMode({ headers: { get: (n) => (n === "host" ? host : null) } });
+  try {
+    for (const [host, e, branch, want] of cases) {
+      put({ VERCEL_ENV: e, VERCEL: e ? "1" : undefined, VERCEL_GIT_COMMIT_REF: branch });
+      assert.equal(mode(host), want, `${host} ${e} ${branch}`);
+      assert.equal(bookingModeFor(host, e, branch), want);
+    }
+    put({ VERCEL_ENV: undefined, VERCEL: "1", VERCEL_GIT_COMMIT_REF: undefined });
+    assert.equal(mode("www.govietstay.com"), "refused", "on Vercel without VERCEL_ENV: error, never a fake code");
+  } finally { put(old); }
 });
 
 test("Tour dates follow the Vietnam calendar", () => {

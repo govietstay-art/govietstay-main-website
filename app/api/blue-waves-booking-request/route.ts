@@ -82,7 +82,7 @@ export async function POST(req:NextRequest){
     // Supabase, not in Vercel; its SQL RPC constrains input and request rates.
     // Previews and local runs share the live database and team alerts: same checks, nothing saved.
     const writeMode=bookingWriteMode(req);
-    if(writeMode==="refused") return NextResponse.json({error:"Requests are accepted on www.govietstay.com only"},{status:503});
+    if(writeMode==="refused") return NextResponse.json({error:"Request not saved. Please contact GoVietStay on WhatsApp."},{status:503});
     if(writeMode==="test") return NextResponse.json({ok:true,test:true,booking_code:testCode(),status:"pending"});
     const r=await fetch(`${SUPABASE_URL}/functions/v1/phu-quoc-pilot-intake`,{
       method:"POST",

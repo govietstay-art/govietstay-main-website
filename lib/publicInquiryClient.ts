@@ -1,5 +1,5 @@
 import {attemptDone,attemptIdFor} from "./bookingRequestId";
-import {isLiveBookingHost} from "./liveHosts";
+import {bookingModeFor,type BookingWriteMode} from "./liveHosts";
 // Public key is intentionally public. Privileged booking and inquiry writes
 // happen only in the verified, rate-limited Supabase Edge gateway.
 const ENDPOINT="https://vscffgnxaexestnayvae.supabase.co/functions/v1/gvs-public-inquiry";
@@ -44,17 +44,18 @@ export function readInquiryAttribution():InquiryAttribution{
  return out;
 }
 /**
- * Only the live sites save requests. A Vercel preview or a local run would otherwise write into the
- * live database and wake the live team alerts, so there the form gets a test code and saves nothing.
+ * Only the live sites save requests (lib/liveHosts.ts). The two values are fixed at build time in
+ * next.config.ts, so the browser and the booking routes follow the same rule.
  */
-export function inquiryWritesEnabled():boolean{
- if(process.env.NEXT_PUBLIC_VERCEL_ENV==="preview")return false;
- if(typeof window==="undefined")return false;
- return isLiveBookingHost(window.location.hostname);
+export function inquiryWriteMode():BookingWriteMode{
+ if(typeof window==="undefined")return "refused";
+ return bookingModeFor(window.location.hostname,process.env.NEXT_PUBLIC_GVS_BUILD_ENV||undefined,process.env.NEXT_PUBLIC_GVS_BUILD_BRANCH||undefined);
 }
 export async function sendPublicInquiry(payload:PublicInquiryPayload):
  Promise<{inquiry_code:string;status:"pending";test?:true}>{
- if(!inquiryWritesEnabled()){
+ const mode=inquiryWriteMode();
+ if(mode==="refused")throw new Error("Request not saved. Please contact GoVietStay on WhatsApp.");
+ if(mode==="test"){
   // Every form shows this code as is, so it must read as a test everywhere.
   return {inquiry_code:"TEST-NOT-SAVED-"+Math.random().toString(36).slice(2,7).toUpperCase(),status:"pending",test:true};
  }

@@ -24,7 +24,7 @@ function load(routeSrc) {
   return m.exports.POST;
 }
 
-async function post(POST, body, env = "production") {
+async function post(POST, body, env = "production", host = "www.govietstay.com") {
   let sent = null;
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
@@ -34,7 +34,7 @@ async function post(POST, body, env = "production") {
   // The route saves only on the live site, so play the live site here; fetch above is a stub.
   const realEnv = process.env.VERCEL_ENV;
   process.env.VERCEL_ENV = env;
-  const headers = { get: (n) => (n === "host" ? "www.govietstay.com" : null) };
+  const headers = { get: (n) => (n === "host" ? host : null) };
   try { const res = await POST({ json: async () => body, headers }); return { res, sent }; }
   finally { globalThis.fetch = realFetch; if (realEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = realEnv; }
 }
@@ -63,7 +63,7 @@ test("all 13 tours: notes carry no net/commission line", async () => {
 });
 
 test("a preview gets a test code and sends nothing", async () => {
-  const { sent, res } = await post(load(NEW_SRC), base("TRIP 3", [2, 1, 0]), "preview");
+  const { sent, res } = await post(load(NEW_SRC), base("TRIP 3", [2, 1, 0]), "preview", "x-git-y.vercel.app");
   assert.equal(sent, null);
   assert.equal(res.body.test, true);
   assert.match(res.body.booking_code, /^TEST-NOT-SAVED-/);
