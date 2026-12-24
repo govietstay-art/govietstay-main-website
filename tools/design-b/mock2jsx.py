@@ -20,6 +20,7 @@ ATTR={'class':'className','for':'htmlFor','srcset':'srcSet','tabindex':'tabIndex
  'letter-spacing':'letterSpacing','vector-effect':'vectorEffect','gradientunits':'gradientUnits','gradienttransform':'gradientTransform','pathlength':'pathLength','startoffset':'startOffset','text-decoration':'textDecoration','refx':'refX','refy':'refY','markerwidth':'markerWidth','markerheight':'markerHeight','markerunits':'markerUnits','patternunits':'patternUnits','stddeviation':'stdDeviation','text-rendering':'textRendering','shape-rendering':'shapeRendering','paint-order':'paintOrder'}
 BOOL={'open','hidden','required','disabled','defer','async','loop','muted','controls','multiple','novalidate','playsinline','autoplay','allowfullscreen','readonly','reversed','itemscope'}
 SVGTAG={'textpath':'textPath','lineargradient':'linearGradient','radialgradient':'radialGradient','clippath':'clipPath','foreignobject':'foreignObject','fegaussianblur':'feGaussianBlur','feoffset':'feOffset','femerge':'feMerge','femergenode':'feMergeNode','fecolormatrix':'feColorMatrix','animatetransform':'animateTransform','animatemotion':'animateMotion','fedropshadow':'feDropShadow'}
+NUM={'maxlength','minlength','tabindex','colspan','rowspan','rows','cols','size','span'}
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr'}
 def jstr(v): return json.dumps(v,ensure_ascii=False)
 def style_obj(st):
@@ -31,20 +32,25 @@ def style_obj(st):
         if k.startswith('--'): key=jstr(k)
         else: key=re.sub(r'-([a-z])',lambda m:m.group(1).upper(),k.lower()); key=key if not key.startswith('Ms') else key
         o.append(f'{key}:{jstr(v)}')
-    return '{{'+','.join(o)+'}}'
+    return '{{'+','.join(o)+'} as import("react").CSSProperties}' if any(x.startswith('"--') for x in o) else '{{'+','.join(o)+'}}'
 def img(p):
     if p.startswith(('http','data:','/','#')): return p
-    p=re.sub(r'^(\.\./)+','',p)
-    return '/b/'+p
+    fp=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(SRC)),p))
+    rel=os.path.relpath(fp,ROOT) if fp.startswith(ROOT) else re.sub(r'^(\.\./)+','',p)
+    USED.add(rel)
+    return '/b/'+rel
+ROOT='/home/user/hp2027'
+PUB='/home/claude/govietstay-main-website/public'
+USED=set()
 MOCKROOT=os.path.dirname(os.path.abspath(SRC))
 _canon={}
 import csv
 HOSTS={'www':'https://www.govietstay.com','hotram':'https://hotram.govietstay.com','phumy':'https://phumy.govietstay.com','longthanh':'https://longthanh.govietstay.com','muine':'https://muine.govietstay.com','saigon':'https://saigon.govietstay.com'}
 MAP={}
-for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(SRC)),'ACCEPTANCE-170.csv'),encoding='utf-8')):
+for r in csv.DictReader(open(os.path.join(ROOT,'ACCEPTANCE-170.csv'),encoding='utf-8')):
     if r['preview']:
         u=r['url'];u=u if u.startswith('http') else HOSTS.get(r['site'],WWW)+u
-        MAP[os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(SRC)),r['preview']))]=u
+        MAP[os.path.normpath(os.path.join(ROOT,r['preview']))]=u
 def canon_of(rel):
     path,_,frag=rel.partition('#')
     fp=os.path.normpath(os.path.join(MOCKROOT,path))
@@ -67,7 +73,7 @@ def link(attrs):
         else:
             c=canon_of(h)
             b=os.path.basename(h.split('#')[0])
-            if not c and h.startswith(('tours/','../tours/')) and TL.get(b): c=TL[b]
+            if not c and TL.get(b) and os.path.normpath(os.path.join(MOCKROOT,h.split('#')[0])).startswith(ROOT+'/tours/'): c=TL[b] if NAME=='BHome' else '/'+TL[b]
             if c: h=c
             else: UNRESOLVED.append(h)
     if h and h.startswith(WWW): h=h[len(WWW):] or '/'
@@ -92,6 +98,7 @@ class P(HTMLParser):
             if t=='textarea' and kl=='value': continue
             name=ATTR.get(kl,k if (kl.startswith(('data-','aria-')) or kl in('viewBox',)) else kl)
             if kl in BOOL and v=='': out.append(name);continue
+            if kl in NUM and re.fullmatch(r'-?\d+',v): out.append(f'{name}={{{v}}}');continue
             out.append(f'{name}={{{jstr(html.unescape(v))}}}')
         t=SVGTAG.get(t,t)
         s.o.append(f'<{t}'+(' '+' '.join(out) if out else '')+(' />' if t in VOID else '>'))
@@ -117,7 +124,10 @@ class P(HTMLParser):
         c=c.strip()
         if c.startswith('slot:') and not s.mode: s.o.append('{slots?.'+c[5:]+'}')
 src=open(SRC,encoding='utf-8').read()
-head_styles=re.findall(r'<style[^>]*>(.*?)</style>',src[:src.find('<body')],re.S)
+head=src[:src.find('<body')]
+head_styles=re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)
+linked=[os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(SRC)),h)) for h in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"',head) if not h.startswith('http')]
+SKIP=set(filter(None,os.environ.get('SKIP_SCRIPTS','').split(',')))
 body=src[src.find('<body'):]
 body=body[body.find('>')+1:body.rfind('</body>')]
 p=P();p.feed(body)
@@ -154,14 +164,20 @@ def scope_css(css):
         return res
     return walk(css)
 css='\n'.join(scope_css(x) for x in head_styles+[b for a,b in p.styles])
+SHARED_IMPORT=''
+if linked:
+    shared=os.path.join(PUB,'..','components','b','BShared.css')
+    open(shared,'w',encoding='utf-8').write('/* ds.css + theme-b.css + b-chrome.css from the B mock, scoped. Generated by mock2jsx.py. */\n'+'\n'.join(scope_css(open(x,encoding='utf-8').read()) for x in linked))
+    rp=os.path.relpath(os.path.normpath(shared),OUT)
+    SHARED_IMPORT='import "'+(rp if rp.startswith('.') else './'+rp)+'";\n'
 os.makedirs(OUT,exist_ok=True)
 open(os.path.join(OUT,NAME+'.css'),'w',encoding='utf-8').write(css)
-scripts=[(i,b.replace('src=\\"img/','src=\\"/b/img/').replace('"img/','"/b/img/').replace("'img/","'/b/img/")) for i,b in [(a.get('id') or f'{NAME.lower()}-s{n}',b) for n,(a,b) in enumerate(p.scripts) if b.strip() and a.get('type','text/javascript') in('text/javascript','module','')]]
+scripts=[(i,re.sub(r'(?:\.\./)+(img|assets)/',r'/b/\1/',b).replace('src=\\"img/','src=\\"/b/img/').replace('"img/','"/b/img/').replace("'img/","'/b/img/")) for i,b in [(a.get('id') or f'{NAME.lower()}-s{n}',b) for n,(a,b) in enumerate(p.scripts) if b.strip() and a.get('id') not in SKIP and a.get('type','text/javascript') in('text/javascript','module','')]]
 tsx=f'''/* eslint-disable @next/next/no-img-element */
 /* Generated from the B mock by tools/actual/mock2jsx.py. Edit the generator data, not this file by hand. */
 import type {{ ReactNode }} from "react";
 import Script from "next/script";
-import "./{NAME}.css";
+{SHARED_IMPORT}import "./{NAME}.css";
 export default function {NAME}({{ slots }}: {{ slots?: Record<string, ReactNode> }}) {{
   return (<div className="{SCOPE}">
 {jsx}
@@ -169,4 +185,12 @@ export default function {NAME}({{ slots }}: {{ slots?: Record<string, ReactNode>
 }
 '''
 open(os.path.join(OUT,NAME+'.tsx'),'w',encoding='utf-8').write(tsx)
+import shutil
+miss=[]
+for r in sorted(USED):
+    a=os.path.join(ROOT,r);b=os.path.join(PUB,'b',r)
+    if os.path.exists(a):
+        if not os.path.exists(b): os.makedirs(os.path.dirname(b),exist_ok=True);shutil.copy2(a,b)
+    else: miss.append(r)
+if miss: print('missing images',miss)
 print('unresolved',sorted(set(UNRESOLVED)));print('jsx',len(jsx),'css',len(css),'scripts',len(scripts))

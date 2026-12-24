@@ -1,0 +1,7 @@
+[
+ {"name":"BBaNaHills","mock":"tpl/tour.html","route":"/tours/ba-na-hills","edits":["BOOKNOW"],"skip":["bk-js"]},
+ {"name":"BHeritageTrain","mock":"tours/hue-imperial-heritage-by-train.html","route":"/tours/heritage-train-da-nang-hue","edits":["BOOKNOW"],"skip":["bk-js"]},
+ {"name":"BCoconutForest","mock":"tours/hoi-an-coconut-forest.html","route":"/tours/hoi-an-coconut-forest","edits":[["<form id=\"cq\".*?</form>\\s*<script>.*?</script>","<!--slot:book-->"]]},
+ {"name":"BPhuQuocTours","mock":"tpl/destination.html","route":"/tours/phu-quoc","edits":[["<form class=\"bform\" id=\"pq-form\".*?(<aside class=\"dep\">)","<!--slot:book-->\\1"]],"skip":["pq-book"]},
+ {"name":"BPhuQuocPrivateTour","mock":"travel/phu-quoc-private-tour.html","route":"/travel/phu-quoc-private-tour","edits":[["<form class=\"bform\" onsubmit=\"return false\".*?</form>","<!--slot:book-->"]]}
+]

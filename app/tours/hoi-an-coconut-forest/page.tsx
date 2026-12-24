@@ -1,6 +1,7 @@
 import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
-import HoiAnLandingPage from "../../../components/HoiAnLandingPage";
+import BCoconutForest from "../../../components/b/pages/BCoconutForest/BCoconutForest";
+import PublicInquiryForm from "../../../components/PublicInquiryForm";
 
 export const metadata: Metadata = {
   title: "Hoi An Coconut Forest & Lantern Night",
@@ -22,5 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HoiAnLandingPage language="en" />;
+  // Design B. Same inquiry form and product code as the previous HoiAnLandingPage (EN).
+  return <BCoconutForest slots={{ book: <PublicInquiryForm productCode="hoi-an-coconut-night" productName="Hoi An + Coconut Forest + Lantern Night" sourcePage="/tours/hoi-an-coconut-forest" locale="en" /> }} />;
 }

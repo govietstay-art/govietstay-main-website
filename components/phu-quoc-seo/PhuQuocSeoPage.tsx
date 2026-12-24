@@ -106,10 +106,9 @@ function whatsappLink(data: PhuQuocSeoPageData) {
   return `https://wa.me/${PHONE}?text=${msg}`;
 }
 
-export default function PhuQuocSeoPage({ data }: { data: PhuQuocSeoPageData }) {
+// Article, breadcrumb and FAQ structured data for a Phu Quoc guide. Shared with the design B page.
+export function phuQuocSchemas(data: PhuQuocSeoPageData) {
   const canonical = `https://www.govietstay.com/travel/${data.slug}`;
-  const wa = whatsappLink(data);
-
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -156,10 +155,23 @@ export default function PhuQuocSeoPage({ data }: { data: PhuQuocSeoPageData }) {
   };
 
   return (
-    <main className="pqSeoPage">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    </>
+  );
+}
+
+export default function PhuQuocSeoPage({ data }: { data: PhuQuocSeoPageData }) {
+  const canonical = `https://www.govietstay.com/travel/${data.slug}`;
+  const wa = whatsappLink(data);
+
+  const schemas = phuQuocSchemas(data);
+
+  return (
+    <main className="pqSeoPage">
+      {schemas}
 
       <div className="pqSeoTopbar">GOVIETSTAY · PHU QUOC · TRUSTED LOCAL SUPPORT</div>
 

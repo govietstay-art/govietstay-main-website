@@ -1,6 +1,9 @@
 import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
-import PhuQuocJohnsCatalog from "../../../components/PhuQuocJohnsCatalog";
+import BPhuQuocTours from "../../../components/b/pages/BPhuQuocTours/BPhuQuocTours";
+import BPqBook from "../../../components/b/BPqBook";
+import "../../../components/b/BTourDialog.css";
+import "../../../components/b/BExtras.css";
 
 const canonical = "https://www.govietstay.com/tours/phu-quoc";
 const russian = "https://www.govietstay.com/ru/tours/phu-quoc";
@@ -28,5 +31,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PhuQuocJohnsCatalog language="en" />;
+  // Design B. The Russian page keeps PhuQuocJohnsCatalog.
+  return <BPhuQuocTours slots={{ book: <BPqBook /> }} />;
 }

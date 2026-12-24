@@ -23,3 +23,6 @@
 .gvsb .glc{display:flex;align-items:center;gap:18px;color:#fff}
 .gvsb .glc button{width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;cursor:pointer}
 .gvsb .brev{margin-top:28px}
+.gvsb .pqb{display:grid;gap:14px}
+.gvsb .pqsel{display:grid;gap:6px;font-weight:700;font-size:14px}
+.gvsb .pqsel select{font:inherit;font-weight:500;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:#fff}
