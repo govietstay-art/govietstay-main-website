@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { editorial, guides, russianTours } from "../../../lib/hotram/guides";
 import Budget from "./Budget";
 import { B_HOTRAM, B_HOTRAM_SLOTS } from "../../../components/b/bHotram";
@@ -746,6 +747,9 @@ function TourPage({ locale, slug }: { locale: HotramLocale; slug: string }) {
   );
 }
 
+// While the hero (with its own contact buttons) is on screen, the floating help pill waits.
+const B_HERO_GUARD = '(function(){var h=document.querySelector(".HoTram_hero,.HoTram_detailHero");if(!h||!("IntersectionObserver" in window))return;var d=document.documentElement;new IntersectionObserver(function(e){d.classList.toggle("b-hero-in",e[0].isIntersecting)},{threshold:0.2}).observe(h)})();';
+
 export default async function HoTramPage({ params }: PageProps) {
   const route = resolveRoute((await params).segments);
   if (!route) notFound();
@@ -753,7 +757,7 @@ export default async function HoTramPage({ params }: PageProps) {
   const B = route.locale === "en" ? B_HOTRAM[route.slug ?? ""] : undefined;
   if (B) {
     const data = !route.slug ? [hubSchema("en")] : route.tour ? [tourSchema("en", route.tour)] : localSchemas("en", route.slug);
-    return <>{data.map((d, i) => <JsonLd key={i} data={d} />)}<B slots={B_HOTRAM_SLOTS[route.slug ?? ""]?.()} /></>;
+    return <>{data.map((d, i) => <JsonLd key={i} data={d} />)}<B slots={B_HOTRAM_SLOTS[route.slug ?? ""]?.()} /><Script id="b-hero-guard" strategy="afterInteractive">{B_HERO_GUARD}</Script></>;
   }
   if(route.locale==="ru" || (route.slug && !route.tour)) return <LocalPage locale={route.locale} slug={route.slug}/>;
   return route.tour

@@ -17,9 +17,16 @@
 .gvsb .b-lmenu a{display:flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:10px;text-decoration:none;color:#1e2a22;font-size:14px}
 .gvsb .b-lmenu a:hover{background:#fbf5ea}
 .gvsb .b-ask{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:#1fa155;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
-.gvsb .HoTram_contactFloat{width:auto!important;flex-direction:column;gap:10px!important}
-.gvsb .HoTram_floatWa,.gvsb .HoTram_floatTg{flex:none!important;width:52px;height:52px;min-height:52px!important;padding:0!important;border-radius:50%!important}
-.gvsb .HoTram_floatWa span,.gvsb .HoTram_floatTg span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Help button like the B home page: one blue "GoVietStay Assistant" Telegram pill ("Chat 24/7" on phones).
+   WhatsApp stays in the header ("Ask a local"). While the hero is on screen the pill waits (b-hero-in). */
+.gvsb .HoTram_contactFloat{width:auto!important;right:16px!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;display:block!important;transition:opacity .25s ease,transform .25s ease}
+.gvsb .HoTram_floatWa{display:none!important}
+.gvsb .HoTram_floatTg{display:flex!important;align-items:center;gap:10px;width:auto!important;min-height:0!important;flex:none!important;background:#1676a3!important;color:#fff!important;border-radius:999px!important;padding:8px 14px 8px 8px!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:14px;font-weight:700}
+.gvsb .HoTram_floatTg svg{width:34px;height:34px;padding:7px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+.gvsb .HoTram_floatTg span{font-size:0;line-height:1.25;white-space:nowrap}
+.gvsb .HoTram_floatTg span::before{content:"GoVietStay Assistant";display:block;font-size:14px;font-weight:700}
+.gvsb .HoTram_floatTg span::after{content:"Telegram \00B7  Support 24/7";display:block;font-size:12px;font-weight:400;opacity:.85}
+.b-hero-in .gvsb .HoTram_contactFloat{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
 @media(max-width:740px){
 .gvsb .HoTram_header{padding:10px 16px;gap:8px}
 .gvsb .HoTram_brandLogo{width:38px!important;height:38px!important}
@@ -30,5 +37,9 @@
 .gvsb .b-ask{padding:8px 14px}
 .gvsb .HoTram_tours,.gvsb .HoTram_faq{padding-left:16px;padding-right:16px}
 .gvsb .HoTram_page{padding-bottom:72px}
-.gvsb .HoTram_floatWa,.gvsb .HoTram_floatTg{width:48px;height:48px;min-height:48px!important}
+.gvsb .HoTram_contactFloat{right:12px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+.gvsb .HoTram_floatTg{padding:5px 14px 5px 5px!important;gap:8px}
+.gvsb .HoTram_floatTg svg{width:30px;height:30px;padding:6px}
+.gvsb .HoTram_floatTg span::before{content:"Chat 24/7";font-size:13px;font-weight:800}
+.gvsb .HoTram_floatTg span::after{content:none}
 }
