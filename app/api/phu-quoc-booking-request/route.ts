@@ -62,6 +62,9 @@ export async function POST(req:NextRequest){
 
     // Authenticated Edge gateway holds the service-role credential in
     // Supabase, not in Vercel; its SQL RPC constrains input and request rates.
+    // A Vercel preview shares the live database and team alerts: after the same checks,
+    // answer with a test code and save or send nothing.
+    if(process.env.VERCEL_ENV==="preview") return NextResponse.json({ok:true,test:true,booking_code:bookingCode,status:"pending",total_vnd:gross,deposit_due_vnd:depositDue});
     const r=await fetch(`${SUPABASE_URL}/functions/v1/phu-quoc-pilot-intake`,{
       method:"POST",
       headers:{

@@ -41,8 +41,22 @@ export function readInquiryAttribution():InquiryAttribution{
  try{const v=clip(sessionStorage.getItem("gvs_session_id_v1"),120);if(v)out.session_id=v}catch{}
  return out;
 }
+/**
+ * Only the live sites save requests. A Vercel preview or a local run would otherwise write into the
+ * live database and wake the live team alerts, so there the form gets a test code and saves nothing.
+ */
+export function inquiryWritesEnabled():boolean{
+ if(process.env.NEXT_PUBLIC_VERCEL_ENV==="preview")return false;
+ if(typeof window==="undefined")return false;
+ const h=window.location.hostname.toLowerCase();
+ return h==="govietstay.com"||h.endsWith(".govietstay.com");
+}
 export async function sendPublicInquiry(payload:PublicInquiryPayload):
- Promise<{inquiry_code:string;status:"pending"}>{
+ Promise<{inquiry_code:string;status:"pending";test?:true}>{
+ if(!inquiryWritesEnabled()){
+  const d=new Date(),p=(n:number)=>String(n).padStart(2,"0");
+  return {inquiry_code:`GVS-TEST-${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}-${Math.random().toString(36).slice(2,7).toUpperCase()}`,status:"pending",test:true};
+ }
  const r=await fetch(ENDPOINT,{method:"POST",
   headers:{apikey:PUBLIC_ANON_JWT,Authorization:"Bearer "+PUBLIC_ANON_JWT,"Content-Type":"application/json"},
   // `attribution` is ignored by the database until migration 20261211120000 is applied,
