@@ -14,6 +14,62 @@ function whatsappLink(subject: string) {
   return `https://wa.me/${PHONE}?text=${message}`;
 }
 
+// JSON-LD of PhuQuocGuidePage, for the design B page. Same code as PhuQuocGuidePage up to its return.
+export function PhuQuocGuidePageSchemas({ data }: { data: GuidePageData }) {
+  const canonical = `https://www.govietstay.com/travel/${data.slug}`;
+  const isPillar = data.slug === "phu-quoc-travel-guide";
+
+  // V2: the pillar page uses two stronger existing Phu Quoc assets.
+  // Other guide pages keep their own topic-specific images from data.ts.
+  const heroImage = isPillar ? "/tour/phuquoc/tour-07-1.jpg" : data.heroImage;
+  const heroImageAlt = isPillar
+    ? "Phu Quoc Hon Thom, Sunset Town and south-island experience"
+    : data.heroImageAlt;
+  const secondaryImage = isPillar ? "/tour/phuquoc/tour-09-1.jpg" : data.secondaryImage;
+  const secondaryImageAlt = isPillar
+    ? "Premium Phu Quoc sea experience"
+    : data.secondaryImageAlt || "Phu Quoc travel";
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: data.title,
+    description: data.metaDescription,
+    mainEntityOfPage: canonical,
+    author: { "@type": "Organization", name: "GoVietStay" },
+    publisher: {
+      "@type": "Organization",
+      name: "GoVietStay",
+      url: "https://www.govietstay.com",
+    },
+    about: ["Phu Quoc", "Vietnam travel", "Phu Quoc travel planning"],
+    inLanguage: "en",
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    </>
+  );
+}
+
 export default function PhuQuocGuidePage({ data }: { data: GuidePageData }) {
   const canonical = `https://www.govietstay.com/travel/${data.slug}`;
   const isPillar = data.slug === "phu-quoc-travel-guide";

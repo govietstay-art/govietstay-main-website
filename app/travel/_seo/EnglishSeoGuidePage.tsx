@@ -15,6 +15,67 @@ const HO_TRAM_LINKS = [
   ["/", "ALL EXPERIENCES", "See all six private Ho Tram experiences"],
 ];
 
+// JSON-LD of EnglishSeoGuidePage, for the design B page. Same code as EnglishSeoGuidePage up to its return.
+export function EnglishSeoGuidePageSchemas({
+  guide,
+  related,
+}: {
+  guide: EnglishSeoGuide;
+  related: EnglishSeoGuide[];
+}) {
+  const canonical = `https://www.govietstay.com/travel/${guide.slug}`;
+  const isHoTram = guide.slug === "ho-tram-travel-guide";
+  const waHref = isHoTram
+    ? "https://wa.me/84937762607?text=" + encodeURIComponent("Hello GoVietStay, I read your Ho Tram travel guide. My travel dates, guest count and accommodation preference are:")
+    : WA;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.h1,
+    description: guide.description,
+    ...(isHoTram ? { image: "https://images.pexels.com/photos/31768434/pexels-photo-31768434.jpeg?cs=srgb" } : {}),
+    datePublished: isHoTram ? "2026-10-12" : "2026-08-26",
+    dateModified: guide.updated,
+    inLanguage: "en",
+    mainEntityOfPage: canonical,
+    author: { "@type": "Organization", name: "GoVietStay", url: "https://www.govietstay.com" },
+    publisher: {
+      "@type": "Organization",
+      name: "GoVietStay",
+      logo: { "@type": "ImageObject", url: "https://www.govietstay.com/govietstay-logo.jpg" },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "GoVietStay", item: "https://www.govietstay.com/" },
+      { "@type": "ListItem", position: 2, name: "Travel Guides", item: "https://www.govietstay.com/travel" },
+      { "@type": "ListItem", position: 3, name: guide.h1, item: canonical },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: guide.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    </>
+  );
+}
+
 export default function EnglishSeoGuidePage({
   guide,
   related,

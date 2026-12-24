@@ -66,6 +66,77 @@ function whatsappLink(data: TravelSupportPageData) {
   return `https://wa.me/${PHONE}?text=${message}`;
 }
 
+// JSON-LD of TravelSupportPage, for the design B page. Same code as TravelSupportPage up to its return.
+export function TravelSupportPageSchemas({
+  data,
+}: {
+  data: TravelSupportPageData;
+}) {
+  const canonical = `https://www.govietstay.com/travel/${data.slug}`;
+  const wa = whatsappLink(data);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${data.title} ${data.titleAccent}`.trim(),
+    description: data.lead,
+    mainEntityOfPage: canonical,
+    inLanguage: "en",
+    author: {
+      "@type": "Organization",
+      name: "GoVietStay",
+      url: "https://www.govietstay.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "GoVietStay",
+      url: "https://www.govietstay.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.govietstay.com/brand/govietstay-official-logo.jpg",
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "GoVietStay",
+        item: "https://www.govietstay.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Vietnam Travel Guides",
+        item: "https://www.govietstay.com/travel",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `${data.title} ${data.titleAccent}`.trim(),
+        item: canonical,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+    </>
+  );
+}
+
 export default function TravelSupportPage({
   data,
 }: {

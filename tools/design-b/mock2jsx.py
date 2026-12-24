@@ -8,7 +8,7 @@ import re,sys,json,os,html
 from html.parser import HTMLParser
 SRC,OUT,NAME,SCOPE=sys.argv[1:5]
 WWW='https://www.govietstay.com'
-ATTR={'class':'className','for':'htmlFor','srcset':'srcSet','tabindex':'tabIndex','readonly':'readOnly','maxlength':'maxLength',
+ATTR={'class':'className','hreflang':'hrefLang','itemprop':'itemProp','itemtype':'itemType','itemscope':'itemScope','autocapitalize':'autoCapitalize','accept-charset':'acceptCharset','srcdoc':'srcDoc','cellpadding':'cellPadding','cellspacing':'cellSpacing','for':'htmlFor','srcset':'srcSet','tabindex':'tabIndex','readonly':'readOnly','maxlength':'maxLength',
  'minlength':'minLength','referrerpolicy':'referrerPolicy','fetchpriority':'fetchPriority','playsinline':'playsInline','autoplay':'autoPlay',
  'colspan':'colSpan','rowspan':'rowSpan','datetime':'dateTime','enterkeyhint':'enterKeyHint','inputmode':'inputMode','autocomplete':'autoComplete',
  'novalidate':'noValidate','allowfullscreen':'allowFullScreen','crossorigin':'crossOrigin','accesskey':'accessKey','contenteditable':'contentEditable',

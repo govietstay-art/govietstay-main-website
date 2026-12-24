@@ -2,7 +2,8 @@ import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import EnglishSeoGuidePage from "../_seo/EnglishSeoGuidePage";
+import EnglishSeoGuidePage, { EnglishSeoGuidePageSchemas } from "../_seo/EnglishSeoGuidePage";
+import { B_GUIDES } from "../../../components/b/bGuides";
 import {englishGuideImage} from "../../../lib/seo/guideImages";
 import { getGermanForEnglish } from "../../../lib/seo/germanPairs";
 import {
@@ -60,6 +61,9 @@ export default async function Page({
   const guide = getEnglishSeoGuide(slug);
   if (!guide) notFound();
 
+  const B = B_GUIDES[guide.slug];
+  // Design B where a B page exists; same metadata (above) and the same structured data.
+  if (B) return <><EnglishSeoGuidePageSchemas guide={guide} related={getRelatedEnglishSeoGuides(guide)} /><B /></>;
   return (
     <EnglishSeoGuidePage
       guide={guide}

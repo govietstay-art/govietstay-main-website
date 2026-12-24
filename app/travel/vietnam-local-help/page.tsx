@@ -1,7 +1,6 @@
+import BVietnamLocalHelp from "../../../components/b/pages/BVietnamLocalHelp/BVietnamLocalHelp";
 import type { Metadata } from "next";
-import TravelSupportPage, {
-  type TravelSupportPageData,
-} from "../../../components/travel-support/TravelSupportPage";
+import { TravelSupportPageSchemas, type TravelSupportPageData } from "../../../components/travel-support/TravelSupportPage";
 
 export const metadata: Metadata = {
   title: {
@@ -329,5 +328,5 @@ const data: TravelSupportPageData = {
 };
 
 export default function Page() {
-  return <TravelSupportPage data={data} />;
+  return <><TravelSupportPageSchemas data={data} /><BVietnamLocalHelp /></>; // design B, same metadata and structured data
 }

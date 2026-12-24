@@ -1,7 +1,9 @@
+import BPhuQuocAirportTransferPrivateCar from "../../../components/b/pages/BPhuQuocAirportTransferPrivateCar/BPhuQuocAirportTransferPrivateCar";
+import PublicInquiryForm from "../../../components/PublicInquiryForm";
 import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
-import PhuQuocGuidePage from "../../../components/phu-quoc-guide/PhuQuocGuidePage";
+import PhuQuocGuidePage, { PhuQuocGuidePageSchemas } from "../../../components/phu-quoc-guide/PhuQuocGuidePage";
 import { guidePages } from "../../../components/phu-quoc-guide/data";
 
 const data = guidePages["phu-quoc-airport-transfer-private-car"];
@@ -31,5 +33,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PhuQuocGuidePage data={seoData} />;
+  return <><PhuQuocGuidePageSchemas data={seoData} /><BPhuQuocAirportTransferPrivateCar slots={{ book: <PublicInquiryForm productCode={seoData.slug} productName={seoData.title} sourcePage={"/travel/"+seoData.slug} locale="en" /> }} /></>; // design B, same metadata and structured data
 }

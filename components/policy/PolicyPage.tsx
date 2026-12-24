@@ -106,6 +106,47 @@ function formatDate(iso: string, dateLocale: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
+// JSON-LD of PolicyPage, for the design B page. Same code as PolicyPage up to its return.
+export function PolicyPageSchemas({ slug, locale = "en" }: { slug: PolicySlug; locale?: PolicyLocale }) {
+  const policy = getPolicy(slug, locale);
+  const ui = POLICY_UI[locale];
+  const url = `${BASE}${policyPath(slug, locale)}`;
+  const draft = POLICY_META.status === "draft";
+  const locales = policyLocales(slug);
+  const contactUrl = ui.contactUrl ?? POLICY_META.whatsappUrl;
+  /** A policy without a version in this language links to its English page. */
+  const navHref = (s: PolicySlug) => (POLICY_TRANSLATIONS[s]?.[locale as Exclude<PolicyLocale, "en">] ? policyPath(s, locale) : policyPath(s, "en"));
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: policy.title,
+      description: policy.metaDescription,
+      inLanguage: locale,
+      isPartOf: { "@id": `${BASE}/#website` },
+      publisher: { "@id": `${BASE}/#organization` },
+      dateModified: POLICY_META.updatedDate,
+      ...(POLICY_META.effectiveDate ? { datePublished: POLICY_META.effectiveDate } : {}),
+      version: POLICY_META.version,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: policy.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
+  );
+}
+
 export default function PolicyPage({ slug, locale = "en" }: { slug: PolicySlug; locale?: PolicyLocale }) {
   const policy = getPolicy(slug, locale);
   const ui = POLICY_UI[locale];

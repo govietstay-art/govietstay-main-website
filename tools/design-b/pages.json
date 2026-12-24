@@ -138,5 +138,275 @@
     "<!--slot:book-->\\1"
    ]
   ]
+ },
+ {
+  "name": "BBookingPolicy",
+  "mock": "policy/booking-policy.html",
+  "route": "/booking-policy",
+  "group": "pol"
+ },
+ {
+  "name": "BCancellationPolicy",
+  "mock": "policy/cancellation-policy.html",
+  "route": "/cancellation-policy",
+  "group": "pol"
+ },
+ {
+  "name": "BPaymentPolicy",
+  "mock": "policy/payment-policy.html",
+  "route": "/payment-policy",
+  "group": "pol"
+ },
+ {
+  "name": "BPrivacyPolicy",
+  "mock": "policy/privacy-policy.html",
+  "route": "/privacy-policy",
+  "group": "pol"
+ },
+ {
+  "name": "BBestTimeToVisitPhuQuoc",
+  "mock": "travel/best-time-to-visit-phu-quoc.html",
+  "route": "/travel/best-time-to-visit-phu-quoc",
+  "group": "pqg",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuoc3IslandsVs4Islands",
+  "mock": "travel/phu-quoc-3-islands-vs-4-islands.html",
+  "route": "/travel/phu-quoc-3-islands-vs-4-islands",
+  "group": "pqg",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocAirportTransferPrivateCar",
+  "mock": "travel/phu-quoc-airport-transfer-private-car.html",
+  "route": "/travel/phu-quoc-airport-transfer-private-car",
+  "group": "pqg",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocItinerary3d2n4d3n",
+  "mock": "travel/phu-quoc-itinerary-3d2n-4d3n.html",
+  "route": "/travel/phu-quoc-itinerary-3d2n-4d3n",
+  "group": "pqg",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocRachVemStarfishBeach",
+  "mock": "travel/phu-quoc-rach-vem-starfish-beach.html",
+  "route": "/travel/phu-quoc-rach-vem-starfish-beach",
+  "group": "pqs",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocSnorkeling",
+  "mock": "travel/phu-quoc-snorkeling.html",
+  "route": "/travel/phu-quoc-snorkeling",
+  "group": "pqs",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocSunsetTown",
+  "mock": "travel/phu-quoc-sunset-town.html",
+  "route": "/travel/phu-quoc-sunset-town",
+  "group": "pqs",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocTravelGuide",
+  "mock": "travel/phu-quoc-travel-guide.html",
+  "route": "/travel/phu-quoc-travel-guide",
+  "group": "pqg",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocVinwondersVsSafari",
+  "mock": "travel/phu-quoc-vinwonders-vs-safari.html",
+  "route": "/travel/phu-quoc-vinwonders-vs-safari",
+  "group": "pqs",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocWithFamily",
+  "mock": "travel/phu-quoc-with-family.html",
+  "route": "/travel/phu-quoc-with-family",
+  "group": "pqg",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BVietnamLocalHelp",
+  "mock": "travel/vietnam-local-help.html",
+  "route": "/travel/vietnam-local-help",
+  "group": "sup"
+ },
+ {
+  "name": "BVietnamTetTravelGuide",
+  "mock": "travel/vietnam-tet-travel-guide.html",
+  "route": "/travel/vietnam-tet-travel-guide",
+  "group": "sup"
+ },
+ {
+  "name": "BWhereToStayPhuQuoc",
+  "mock": "travel/where-to-stay-phu-quoc.html",
+  "route": "/travel/where-to-stay-phu-quoc",
+  "group": "pqs",
+  "edits": [
+   [
+    "(</main>)",
+    "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BBaNaHillsGoldenBridgeGuide",
+  "mock": "travel/ba-na-hills-golden-bridge-guide.html",
+  "route": "/travel/ba-na-hills-golden-bridge-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BBestTimeToVisitDaNang",
+  "mock": "travel/best-time-to-visit-da-nang.html",
+  "route": "/travel/best-time-to-visit-da-nang",
+  "group": "eng"
+ },
+ {
+  "name": "BCentralVietnamItinerary",
+  "mock": "travel/central-vietnam-itinerary.html",
+  "route": "/travel/central-vietnam-itinerary",
+  "group": "eng"
+ },
+ {
+  "name": "BChamIslandSnorkelingGuide",
+  "mock": "travel/cham-island-snorkeling-guide.html",
+  "route": "/travel/cham-island-snorkeling-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangAirportTransfer",
+  "mock": "travel/da-nang-airport-transfer.html",
+  "route": "/travel/da-nang-airport-transfer",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangFamilyTravel",
+  "mock": "travel/da-nang-family-travel.html",
+  "route": "/travel/da-nang-family-travel",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangItinerary4Days",
+  "mock": "travel/da-nang-itinerary-4-days.html",
+  "route": "/travel/da-nang-itinerary-4-days",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangMassageGuide",
+  "mock": "travel/da-nang-massage-guide.html",
+  "route": "/travel/da-nang-massage-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangPrivateCar",
+  "mock": "travel/da-nang-private-car.html",
+  "route": "/travel/da-nang-private-car",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangToHoiAn",
+  "mock": "travel/da-nang-to-hoi-an.html",
+  "route": "/travel/da-nang-to-hoi-an",
+  "group": "eng"
+ },
+ {
+  "name": "BDaNangTravelGuide",
+  "mock": "tpl/guide.html",
+  "route": "/travel/da-nang-travel-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BHoTramTravelGuide",
+  "mock": "travel/ho-tram-travel-guide.html",
+  "route": "/travel/ho-tram-travel-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BHoiAnDayTripFromDaNang",
+  "mock": "travel/hoi-an-day-trip-from-da-nang.html",
+  "route": "/travel/hoi-an-day-trip-from-da-nang",
+  "group": "eng"
+ },
+ {
+  "name": "BHueDayTripFromDaNang",
+  "mock": "travel/hue-day-trip-from-da-nang.html",
+  "route": "/travel/hue-day-trip-from-da-nang",
+  "group": "eng"
+ },
+ {
+  "name": "BThingsToDoInDaNang",
+  "mock": "travel/things-to-do-in-da-nang.html",
+  "route": "/travel/things-to-do-in-da-nang",
+  "group": "eng"
+ },
+ {
+  "name": "BVietnamEvisaGuide",
+  "mock": "travel/vietnam-evisa-guide.html",
+  "route": "/travel/vietnam-evisa-guide",
+  "group": "eng"
+ },
+ {
+  "name": "BWhereToStayInDaNang",
+  "mock": "travel/where-to-stay-in-da-nang.html",
+  "route": "/travel/where-to-stay-in-da-nang",
+  "group": "eng"
  }
 ]
