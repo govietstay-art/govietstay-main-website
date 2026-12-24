@@ -177,6 +177,7 @@ def scope_css(css):
             if not x: continue
             if x in(':root','html','body','html,body'): r.append('.'+SCOPE);continue
             x=re.sub(r'^(html|body|:root)\b','.'+SCOPE,x)
+            if x=='a': r.append('.'+SCOPE+' :where(a)');continue  # QA 25/12: keep the base link rule below slotted components' own link colours
             if x.startswith('.'+SCOPE): r.append(x)
             elif x.startswith('html.') or x.startswith('html '): r.append(x)
             else: r.append('.'+SCOPE+' '+x)
