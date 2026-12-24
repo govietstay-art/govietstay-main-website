@@ -709,5 +709,29 @@
   "mock": "kit/weather.html",
   "route": "/en/travel-kit/weather",
   "group4": "kit"
+ },
+ {
+  "name": "BCommunity",
+  "mock": "more/community.html",
+  "route": "/community",
+  "edits": [
+   [
+    "<link rel=\"stylesheet\" href=\"\\.\\./js/community\\.css\">",
+    ""
+   ],
+   [
+    "<p class=\"pv\">.*?</p>",
+    ""
+   ],
+   [
+    "<div id=\"comm-app\">.*</main>(.*?)</main>",
+    "<div id=\"comm-app\"><!--slot:board--></div></div></main>"
+   ],
+   [
+    "<script src=\"\\.\\./js/community\\.js\" defer></script>",
+    ""
+   ]
+  ],
+  "skip": []
  }
 ]

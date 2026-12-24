@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CommunityBoard from "../../components/community/CommunityBoard";
+import BCommunity from "../../components/b/pages/BCommunity/BCommunity";
 import { secretGems } from "../secret/data";
 
 export const metadata: Metadata = {
@@ -33,8 +34,10 @@ const hidden = secretGems.filter(g => light[g.slug]).slice(0, 6).map(g => ({
 }));
 
 export default function CommunityPage() {
-  return <CommunityBoard
+  // Design B: the B header, footer and palette around the same live board. Reading, sign-in, posting and
+  // moderation stay inside CommunityBoard, unchanged.
+  return <BCommunity slots={{ board: <CommunityBoard
     hidden={hidden}
     welcomeFilm={{ src: "/media/community/welcome.mp4", poster: "/media/community/welcome-poster.webp" }}
-  />;
+  /> }} />;
 }
