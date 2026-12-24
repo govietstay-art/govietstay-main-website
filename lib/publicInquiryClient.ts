@@ -1,4 +1,4 @@
-import {attemptDone,attemptIdFor} from "./bookingRequestId";
+import {attemptDone,attemptIdFor,sendTimeout} from "./bookingRequestId";
 import {bookingModeFor,type BookingWriteMode} from "./liveHosts";
 // Public key is intentionally public. Privileged booking and inquiry writes
 // happen only in the verified, rate-limited Supabase Edge gateway.
@@ -64,7 +64,7 @@ export async function sendPublicInquiry(payload:PublicInquiryPayload):
   // `attribution` is ignored by the database until migration 20261211120000 is applied,
   // so existing forms keep working unchanged before and after.
   // `request_id` is likewise ignored until migration 20261224100000 is applied.
-  body:JSON.stringify({...payload,request_id:attemptIdFor(payload),attribution:readInquiryAttribution()}),cache:"no-store"});
+  body:JSON.stringify({...payload,request_id:attemptIdFor(payload),attribution:readInquiryAttribution()}),cache:"no-store",signal:sendTimeout()});
  const j=await r.json().catch(()=>null);
  if(!r.ok||!j?.inquiry_code)throw new Error("Request not saved. Please contact GoVietStay on WhatsApp.");
  attemptDone(payload);

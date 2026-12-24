@@ -9,6 +9,11 @@ export function vietnamToday(now: number = Date.now()): string {
   return new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
 }
 
+/** For useSyncExternalStore: "" in the prerendered page (its build day would be wrong), today in the browser. */
+export const noSubscription = () => () => {};
+export const noServerDate = () => "";
+export const browserToday = () => vietnamToday();
+
 export function isCalendarDate(value: string): boolean {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!m) return false;

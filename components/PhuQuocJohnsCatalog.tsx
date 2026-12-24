@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RuHeader, RuIco, ruExt, ruStyles as rs, ruTg } from "./ru/RuShell";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { attemptDone, attemptIdFor } from "../lib/bookingRequestId";
-import { isBookableDate, vietnamToday } from "../lib/tourDate";
+import { FormEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { attemptDone, attemptIdFor, sendTimeout } from "../lib/bookingRequestId";
+import { browserToday, isBookableDate, noServerDate, noSubscription } from "../lib/tourDate";
 import { PHU_QUOC_PUBLISHED_RATES } from "../lib/phuQuocPublishedRates";
 import { PHU_QUOC_TOUR_DETAILS } from "../lib/phuQuocTourDetails";
 
@@ -139,7 +139,7 @@ export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language
   // David 24 Dec 2026: English guests pay only after GoVietStay confirms. Russian page unchanged.
   const payAfterConfirm=language==="en";
   const sending=useRef(false);
-  const [minDate,setMinDate]=useState("");
+  const minDate=useSyncExternalStore(noSubscription,browserToday,noServerDate);
   const [selected,setSelected]=useState<Tour|null>(tours[0]);
   const [bookingOpen,setBookingOpen]=useState(false);
   const [form,setForm]=useState<BookingForm>({ fullName:"", whatsapp:"", email:"", tourDate:"", adults:1, children:0, infants:0, childDetails:"", hotel:"", pickup:"", language:language === "ru" ? "Русский" : "English", request:"", website:"" });
@@ -152,11 +152,12 @@ export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language
 
   function update<K extends keyof BookingForm>(key:K,value:BookingForm[K]){ setForm(prev=>({...prev,[key]:value})); }
   useEffect(()=>{
-    setMinDate(vietnamToday());
     // /tours/phu-quoc?tour=TRIP%203 opens the form with that tour selected.
     const code=new URLSearchParams(window.location.search).get("tour");
     const tour=code && tours.find(x=>x.code===code.trim().toUpperCase());
-    if(tour) openBooking(tour);
+    if(!tour) return;
+    const timer=setTimeout(()=>openBooking(tour),0);
+    return ()=>clearTimeout(timer);
   },[]);
 
   function openBooking(tour:Tour){ setSelected(tour); setSuccess(null); setError(""); setBookingOpen(true); setTimeout(()=>document.getElementById("phuquoc-booking-form")?.scrollIntoView({behavior:"smooth",block:"start"}),40); }
@@ -170,7 +171,7 @@ export default function PhuQuocJohnsCatalog({language, ru2027 = false}:{language
     if(!selected || !form.fullName.trim() || !form.whatsapp.trim() || !form.tourDate || safeCount(form.adults)+safeCount(form.children)+safeCount(form.infants)<1 || !isBookableDate(form.tourDate)){ setError(t.error); return; }
     sending.current=true; setSaving(true);
     try{
-      const response=await fetch("/api/phu-quoc-booking-request",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ...form, requestId:attemptIdFor([form,selected.code]), tourCode:selected.code, tourSlug:selected.slug, languageKey:language }) });
+      const response=await fetch("/api/phu-quoc-booking-request",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ...form, requestId:attemptIdFor([form,selected.code]), tourCode:selected.code, tourSlug:selected.slug, languageKey:language }), signal:sendTimeout() });
       const data=await response.json();
       if(!response.ok) throw new Error(data?.error || "booking request failed");
       attemptDone([form,selected.code]);

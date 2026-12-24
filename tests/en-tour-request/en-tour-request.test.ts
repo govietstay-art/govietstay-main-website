@@ -112,7 +112,7 @@ test("Duplicate guard: same guest, tour, date and party give the same key; a dif
   assert.notEqual(dedupeKey(a), dedupeKey(buildInquiryPayload(t, { ...guest, hotel: "Other hotel" }, "/tours/ba-na-hills")));
   const form = read("components/EnTourRequestForm.tsx");
   assert.match(form, /busy\.current/, "button is locked while sending");
-  assert.match(form, /rememberedCode\(key\)/, "a repeat within 30 minutes shows the first code instead of saving again");
+  assert.match(form, /rememberedCodes\(\)\.find/, "a repeat within 30 minutes shows the first code instead of saving again");
 });
 
 test("Browser guard: a preview address gets a test code; a public address that may not save gets an error; neither calls the network", async () => {
@@ -220,6 +220,13 @@ test("Attempt id: kept for a resend (A, B, A and a second tab), finished after t
     assert.equal(attemptIdFor(A), a1, "finishing B does not finish A");
     attemptDone(A);
     assert.notEqual(attemptIdFor(A), a1, "same details on purpose after the answer: a new request");
+    // Two tabs pressing send at the same moment: each reads before the other writes anything.
+    const before = new Map(store), t1 = attemptIdFor({ ...A, hotel: "H" });
+    store.clear(); for (const [k, v] of before) store.set(k, v);
+    assert.equal(attemptIdFor({ ...A, hotel: "H" }), t1, "same moment, same id");
+    const ids = new Set(Array.from({ length: 20000 }, (_, i) => attemptIdFor({ ...A, i })));
+    assert.equal(ids.size, 20000, "different details never share an id");
+    for (const id of [...ids].slice(0, 200)) assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     assert.ok(![...store.values()].join().match(/QA Secret|10000000001/), "no guest details stored");
   } finally { if (real) Object.defineProperty(globalThis, "localStorage", real); else delete g.localStorage; }
 });

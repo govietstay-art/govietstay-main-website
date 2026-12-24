@@ -1,5 +1,6 @@
 "use client";
 
+import { attemptDone, attemptIdFor, sendTimeout } from "../../../lib/bookingRequestId";
 import { useEffect, useMemo, useState } from "react";
 import { PHU_QUOC_PUBLISHED_RATES } from "../../../lib/phuQuocPublishedRates";
 import styles from "./JapaneseDetail.module.css";
@@ -95,7 +96,9 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
     }
     setSubmitting(true);
     try {
+      const details = [tourCode, tourDate, adults, children, infants, fullName, contact, email, hotel, childDetails, request];
       const res = await fetch("/api/phu-quoc-booking-request", {
+        signal: sendTimeout(),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -112,6 +115,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
           request: request.trim(),
           language: "Japanese",
           languageKey: "ja",
+          requestId: attemptIdFor(details),
         }),
       });
       const data = await res.json().catch(() => null);
@@ -119,6 +123,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
         setError("リクエストの送信を確認できませんでした。お手数ですが LINE または WhatsApp より直接ご連絡ください。");
         return;
       }
+      attemptDone(details);
       setResult({
         booking_code: data.booking_code,
         total_vnd: data.total_vnd,
