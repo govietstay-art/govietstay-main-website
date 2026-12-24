@@ -60,3 +60,5 @@
 @media(max-width:760px){
 .gvsb .rt2 .rbtn{justify-self:start;margin:0 12px 12px;padding:12px 18px}
 }
+/* QA 25/12 00:49: on phones the bottom button bar must not cover the last row of the footer (language list). */
+@media(max-width:767px){body:has(.gvsb .mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
