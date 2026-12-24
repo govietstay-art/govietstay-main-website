@@ -1,4 +1,6 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
+import HtMore from "./HtMore";
+import HtGolf from "./HtGolf";
 import BHtADayAsALocal from "./pages/BHtADayAsALocal/BHtADayAsALocal";
 import BHtCostOfLiving from "./pages/BHtCostOfLiving/BHtCostOfLiving";
 import BHtDestinationComparison from "./pages/BHtDestinationComparison/BHtDestinationComparison";
@@ -16,7 +18,8 @@ import BHtWeatherAndSea from "./pages/BHtWeatherAndSea/BHtWeatherAndSea";
 import BHtWhereToLive from "./pages/BHtWhereToLive/BHtWhereToLive";
 
 // English Ho Tram pages in design B, by slug ("" is the hub).
-export const B_HOTRAM: Record<string, ComponentType> = {
+export type BSlots = { slots?: Record<string, ReactNode> };
+export const B_HOTRAM: Record<string, ComponentType<BSlots>> = {
   "a-day-as-a-local": BHtADayAsALocal,
   "cost-of-living": BHtCostOfLiving,
   "destination-comparison": BHtDestinationComparison,
@@ -32,4 +35,10 @@ export const B_HOTRAM: Record<string, ComponentType> = {
   "sunrise-to-sunset": BHtSunriseToSunset,
   "weather-and-sea": BHtWeatherAndSea,
   "where-to-live": BHtWhereToLive,
+};
+
+// New experiences placed into the existing pages (quote on request, no new URLs).
+export const B_HOTRAM_SLOTS: Record<string, () => Record<string, ReactNode>> = {
+  "": () => ({ more: <HtMore /> }),
+  "golf-and-resort-planning": () => ({ golf: <HtGolf /> }),
 };

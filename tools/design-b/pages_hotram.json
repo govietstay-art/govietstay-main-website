@@ -33,13 +33,25 @@
   "name": "BHtGolfAndResortPlanning",
   "mock": "sat/hotram/golf-and-resort-planning.html",
   "route": "/golf-and-resort-planning",
-  "slug": "golf-and-resort-planning"
+  "slug": "golf-and-resort-planning",
+  "edits": [
+   [
+    "(<section id=\"guides\" class=\"HoTram_reading\">)",
+    "<!--slot:golf-->\\1"
+   ]
+  ]
  },
  {
   "name": "BHtHiddenHoTramExpedition",
   "mock": "sat/hotram/hidden-ho-tram-expedition.html",
   "route": "/hidden-ho-tram-expedition",
-  "slug": "hidden-ho-tram-expedition"
+  "slug": "hidden-ho-tram-expedition",
+  "edits": [
+   [
+    "(<section class=\"HoTram_faq\">)",
+    "<section class=\"HoTram_tours\" aria-labelledby=\"more-forest-title\"><div class=\"HoTram_sectionHead\"><p>MORE FOREST DAYS</p><h2 id=\"more-forest-title\">Forest adventures and local flavors near Ho Tram</h2></div><p>Cicada discovery with lunch, ATV and horse rides, tree planting, camping with a barbecue, team days, the Tam Bo hike and a sunrise visit to the Binh Chau fishing port. Each one is planned on request and quoted before you pay.</p><p><a class=\"go\" href=\"https://hotram.govietstay.com/#forest-adventures\">See the forest days \u2192</a></p></section>\\1"
+   ]
+  ]
  },
  {
   "name": "BHtHoTramResortDiscovery",
@@ -51,7 +63,13 @@
   "name": "BHtHome",
   "mock": "sat/hotram/index.html",
   "route": "/",
-  "slug": ""
+  "slug": "",
+  "edits": [
+   [
+    "(<section class=\"HoTram_tours\" id=\"countryside\")",
+    "<!--slot:more-->\\1"
+   ]
+  ]
  },
  {
   "name": "BHtLocalLife",

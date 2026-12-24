@@ -162,6 +162,9 @@ linked=[os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(SRC)),h)) 
 SKIP=set(filter(None,os.environ.get('SKIP_SCRIPTS','').split(',')))
 body=src[src.find('<body'):]
 body=body[body.find('>')+1:body.rfind('</body>')]
+# Live nav links to the main tour pages (kept for internal linking; QA #16 8039343802 item 4)
+POP='<nav class="fmeta fpop" aria-label="Popular tours"><span>Popular tours:</span><a href="https://www.govietstay.com/tours/ba-na-hills">Ba Na Hills tour</a><a href="https://www.govietstay.com/tours/hoi-an-coconut-forest">Hoi An coconut forest</a><a href="https://www.govietstay.com/tours/phu-quoc">Phu Quoc tours</a><a href="https://www.govietstay.com/tours/heritage-train-da-nang-hue">Heritage train to Hue</a></nav>'
+if os.environ.get('NO_POP')!='1': body=body.replace('<div class="fmeta">',POP+'<div class="fmeta">',1)
 p=P();p.feed(body)
 jsx=''.join(p.o)
 def scope_css(css):

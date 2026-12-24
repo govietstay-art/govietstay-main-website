@@ -1,6 +1,6 @@
 import { editorial, guides, russianTours } from "../../../lib/hotram/guides";
 import Budget from "./Budget";
-import { B_HOTRAM } from "../../../components/b/bHotram";
+import { B_HOTRAM, B_HOTRAM_SLOTS } from "../../../components/b/bHotram";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
@@ -753,7 +753,7 @@ export default async function HoTramPage({ params }: PageProps) {
   const B = route.locale === "en" ? B_HOTRAM[route.slug ?? ""] : undefined;
   if (B) {
     const data = !route.slug ? [hubSchema("en")] : route.tour ? [tourSchema("en", route.tour)] : localSchemas("en", route.slug);
-    return <>{data.map((d, i) => <JsonLd key={i} data={d} />)}<B /></>;
+    return <>{data.map((d, i) => <JsonLd key={i} data={d} />)}<B slots={B_HOTRAM_SLOTS[route.slug ?? ""]?.()} /></>;
   }
   if(route.locale==="ru" || (route.slug && !route.tour)) return <LocalPage locale={route.locale} slug={route.slug}/>;
   return route.tour
