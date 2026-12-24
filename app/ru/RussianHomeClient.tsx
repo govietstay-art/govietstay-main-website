@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { attemptDone, attemptIdFor } from "../../lib/bookingRequestId";
 import { useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -2105,12 +2106,14 @@ function PhuQuocTourDetail({ tour }: { tour: PhuQuocTour }) {
     event.preventDefault();setError("");setBookingCode("");setSaving(true);
     try{
       if(!quote)throw Error("Уточните количество гостей и тип экскурсии.");
+      const attempt=[code,mode,zone,session,adults,children,infants,skyLounge,fullName,whatsapp,email,tourDate,hotel,childDetails,request];
       const response=await fetch("/api/blue-waves-booking-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         tourCode:code,mode,zone,session,adults,children,infants,skyLounge,fullName,whatsapp,email,tourDate,hotel,
-        childDetails,pickup:hotel,request,language:"Russian",languageKey:"ru",website:""
+        childDetails,pickup:hotel,request,language:"Russian",languageKey:"ru",website:"",requestId:attemptIdFor(attempt)
       })});
       const result=await response.json();
       if(!response.ok)throw Error(result?.error || "Не удалось отправить заявку.");
+      attemptDone(attempt);
       setBookingCode(result.booking_code || "Pending");
     }catch(err){setError(err instanceof Error?err.message:"Не удалось отправить заявку.");}
     finally{setSaving(false);}

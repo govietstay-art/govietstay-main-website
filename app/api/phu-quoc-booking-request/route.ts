@@ -1,4 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
+import { bookingWriteMode, testCode } from "../../../lib/bookingWrites";
+import { isBookableDate, vietnamToday } from "../../../lib/tourDate";
 
 const SUPABASE_URL = "https://vscffgnxaexestnayvae.supabase.co";
 // Legacy anonymous JWT is intentionally public and only authenticates the
@@ -10,7 +12,7 @@ import { PHU_QUOC_PUBLISHED_RATES as PRICE } from "../../../lib/phuQuocPublished
 
 function count(v:unknown){ return Math.max(0,Math.min(40,Math.floor(Number(v)||0))); }
 function text(v:unknown,max=500){ return String(v ?? "").trim().slice(0,max); }
-function code(){ const d=new Date(); const y=d.getUTCFullYear(); const m=String(d.getUTCMonth()+1).padStart(2,"0"); const day=String(d.getUTCDate()).padStart(2,"0"); const rnd=Math.random().toString(36).slice(2,7).toUpperCase(); return `GVS-PQ-${y}${m}${day}-${rnd}`; }
+function code(){ return `GVS-PQ-${vietnamToday().replaceAll("-","")}-${Math.random().toString(36).slice(2,7).toUpperCase().padEnd(5,"0")}`; }
 
 export async function POST(req:NextRequest){
   try{
@@ -21,7 +23,7 @@ export async function POST(req:NextRequest){
     const adults=count(body.adults), children=count(body.children), infants=count(body.infants);
     if(adults+children+infants<1) return NextResponse.json({error:"At least one guest is required"},{status:400});
     const guest=text(body.fullName,160), phone=text(body.whatsapp,80), tourDate=text(body.tourDate,20);
-    if(!guest || !phone || !/^\d{4}-\d{2}-\d{2}$/.test(tourDate)) return NextResponse.json({error:"Missing required booking fields"},{status:400});
+    if(!guest || !phone || !isBookableDate(tourDate)) return NextResponse.json({error:"Missing required booking fields"},{status:400});
     const gross=item.adult*adults+item.child*children;
     const depositDue=Math.round(gross*0.30);
     if(gross<=0) return NextResponse.json({error:"Selling price is required"},{status:400});
@@ -57,14 +59,18 @@ export async function POST(req:NextRequest){
       p_gross_revenue_vnd:gross,
       p_discount_vnd:0,
       p_deposit_vnd:0,
-      p_notes:notes
+      p_notes:notes,
+      // Resend after a lost response: migration 20261224100000 returns the stored request for the
+      // same id. Ignored by the database until then.
+      p_request_id:/^[0-9a-f-]{36}$/i.test(text(body.requestId,60)) ? text(body.requestId,60).toLowerCase() : null
     };
 
     // Authenticated Edge gateway holds the service-role credential in
     // Supabase, not in Vercel; its SQL RPC constrains input and request rates.
-    // A Vercel preview shares the live database and team alerts: after the same checks,
-    // answer with a test code and save or send nothing.
-    if(process.env.VERCEL_ENV==="preview") return NextResponse.json({ok:true,test:true,booking_code:bookingCode,status:"pending",total_vnd:gross,deposit_due_vnd:depositDue});
+    // Previews and local runs share the live database and team alerts: same checks, nothing saved.
+    const writeMode=bookingWriteMode(req);
+    if(writeMode==="refused") return NextResponse.json({error:"Requests are accepted on www.govietstay.com only"},{status:503});
+    if(writeMode==="test") return NextResponse.json({ok:true,test:true,booking_code:testCode(),status:"pending",total_vnd:gross,deposit_due_vnd:depositDue});
     const r=await fetch(`${SUPABASE_URL}/functions/v1/phu-quoc-pilot-intake`,{
       method:"POST",
       headers:{
@@ -92,7 +98,9 @@ export async function POST(req:NextRequest){
     // publish a generic best-effort alert from Vercel: Supabase shared egress
     // was rate-limited by ntfy (HTTP 429). The authenticated Admin queue remains
     // the source of truth even if notification delivery fails.
-    if (notificationTopic) after(async () => {
+    // Another code than the one just made = the stored request of an earlier attempt: already alerted.
+    const alreadyStored = typeof result?.booking_code === "string" && result.booking_code !== bookingCode;
+    if (notificationTopic && !alreadyStored) after(async () => {
       try {
         const push = await fetch("https://ntfy.sh/", {
           method: "POST",

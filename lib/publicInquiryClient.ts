@@ -1,3 +1,5 @@
+import {attemptDone,attemptIdFor} from "./bookingRequestId";
+import {isLiveBookingHost} from "./liveHosts";
 // Public key is intentionally public. Privileged booking and inquiry writes
 // happen only in the verified, rate-limited Supabase Edge gateway.
 const ENDPOINT="https://vscffgnxaexestnayvae.supabase.co/functions/v1/gvs-public-inquiry";
@@ -48,21 +50,22 @@ export function readInquiryAttribution():InquiryAttribution{
 export function inquiryWritesEnabled():boolean{
  if(process.env.NEXT_PUBLIC_VERCEL_ENV==="preview")return false;
  if(typeof window==="undefined")return false;
- const h=window.location.hostname.toLowerCase();
- return h==="govietstay.com"||h.endsWith(".govietstay.com");
+ return isLiveBookingHost(window.location.hostname);
 }
 export async function sendPublicInquiry(payload:PublicInquiryPayload):
  Promise<{inquiry_code:string;status:"pending";test?:true}>{
  if(!inquiryWritesEnabled()){
-  const d=new Date(),p=(n:number)=>String(n).padStart(2,"0");
-  return {inquiry_code:`GVS-TEST-${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}-${Math.random().toString(36).slice(2,7).toUpperCase()}`,status:"pending",test:true};
+  // Every form shows this code as is, so it must read as a test everywhere.
+  return {inquiry_code:"TEST-NOT-SAVED-"+Math.random().toString(36).slice(2,7).toUpperCase(),status:"pending",test:true};
  }
  const r=await fetch(ENDPOINT,{method:"POST",
   headers:{apikey:PUBLIC_ANON_JWT,Authorization:"Bearer "+PUBLIC_ANON_JWT,"Content-Type":"application/json"},
   // `attribution` is ignored by the database until migration 20261211120000 is applied,
   // so existing forms keep working unchanged before and after.
-  body:JSON.stringify({...payload,attribution:readInquiryAttribution()}),cache:"no-store"});
+  // `request_id` is likewise ignored until migration 20261224100000 is applied.
+  body:JSON.stringify({...payload,request_id:attemptIdFor(payload),attribution:readInquiryAttribution()}),cache:"no-store"});
  const j=await r.json().catch(()=>null);
  if(!r.ok||!j?.inquiry_code)throw new Error("Request not saved. Please contact GoVietStay on WhatsApp.");
+ attemptDone(payload);
  return {inquiry_code:j.inquiry_code,status:"pending"};
 }

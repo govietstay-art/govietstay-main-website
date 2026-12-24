@@ -36,7 +36,7 @@ type Partner = { id:string; name:string; ref_code:string; active:boolean };
 type Contact = { id:string; full_name:string|null; whatsapp:string|null; country:string|null; preferred_language:string|null };
 type Lead = { id:string; contact_id:string|null; interested_tour_id:string|null; partner_id:string|null; status:string; source:string|null; message:string|null; created_at:string; utm_source?:string|null; utm_campaign?:string|null };
 /** Booking started from a lead or a website inquiry: inherits source, UTM (via lead_id) and customer details. */
-export type BookingPrefill = { lead_id?:string|null; inquiry_id?:string|null; label?:string; full_name?:string; whatsapp?:string; tour_date?:string|null; adults?:number; children?:number; hotel?:string|null; source?:string|null; preferred_language?:string|null; partner_id?:string|null };
+export type BookingPrefill = { lead_id?:string|null; inquiry_id?:string|null; notes?:string; label?:string; full_name?:string; whatsapp?:string; tour_date?:string|null; adults?:number; children?:number; hotel?:string|null; source?:string|null; preferred_language?:string|null; partner_id?:string|null };
 type AdsLabItem = { id:number; section:string; item_key:string; title:string; status:string; notes:string|null; sort_order:number; updated_at:string };
 
 type Booking = {
@@ -602,10 +602,14 @@ export default function AdminV5({bosEnabled = false}: {bosEnabled?: boolean} = {
       if(isCustom&&!customTourName) throw new Error("Vui lòng nhập tên Custom Tour.");
       if(!isCustom&&!vals.tour_id) throw new Error("Vui lòng chọn tour hoặc chọn Custom Tour.");
       // Duplicate guard: a retry or double submit from the same lead must not create a second booking.
+      // One guest can send several website requests (other tour, date or group). They share a lead, so
+      // for a request the guard looks for a booking made from that same request code.
+      const inquiryCode=vals.inquiry_id?String(vals.inquiry_code||""):"";
       if(vals.lead_id){
-        const {data:existing,error:dupError}=await supabase.from("bookings").select("booking_code").eq("lead_id",vals.lead_id).neq("status","cancelled").limit(1);
+        const {data:sameLead,error:dupError}=await supabase.from("bookings").select("booking_code,notes").eq("lead_id",vals.lead_id).neq("status","cancelled").limit(50);
         if(dupError) throw dupError;
-        if(existing&&existing.length) throw new Error(`Lead này đã có Booking ${existing[0].booking_code||""}. Hãy mở Booking đó để sửa, không tạo Booking mới.`);
+        const existing=(sameLead||[]).filter((x:any)=>!inquiryCode||String(x.notes||"").includes(inquiryCode));
+        if(existing.length) throw new Error(`Lead này đã có Booking ${existing[0].booking_code||""}. Hãy mở Booking đó để sửa, không tạo Booking mới.`);
       }
       const contactId=await createContact({...vals,ref_code:partner?.ref_code||""});
       const {data:createdBooking,error}=await supabase.from("bookings").insert({
@@ -613,7 +617,7 @@ export default function AdminV5({bosEnabled = false}: {bosEnabled?: boolean} = {
         staff_id:staff?.id, tour_date:vals.tour_date||null, adults, children, gross_revenue_vnd:revenue, guide_language:vals.guide_language||null,
         booking_mode:isCustom?"custom":"catalog", custom_tour_name:isCustom?customTourName:null,
         discount_vnd:0, deposit_required_vnd:0, status:"confirmed", payment_status:"unpaid",
-        hotel:vals.hotel||null, notes:vals.notes||null, internal_itinerary_vi:String(vals.internal_itinerary_vi||"").trim()||null, source:vals.source||"manual", ref_code:partner?.ref_code||null,
+        hotel:vals.hotel||null, notes:[inquiryCode&&!String(vals.notes||"").includes(inquiryCode)?`Website request ${inquiryCode}`:"",vals.notes].filter(Boolean).join("\n")||null, internal_itinerary_vi:String(vals.internal_itinerary_vi||"").trim()||null, source:vals.source||"manual", ref_code:partner?.ref_code||null,
         lead_id:vals.lead_id||null
       }).select("id,booking_code").single();
       if(error) throw error;
@@ -1361,6 +1365,7 @@ function BookingModal({tours,partners,onClose,onSubmit,saving,prefill}:any){
   {prefill&&<div className="gva-msg ok" style={{marginBottom:12}}>Tạo từ {p.label||"Lead"}{prefillSource?` · Nguồn: ${prefillSource}`:""}. Booking sẽ gắn lead_id để giữ UTM/nguồn trên Marketing Dashboard.</div>}
   {p.lead_id&&<input type="hidden" name="lead_id" value={p.lead_id}/>}
   {p.inquiry_id&&<input type="hidden" name="inquiry_id" value={p.inquiry_id}/>}
+  {p.inquiry_id&&<input type="hidden" name="inquiry_code" value={p.label||""}/>}
   <div className="gva-form-grid">
   <F label="Tên khách"><input name="full_name" className="gva-input" required defaultValue={p.full_name||""} /></F><F label="WhatsApp"><input name="whatsapp" className="gva-input" defaultValue={p.whatsapp||""} /></F>
   <F label="Quốc gia"><input name="country" className="gva-input" /></F><F label="Ngôn ngữ"><select name="preferred_language" className="gva-select" defaultValue={GVS_BOOKING_LANGUAGES.some(([v])=>v===p.preferred_language)?p.preferred_language||"":""}>
@@ -1375,7 +1380,7 @@ function BookingModal({tours,partners,onClose,onSubmit,saving,prefill}:any){
   </select></F><F label="Nguồn"><select name="source" className="gva-select" defaultValue={prefillSource||"whatsapp"}>{sources.map(x=><option key={x}>{x}</option>)}</select></F>
   <F label="Partner"><select name="partner_id" className="gva-select" defaultValue={p.partner_id||""}><option value="">Không có</option>{partners.map((x:any)=><option value={x.id} key={x.id}>{x.name} · {x.ref_code}</option>)}</select></F><F label="Khách sạn"><input name="hotel" className="gva-input" defaultValue={p.hotel||""} /></F>
   <DepositFields bookingTotalVnd={revenue} alreadyReceivedVnd={0}/>
-  <F label="Ghi chú" wide><textarea name="notes" className="gva-input" rows={3} /></F>
+  <F label="Ghi chú" wide><textarea name="notes" className="gva-input" rows={3} defaultValue={p.notes||""} /></F>
   <OptionalItineraryField />
 </div><div style={{display:"flex",gap:8,justifyContent:"flex-end",marginTop:16}}><button type="button" className="gva-btn secondary" onClick={onClose}>Hủy</button><button className="gva-btn" disabled={saving}>{saving?"Đang lưu…":"Lưu Booking"}</button></div></form></div>}
 

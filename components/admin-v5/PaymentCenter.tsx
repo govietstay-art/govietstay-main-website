@@ -289,7 +289,9 @@ export default function PaymentCenter({embedded=false}:{embedded?:boolean} = {})
   }
 
   function setDeposit(b: Booking) {
-    const raw = window.prompt("Deposit required / Cọc yêu cầu (VND). Nhập 0 nếu booking này không cần cọc:", String(b.deposit_required_vnd || 0));
+    // Website requests arrive with deposit 0. Suggest 30% of the confirmed total; staff can change it.
+    const suggested = b.deposit_policy === "required" && received(b) === 0 ? Math.round(total(b) * 0.3) : 0;
+    const raw = window.prompt("Deposit required / Cọc yêu cầu (VND). Nhập 0 nếu booking này không cần cọc:", String(b.deposit_required_vnd || suggested));
     if (raw === null) return;
     const amount = numberOnly(raw);
     if (amount > total(b)) return setError("Deposit không thể lớn hơn tổng booking.");
