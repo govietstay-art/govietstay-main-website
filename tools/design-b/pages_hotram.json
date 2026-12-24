@@ -3,31 +3,81 @@
   "name": "BHtADayAsALocal",
   "mock": "sat/hotram/a-day-as-a-local.html",
   "route": "/a-day-as-a-local",
-  "slug": "a-day-as-a-local"
+  "slug": "a-day-as-a-local",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtCostOfLiving",
   "mock": "sat/hotram/cost-of-living.html",
   "route": "/cost-of-living",
-  "slug": "cost-of-living"
+  "slug": "cost-of-living",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtDestinationComparison",
   "mock": "sat/hotram/destination-comparison.html",
   "route": "/destination-comparison",
-  "slug": "destination-comparison"
+  "slug": "destination-comparison",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtForestOceanHotSpring",
   "mock": "sat/hotram/forest-ocean-hot-spring.html",
   "route": "/forest-ocean-hot-spring",
-  "slug": "forest-ocean-hot-spring"
+  "slug": "forest-ocean-hot-spring",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtGettingHere",
   "mock": "sat/hotram/getting-here.html",
   "route": "/getting-here",
-  "slug": "getting-here"
+  "slug": "getting-here",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtGolfAndResortPlanning",
@@ -35,6 +85,14 @@
   "route": "/golf-and-resort-planning",
   "slug": "golf-and-resort-planning",
   "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ],
    [
     "(<section id=\"guides\" class=\"HoTram_reading\">)",
     "<!--slot:golf-->\\1"
@@ -48,6 +106,14 @@
   "slug": "hidden-ho-tram-expedition",
   "edits": [
    [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ],
+   [
     "(<section class=\"HoTram_faq\">)",
     "<section class=\"HoTram_tours\" aria-labelledby=\"more-forest-title\"><div class=\"HoTram_sectionHead\"><p>MORE FOREST DAYS</p><h2 id=\"more-forest-title\">Forest adventures and local flavors near Ho Tram</h2></div><p>Cicada discovery with lunch, ATV and horse rides, tree planting, camping with a barbecue, team days, the Tam Bo hike and a sunrise visit to the Binh Chau fishing port. Each one is planned on request and quoted before you pay.</p><p><a class=\"go\" href=\"https://hotram.govietstay.com/#forest-adventures\">See the forest days \u2192</a></p></section>\\1"
    ]
@@ -57,7 +123,17 @@
   "name": "BHtHoTramResortDiscovery",
   "mock": "sat/hotram/ho-tram-resort-discovery.html",
   "route": "/ho-tram-resort-discovery",
-  "slug": "ho-tram-resort-discovery"
+  "slug": "ho-tram-resort-discovery",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtHome",
@@ -65,6 +141,14 @@
   "route": "/",
   "slug": "",
   "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ],
    [
     "(<section class=\"HoTram_tours\" id=\"countryside\")",
     "<!--slot:more-->\\1"
@@ -75,36 +159,96 @@
   "name": "BHtLocalLife",
   "mock": "sat/hotram/local-life.html",
   "route": "/local-life",
-  "slug": "local-life"
+  "slug": "local-life",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtLongStay",
   "mock": "sat/hotram/long-stay.html",
   "route": "/long-stay",
-  "slug": "long-stay"
+  "slug": "long-stay",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtOmakaseHoTram",
   "mock": "sat/hotram/omakase-ho-tram.html",
   "route": "/omakase-ho-tram",
-  "slug": "omakase-ho-tram"
+  "slug": "omakase-ho-tram",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtSunriseToSunset",
   "mock": "sat/hotram/sunrise-to-sunset.html",
   "route": "/sunrise-to-sunset",
-  "slug": "sunrise-to-sunset"
+  "slug": "sunrise-to-sunset",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtWeatherAndSea",
   "mock": "sat/hotram/weather-and-sea.html",
   "route": "/weather-and-sea",
-  "slug": "weather-and-sea"
+  "slug": "weather-and-sea",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  },
  {
   "name": "BHtWhereToLive",
   "mock": "sat/hotram/where-to-live.html",
   "route": "/where-to-live",
-  "slug": "where-to-live"
+  "slug": "where-to-live",
+  "edits": [
+   [
+    "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+   ],
+   [
+    "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
+    "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
+   ]
+  ]
  }
 ]

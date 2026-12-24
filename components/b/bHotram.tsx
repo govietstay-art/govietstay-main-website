@@ -16,6 +16,8 @@ import BHtOmakaseHoTram from "./pages/BHtOmakaseHoTram/BHtOmakaseHoTram";
 import BHtSunriseToSunset from "./pages/BHtSunriseToSunset/BHtSunriseToSunset";
 import BHtWeatherAndSea from "./pages/BHtWeatherAndSea/BHtWeatherAndSea";
 import BHtWhereToLive from "./pages/BHtWhereToLive/BHtWhereToLive";
+// Frame rules last so they win over the page CSS above.
+import "./HtFrame.css";
 
 // English Ho Tram pages in design B, by slug ("" is the hub).
 export type BSlots = { slots?: Record<string, ReactNode> };
