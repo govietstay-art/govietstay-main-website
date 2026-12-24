@@ -526,6 +526,10 @@
    [
     "<form id=\"vp-inq\".*?</form>",
     "<!--slot:book-->"
+   ],
+   [
+    "\\$\\('vp-inq'\\)\\.addEventListener\\('submit',function\\(\\)\\{[^}]*\\}\\)",
+    ""
    ]
   ]
  },

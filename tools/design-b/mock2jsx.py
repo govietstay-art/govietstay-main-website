@@ -85,15 +85,22 @@ def link(attrs):
         else:
             c=canon_of(h)
             b=os.path.basename(h.split('#')[0])
-            if not c and TL.get(b) and os.path.normpath(os.path.join(MOCKROOT,h.split('#')[0])).startswith(ROOT+'/tours/'): c=TL[b] if NAME=='BHome' else '/'+TL[b]
+            if not c and TL.get(b) and os.path.normpath(os.path.join(MOCKROOT,h.split('#')[0])).startswith(ROOT+'/tours/'): c=TL[b] if NAME=='BHome' or TL[b].startswith('/') else '/'+TL[b]
             if not c and FB.get(b): c=FB[b]
             if c: h=c
             else: UNRESOLVED.append(h)
     if h and h.startswith(WWW): h=h[len(WWW):] or '/'
     if h is not None: attrs['href']=h
 class P(HTMLParser):
-    def __init__(s): super().__init__(convert_charrefs=False);s.o=[];s.scripts=[];s.styles=[];s.mode=None;s.buf=''
+    def __init__(s): super().__init__(convert_charrefs=False);s.o=[];s.scripts=[];s.styles=[];s.mode=None;s.buf='';s.skip=0
     def handle_starttag(s,t,a):
+        # Editor-only notes in the mock ("Template sample / Preview only") are not part of the real page.
+        if s.skip:
+            if t not in VOID: s.skip+=1
+            return
+        if 'mock-note' in (dict(a).get('class') or '').split():
+            if t not in VOID: s.skip=1
+            return
         if t in('script','style'): s.mode=t;s.buf='';s.cur=dict(a);return
         d={k:(v if v is not None else '') for k,v in a}
         if t=='a' or 'href' in d: link(d)
@@ -116,24 +123,32 @@ class P(HTMLParser):
         t=SVGTAG.get(t,t)
         s.o.append(f'<{t}'+(' '+' '.join(out) if out else '')+(' />' if t in VOID else '>'))
     def handle_startendtag(s,t,a):
+        if s.skip: return
         s.handle_starttag(t,a)
         if t not in VOID: s.o.append(f'</{SVGTAG.get(t,t)}>')
     def handle_endtag(s,t):
+        if s.skip:
+            if t not in VOID: s.skip-=1
+            return
         if t in('script','style'):
             (s.scripts if t=='script' else s.styles).append((s.cur,s.buf));s.mode=None;return
         if t in VOID: return
         s.o.append(f'</{SVGTAG.get(t,t)}>')
     def handle_data(s,d):
+        if s.skip: return
         if s.mode: s.buf+=d;return
         if d.strip()=='' : s.o.append(' ' if d else '');return
         s.o.append('{'+jstr(html.unescape(d))+'}')
     def handle_entityref(s,n):
+        if s.skip: return
         if s.mode: s.buf+='&'+n+';';return
         s.o.append('{'+jstr(html.unescape('&'+n+';'))+'}')
     def handle_charref(s,n):
+        if s.skip: return
         if s.mode: s.buf+='&#'+n+';';return
         s.o.append('{'+jstr(html.unescape('&#'+n+';'))+'}')
     def handle_comment(s,c):
+        if s.skip: return
         c=c.strip()
         if c.startswith('slot:') and not s.mode: s.o.append('{slots?.'+c[5:]+'}')
 src=open(SRC,encoding='utf-8').read()

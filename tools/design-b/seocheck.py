@@ -33,6 +33,8 @@ for r in ROUTES:
     links=sorted(set(h for h in re.findall(r'href="(/[^"#?]*)',a) if not h.startswith('/_next')))
     imgs=sorted(set(re.findall(r'(?:src|srcSet)="(/[^" ]+)',a)))
     bad=[]
+    for h in set(re.findall(r'href="(//[^"]*)"',a)): bad.append((h,'network-path link'))
+    if 'mock-note' in a or re.search(r'(?i)preview only|template sample',re.sub('<[^>]+>',' ',a)): bad.append(('page','preview text'))
     for u in links+imgs:
         try:
             q=urllib.request.urlopen(urllib.request.Request(LOCAL+u,method='HEAD'),timeout=30)
