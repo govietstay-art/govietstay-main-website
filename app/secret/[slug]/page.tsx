@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { secretGems } from "../data";
 import SecretGemClient from "./SecretGemClient";
+import { B_SECRETS } from "../../../components/b/bSecrets";
 
 export function generateStaticParams() {
   return secretGems.map((gem) => ({ slug: gem.slug }));
@@ -46,5 +47,8 @@ export default async function SecretGemPage({
     notFound();
   }
 
+  const B = B_SECRETS[gem.slug];
+  // Design B where a B page exists; same metadata.
+  if (B) return <B />;
   return <SecretGemClient gem={gem} />;
 }

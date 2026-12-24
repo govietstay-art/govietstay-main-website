@@ -408,5 +408,113 @@
   "mock": "travel/where-to-stay-in-da-nang.html",
   "route": "/travel/where-to-stay-in-da-nang",
   "group": "eng"
+ },
+ {
+  "name": "BCruisePortShoreExcursions",
+  "mock": "tpl/cruise.html",
+  "route": "/en/cruise-port-shore-excursions",
+  "group3": "page"
+ },
+ {
+  "name": "BWinkSpaTuyetMassageDaNang",
+  "mock": "partners/wink-spa-tuyet-massage-da-nang.html",
+  "route": "/partners/wink-spa-tuyet-massage-da-nang",
+  "group3": "page"
+ },
+ {
+  "name": "BPiNetworkVietnam",
+  "mock": "more/pi-network-vietnam.html",
+  "route": "/pi-network-vietnam",
+  "group3": "page"
+ },
+ {
+  "name": "BSecretHome",
+  "mock": "secret/index.html",
+  "route": "/secret",
+  "group3": "page"
+ },
+ {
+  "name": "BSecretBaiRang",
+  "mock": "secret/bai-rang.html",
+  "route": "/secret/bai-rang",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretBanCo",
+  "mock": "secret/ban-co.html",
+  "route": "/secret/ban-co",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretCayDaNganNam",
+  "mock": "secret/cay-da-ngan-nam.html",
+  "route": "/secret/cay-da-ngan-nam",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretGhenhBang",
+  "mock": "secret/ghenh-bang.html",
+  "route": "/secret/ghenh-bang",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretHaiVanQuan",
+  "mock": "secret/hai-van-quan.html",
+  "route": "/secret/hai-van-quan",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretHoaBac",
+  "mock": "secret/hoa-bac.html",
+  "route": "/secret/hoa-bac",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretMuiNghe",
+  "mock": "secret/mui-nghe.html",
+  "route": "/secret/mui-nghe",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretNamO",
+  "mock": "secret/nam-o.html",
+  "route": "/secret/nam-o",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretNuiChua",
+  "mock": "secret/nui-chua.html",
+  "route": "/secret/nui-chua",
+  "group3": "secret"
+ },
+ {
+  "name": "BSecretSanVooc",
+  "mock": "secret/san-vooc.html",
+  "route": "/secret/san-vooc",
+  "group3": "secret"
+ },
+ {
+  "name": "BTravelHub",
+  "mock": "travel/index.html",
+  "route": "/travel",
+  "group3": "page"
+ },
+ {
+  "name": "BAgarwoodDaNang",
+  "mock": "travel/agarwood-da-nang.html",
+  "route": "/travel/agarwood-da-nang",
+  "group3": "page"
+ },
+ {
+  "name": "BPhuQuocPrivatePoolVillas",
+  "mock": "travel/phu-quoc-private-pool-villas.html",
+  "route": "/travel/phu-quoc-private-pool-villas",
+  "group3": "page"
+ },
+ {
+  "name": "BVietnamHoneymoonPrivateTrip",
+  "mock": "travel/vietnam-honeymoon-private-trip.html",
+  "route": "/travel/vietnam-honeymoon-private-trip",
+  "group3": "page"
  }
 ]

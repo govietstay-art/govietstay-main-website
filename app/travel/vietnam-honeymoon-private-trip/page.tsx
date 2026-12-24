@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
-import NewStayLanding,{stayMetadata} from '../../../components/seo/NewStayLanding';
-import StayPageUpgrade,{upgradedStayMetadata} from '../../../components/seo/StayPageUpgrade';
+import {stayMetadata,stayJsonLd} from '../../../components/seo/NewStayLanding';
+import BVietnamHoneymoonPrivateTrip from '../../../components/b/pages/BVietnamHoneymoonPrivateTrip/BVietnamHoneymoonPrivateTrip';
+import {upgradedStayMetadata} from '../../../components/seo/StayPageUpgrade';
 export const metadata:Metadata=upgradedStayMetadata(stayMetadata('en','honeymoon'),'en','honeymoon');
-export default function Page(){return <StayPageUpgrade lang="en" topic="honeymoon"><NewStayLanding lang="en" topic="honeymoon"/></StayPageUpgrade>;}
+// Design B; metadata and structured data unchanged.
+export default function Page(){return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(stayJsonLd("en","honeymoon"))}}/><BVietnamHoneymoonPrivateTrip/></>;}

@@ -64,6 +64,7 @@ def canon_of(rel):
         _canon[fp]=c
     return (c+('#'+frag if frag else '')) if c else None
 UNRESOLVED=[]
+FB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fallback_links.json')))
 TL=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tour_links.json')))
 def link(attrs):
     h=attrs.get('href');lv=attrs.pop('data-live-href',None)
@@ -74,6 +75,7 @@ def link(attrs):
             c=canon_of(h)
             b=os.path.basename(h.split('#')[0])
             if not c and TL.get(b) and os.path.normpath(os.path.join(MOCKROOT,h.split('#')[0])).startswith(ROOT+'/tours/'): c=TL[b] if NAME=='BHome' else '/'+TL[b]
+            if not c and FB.get(b): c=FB[b]
             if c: h=c
             else: UNRESOLVED.append(h)
     if h and h.startswith(WWW): h=h[len(WWW):] or '/'

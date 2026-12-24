@@ -1,3 +1,4 @@
+import BAgarwoodDaNang from "../../../components/b/pages/BAgarwoodDaNang/BAgarwoodDaNang";
 import type { Metadata } from "next";
 import AgarwoodLanding from "../../../components/agarwood/AgarwoodLanding";
 
@@ -46,7 +47,8 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <AgarwoodLanding language="en" />
+      {/* Design B; metadata and structured data unchanged. */}
+      <BAgarwoodDaNang />
     </>
   );
 }
