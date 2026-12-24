@@ -39,7 +39,7 @@ export function signatureMetadata(locale:SignatureLocale,experience:SignatureExp
    images:[{url:lightPreviewImage(`${SIGNATURE_SITE}/govietstay-logo.jpg`),alt:'GoVietStay official logo'}]},
  };
 }
-function jsonLd(locale:SignatureLocale,experience:SignatureExperience){
+export function jsonLd(locale:SignatureLocale,experience:SignatureExperience){
  const c=experience.copies[locale]; const url=`${SIGNATURE_SITE}${signaturePath(locale,experience.slug)}`;
  return {'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':`${url}#webpage`,url,name:c.title,description:c.description,

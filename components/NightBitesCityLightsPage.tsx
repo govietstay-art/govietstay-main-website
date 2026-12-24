@@ -41,7 +41,7 @@ export function nightMetadata(locale:NightLocale):Metadata {
  };
 }
 
-function structuredData(locale:NightLocale){
+export function structuredData(locale:NightLocale){
  const copy=nightCopy[locale];const url=`${NIGHT_BASE}${nightPath(locale)}`;
  return {'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':`${url}#webpage`,url,name:copy.title,description:copy.description,

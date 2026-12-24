@@ -1,7 +1,142 @@
 [
- {"name":"BBaNaHills","mock":"tpl/tour.html","route":"/tours/ba-na-hills","edits":["BOOKNOW"],"skip":["bk-js"]},
- {"name":"BHeritageTrain","mock":"tours/hue-imperial-heritage-by-train.html","route":"/tours/heritage-train-da-nang-hue","edits":["BOOKNOW"],"skip":["bk-js"]},
- {"name":"BCoconutForest","mock":"tours/hoi-an-coconut-forest.html","route":"/tours/hoi-an-coconut-forest","edits":[["<form id=\"cq\".*?</form>\\s*<script>.*?</script>","<!--slot:book-->"]]},
- {"name":"BPhuQuocTours","mock":"tpl/destination.html","route":"/tours/phu-quoc","edits":[["<form class=\"bform\" id=\"pq-form\".*?(<aside class=\"dep\">)","<!--slot:book-->\\1"]],"skip":["pq-book"]},
- {"name":"BPhuQuocPrivateTour","mock":"travel/phu-quoc-private-tour.html","route":"/travel/phu-quoc-private-tour","edits":[["<form class=\"bform\" onsubmit=\"return false\".*?</form>","<!--slot:book-->"]]}
+ {
+  "name": "BBaNaHills",
+  "mock": "tpl/tour.html",
+  "route": "/tours/ba-na-hills",
+  "edits": [
+   "BOOKNOW"
+  ],
+  "skip": [
+   "bk-js"
+  ]
+ },
+ {
+  "name": "BHeritageTrain",
+  "mock": "tours/hue-imperial-heritage-by-train.html",
+  "route": "/tours/heritage-train-da-nang-hue",
+  "edits": [
+   "BOOKNOW"
+  ],
+  "skip": [
+   "bk-js"
+  ]
+ },
+ {
+  "name": "BCoconutForest",
+  "mock": "tours/hoi-an-coconut-forest.html",
+  "route": "/tours/hoi-an-coconut-forest",
+  "edits": [
+   [
+    "<form id=\"cq\".*?</form>\\s*<script>.*?</script>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BPhuQuocTours",
+  "mock": "tpl/destination.html",
+  "route": "/tours/phu-quoc",
+  "edits": [
+   [
+    "<form class=\"bform\" id=\"pq-form\".*?(<aside class=\"dep\">)",
+    "<!--slot:book-->\\1"
+   ]
+  ],
+  "skip": [
+   "pq-book"
+  ]
+ },
+ {
+  "name": "BPhuQuocPrivateTour",
+  "mock": "travel/phu-quoc-private-tour.html",
+  "route": "/travel/phu-quoc-private-tour",
+  "edits": [
+   [
+    "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BLeAfterDark",
+  "mock": "travel/local-experiences/da-nang-after-dark-night-tour.html",
+  "route": "/travel/local-experiences/da-nang-after-dark-night-tour",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeCityPulse",
+  "mock": "travel/local-experiences/da-nang-city-pulse-discovery.html",
+  "route": "/travel/local-experiences/da-nang-city-pulse-discovery",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeCityStories",
+  "mock": "travel/local-experiences/da-nang-city-stories-private-tour.html",
+  "route": "/travel/local-experiences/da-nang-city-stories-private-tour",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeInADay",
+  "mock": "travel/local-experiences/da-nang-in-a-day-private-tour.html",
+  "route": "/travel/local-experiences/da-nang-in-a-day-private-tour",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeLocalFlavors",
+  "mock": "travel/local-experiences/da-nang-local-flavors-explorer.html",
+  "route": "/travel/local-experiences/da-nang-local-flavors-explorer",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeLocalRider",
+  "mock": "travel/local-experiences/da-nang-local-rider-motorbike-tour.html",
+  "route": "/travel/local-experiences/da-nang-local-rider-motorbike-tour",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ },
+ {
+  "name": "BLeNightBites",
+  "mock": "travel/local-experiences/da-nang-night-bites-city-lights.html",
+  "route": "/travel/local-experiences/da-nang-night-bites-city-lights"
+ },
+ {
+  "name": "BLeTasteTrails",
+  "mock": "travel/local-experiences/da-nang-taste-trails-food-tour.html",
+  "route": "/travel/local-experiences/da-nang-taste-trails-food-tour",
+  "edits": [
+   [
+    "(<section[^>]*id=\"faq\")",
+    "<!--slot:book-->\\1"
+   ]
+  ]
+ }
 ]

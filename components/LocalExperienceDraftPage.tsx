@@ -40,7 +40,7 @@ export function buildExperienceMetadata(locale: ExperienceLocale, slug: string):
   };
 }
 
-function draftJsonLd(locale: ExperienceLocale, experience: Experience) {
+export function draftJsonLd(locale: ExperienceLocale, experience: Experience) {
   const copy = experience.translations[locale];
   const url = `${SITE}${experienceUrl(locale, experience.slug)}`;
   const language = locale === 'it' ? 'it-IT' : locale;
