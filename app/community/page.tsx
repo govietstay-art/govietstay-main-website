@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CommunityBoard from "../../components/community/CommunityBoard";
 import BCommunity from "../../components/b/pages/BCommunity/BCommunity";
+import "../../components/b/BCommunityFix.css";
 import { secretGems } from "../secret/data";
 
 export const metadata: Metadata = {
