@@ -15,6 +15,8 @@ function load(routeSrc) {
     if (id === "next/server") return { NextResponse: { json: (b, i) => ({ body: b, status: i?.status ?? 200 }) }, after: () => {} };
     if (id.endsWith("phuQuocPublishedRates")) return loadMod(read("lib/phuQuocPublishedRates.ts"));
     if (id.endsWith("phuQuocJohnsInternal")) return loadMod(read("lib/phuQuocJohnsInternal.ts"));
+    const helper = /(bookingWrites|liveHosts|tourDate)$/.exec(id);
+    if (helper) return loadMod(read(`lib/${helper[1]}.ts`));
     throw new Error("unexpected import " + id);
   };
   const m = { exports: {} };
@@ -22,21 +24,28 @@ function load(routeSrc) {
   return m.exports.POST;
 }
 
-async function post(POST, body) {
+async function post(POST, body, env = "production") {
   let sent = null;
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
     if (String(url).includes("phu-quoc-pilot-intake")) sent = JSON.parse(init.body);
     return { ok: true, status: 200, json: async () => ({ booking_code: "X", status: "pending" }) };
   };
-  try { const res = await POST({ json: async () => body }); return { res, sent }; } finally { globalThis.fetch = realFetch; }
+  // The route saves only on the live site, so play the live site here; fetch above is a stub.
+  const realEnv = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = env;
+  const headers = { get: (n) => (n === "host" ? "www.govietstay.com" : null) };
+  try { const res = await POST({ json: async () => body, headers }); return { res, sent }; }
+  finally { globalThis.fetch = realFetch; if (realEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = realEnv; }
 }
 
 const OLD = process.env.OLD_ROUTE_FILE;
 const NEW_SRC = read("app/api/phu-quoc-booking-request/route.ts");
 const CODES = ["TRIP 2","TRIP 3","TRIP 4","OPTION 2","CANO TRIP","CABLE CAR TRIP","BBQ TRIP","LUXURY TRIP","ISLAND LIFE","CAMPING","LAND TOUR 1","LAND TOUR 2","LAND TOUR 4"];
 const PAX = [[1,0,0],[2,1,0],[3,2,1],[0,2,0]];
-const base = (c, [a, ch, i]) => ({ tourCode: c, adults: a, children: ch, infants: i, fullName: "T", whatsapp: "1", tourDate: "2027-01-10", email: "e", hotel: "h" });
+// Always ahead: the route refuses past dates.
+const soon = new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10);
+const base = (c, [a, ch, i]) => ({ tourCode: c, adults: a, children: ch, infants: i, fullName: "T", whatsapp: "1", tourDate: soon, email: "e", hotel: "h" });
 
 test("route source no longer references supplier net data", () => {
   assert.doesNotMatch(NEW_SRC, /phuQuocJohnsInternal|johnsInternalForBooking|supplier net|commission/i);
@@ -51,6 +60,13 @@ test("all 13 tours: notes carry no net/commission line", async () => {
     assert.doesNotMatch(sent.p_notes, /Internal|net estimate|commission/i);
     assert.match(sent.p_notes, /Deposit requested \(30% of published selling price\)/);
   }
+});
+
+test("a preview gets a test code and sends nothing", async () => {
+  const { sent, res } = await post(load(NEW_SRC), base("TRIP 3", [2, 1, 0]), "preview");
+  assert.equal(sent, null);
+  assert.equal(res.body.test, true);
+  assert.match(res.body.booking_code, /^TEST-NOT-SAVED-/);
 });
 
 test("payload identical to previous route except the two removed note lines", { skip: !OLD }, async () => {

@@ -60,6 +60,7 @@ jobs:
       - run: npm run discovery:build
       - run: node --import tsx --test tests/ru/*.ts tests/planner/*.ts tests/russia-knowledge/*.ts tests/market-hub/*.ts
       - run: node --test tests/phu-quoc-net-out/route-payload.test.mjs
+      - run: node --import tsx --test tests/en-tour-request/*.test.ts
       - run: npx tsc --noEmit --pretty false
       - run: npm run build
       - run: node scripts/check-static-pages.mjs
