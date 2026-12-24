@@ -4,6 +4,7 @@ import { loadRates, loadWeather } from "@/lib/travel-kit/live-fetch";
 import { travelKitJsonLd, travelKitMetadata } from "@/lib/travel-kit/metadata";
 import { TOOL_SLUGS, type Lang, type ToolSlug } from "@/lib/travel-kit/types";
 import { TravelKitApp } from "./TravelKitApp";
+import { B_KIT } from "../b/bKit";
 
 function resolveTool(slug: string[] | undefined): ToolSlug | undefined | null {
   if (!slug || slug.length === 0) return undefined;
@@ -31,6 +32,13 @@ export async function TravelKitRoute({
   const [{ slug }, query] = await Promise.all([params, searchParams]);
   const tool = resolveTool(slug);
   if (tool === null) notFound();
+  // Design B for the English pages that have one: same metadata and structured data; weather and
+  // exchange rates load in the browser from the same public sources, so the server does not fetch them.
+  const B = lang === "en" ? B_KIT[tool ?? ""] : undefined;
+  if (B) {
+    const ld = JSON.stringify(travelKitJsonLd(lang, tool)).replace(/</g, "\\u003c");
+    return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} /><B /></>;
+  }
   const cityValue = Array.isArray(query.city) ? query.city[0] : query.city;
   const city = parseCity(cityValue) ?? "danang";
   const weather = await loadWeather(city);

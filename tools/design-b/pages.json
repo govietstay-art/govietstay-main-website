@@ -516,5 +516,143 @@
   "mock": "travel/vietnam-honeymoon-private-trip.html",
   "route": "/travel/vietnam-honeymoon-private-trip",
   "group3": "page"
+ },
+ {
+  "name": "BVisa",
+  "mock": "svc/visa.html",
+  "route": "/visa",
+  "group4": "svc",
+  "edits": [
+   [
+    "<form id=\"vp-inq\".*?</form>",
+    "<!--slot:book-->"
+   ]
+  ]
+ },
+ {
+  "name": "BEsim",
+  "mock": "svc/esim.html",
+  "route": "/esim",
+  "group4": "svc"
+ },
+ {
+  "name": "BFreeEsim",
+  "mock": "svc/free-esim.html",
+  "route": "/en/free-vietnam-esim",
+  "group4": "svc"
+ },
+ {
+  "name": "BFlights",
+  "mock": "svc/flights.html",
+  "route": "/flights",
+  "group4": "svc"
+ },
+ {
+  "name": "BHotels",
+  "mock": "svc/hotels.html",
+  "route": "/hotels",
+  "group4": "svc"
+ },
+ {
+  "name": "BGroupDeals",
+  "mock": "svc/group-deals.html",
+  "route": "/group-deals",
+  "group4": "svc",
+  "edits": [
+   [
+    "// PREVIEW ONLY:[^\\n]*\\nfunction sendInquiry\\(p\\)\\{[^\\n]*\\}",
+    "function sendInquiry(p){return window.gvsSendPublicInquiry?window.gvsSendPublicInquiry(p):Promise.reject(new Error('not ready'))}"
+   ]
+  ]
+ },
+ {
+  "name": "BHotelAlliance",
+  "mock": "more/hotel-alliance.html",
+  "route": "/hotel-alliance",
+  "group4": "svc"
+ },
+ {
+  "name": "BSocial",
+  "mock": "more/social.html",
+  "route": "/social",
+  "group4": "svc"
+ },
+ {
+  "name": "BKitIndex",
+  "mock": "kit/index.html",
+  "route": "/en/travel-kit",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitArrival",
+  "mock": "kit/arrival.html",
+  "route": "/en/travel-kit/arrival",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitDaNang",
+  "mock": "kit/da-nang.html",
+  "route": "/en/travel-kit/da-nang",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitEsim",
+  "mock": "kit/esim.html",
+  "route": "/en/travel-kit/esim",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitExplore",
+  "mock": "kit/explore.html",
+  "route": "/en/travel-kit/explore",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitHoiAn",
+  "mock": "kit/hoi-an.html",
+  "route": "/en/travel-kit/hoi-an",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitHue",
+  "mock": "kit/hue.html",
+  "route": "/en/travel-kit/hue",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitMoney",
+  "mock": "kit/money.html",
+  "route": "/en/travel-kit/money",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitPhrases",
+  "mock": "kit/phrases.html",
+  "route": "/en/travel-kit/phrases",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitPhuQuoc",
+  "mock": "kit/phu-quoc.html",
+  "route": "/en/travel-kit/phu-quoc",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitSafety",
+  "mock": "kit/safety.html",
+  "route": "/en/travel-kit/safety",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitTools",
+  "mock": "kit/tools.html",
+  "route": "/en/travel-kit/tools",
+  "group4": "kit"
+ },
+ {
+  "name": "BKitWeather",
+  "mock": "kit/weather.html",
+  "route": "/en/travel-kit/weather",
+  "group4": "kit"
  }
 ]

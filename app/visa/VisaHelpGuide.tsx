@@ -40,7 +40,7 @@ const questions = [
   },
 ] as const;
 
-const faqsJsonLd = {
+export const faqsJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": questions.map(item => ({

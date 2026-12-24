@@ -1,3 +1,4 @@
+import BEsim from "../../components/b/pages/BEsim/BEsim";
 import type { Metadata } from "next";
 import EsimShop from "./EsimShop";
 import "./esim.css";
@@ -23,5 +24,11 @@ export const metadata: Metadata = {
 };
 export default function Page(){
  const schema={"@context":"https://schema.org","@type":"Product",name:"Vietnam MobiFone Travel eSIM 5GB per day",description:"Pre-order Vietnam travel eSIM with 5GB daily data. QR delivered manually via WhatsApp after payment verification.",brand:{"@type":"Brand",name:"GoVietStay"},offers:{"@type":"AggregateOffer",priceCurrency:"VND",lowPrice:100000,highPrice:204000,offerCount:6,url:"https://www.govietstay.com/esim"}};
- return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><EsimShop/></>;
+ return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
+      {/* Design B; metadata and structured data unchanged. */}
+      <BEsim />
+    </>
+  );
 }

@@ -116,6 +116,141 @@ function SectionHead({ eyebrow, title, lead, id }: { eyebrow: string; title: str
   );
 }
 
+// JSON-LD of ConnectPage, for the design B page. Same code as ConnectPage up to its return.
+export function ConnectPageSchemas({ locale }: { locale: ConnectLocale }) {
+  const c = CONNECT_COPY[locale];
+  const tw = locale === "zh-TW";
+  const pageUrl = `${BASE}${CONNECT_PATH[locale]}`;
+
+  const wa = entry("whatsapp");
+  const tg = entry("telegram-contact");
+  const bot = entry("telegram-bot");
+  const line = entry("line-contact");
+  const email = entry("email");
+
+  type Card = { e: RegistryEntry; title: string; handle: string; text: string; human: boolean };
+  const cards: Card[] = [];
+  const push = (e: RegistryEntry | undefined, title: string, handle: string, text: string, human = true) => {
+    if (e) cards.push({ e, title, handle, text, human });
+  };
+  if (tw) push(line, "LINE", "GoVietStay 越安心", c.contact.line);
+  push(wa, "WhatsApp", "+84 93 776 26 07", c.contact.whatsapp);
+  push(tg, "Telegram", "@GoVietStay", c.contact.telegram);
+  if (!tw) push(line, "LINE", "GoVietStay 越安心", c.contact.line);
+  push(email, "Email", email ? email.url.replace("mailto:", "") : "", c.contact.email);
+  push(bot, "Telegram Bot", "@govietstay_travel_bot", c.contact.bot, false);
+
+  const heroPrimary = tw ? line : wa;
+  const heroSecondary = tw ? wa : tg;
+
+  const socialIds = ["youtube", "tiktok-founder", "instagram", "threads", "x-founder", "facebook-govietstay-tw", "facebook-hotram", "facebook-community", "ok", "dzen", "pikabu", "line-community-tw"];
+  const socialLabel: Record<string, string> = {
+    youtube: "@govietstay",
+    "tiktok-founder": "@trongthang.tran2607",
+    instagram: "@govietstay",
+    threads: "@govietstay",
+    "x-founder": "@Thangtran267",
+    pikabu: "@GoVietStay",
+    "facebook-govietstay-tw": "GoVietStay 越安心",
+    "facebook-hotram": "Ho Tram Travel",
+    "facebook-community": "Vietnam Travel Community | GoVietStay",
+    dzen: "GoVietStay",
+    ok: "GoVietStay",
+    "line-community-tw": c.follow.community,
+  };
+  const socialName: Record<string, string> = {
+    youtube: "YouTube",
+    "tiktok-founder": "TikTok · David Tran",
+    instagram: "Instagram",
+    threads: "Threads",
+    "x-founder": "X · David Tran",
+    pikabu: locale === "ru" ? "Пикабу" : "Pikabu",
+    "facebook-govietstay-tw": "Facebook",
+    "facebook-hotram": "Facebook",
+    "facebook-community": "Facebook Group",
+    dzen: locale === "ru" ? "Дзен" : "Dzen",
+    ok: locale === "ru" ? "Одноклассники" : "Odnoklassniki",
+    "line-community-tw": "LINE",
+  };
+  const socials = socialIds.map((id) => entry(id)).filter((e): e is RegistryEntry => !!e);
+  if (tw) socials.sort((a, b) => (a.markets?.includes("TW") ? -1 : 0) - (b.markets?.includes("TW") ? -1 : 0));
+
+  const ecoUrl: Record<EcoId, string | undefined> = {
+    "private-tours": LOCAL_HOME[locale] ? `${BASE}${LOCAL_HOME[locale]}` : entry("private-tours")?.url,
+    "travel-kit": entry("travel-kit")?.url,
+    "free-esim": entry("free-esim")?.url,
+    visa: entry("visa")?.url,
+    "local-food": entry("local-food")?.url,
+    "local-experiences": locale === "ru"
+      ? `${BASE}/ru/local-experiences/da-nang-night-bites-city-lights`
+      : entry("local-experiences")?.url,
+    cruise: tw ? `${BASE}/tw/cruise-port-shore-excursions` : entry("cruise")?.url,
+    stories: entry("stories")?.url,
+  };
+  const sites = (["hotram", "muine", "saigon", "phumy", "longthanh"] as const)
+    .map((k) => ({ k, e: entry(`site-${k}`) }))
+    .filter((s): s is { k: typeof s.k; e: RegistryEntry } => !!s.e);
+
+  const pl = POLICY_LOCALE[locale];
+  const policies = [
+    { label: c.verify.policies.booking, href: policyPath("booking-policy", pl) },
+    { label: c.verify.policies.payment, href: policyPath("payment-policy", pl) },
+    { label: c.verify.policies.cancellation, href: policyPath("cancellation-policy", pl) },
+    { label: c.verify.policies.privacy, href: policyPath("privacy-policy", pl) },
+  ];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": ["AboutPage", "ContactPage"],
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: c.metaTitle,
+      description: c.metaDescription,
+      inLanguage: locale,
+      isPartOf: { "@id": `${BASE}/#website` },
+      about: { "@id": `${BASE}/#organization` },
+      mainEntity: {
+        "@type": "Organization",
+        "@id": `${BASE}/#organization`,
+        name: "GoVietStay",
+        url: BASE,
+        foundingDate: "2024",
+        founder: { "@id": `${BASE}/#founder` },
+        email: email?.url.replace("mailto:", ""),
+        telephone: "+84937762607",
+        sameAs: socials.filter((e) => e.sameAs).map((e) => e.url).concat(tg ? [tg.url] : []),
+      },
+      primaryImageOfPage: `${BASE}/social/group-sea-view.webp`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${BASE}/#founder`,
+      name: "David Tran",
+      alternateName: "Trần Trọng Thắng",
+      jobTitle: "Founder",
+      image: `${BASE}/social/founder.webp`,
+      worksFor: { "@id": `${BASE}/#organization` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      inLanguage: locale,
+      mainEntity: c.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+
+  const btn = "inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full px-6 text-base font-semibold transition";
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
+  );
+}
+
 export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
   const c = CONNECT_COPY[locale];
   const tw = locale === "zh-TW";

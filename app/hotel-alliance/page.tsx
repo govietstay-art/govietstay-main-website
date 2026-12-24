@@ -1,3 +1,4 @@
+import BHotelAlliance from "../../components/b/pages/BHotelAlliance/BHotelAlliance";
 import type { Metadata } from "next";
 import HotelAllianceClient from "./HotelAllianceClient";
 
@@ -16,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HotelAllianceClient />;
+  return (
+    <>
+      {/* Design B; metadata and structured data unchanged. */}
+      <BHotelAlliance />
+    </>
+  );
 }

@@ -51,7 +51,18 @@ for r in csv.DictReader(open(os.path.join(ROOT,'ACCEPTANCE-170.csv'),encoding='u
     if r['preview']:
         u=r['url'];u=u if u.startswith('http') else HOSTS.get(r['site'],WWW)+u
         MAP[os.path.normpath(os.path.join(ROOT,r['preview']))]=u
+KIT={'esim','arrival','money','phrases','weather','safety','family-planner','food','packing','da-nang','hoi-an','hue','phu-quoc','explore','tools','trip'}
 def canon_of(rel):
+    rel,_,frag0=rel.partition('#')
+    path,_,qs=rel.partition('?')
+    c=_canon_path(path)
+    if not c and os.path.normpath(os.path.join(MOCKROOT,path)).startswith(ROOT+'/kit/'):
+        b=os.path.basename(path)[:-5]
+        if b in KIT: c=WWW+'/en/travel-kit/'+b
+        elif b=='index': c=WWW+'/en/travel-kit'
+    if not c: return None
+    return c+('?'+qs if qs else '')+('#'+frag0 if frag0 else '')
+def _canon_path(rel):
     path,_,frag=rel.partition('#')
     fp=os.path.normpath(os.path.join(MOCKROOT,path))
     if fp in _canon: c=_canon[fp]

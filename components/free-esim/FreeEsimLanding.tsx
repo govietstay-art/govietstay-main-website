@@ -31,6 +31,8 @@ const copy = {
     cta:"Richiedi la eSIM gratuita su WhatsApp",kit:"Esplora il Travel Kit gratuito",note:"La eSIM non viene inviata automaticamente: attendi la conferma."
   }
 } as const;
+// JSON-LD of FreeEsimLanding (same FAQ object), for the design B page.
+export function freeEsimJsonLd(locale:Locale){const faq=copy[locale].qa.map(([question,answer])=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}));return JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq}).replace(/</g,"\\u003c");}
 export default function FreeEsimLanding({locale}:{locale:Locale}) {
  const t=copy[locale]; const wa="https://wa.me/84937762607?text="+encodeURIComponent(locale==="it" ? "Ciao GoVietStay! È il mio primo viaggio in Vietnam e vorrei richiedere la eSIM in omaggio. Data di arrivo: ... Destinazione: ... Modello del telefono: ... Potete confermare requisiti e attivazione?" : "Hello GoVietStay, I'm visiting Vietnam for the first time. I'd like to request the complimentary eSIM. Please tell me the eligibility and activation details.");
 

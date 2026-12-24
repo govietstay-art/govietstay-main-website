@@ -1,3 +1,4 @@
+import BHotels from "../../components/b/pages/BHotels/BHotels";
 import type { Metadata } from "next";
 import HotelsClient from "./HotelsClient";
 
@@ -16,7 +17,12 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HotelsClient />;
+  return (
+    <>
+      {/* Design B; metadata and structured data unchanged. */}
+      <BHotels />
+    </>
+  );
 }
 
 // This page shows dates counted from today, so the cached copy is refreshed every hour.

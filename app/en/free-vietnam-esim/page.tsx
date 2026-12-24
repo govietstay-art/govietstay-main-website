@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import FreeEsimLanding from "../../../components/free-esim/FreeEsimLanding";
+import { freeEsimJsonLd } from "../../../components/free-esim/FreeEsimLanding";
+import BFreeEsim from "../../../components/b/pages/BFreeEsim/BFreeEsim";
 const base="https://www.govietstay.com";
 export const metadata:Metadata={
  title:"Free Vietnam eSIM for Tourists | First-Time Visitors | GoVietStay",description:"Request a complimentary Vietnam travel eSIM for your first visit. Contact GoVietStay on WhatsApp to confirm eligibility, data plan, device compatibility and activation.",
@@ -7,4 +8,5 @@ export const metadata:Metadata={
  robots:{index:true,follow:true},
  openGraph:{type:"website",title:"Free Vietnam eSIM for Tourists | First-Time Visitors | GoVietStay",description:"Request a complimentary Vietnam travel eSIM for your first visit. Contact GoVietStay on WhatsApp to confirm eligibility, data plan, device compatibility and activation.",url:base+"/en/free-vietnam-esim",siteName:"GoVietStay",images:[{url:base+"/travel-kit/da-nang-lady-buddha.webp",alt:"GoVietStay Vietnam"}]}
 };
-export default function Page(){return <FreeEsimLanding locale="en"/>;}
+// Design B; metadata unchanged.
+export default function Page(){return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:freeEsimJsonLd("en")}}/><BFreeEsim/></>;}

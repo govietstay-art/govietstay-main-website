@@ -1,3 +1,4 @@
+import BFlights from "../../components/b/pages/BFlights/BFlights";
 import type { Metadata } from "next";
 import FlightsSearch from "./FlightsSearch";
 
@@ -16,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <FlightsSearch />;
+  return (
+    <>
+      {/* Design B; metadata and structured data unchanged. */}
+      <BFlights />
+    </>
+  );
 }
