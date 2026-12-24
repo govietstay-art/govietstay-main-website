@@ -2,6 +2,7 @@ import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import BPhuQuocTours from "../../../components/b/pages/BPhuQuocTours/BPhuQuocTours";
 import BPqBook from "../../../components/b/BPqBook";
+import BPqDetails from "../../../components/b/BPqDetails";
 import "../../../components/b/BTourDialog.css";
 import "../../../components/b/BExtras.css";
 
@@ -32,5 +33,5 @@ export const metadata: Metadata = {
 
 export default function Page() {
   // Design B. The Russian page keeps PhuQuocJohnsCatalog.
-  return <BPhuQuocTours slots={{ book: <BPqBook /> }} />;
+  return <BPhuQuocTours slots={{ book: <BPqBook />, details: <BPqDetails /> }} />;
 }

@@ -1,0 +1,155 @@
+{
+ "/tours/ba-na-hills": {
+  "ru": "/ru/tours/ba-na-hills",
+  "ja": "/ja/tours/ba-na-hills",
+  "mn": "/mn/da-nang/ba-na-hills"
+ },
+ "/tours/heritage-train-da-nang-hue": {
+  "ru": "/ru/tours/heritage-train-da-nang-hue",
+  "ja": "/ja/tours/heritage-train-da-nang-hue"
+ },
+ "/tours/hoi-an-coconut-forest": {
+  "ru": "/ru/tours/hoi-an-coconut-forest",
+  "ja": "/ja/tours/hoi-an-coconut-forest",
+  "cn": "/cn/hoi-an-coconut-forest"
+ },
+ "/tours/phu-quoc": {
+  "ru": "/ru/tours/phu-quoc",
+  "ja": "/ja/tours/phu-quoc"
+ },
+ "/travel/local-experiences/da-nang-after-dark-night-tour": {
+  "ru": "/ru/local-experiences/da-nang-after-dark-night-tour",
+  "it": "/it/local-experiences/da-nang-after-dark-night-tour"
+ },
+ "/travel/local-experiences/da-nang-city-pulse-discovery": {
+  "ru": "/ru/local-experiences/da-nang-city-pulse-discovery",
+  "it": "/it/local-experiences/da-nang-city-pulse-discovery"
+ },
+ "/travel/local-experiences/da-nang-city-stories-private-tour": {
+  "ru": "/ru/local-experiences/da-nang-city-stories-private-tour",
+  "it": "/it/local-experiences/da-nang-city-stories-private-tour"
+ },
+ "/travel/local-experiences/da-nang-in-a-day-private-tour": {
+  "ru": "/ru/local-experiences/da-nang-in-a-day-private-tour",
+  "it": "/it/local-experiences/da-nang-in-a-day-private-tour"
+ },
+ "/travel/local-experiences/da-nang-local-flavors-explorer": {
+  "ru": "/ru/local-experiences/da-nang-local-flavors-explorer",
+  "it": "/it/local-experiences/da-nang-local-flavors-explorer"
+ },
+ "/travel/local-experiences/da-nang-local-rider-motorbike-tour": {
+  "ru": "/ru/local-experiences/da-nang-local-rider-motorbike-tour",
+  "it": "/it/local-experiences/da-nang-local-rider-motorbike-tour"
+ },
+ "/travel/local-experiences/da-nang-night-bites-city-lights": {
+  "ru": "/ru/local-experiences/da-nang-night-bites-city-lights",
+  "it": "/it/local-experiences/da-nang-night-bites-city-lights"
+ },
+ "/travel/local-experiences/da-nang-taste-trails-food-tour": {
+  "ru": "/ru/local-experiences/da-nang-taste-trails-food-tour",
+  "it": "/it/local-experiences/da-nang-taste-trails-food-tour"
+ },
+ "/booking-policy": {
+  "ru": "/ru/booking-policy",
+  "it": "/it/booking-policy",
+  "ko": "/ko/booking-policy",
+  "tw": "/tw/booking-policy"
+ },
+ "/cancellation-policy": {
+  "ru": "/ru/cancellation-policy",
+  "it": "/it/cancellation-policy",
+  "ko": "/ko/cancellation-policy",
+  "tw": "/tw/cancellation-policy"
+ },
+ "/payment-policy": {
+  "ru": "/ru/payment-policy",
+  "it": "/it/payment-policy",
+  "ko": "/ko/payment-policy",
+  "tw": "/tw/payment-policy"
+ },
+ "/privacy-policy": {
+  "ru": "/ru/privacy-policy",
+  "it": "/it/privacy-policy",
+  "ko": "/ko/privacy-policy",
+  "tw": "/tw/privacy-policy"
+ },
+ "/travel/central-vietnam-itinerary": {
+  "il": "/il/central-vietnam-itinerary"
+ },
+ "/en/cruise-port-shore-excursions": {
+  "ru": "/ru/cruise-port-shore-excursions",
+  "cn": "/cn/cruise-port-shore-excursions",
+  "tw": "/tw/cruise-port-shore-excursions"
+ },
+ "/travel/agarwood-da-nang": {
+  "cn": "/cn/agarwood-da-nang"
+ },
+ "/visa": {
+  "tr": "/tr/visa"
+ },
+ "/en/free-vietnam-esim": {
+  "ru": "/ru/free-vietnam-esim",
+  "it": "/it/free-vietnam-esim"
+ },
+ "/group-deals": {
+  "ru": "/ru/group-deals"
+ },
+ "/social": {
+  "ru": "/ru/social",
+  "it": "/it/social",
+  "de": "/de/social",
+  "tw": "/tw/social"
+ },
+ "/en/travel-kit": {
+  "ru": "/ru/travel-kit",
+  "it": "/it/travel-kit"
+ },
+ "/en/travel-kit/arrival": {
+  "ru": "/ru/travel-kit/arrival",
+  "it": "/it/travel-kit/arrival"
+ },
+ "/en/travel-kit/da-nang": {
+  "ru": "/ru/travel-kit/da-nang",
+  "it": "/it/travel-kit/da-nang"
+ },
+ "/en/travel-kit/esim": {
+  "ru": "/ru/travel-kit/esim",
+  "it": "/it/travel-kit/esim"
+ },
+ "/en/travel-kit/explore": {
+  "ru": "/ru/travel-kit/explore",
+  "it": "/it/travel-kit/explore"
+ },
+ "/en/travel-kit/hoi-an": {
+  "ru": "/ru/travel-kit/hoi-an",
+  "it": "/it/travel-kit/hoi-an"
+ },
+ "/en/travel-kit/hue": {
+  "ru": "/ru/travel-kit/hue",
+  "it": "/it/travel-kit/hue"
+ },
+ "/en/travel-kit/money": {
+  "ru": "/ru/travel-kit/money",
+  "it": "/it/travel-kit/money"
+ },
+ "/en/travel-kit/phrases": {
+  "ru": "/ru/travel-kit/phrases",
+  "it": "/it/travel-kit/phrases"
+ },
+ "/en/travel-kit/phu-quoc": {
+  "ru": "/ru/travel-kit/phu-quoc",
+  "it": "/it/travel-kit/phu-quoc"
+ },
+ "/en/travel-kit/safety": {
+  "ru": "/ru/travel-kit/safety",
+  "it": "/it/travel-kit/safety"
+ },
+ "/en/travel-kit/tools": {
+  "ru": "/ru/travel-kit/tools",
+  "it": "/it/travel-kit/tools"
+ },
+ "/en/travel-kit/weather": {
+  "ru": "/ru/travel-kit/weather",
+  "it": "/it/travel-kit/weather"
+ }
+}

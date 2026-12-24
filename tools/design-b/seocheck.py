@@ -1,11 +1,13 @@
 """Compare design B routes on a local `next start` with the live site: title, description, canonical, hreflang, robots, H1,
 JSON-LD types, FAQ questions in JSON-LD vs visible text; then check that every internal link and image on the local page answers 200."""
-import re,sys,json,html,urllib.request,ssl
+import re,sys,json,html,urllib.request,ssl,os
 LOCAL=sys.argv[1];ROUTES=sys.argv[2:]
 import os
 LIVE=os.environ.get('BASE','https://www.govietstay.com')
+HOST=os.environ.get('HOST')
+H={'User-Agent':'Mozilla/5.0 (GoVietStay QA)',**({'Host':HOST} if HOST else {})}
 def get(u):
-    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (GoVietStay QA)'})
+    r=urllib.request.Request(u,headers=H)
     return urllib.request.urlopen(r,timeout=60).read().decode('utf-8','ignore')
 def facts(s):
     f=lambda p:(lambda m:html.unescape(m.group(1)).strip() if m else None)(re.search(p,s,re.S))
@@ -35,9 +37,10 @@ for r in ROUTES:
     bad=[]
     for h in set(re.findall(r'href="(//[^"]*)"',a)): bad.append((h,'network-path link'))
     if 'mock-note' in a or re.search(r'(?i)preview only|template sample',re.sub('<[^>]+>',' ',a)): bad.append(('page','preview text'))
-    for u in links+imgs:
+    LP=os.environ.get('LINKPREFIX','')
+    for u in [LP+x if LP and not x.startswith(('/b/','/_next','/hotram-','/favicon','/icon')) else x for x in links]+imgs:
         try:
-            q=urllib.request.urlopen(urllib.request.Request(LOCAL+u,method='HEAD'),timeout=30)
+            q=urllib.request.urlopen(urllib.request.Request(LOCAL+u,method='HEAD',headers=H),timeout=30)
             if q.status!=200: bad.append((u,q.status))
         except Exception as e: bad.append((u,str(e)[:30]))
     status='PASS' if not diff and not faqmiss and not bad else 'CHECK'

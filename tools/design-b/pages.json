@@ -4,7 +4,11 @@
   "mock": "tpl/tour.html",
   "route": "/tours/ba-na-hills",
   "edits": [
-   "BOOKNOW"
+   "BOOKNOW",
+   [
+    "(<!--gvs-plan-->)",
+    "<!--slot:reviews-->\\1"
+   ]
   ],
   "skip": [
    "bk-js"
@@ -15,7 +19,11 @@
   "mock": "tours/hue-imperial-heritage-by-train.html",
   "route": "/tours/heritage-train-da-nang-hue",
   "edits": [
-   "BOOKNOW"
+   "BOOKNOW",
+   [
+    "(<!--slot:book-->)",
+    "<p class=\"caption\">Trusted local support: <a href=\"mailto:booking@govietstay.com\">booking@govietstay.com</a> \u00b7 <a href=\"tel:+84937762607\">+84 937 762 607</a></p>\\1"
+   ]
   ],
   "skip": [
    "bk-js"
@@ -29,6 +37,18 @@
    [
     "<form id=\"cq\".*?</form>\\s*<script>.*?</script>",
     "<!--slot:book-->"
+   ],
+   [
+    "<b>W B</b></div>",
+    "<b>W B</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/wb-hoi-an.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+   ],
+   [
+    "<b>Russian guest</b></div>",
+    "<b>Russian guest</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/russian-guest.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+   ],
+   [
+    "<b>Ryan</b></div>",
+    "<b>Ryan</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/ryan.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
    ]
   ]
  },
@@ -40,6 +60,15 @@
    [
     "<form class=\"bform\" id=\"pq-form\".*?(<aside class=\"dep\">)",
     "<!--slot:book-->\\1"
+   ],
+   [
+    "href=\"\\.\\./tours/pq-([a-z0-9-]+)\\.html\">View details",
+    "href=\"#detail-\\1\">View details",
+    "all"
+   ],
+   [
+    "(<section class=\"part\" id=\"book\">)",
+    "<!--slot:details-->\\1"
    ]
   ],
   "skip": [
@@ -566,6 +595,18 @@
    [
     "// PREVIEW ONLY:[^\\n]*\\nfunction sendInquiry\\(p\\)\\{[^\\n]*\\}",
     "function sendInquiry(p){return window.gvsSendPublicInquiry?window.gvsSendPublicInquiry(p):Promise.reject(new Error('not ready'))}"
+   ],
+   [
+    "(data-id=\"bana\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
+    "\\g<1>2.200.000 \u20ab\\g<2>2.100.000 \u20ab\\g<3><div>5 guests<b>2.100.000 \u20ab</b></div><div>6\u20137 guests<b>2.000.000 \u20ab</b></div><div>8\u20139 guests<b>1.900.000 \u20ab</b></div><div>10 guests<b>1.800.000 \u20ab</b></div>\\g<4>\\g<5>"
+   ],
+   [
+    "(data-id=\"hoian\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
+    "\\g<1>1.800.000 \u20ab\\g<2>1.700.000 \u20ab\\g<3><div>5 guests<b>1.700.000 \u20ab</b></div><div>6\u20137 guests<b>1.650.000 \u20ab</b></div><div>8\u20139 guests<b>1.550.000 \u20ab</b></div><div>10 guests<b>1.490.000 \u20ab</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
+   ],
+   [
+    "(data-id=\"cham\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
+    "\\g<1>1.350.000 \u20ab\\g<2>1.300.000 \u20ab\\g<3><div>5 guests<b>1.300.000 \u20ab</b></div><div>6\u20137 guests<b>1.250.000 \u20ab</b></div><div>8\u20139 guests<b>1.200.000 \u20ab</b></div><div>10 guests<b>1.150.000 \u20ab</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
    ]
   ]
  },
