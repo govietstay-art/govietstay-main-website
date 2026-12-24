@@ -113,7 +113,9 @@ class P(HTMLParser):
     def handle_charref(s,n):
         if s.mode: s.buf+='&#'+n+';';return
         s.o.append('{'+jstr(html.unescape('&#'+n+';'))+'}')
-    def handle_comment(s,c): pass
+    def handle_comment(s,c):
+        c=c.strip()
+        if c.startswith('slot:') and not s.mode: s.o.append('{slots?.'+c[5:]+'}')
 src=open(SRC,encoding='utf-8').read()
 head_styles=re.findall(r'<style[^>]*>(.*?)</style>',src[:src.find('<body')],re.S)
 body=src[src.find('<body'):]
@@ -157,9 +159,10 @@ open(os.path.join(OUT,NAME+'.css'),'w',encoding='utf-8').write(css)
 scripts=[(i,b.replace('src=\\"img/','src=\\"/b/img/').replace('"img/','"/b/img/').replace("'img/","'/b/img/")) for i,b in [(a.get('id') or f'{NAME.lower()}-s{n}',b) for n,(a,b) in enumerate(p.scripts) if b.strip() and a.get('type','text/javascript') in('text/javascript','module','')]]
 tsx=f'''/* eslint-disable @next/next/no-img-element */
 /* Generated from the B mock by tools/actual/mock2jsx.py. Edit the generator data, not this file by hand. */
+import type {{ ReactNode }} from "react";
 import Script from "next/script";
 import "./{NAME}.css";
-export default function {NAME}() {{
+export default function {NAME}({{ slots }}: {{ slots?: Record<string, ReactNode> }}) {{
   return (<div className="{SCOPE}">
 {jsx}
 '''+''.join(f'<Script id={jstr(i)} strategy="afterInteractive" dangerouslySetInnerHTML={{{{__html:{jstr(b)}}}}} />\n' for i,b in scripts)+'''</div>);

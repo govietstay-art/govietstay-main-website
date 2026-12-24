@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+import {
+  formatTicketUSD,
+  formatTicketVND,
+  ticketAttractions,
+  ticketWhatsAppLink,
+  type TicketAttraction,
+} from "../../lib/homeTickets";
+
+type Form = Record<"fullName" | "whatsapp" | "email" | "travelDate" | "adults" | "children" | "hotel" | "pickupLocation" | "specialRequest", string>;
+const empty: Form = { fullName: "", whatsapp: "", email: "", travelDate: "", adults: "", children: "", hotel: "", pickupLocation: "", specialRequest: "" };
+const fields: [keyof Form, string, string][] = [
+  ["fullName", "Full name *", "Your full name"],
+  ["whatsapp", "WhatsApp or phone *", "+84 / +7 / +39 ..."],
+  ["email", "Email", "Your email address"],
+  ["travelDate", "Travel date", "dd/mm/yyyy"],
+  ["adults", "Adults *", "e.g. 2"],
+  ["children", "Children", "e.g. 1 child, 6 years old"],
+  ["hotel", "Hotel name", "Your hotel name"],
+  ["pickupLocation", "Pickup or delivery point", "Hotel, airport or ticket delivery point"],
+];
+
+// Same WhatsApp message as the current live homepage, so the team receives the request in the usual format.
+function message(t: TicketAttraction, f: Form) {
+  const pk = t.packages.map((p) => `- ${p.name}: ${p.govietstayPrice > 0 ? formatTicketVND(p.govietstayPrice) : "Contact for latest price"}`).join("\n");
+  return (
+    `TICKET BOOKING REQUEST - GoVietStay\n\n` +
+    `Ticket: ${t.title}\n` +
+    `Location: ${t.location}\n\n` +
+    `GoVietStay reference prices:\n${pk}\n\n` +
+    `Guest name: ${f.fullName || "Not provided"}\n` +
+    `WhatsApp / Phone: ${f.whatsapp || "Not provided"}\n` +
+    `Email: ${f.email || "Not provided"}\n` +
+    `Travel date: ${f.travelDate || "Not specified"}\n` +
+    `Adults: ${f.adults || "Not specified"}\n` +
+    `Children: ${f.children || "None / Not specified"}\n` +
+    `Hotel: ${f.hotel || "Not specified"}\n` +
+    `Pickup location: ${f.pickupLocation || "Not specified"}\n` +
+    `Special request: ${f.specialRequest || "None"}\n\n` +
+    `Please confirm the latest ticket availability, exact price, pickup/transfer support if needed and payment details. Thank you.\n` +
+    `Website: GoVietStay.com`
+  );
+}
+
+export default function BTickets() {
+  const [sel, setSel] = useState<TicketAttraction | null>(null);
+  const [form, setForm] = useState<Form>(empty);
+  const [asking, setAsking] = useState(false);
+  const close = () => { setSel(null); setAsking(false); };
+  return (
+    <>
+      <ul className="tk">
+        {ticketAttractions.map((t) => (
+          <li key={t.title}>
+            <button type="button" className="tkb" onClick={() => { setSel(t); setForm(empty); setAsking(false); }}>
+              {t.title.replace(/ Tickets$/, "")}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="src">Tap a ticket for prices. GoVietStay confirms the latest rate before you pay.</p>
+      {sel ? (
+        <div className="tkov" role="dialog" aria-modal="true" aria-labelledby="tk-title" onClick={close}>
+          <div className="tkp" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="tkx" onClick={close} aria-label="Close ticket details">×</button>
+            <p className="ey">{sel.location}</p>
+            <h3 id="tk-title">{sel.title}</h3>
+            <p className="mut">{sel.description}</p>
+            <div className="tw">
+              <table className="cars">
+                <thead><tr><th>Ticket</th><th>Listed price</th><th>GoVietStay price</th></tr></thead>
+                <tbody>
+                  {sel.packages.map((p) => (
+                    <tr key={p.name}>
+                      <th>{p.name}{p.details ? <small>{p.details}</small> : null}</th>
+                      <td>{p.officialPrice ? formatTicketVND(p.officialPrice) : "Contact"}</td>
+                      <td>
+                        {p.govietstayPrice > 0 ? (<><b>{formatTicketVND(p.govietstayPrice)}</b><small>≈ {formatTicketUSD(p.govietstayPrice)} USD, for reference</small></>) : "Contact for latest price"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="tkn">{sel.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+            {asking ? (
+              <form className="tkf" onSubmit={(e) => { e.preventDefault(); window.open(ticketWhatsAppLink(message(sel, form)), "_blank", "noopener,noreferrer"); }}>
+                <p className="mut">WhatsApp opens with the ticket, reference prices and your details ready to send.</p>
+                {fields.map(([k, label, ph]) => (
+                  <label key={k}><span>{label}</span>
+                    <input name={k} value={form[k]} placeholder={ph} required={label.endsWith("*")} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
+                  </label>
+                ))}
+                <label className="full"><span>Special requests</span>
+                  <textarea name="specialRequest" rows={3} value={form.specialRequest} placeholder="Ticket type, preferred time, car transfer, children's height…" onChange={(e) => setForm({ ...form, specialRequest: e.target.value })} />
+                </label>
+                <button type="submit" className="cta">Send on WhatsApp</button>
+              </form>
+            ) : (
+              <button type="button" className="cta" onClick={() => setAsking(true)}>Book this ticket</button>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

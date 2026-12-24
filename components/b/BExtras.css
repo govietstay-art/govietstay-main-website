@@ -1,0 +1,25 @@
+/* Styles for the B homepage pieces that need client code (tickets, guest gallery). Scoped under .gvsb. */
+.gvsb .tkb{all:unset;cursor:pointer;color:inherit;border-bottom:1px solid currentColor;padding:2px 0}
+.gvsb .tkb:focus-visible{outline:2px solid var(--leaf,#2f6b4f);outline-offset:3px}
+.gvsb .tkov{position:fixed;inset:0;z-index:999;background:rgba(18,26,21,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.gvsb .tkp{position:relative;background:var(--paper,#fbf8f2);color:var(--ink,#1e2a22);border-radius:22px;max-width:720px;width:100%;max-height:90svh;overflow:auto;padding:28px 22px 24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.gvsb .tkp.wide{max-width:1100px}
+.gvsb .tkp h3{margin:6px 0 10px}
+.gvsb .tkx{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(0,0,0,.06);font-size:28px;line-height:1;cursor:pointer}
+.gvsb .tkp table small{display:block;font-weight:400;font-size:12px;opacity:.7}
+.gvsb .tkn{margin:14px 0;padding-left:18px;font-size:14px}
+.gvsb .tkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.gvsb .tkf p,.gvsb .tkf .full,.gvsb .tkf button{grid-column:1/-1}
+.gvsb .tkf label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.gvsb .tkf input,.gvsb .tkf textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid rgba(0,0,0,.18);border-radius:12px;background:#fff;min-height:44px}
+@media(max-width:560px){.gvsb .tkf{grid-template-columns:1fr}}
+.gvsb .gall{margin-top:18px;text-align:center}
+.gvsb .gall .go{background:none;border:0;font:inherit;cursor:pointer;min-height:44px}
+.gvsb .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gvsb .gg button{all:unset;cursor:pointer;aspect-ratio:1;overflow:hidden;border-radius:12px}
+.gvsb .gg img{width:100%;height:100%;object-fit:cover}
+.gvsb .glb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.gvsb .glb img{max-width:100%;max-height:80svh;object-fit:contain}
+.gvsb .glc{display:flex;align-items:center;gap:18px;color:#fff}
+.gvsb .glc button{width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;cursor:pointer}
+.gvsb .brev{margin-top:28px}
