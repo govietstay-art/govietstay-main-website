@@ -104,3 +104,11 @@
 .gvsb .htm-plan p{margin:0 0 6px}
 /* QA 2303999: opening the sample plan must not stretch the card beside it */
 .gvsb .htm-who:has(.htm-plan[open]){align-items:start}
+/* Published group prices (Thang 25/12 18:20) */
+.gvsb div.htm-price h4{margin:0 0 6px;font-size:15px;color:var(--green)}
+.gvsb div.htm-price ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.gvsb div.htm-price li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;border-bottom:1px solid rgba(8,37,29,.08)}
+.gvsb div.htm-price li span{min-width:64px;color:#33493f}
+.gvsb div.htm-price li b{font-size:16px;white-space:nowrap;color:#08251d}
+.gvsb div.htm-price li small{white-space:nowrap;color:#33493f;font-size:13px}
+.gvsb div.htm-price p{margin:0;font-size:13px;line-height:1.5;color:#33493f}

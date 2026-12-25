@@ -5,6 +5,8 @@
 export type Status = "quote" | "hold";
 export type Item = {
   code: string;
+  /** Selling price for the whole private group of adults, VND, for 2 / 4 / 6 guests (GoVietStay price list approved by David 24/12; Thang 25/12 18:20 "Sử dụng ngay"). */
+  prices?: [number, number, number];
   title: string;
   duration: string;
   format: string;
@@ -29,7 +31,7 @@ export const catalog: Group[] = [
     lead: "Gentle days at Cicada, a woodland venue a few kilometers inland from the resorts.",
     items: [
       {
-        code: "HT-NATURE", title: "Ho Tram Forest Discovery", duration: "About 3 hours with transfers", format: PRIVATE_CAR, status: "quote",
+        code: "HT-NATURE", prices: [1050000, 1650000, 2100000], title: "Ho Tram Forest Discovery", duration: "About 3 hours with transfers", format: PRIVATE_CAR, status: "quote",
         summary: "A gentle nature break: a guided woodland walk of 3–4 km if it suits your group, then the mini farm, maze and pottery village.",
         timeline: [["Pickup", "Your Ho Tram resort"], ["On arrival", "Short orientation at Cicada"], ["Next 2–3 hours", "Guided walk, mini farm, maze, pottery village"], ["Afternoon", "Back at your resort"]],
         includes: [...VENUE_INCL],
@@ -38,7 +40,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Ho Tram Forest Discovery. Our date, group size, ages and hotel are:",
       },
       {
-        code: "HT-NATURE-LUNCH", title: "Forest Discovery and Local Lunch", duration: "About 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        code: "HT-NATURE-LUNCH", prices: [1450000, 2450000, 3350000], title: "Forest Discovery and Local Lunch", duration: "About 4–5 hours", format: PRIVATE_CAR, status: "quote",
         summary: "Our main forest day: the woodland walk and farm, then a Vietnamese home-style lunch before an easy ride back.",
         timeline: [["Around 09:00", "Resort pickup"], ["Around 09:30", "Forest walk and mini farm"], ["Around 11:30", "Home-style lunch: two mains, a vegetable dish, soup, seasonal fruit"], ["12:30–13:30", "Free time, then back to your resort"]],
         includes: [...VENUE_INCL, "Home-style lunch and drinking water"],
@@ -47,7 +49,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Forest Discovery and Local Lunch. Our date, group size, ages, diets and hotel are:",
       },
       {
-        code: "HT-TREE", title: "Plant a Tree and Nature Walk", duration: "2–3 hours on site", format: PRIVATE_CAR, status: "quote",
+        code: "HT-TREE", prices: [1850000, 3300000, 4550000], title: "Plant a Tree and Nature Walk", duration: "2–3 hours on site", format: PRIVATE_CAR, status: "quote",
         summary: "Plant a sapling with the venue team's tools and guidance, then explore the woodland, maze and pottery village.",
         timeline: [["Pickup", "Your Ho Tram resort"], ["On site", "Guided woodland walk"], ["Then", "Tree planting with instruction and tools"], ["Break", "Fruit and water, maze or pottery village"]],
         includes: [...VENUE_INCL, "Tree planting with tools", "Fruit and water"],
@@ -63,7 +65,7 @@ export const catalog: Group[] = [
     lead: "Riders must meet the venue's age, height, weight and health limits; we plan something else for anyone who prefers not to ride.",
     items: [
       {
-        code: "HT-HORSE15", title: "Forest Walk and Horse Introduction", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        code: "HT-HORSE15", prices: [2250000, 4100000, 5750000], title: "Forest Walk and Horse Introduction", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
         summary: "A guided forest walk, lunch and a 15-minute horseback introduction on the venue's approved route.",
         timeline: [["Pickup", "Your Ho Tram resort"], ["Morning", "Safety briefing and guided walk"], ["Midday", "Home-style lunch"], ["Afternoon", "15-minute horse introduction, free time, return"]],
         includes: [...VENUE_INCL, "Lunch", "Horse introduction with venue safety gear"],
@@ -71,7 +73,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Ho Tram forest walk and horse introduction. Riders' ages, heights and weights, our date and hotel are:",
       },
       {
-        code: "HT-ATV20", title: "Forest ATV Adventure", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        code: "HT-ATV20", prices: [2750000, 5000000, 7150000], title: "Forest ATV Adventure", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
         summary: "The forest walk and lunch, plus a 20-minute ATV ride on the venue's forest track.",
         timeline: [["Pickup", "Your Ho Tram resort"], ["Morning", "Safety briefing and guided walk"], ["Midday", "Home-style lunch"], ["Afternoon", "20-minute forest ATV, free time, return"]],
         includes: [...VENUE_INCL, "Lunch", "ATV with venue safety gear"],
@@ -80,7 +82,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Ho Tram forest ATV adventure. Riders' ages, heights and weights, our date and hotel are:",
       },
       {
-        code: "HT-ACTIVITY07", title: "Forest Adventure and Creative Workshop", duration: "Full day, about 10:00–16:00 on site", format: PRIVATE_CAR, status: "quote",
+        code: "HT-ACTIVITY07", prices: [3750000, 7100000, 10250000], title: "Forest Adventure and Creative Workshop", duration: "Full day, about 10:00–16:00 on site", format: PRIVATE_CAR, status: "quote",
         summary: "One ride of your choice, horse or ATV, plus a creative nature art workshop.",
         choose: "Choose one: 30 minutes on horseback OR 20 minutes on an ATV.",
         timeline: [["10:00", "Arrival and briefing"], ["10:30", "Forest walk"], ["11:30", "Lunch"], ["13:00", "Horse or ATV"], ["13:45", "Creative workshop"], ["15:00", "Fruit break, then free time"], ["16:00", "Finish and return to your resort"]],
@@ -89,7 +91,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Ho Tram forest adventure and creative workshop (horse or ATV). Our date, group size, ages and hotel are:",
       },
       {
-        code: "HT-ACTIVITY05", title: "Full Forest Adventure", duration: "Full day, about 10:00–15:15 on site", format: PRIVATE_CAR, status: "quote",
+        code: "HT-ACTIVITY05", prices: [4700000, 9000000, 13100000], title: "Full Forest Adventure", duration: "Full day, about 10:00–15:15 on site", format: PRIVATE_CAR, status: "quote",
         summary: "For travelers who want both: 30 minutes on horseback AND 30 minutes on an ATV.",
         timeline: [["10:00", "Arrival and briefing"], ["10:30", "Forest walk"], ["11:30", "Lunch"], ["13:00", "Horse, 30 minutes"], ["14:00", "ATV, 30 minutes"], ["14:45", "Fruit, then free time"], ["15:15", "Finish and return to your resort"]],
         includes: [...VENUE_INCL, "Lunch and fruit", "Horse and ATV", "Insurance as listed by the venue"],
@@ -97,7 +99,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Full Forest Adventure (horse and ATV). Riders' ages, heights and weights, our date and hotel are:",
       },
       {
-        code: "HT-ACTIVITY06", title: "Full Forest Adventure with Day Camp", duration: "Full day, about 08:30–16:00 on site", format: PRIVATE_CAR, status: "quote",
+        code: "HT-ACTIVITY06", prices: [5350000, 10250000, 15000000], title: "Full Forest Adventure with Day Camp", duration: "Full day, about 08:30–16:00 on site", format: PRIVATE_CAR, status: "quote",
         summary: "The full adventure with both rides, plus a tent at the campsite to rest between activities. A day camp, not an overnight stay.",
         includes: [...VENUE_INCL, "Lunch and fruit", "Horse and ATV", "Tent for daytime rest", "Insurance as listed by the venue"],
         excludes: ["Overnight stay", "Beach riding", "Extra paid activities"],
@@ -113,7 +115,7 @@ export const catalog: Group[] = [
     lead: "We confirm tent sizes, bathrooms, insects and weather for your date before you decide.",
     items: [
       {
-        code: "HT-CAMP01", title: "Forest Camp and BBQ", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        code: "HT-CAMP01", prices: [4050000, 7650000, 11100000], title: "Forest Camp and BBQ", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
         summary: "Walk the forest, help set up camp, share a barbecue dinner and an outdoor movie if conditions allow, and sleep in a tent.",
         timeline: [["Day 1, around 13:45", "Arrival, forest walk, camp setup"], ["Evening", "BBQ dinner, outdoor movie if possible"], ["Day 2", "Breakfast and venue activities"], ["Around 10:00", "Pack up and return to your resort"]],
         includes: [...VENUE_INCL, "Tent", "BBQ dinner and breakfast"],
@@ -121,7 +123,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in Ho Tram forest camping and BBQ. Our dates, group size, children's ages and hotel are:",
       },
       {
-        code: "HT-CAMP02", title: "Forest Camp with Adventure", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        code: "HT-CAMP02", prices: [4400000, 8350000, 12150000], title: "Forest Camp with Adventure", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
         summary: "The camp and BBQ, plus one ride.",
         choose: "Choose one: 15 minutes on an ATV OR 20 minutes on horseback.",
         includes: [...VENUE_INCL, "Tent", "BBQ dinner and breakfast", "One ride"],
@@ -131,7 +133,7 @@ export const catalog: Group[] = [
         note: "We confirm tent capacity and rider requirements before you book.",
       },
       {
-        code: "HT-CAMP03", title: "Forest Adventure Overnight", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        code: "HT-CAMP03", prices: [6600000, 12800000, 18800000], title: "Forest Adventure Overnight", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
         summary: "Our fullest camp: three meals and both rides, horse and ATV, 30 minutes each.",
         includes: ["Private car to the venue and back (Ho Tram resort area)", "Venue entry", "Venue forest guide and listed equipment", "Tent", "Three meals in total", "Horse and ATV"],
         excludes: ["Resort room", "Meals beyond the three listed", "Optional paid activities", "Beach riding"],

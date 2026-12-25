@@ -12,7 +12,7 @@ type Card = { n: string; time: string; title: string; body: string; ask: string;
 
 const cards: Card[] = [
   { n: "01", time: "About 4–5 hours", title: "Forest discovery and a local lunch",
-    body: "A guided woodland walk at Cicada, a few kilometers inland from the resorts, with the mini farm, maze and pottery village, then a Vietnamese home-style lunch. Best for families and small groups, with private pickup from your resort.",
+    body: "A guided woodland walk at Cicada, a few kilometers inland from the resorts, with the mini farm, maze and pottery village, then a Vietnamese home-style lunch. Best for families and small groups, with private pickup from your resort. 1,450,000 VND for two guests (about 56 USD); prices for 4 and 6 guests are in the list below.",
     more: "The guided trail is about 3–4 km; ask for shorter venue activities if you prefer less walking. Optional horseback or ATV rides depend on the venue's rider rules and availability. Tell us each child's age and height, any mobility or dietary needs, and we confirm the pace, guide language and price before any deposit.", moreLabel: "Walking, rides and children",
     ask: "Hello GoVietStay, I am interested in the Ho Tram forest discovery and local lunch. My date, group size, children's ages and hotel are:" },
   { n: "08", time: "Full day", title: "The Bluffs golf, seafood and hot springs",
@@ -44,6 +44,9 @@ const groupImg: Record<string, { src: string; alt: string; credit: string }> = {
   "coast-hike": { src: "/b/hotram-new/binh-chau-forest-trail.webp", alt: "A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram", credit: "Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0." },
 };
 
+const vnd = (v: number) => v.toLocaleString("en-US");
+const usd = (v: number) => Math.round(v / 26000);
+
 function Detail({ it }: { it: Item }) {
   return (
     <details className={"htm-item" + (it.status === "hold" ? " htm-hold" : "")} data-code={it.code}>
@@ -61,8 +64,14 @@ function Detail({ it }: { it: Item }) {
           {it.includes && <div className="htm-inc"><h4>Included</h4><ul>{it.includes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
           {it.excludes && <div className="htm-inc"><h4>Not included</h4><ul>{it.excludes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
           {it.note && <p className="htm-dNote">{it.note}</p>}
-          {it.status !== "hold" && <p className="htm-price" data-price={it.code}>Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm.</p>}
-          <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : "Ask for a quote"}</a>
+          {it.status !== "hold" && (it.prices ? (
+            <div className="htm-price" data-price={it.code}>
+              <h4>Price for your private group</h4>
+              <ul>{it.prices.map((v, i) => <li key={i}><span>{[2, 4, 6][i]} guests</span><b>{vnd(v)} VND</b><small>about {usd(v)} USD</small></li>)}</ul>
+              <p>Total for the group of adults, including your private car around the Ho Tram resort area. Children are priced by age and height; groups of 15 or more get a separate quote. USD is approximate. GoVietStay confirms the price and services for your date before taking any deposit.</p>
+            </div>
+          ) : <p className="htm-price" data-price={it.code}>Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm.</p>)}
+          <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : it.prices ? "Check your date" : "Ask for a quote"}</a>
         </div>
       </div>
     </details>
