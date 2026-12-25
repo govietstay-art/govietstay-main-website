@@ -202,4 +202,41 @@ export const catalog: Group[] = [
       },
     ],
   },
+  {
+    // Three day trips from Ho Tram (Work #16 8069135345 / 8069193356; Grok 8067113228). Quote only, no public price;
+    // access, opening times and the guide are confirmed for the date. The Ho Tram catalog is frozen after these.
+    id: "day-trips",
+    title: "Day trips beyond the resort",
+    lead: "Private days out with your own car and an English-speaking guide. Each one is quoted for your date after we confirm access, opening times and the guide.",
+    items: [
+      {
+        code: "HT-HISTORY", title: "Long Tan and Long Phuoc: history and remembrance", duration: "About 6 hours, 08:00–14:30", format: "Private car and English-speaking guide", status: "quote",
+        summary: "A quiet, respectful day for travelers who want to understand the war years in this part of Vietnam, including Australian and New Zealand visitors to Long Tan. Your guide explains the history from more than one perspective. Access to memorial sites can change at short notice, so the order of the stops follows what is open on your date.",
+        timeline: [["08:00", "Private pickup at your Ho Tram resort"], ["Around 09:00", "A local village and market, with background on the region"], ["Around 10:00", "The Long Phuoc tunnels heritage site if it is open that day; you can stay above ground if you prefer"], ["Around 11:00", "A quiet private visit to the Long Tan Cross site, and Nui Dat only where visits are allowed"], ["Around 12:15", "Vietnamese lunch"], ["Around 14:30", "Back at your resort"]],
+        includes: ["Private car from your Ho Tram resort and back", "English-speaking guide", "Lunch", "Bottled water"],
+        excludes: ["Entry fees not listed in your quote", "Ceremonies or commemorative services", "Extra stops"],
+        note: "Small groups only. Official ceremonies are not permitted at the Long Tan Cross, and visitors should not wear uniforms or medals or carry flags or banners (Australian Government Smartraveller). We confirm current access to each site before quoting.",
+        ask: "Hello GoVietStay, I am interested in the Long Tan and Long Phuoc history day from Ho Tram. Our date, group size and hotel are:",
+      },
+      {
+        code: "HT-COAST", title: "Phuoc Hai, Minh Dam and the Long Hai coast", duration: "About 7–8 hours, 08:00–16:30", format: "Private car and English-speaking guide", status: "quote",
+        summary: "A coastal culture day west of Ho Tram: a working fishing village, the Minh Dam mountains, the Dinh Co temple by the sea and one Vung Tau highlight. Walking is optional; the gentle version skips the hills rather than packing in more stops. There is no boat trip on this day.",
+        timeline: [["08:00", "Private pickup at your resort"], ["Around 09:00", "Phuoc Hai waterfront and fishing village, watching the boats from a safe public spot"], ["Around 10:00", "The Minh Dam memorial area at the foot of the mountains, or a guided hike when the weather and your group suit it"], ["Around 11:00", "The coastal road over Nuoc Ngot pass, stopping only where it is safe and allowed"], ["Around 11:30", "Dinh Co temple by the sea; shoulders and knees covered, and there are steps"], ["Around 12:15", "Seafood or local lunch"], ["Around 14:00", "One Vung Tau highlight, such as the Bai Truoc seafront"], ["15:00–16:30", "Drive back to your resort"]],
+        includes: ["Private car from your Ho Tram resort and back", "English-speaking guide", "Lunch", "Bottled water"],
+        excludes: ["Boat or speedboat trips", "Entry fees not listed in your quote", "A hike when the forecast does not suit"],
+        note: "We confirm current access, parking and how much walking is involved for your date before quoting.",
+        ask: "Hello GoVietStay, I am interested in the Phuoc Hai, Minh Dam and Long Hai coast day. Our date, group size, walking preference and hotel are:",
+      },
+      {
+        code: "HT-COUNTRY", title: "Countryside, sheep and chocolate", duration: "About 6–7 hours, 08:00–15:15", format: "Private car and English-speaking guide", status: "quote",
+        summary: "A gentle inland day for families: a short stop at the Suoi Nghe sheep field, then Binon Cacao, a cacao farm and chocolate maker, to see the farm, learn how chocolate is made and join a chocolate-making workshop when one can be arranged. A recent news report says only one flock remains at Suoi Nghe, so we check with the keeper first; if the sheep are not there, we tell you before you book and spend the time at the cacao farm or in the countryside instead.",
+        choose: "Prefer just the chocolate? Ask for the cacao farm on its own, about 4–6 hours.",
+        timeline: [["08:00", "Private pickup at your resort"], ["Around 09:00", "Suoi Nghe sheep field: a short, shaded stop if the keeper and flock are there, with no feeding or handling unless the keeper allows it"], ["Around 10:15", "Binon Cacao: the cacao farm, how chocolate is made, and a workshop when arranged"], ["Around 12:00", "Vietnamese lunch"], ["Around 13:00", "Café time and a walk on the paths open to visitors"], ["14:00–15:15", "Drive back to your resort"]],
+        includes: ["Private car from your Ho Tram resort and back", "English-speaking guide", "Lunch", "Bottled water"],
+        excludes: ["Chocolate workshop unless confirmed in your quote", "Chocolate and gifts you buy"],
+        note: "Tell us about allergies and dietary needs. We confirm the workshop, language, group size and opening hours before quoting.",
+        ask: "Hello GoVietStay, I am interested in the countryside, sheep and chocolate day near Ho Tram. Our date, group size, children's ages and hotel are:",
+      },
+    ],
+  },
 ];
