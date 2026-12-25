@@ -51,7 +51,7 @@ const signature: Sig[] = [
     img: { src: "/b/sat/hotram/ht-forest.webp", alt: "Coastal forest near Ho Tram", credit: "Ho Tram coastal forest · Photo: GoVietStay" } },
   { c: byN("08"), kicker: "Golf & slow coast", art: "golf" },
   { c: byN("09"), kicker: "Premium · quote only",
-    img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coastline, not a photo from the flight · Photo: GoVietStay" } },
+    img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coast, not from the flight · GoVietStay" } },
 ];
 
 const groups: { title: string; lead: string; ns: string[] }[] = [
