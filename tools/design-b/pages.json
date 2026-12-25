@@ -233,6 +233,30 @@
    [
     "(</main>)",
     "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ],
+   [
+    "the\\ famous\\ sea\\-crossing\\ cable\\ car,\\ Aquatopia\\ and\\ Kiss\\ Bridge\\ in\\ one\\ long\\ day\\.",
+    "the famous sea-crossing cable car and Aquatopia in one long day."
+   ],
+   [
+    "<span>3\\ Islands:\\ 1,040,000\\ VND</span><span>4\\ Islands:\\ 1,690,000\\ VND</span>",
+    "<span>3 Islands: 850,000 VND</span><span>4 Islands: 1,700,000 VND</span>"
+   ],
+   [
+    "<td>Island\\ route\\ \\+\\ Hon\\ Thom\\ cable\\ car\\ \\+\\ Aquatopia\\ \\+\\ Kiss\\ Bridge</td>",
+    "<td>Island route, lunch, Hon Thom cable car and Aquatopia</td>"
+   ],
+   [
+    "<td>Speedboat,\\ islands,\\ snorkeling,\\ swimming,\\ lunch</td>",
+    "<td>Speedboat, three islands, snorkeling, swimming, lunch</td>"
+   ],
+   [
+    "<td>Typical\\ GoVietStay\\ timing</td><td>About\\ 07:00–16:00</td><td>About\\ 07:00–17:30</td>",
+    "<td>Typical GoVietStay timing</td><td>About 08:30–16:00</td><td>About 08:30–17:30</td>"
+   ],
+   [
+    "<td>Reference\\ adult\\ price</td><td>1,040,000\\ VND</td><td>1,690,000\\ VND</td></tr>",
+    "<td>Adult price</td><td>850,000 VND · ≈ 33 USD</td><td>1,700,000 VND · ≈ 65 USD</td></tr><tr><td>Child price</td><td>590,000 VND · ≈ 23 USD</td><td>1,190,000 VND · ≈ 46 USD</td></tr><tr><td>Tour code</td><td>CANO TRIP</td><td>CABLE CAR TRIP</td></tr>"
    ]
   ]
  },
