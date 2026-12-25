@@ -27,25 +27,29 @@ test("28 English tours: 15 Central Vietnam + 13 Phu Quoc, unique codes, Omakase 
 });
 
 test("Central prices equal the live homepage tour cards (Ba Na child = 1,400,000 approved 23/12)", () => {
-  const src = read("app/HomeClient.tsx");
-  const live = (title: string) => {
-    const i = src.indexOf(`title: "${title}"`);
-    assert.ok(i > 0, title);
-    const seg = src.slice(i, i + 1500);
-    const a = /adult: (\w+)/.exec(seg)![1], c = /child: (\w+)/.exec(seg)![1];
-    return [a === "null" ? null : Number(a), c === "null" ? null : Number(c)];
-  };
+  // Design B replaced the old homepage component, so the published prices are pinned from the live file.
+  const live = JSON.parse(read("tests/en-tour-request/live-home-prices.json")) as { cards: Record<string, [number | null, number | null]>; notes: string[] };
   for (const t of EN_TOURS.filter((x) => x.region === "central" && x.mode === "estimate")) {
-    const [a, c] = live(t.name);
+    const [a, c] = live.cards[t.name];
     assert.equal(t.options[0].adult, a, t.code);
     if (t.code === "DN-BANA") assert.equal(t.options[0].child, 1400000);
     else assert.equal(t.options[0].child, c, t.code);
   }
-  assert.equal(live("Da Nang Omakase Experience")[0], null);
-  // Second options come from the live price notes on the same cards.
-  assert.ok(src.includes("Afternoon tour: Adult 800,000 VND, Child 600,000 VND"));
-  assert.ok(src.includes("Afternoon tour: Adult 1,000,000 VND, Child 750,000 VND"));
-  assert.ok(src.includes("Single rider: 3,500,000 VND/guest"));
+  assert.equal(live.cards["Da Nang Omakase Experience"][0], null);
+});
+
+test("Design B homepage cards show the catalog adult price", () => {
+  const src = read("components/b/home/BHome.tsx");
+  let seen = 0;
+  for (const t of EN_TOURS.filter((x) => x.region === "central" && x.mode === "estimate")) {
+    const i = src.indexOf(`#tour-${t.code}"`);
+    if (i < 0) continue;
+    const shown = /([0-9]{1,3}(?:[.,][0-9]{3})+)\s*(?:VND|₫)/.exec(src.slice(i, i + 1200).replace(/\\u20ab/g, "₫"));
+    assert.ok(shown, t.code + ": no price on the card");
+    assert.equal(Number(shown[1].replace(/[.,]/g, "")), t.options[0].adult, t.code);
+    seen++;
+  }
+  assert.equal(seen, 12, "cards checked: " + seen);
 });
 
 test("Phu Quoc prices come straight from the published rate file", () => {

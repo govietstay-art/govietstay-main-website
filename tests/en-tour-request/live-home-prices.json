@@ -1,0 +1,70 @@
+{
+ "source": "app/HomeClient.tsx at main 514b4dc (live EN homepage before design B)",
+ "cards": {
+  "Ba Na Hills Tour & Golden Bridge From Da Nang": [
+   1550000,
+   1450000
+  ],
+  "Hoi An Tours: Ancient Town By Night & Lantern Release": [
+   1250000,
+   950000
+  ],
+  "Da Nang - Hoi An - Hoi An Memories Landmark Show": [
+   2400000,
+   1900000
+  ],
+  "Hue Tours: Imperial City Heritage Journey": [
+   1450000,
+   1250000
+  ],
+  "Hue Imperial Heritage By Train": [
+   1500000,
+   1000000
+  ],
+  "Marble Mountains Tour & Monkey Mountain Discovery": [
+   850000,
+   650000
+  ],
+  "Hoi An Basket Boat Tour & Cooking Class": [
+   900000,
+   650000
+  ],
+  "Cham Island Speedboat Tour": [
+   950000,
+   800000
+  ],
+  "Hoa Phu Thanh Waterfall Rafting Adventure": [
+   1885000,
+   null
+  ],
+  "Hai Van Pass Tour: Off-Road Motorbike Adventure & Lang Co Seafood": [
+   1980000,
+   null
+  ],
+  "Da Nang Tours: Food Tour & Dragon Bridge Fire Show Cruise": [
+   1300000,
+   1000000
+  ],
+  "Da Nang Sunset Cruise \u2013 Aphrodite Premium Experience": [
+   2400000,
+   1950000
+  ],
+  "Da Nang Omakase Experience": [
+   null,
+   null
+  ],
+  "Jungle ATV Adventure & BBQ Party": [
+   2650000,
+   null
+  ],
+  "Nui Than Tai Hot Springs Park": [
+   1490000,
+   1290000
+  ]
+ },
+ "notes": [
+  "Afternoon tour: Adult 800,000 VND, Child 600,000 VND",
+  "Afternoon tour: Adult 1,000,000 VND, Child 750,000 VND",
+  "Single rider: 3,500,000 VND/guest"
+ ]
+}
