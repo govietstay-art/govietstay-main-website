@@ -27,7 +27,8 @@ test("28 English tours: 15 Central Vietnam + 13 Phu Quoc, unique codes, Omakase 
 });
 
 test("Central prices equal the live homepage tour cards (Ba Na child = 1,400,000 approved 23/12)", () => {
-  const src = read("app/HomeClient.tsx");
+  // Design B moved the homepage tour cards (titles, prices, price notes) from app/HomeClient.tsx to lib/homeTours.ts.
+  const src = read("lib/homeTours.ts");
   const live = (title: string) => {
     const i = src.indexOf(`title: "${title}"`);
     assert.ok(i > 0, title);
