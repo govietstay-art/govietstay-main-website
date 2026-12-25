@@ -69,3 +69,13 @@
 .gvsb .pace .pace-links{margin-top:10px;font-size:15px;line-height:1.9}
 .gvsb .pace .pace-links a{color:#17614d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.gvsb .pace{padding:16px;border-radius:16px}.gvsb .pace p{font-size:15px}}
+/* Home private car table per vehicle (Thang 25/12): USD under each price, all 22 routes behind a toggle */
+.gvsb table.cars td small{display:block;font-size:12px;color:#5b6470;font-weight:400;white-space:nowrap}
+.gvsb table.cars td{white-space:nowrap}
+.gvsb .carsall{margin:10px 0 6px;border-top:1px solid rgba(0,0,0,.1)}
+.gvsb .carsall summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;list-style:none}
+.gvsb .carsall summary::-webkit-details-marker{display:none}
+.gvsb .carsall summary::after{content:"+";margin-left:auto;font-size:20px}
+.gvsb .carsall[open] summary::after{content:"–"}
+.gvsb .carsall .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.gvsb table.cars-all th{white-space:normal;min-width:150px}
