@@ -22,7 +22,7 @@ export type Estimate = { total: number; deposit: number; balance: number; childO
  */
 export function estimate(option: EnTourOption, adultsIn: unknown, childrenIn: unknown, toddlersIn: unknown = 0): Estimate {
   const adults = clampCount(adultsIn), children = clampCount(childrenIn), toddlers = clampCount(toddlersIn);
-  const childOnRequest = option.child === null && children > 0;
+  const childOnRequest = (option.child === null || option.childByQuote === true) && children > 0;
   const total = option.adult * adults + (option.child ?? 0) * children;
   const deposit = Math.round(total * DEPOSIT_RATE);
   // No published child price, a toddler, or no adult in the group: a person quotes it. Never show a partial or 0 VND total.
@@ -61,7 +61,7 @@ export function buildInquiryPayload(tour: EnTour, input: FormInput, sourcePage: 
   if (opt) {
     const e = estimate(opt, adults, children, infants);
     lines.push(`Option: ${opt.label}`);
-    if (e.quoteOnly) lines.push("QUOTE NEEDED: no published price for this group. No total or deposit was shown to the guest.");
+    if (e.quoteOnly) lines.push("QUOTE NEEDED: the price for this group must be confirmed (check child ages/heights). No total or deposit was shown to the guest.");
     else lines.push(`Estimate from published price: ${vnd(e.total)}; 30% deposit after confirmation: ${vnd(e.deposit)}.`);
   } else lines.push("Quote request: no published price.");
   if (infants) lines.push(`TODDLERS UNDER 4: ${infants}. Not in the adult/child count. Confirm age, height, price and seats (group of ${adults + children + infants}).`);

@@ -16,7 +16,8 @@
  */
 import { PHU_QUOC_PUBLISHED_RATES } from "./phuQuocPublishedRates";
 
-export type EnTourOption = { id: string; label: string; adult: number; child: number | null };
+/** childByQuote: the operator sets child/adult by age or height, so a head count cannot price a child. */
+export type EnTourOption = { id: string; label: string; adult: number; child: number | null; childByQuote?: boolean };
 export type EnTourRegion = "central" | "phu-quoc";
 export type EnTour = {
   code: string;
@@ -50,13 +51,16 @@ const CENTRAL: EnTour[] = [
   { code: "DN-THANTAI", name: "Nui Than Tai Hot Springs Park", region: "central", slug: "nui-than-tai-hot-springs", mode: "estimate", options: std(1490000, 1290000) },
 ];
 
+// John's counts CANO TRIP children by age (4–9) and CABLE CAR TRIP children by height (100–139 cm).
+const CHILD_BY_QUOTE = new Set(["CANO TRIP", "CABLE CAR TRIP"]);
+
 const PHU_QUOC: EnTour[] = Object.entries(PHU_QUOC_PUBLISHED_RATES).map(([key, r]) => ({
   code: "PQ-" + key.replace(/\s+/g, "-"),
   name: r.name,
   region: "phu-quoc" as const,
   slug: r.slug,
   mode: "estimate" as const,
-  options: std(r.adult, r.child),
+  options: std(r.adult, r.child).map((o) => (CHILD_BY_QUOTE.has(key) ? { ...o, childByQuote: true } : o)),
 }));
 
 export const EN_TOURS: EnTour[] = [...CENTRAL, ...PHU_QUOC];
