@@ -31,8 +31,8 @@ Giấy phép và tác giả đọc trực tiếp từ trang gốc trên Wikimedi
 
 ## Cicada Ho Tram package photos (catalog on /ho-tram, commits 54b0661, c8d7789)
 
-Source: the Cicada Ho Tram 2026 service brochure (PDF) that David Tran (GoVietStay owner) shared on 24/12/2026; the 12 photos were extracted unchanged in ops-hub a4af01c (`release-gates/en-2027/hotram-cicada/photos/`).
-Permission to publish: David Tran, GoVietStay main chat, 25/12/2026 22:50 ICT, answering "Ảnh Cicada: họ đã cho đăng công khai chưa?": "3. công khai". Credit shown once under the catalog: "Photos inside the packages: Cicada Ho Tram."
+Source: Cicada Ho Tram 2026 service brochure; photos used unchanged, with the owner's permission to publish (record kept in the internal ops log).
+Credit shown once under the catalog: "Photos inside the packages: Cicada Ho Tram."
 
 | File | Used in | Note |
 |---|---|---|
