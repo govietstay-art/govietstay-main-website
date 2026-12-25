@@ -16,3 +16,6 @@ export function GET() {
     },
   });
 }
+
+// Same text on every request, so build it once instead of on each visit (CPU, 25/12).
+export const dynamic = "force-static";
