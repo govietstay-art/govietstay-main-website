@@ -62,3 +62,10 @@
 }
 /* QA 25/12 00:49: on phones the bottom button bar must not cover the last row of the footer (language list). */
 @media(max-width:767px){body:has(.gvsb .mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+/* Home, below the six featured tours (Gemini #42 batch 2, item 1): a short note for older parents and short breaks. */
+.gvsb .pace{margin:22px 0 6px;padding:18px 22px;background:#fbf5ea;border:1.5px solid #e8dcc6;border-radius:20px;color:#1e2a22}
+.gvsb .pace p{margin:0;font-size:16px;line-height:1.6;max-width:70ch}
+.gvsb .pace b{font-weight:800}
+.gvsb .pace .pace-links{margin-top:10px;font-size:15px;line-height:1.9}
+.gvsb .pace .pace-links a{color:#17614d;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.gvsb .pace{padding:16px;border-radius:16px}.gvsb .pace p{font-size:15px}}

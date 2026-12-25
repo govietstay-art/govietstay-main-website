@@ -85,6 +85,10 @@
    [
     "(<a role=\"listitem\" href=\"https://www\\.govietstay\\.com/vi\" lang=\"vi\">Tiếng Việt</a>)",
     "\\1<a role=\"listitem\" href=\"https://www.govietstay.com/ar/phu-quoc-tours\" lang=\"ar\" dir=\"rtl\">العربية</a>"
+   ],
+   [
+    "child\\ rates,\\ pickup,\\ holiday\\ surcharges\\ and\\ availability\\ are\\ confirmed\\ before\\ payment\\.</p>",
+    "child rates, pickup, holiday surcharges and availability are confirmed before payment.</p><p class=\"lead\" style=\"margin-top:var(--s3)\"><b>Boat day or land day?</b> The sea is generally calmer from November to April, which suits the island and boat trips. On a windy or rainy day, a land tour of the south or north of the island, or an evening in Sunset Town, is the better choice. We check the weather and your group's comfort before we confirm a tour and send any deposit link.</p>"
    ]
   ],
   "skip": [
@@ -592,7 +596,13 @@
   "name": "BEsim",
   "mock": "svc/esim.html",
   "route": "/esim",
-  "group4": "svc"
+  "group4": "svc",
+  "edits": [
+   [
+    "<dd>Check\\ before\\ you\\ pay:\\ on\\ most\\ phones\\ the\\ eSIM\\ option\\ sits\\ under\\ Settings\\ →\\ Mobile\\ data\\ \\(or\\ Cellular\\)\\.</dd>",
+    "<dd>Check before you pay: on most phones the eSIM option sits under Settings → Mobile data (or Cellular). Install the eSIM over Wi-Fi before you leave home, then switch mobile data to it after you land. If a phone in your group has no eSIM support, ask us about a local SIM instead.</dd>"
+   ]
+  ]
  },
  {
   "name": "BFreeEsim",
