@@ -59,7 +59,7 @@ export const services: Service[] = [
     title: "Private Car Service",
     description:
       "Flexible private cars for Da Nang, Hoi An, Hue, Hai Van Pass and custom day trips.",
-    price: "From 400,000 VND depending on car type and route",
+    price: "Per-vehicle prices for 22 routes in the private car table; other routes quoted",
     details: [
       "4-seat car for 1-3 guests",
       "7-seat car for 4-6 guests",
