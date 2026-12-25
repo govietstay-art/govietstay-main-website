@@ -5,7 +5,7 @@ import { catalog, type Item } from "./htCatalog";
 // Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026).
 // Layout (ops-hub #16 8058304656): three signature cards with a visual, the rest grouped by intent.
 // Photos: GoVietStay own, Wikimedia Commons CC0, and one public-domain illustrative golf photo (not The Bluffs);
-// no supplier or brochure photos.
+// Cicada venue photos per package (public use confirmed by Thang 25/12); no other supplier photos.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
 type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string; more?: string; moreLabel?: string };
@@ -44,6 +44,19 @@ const groupImg: Record<string, { src: string; alt: string; credit: string }> = {
   "coast-hike": { src: "/b/hotram-new/binh-chau-forest-trail.webp", alt: "A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram", credit: "Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0." },
 };
 
+const CICADA_ALT: Record<string, string> = {
+  "forest-lake": "Calm lake in the woodland at Cicada, Ho Tram",
+  "hiking-gear": "Hat, boots, binoculars and a trail map on the forest floor",
+  "mini-farm-deer": "Deer in the mini farm at Cicada",
+  "mini-farm-rabbit": "Rabbit in the mini farm at Cicada",
+  "forest-horseback": "Rider on a horse on a forest trail at Cicada",
+  "local-vietnamese-meal": "Vietnamese home-style dishes on a wooden table",
+  "outdoor-bbq": "Grilled meat, seafood and fried rice laid out for a camp BBQ",
+  "tent-view": "View from inside a tent toward the forest and lake",
+  "forest-camping": "Blue tents and a shaded dining area in the woodland campsite",
+  "team-activity": "Group games with a rope net and balance pipes in the forest",
+};
+
 const vnd = (v: number) => v.toLocaleString("en-US");
 const usd = (v: number) => Math.round(v / 26000);
 
@@ -53,6 +66,17 @@ function Detail({ it }: { it: Item }) {
       <summary><b>{it.title}</b><small>{it.status === "hold" ? "Not open for booking yet" : <>{it.duration}<span className="htm-sumPrice">{it.prices ? `${vnd(it.prices[0])} VND for 2 guests` : "Quote on request"}</span></>}</small></summary>
       <div className="htm-detail">
         <div className="htm-dMain">
+          {it.photos && (
+            <div className={"htm-photos n" + it.photos.length}>
+              {it.photos.map((f) => (
+                <figure key={f}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/b/sat/hotram/cicada/${f}.webp`} alt={CICADA_ALT[f]} loading="lazy" />
+                  <figcaption>Photo: Cicada</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           {!(it.status === "hold" && it.format === "Not open for booking yet") && <p className="htm-dMeta">{it.format}</p>}
           <p>{it.summary}</p>
           {it.choose && <p className="htm-choose">{it.choose}</p>}

@@ -120,3 +120,10 @@
  .gvsb .htm-item summary small .htm-sumPrice{display:block}
  .gvsb .htm-item summary small .htm-sumPrice::before{content:none}
 }
+/* Cicada photos inside each package (Thang 25/12 22:50) */
+.gvsb .htm-photos{display:grid;gap:8px;margin:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gvsb .htm-photos figure{margin:0;min-width:0}
+.gvsb .htm-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.gvsb .htm-photos.n1 img{aspect-ratio:16/9}
+.gvsb .htm-photos figcaption{font-size:12px;line-height:1.4;color:#33493f;margin-top:4px}
+@media(max-width:799px){.gvsb .htm-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.gvsb .htm-photos.n1{grid-template-columns:1fr}}
