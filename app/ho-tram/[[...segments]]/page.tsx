@@ -69,6 +69,24 @@ const SHARE_BY_SLUG: Record<string, keyof typeof OWN_SHARE> = {
 };
 const shareImage = (slug?: string) => OWN_SHARE[(slug && SHARE_BY_SLUG[slug]) || "beach"];
 
+
+// Structured-data images (JSON-LD "image"): our own hosted photos only, matching each page (Thang 25/12 "ok",
+// EN pages; replaces Pexels, angsana.com, vnecdn.net, minera.vn and vietnamtourism.vn URLs). Other fields unchanged.
+const SD = (f: string) => `https://hotram.govietstay.com/b/${f}`;
+const SD_IMAGES: Record<string, string[]> = {
+  "a-day-as-a-local": ["sat/hotram/ho-tram-fishing-boats.webp", "sat/hotram/ho-tram-boats-on-beach.webp", "sat/hotram/ht-ricefields.webp"],
+  "forest-ocean-hot-spring": ["sat/hotram/ht-forest.webp", "sat/hotram/ho-coc-lagoon-sandbar-2024.webp", "hotram-new/binh-chau-forest-trail.webp"],
+  "hidden-ho-tram-expedition": ["sat/hotram/ho-coc-beach-rocks-2013.webp", "hotram-new/binh-chau-forest-trail.webp", "sat/hotram/ht-forest.webp"],
+  "ho-tram-resort-discovery": ["sat/hotram/ht-beach.webp", "sat/hotram/ho-tram-boats-on-beach.webp", "sat/hotram/ho-tram-hamptons-pier-close.webp"],
+  "omakase-ho-tram": ["sat/hotram/ho-tram-fishing-boats.webp", "sat/hotram/ho-tram-boats-on-beach.webp"],
+  "sunrise-to-sunset": ["sat/hotram/ht-beach.webp", "hotram-new/ho-tram-fishing-beach.webp", "sat/hotram/ho-tram-hamptons-pier-close.webp"],
+  "cost-of-living": ["sat/hotram/ht-ricefields.webp"], "where-to-live": ["sat/hotram/ht-ricefields.webp"],
+  "local-life": ["hotram-new/ho-tram-fishing-beach.webp"], "weather-and-sea": ["hotram-new/ho-tram-fishing-beach.webp"],
+  "getting-here": ["sat/hotram/ht-beach.webp"], "long-stay": ["sat/hotram/ht-beach.webp"], "destination-comparison": ["sat/hotram/ht-beach.webp"],
+  "golf-and-resort-planning": ["sat/hotram/ht-beach.webp"],
+};
+const sdImages = (slug?: string) => (SD_IMAGES[slug ?? ""] ?? ["sat/hotram/ht-beach.webp"]).map(SD);
+
 function hreflang(slug?: string) {
   const languages: Record<string, string> = {
     "x-default": publicUrl("en", slug),
@@ -532,7 +550,7 @@ function tourSchema(locale: HotramLocale, tour: (typeof tours)[number]) {
         url: canonical,
         provider: { "@id": `${MAIN_SITE}/#organization` },
         touristType: tour.bestFor,
-        image: tour.visuals?.map((item) => item.src),
+        image: locale === "en" ? sdImages(tour.slug) : tour.visuals?.map((item) => item.src),
         itinerary: {
           "@type": "ItemList",
           itemListElement: tour.itinerary.map((name, index) => ({
@@ -786,7 +804,7 @@ function localSchemas(locale:HotramLocale,slug?:string){
  const ru=locale==="ru";
  const {guide,tour,image,title,intro}=editorial(locale,slug);
  const url=publicUrl(locale,slug);
- const out:unknown[]=[{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:image.src,
+ const out:unknown[]=[{"@context":"https://schema.org","@type":guide?"Article":tour?"TouristTrip":"TouristDestination",name:title,url,description:intro,image:locale==="en"?sdImages(slug)[0]:image.src,
  ...(guide?{headline:title,inLanguage:locale,dateModified:LAST_REVIEWED,author:{"@type":"Organization",name:"GoVietStay",url:MAIN_SITE}}:{})}];
  if(slug)out.push({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:ru?"Хо Трам":"Ho Tram",item:publicUrl(locale)},{"@type":"ListItem",position:2,name:title,item:url}]});
  return out;
