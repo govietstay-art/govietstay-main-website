@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "claude/design-b-actual": false
+      "claude/design-b-actual": false,
+      "claude/rc-2812": false
     }
   }
 }

@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
       { source: "/ar-assets/hero-hoian.webp", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
     ];
   },
+  // Long Thanh guides live on longthanh.govietstay.com (south repo, text from PR #55: domestic flights proposed from October 2027).
+  // David chose on 23/12/2026 22:55 VN to send the old main-site copies there instead of keeping two versions.
+  async redirects() {
+    return [
+      { source: "/long-thanh-guides", destination: "https://longthanh.govietstay.com/en", permanent: true },
+      { source: "/long-thanh-guides/:lang(en|ru|it)", destination: "https://longthanh.govietstay.com/:lang", permanent: true },
+      {
+        source: "/long-thanh-guides/:lang(en|ru|it)/:slug(airport-opening|airport-guide|long-thanh-vs-tan-son-nhat|to-ho-chi-minh-city|to-tan-son-nhat|arrival-guide)",
+        destination: "https://longthanh.govietstay.com/:lang/:slug",
+        permanent: true,
+      },
+    ];
+  },
   // Serve the independent tropical-brand microsite on GoVietStay's own domain.
   // Existing GoVietStay pages and their Next.js layouts are unchanged.
   async rewrites() {
