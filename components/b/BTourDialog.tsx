@@ -19,9 +19,10 @@ const usd = (n: number) => "≈ " + Math.round(n / 26000) + " USD";
 const HIDE_NOTE = new Set(["DN-BANA"]);
 // How each tour runs, as the homepage catalog row shows it (same source text, no new claims).
 const TYPE: Record<string, string> = {
-  "DN-BANA": "Joined tour", "DN-MARBLE": "Joined tour", "DN-RAFTING": "Joined tour", "DN-HAIVAN": "Private tour",
-  "DN-FOOD": "Joined tour", "DN-SUNSET": "Cruise package", "DN-OMAKASE": "Private, tailor-made", "DN-ATV": "Private tour",
-  "DN-THANTAI": "Joined tour", "HA-NIGHT": "Joined tour", "HA-MEMORIES": "Joined tour", "HA-BASKET": "Joined tour",
+  // Only where lib/homeTours.ts itself says it (QA 25/12 08:18). DN-BANA, DN-MARBLE, DN-ATV and
+  // HA-BASKET have no tour type in the catalogue, so no line is shown until GoVietStay confirms it.
+  "DN-RAFTING": "Joined tour", "DN-HAIVAN": "Private tour", "DN-FOOD": "Joined tour", "DN-SUNSET": "Cruise package",
+  "DN-OMAKASE": "Private customized journey", "DN-THANTAI": "Joined tour", "HA-NIGHT": "Joined tour", "HA-MEMORIES": "Joined tour",
   "HA-CHAM": "Joined tour", "HUE-CITY": "Joined tour", "HUE-TRAIN": "Joined tour",
 };
 // Pickup: the tour's own itinerary line that mentions pickup, without its clock time.
@@ -77,8 +78,8 @@ export default function BTourDialog() {
           <dl className="dlg-facts">
             {d?.duration ? <div><dt>Time</dt><dd>{d.duration}</dd></div> : null}
             {TYPE[tour.code] ? <div><dt>Tour type</dt><dd>{TYPE[tour.code]}</dd></div> : null}
-            <div><dt>Pickup</dt><dd>{pickupOf(d?.itinerary) || "Arranged with your booking"}</dd></div>
-            <div><dt>Guide</dt><dd>{guideOf(d?.included) || "Confirmed with your booking"}. Need a Russian-speaking guide? Ask us before you book.</dd></div>
+            {pickupOf(d?.itinerary) ? <div><dt>Pickup</dt><dd>{pickupOf(d?.itinerary)}</dd></div> : null}
+            {guideOf(d?.included) ? <div><dt>Guide</dt><dd>{guideOf(d?.included)}. Need a Russian-speaking guide? Ask us before you book.</dd></div> : null}
           </dl>
           <section className="dlg-sec">
             <h3>Price</h3>
