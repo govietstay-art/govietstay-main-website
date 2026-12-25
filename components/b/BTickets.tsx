@@ -7,9 +7,14 @@ import {
   ticketAttractions,
   ticketWhatsAppLink,
   type TicketAttraction,
+  type TicketPackage,
 } from "../../lib/homeTickets";
 
 type Form = Record<"fullName" | "whatsapp" | "email" | "travelDate" | "adults" | "children" | "hotel" | "pickupLocation" | "specialRequest", string>;
+// Guests see the listed (gate) price only; no GoVietStay discount line (Thang 25/12 22:50: "bỏ câu giảm 20 ngàn đi").
+// Tickets without a listed price keep the one price we have. lib/homeTickets.ts data is unchanged.
+const listed = (p: TicketPackage) => p.officialPrice ?? p.govietstayPrice;
+
 const empty: Form = { fullName: "", whatsapp: "", email: "", travelDate: "", adults: "", children: "", hotel: "", pickupLocation: "", specialRequest: "" };
 const fields: [keyof Form, string, string][] = [
   ["fullName", "Full name *", "Your full name"],
@@ -24,7 +29,7 @@ const fields: [keyof Form, string, string][] = [
 
 // Same WhatsApp message as the current live homepage, so the team receives the request in the usual format.
 function message(t: TicketAttraction, f: Form) {
-  const pk = t.packages.map((p) => `- ${p.name}: ${p.govietstayPrice > 0 ? formatTicketVND(p.govietstayPrice) : "Contact for latest price"}`).join("\n");
+  const pk = t.packages.map((p) => { const v = listed(p); return `- ${p.name}: ${v > 0 ? formatTicketVND(v) : "Contact for latest price"}`; }).join("\n");
   return (
     `TICKET BOOKING REQUEST - GoVietStay\n\n` +
     `Ticket: ${t.title}\n` +
@@ -72,14 +77,13 @@ export default function BTickets() {
             <p className="mut">{sel.description}</p>
             <div className="tw">
               <table className="cars">
-                <thead><tr><th>Ticket</th><th>Listed price</th><th>GoVietStay price</th></tr></thead>
+                <thead><tr><th>Ticket</th><th>Listed price</th></tr></thead>
                 <tbody>
                   {sel.packages.map((p) => (
                     <tr key={p.name}>
                       <th>{p.name}{p.details ? <small>{p.details}</small> : null}</th>
-                      <td>{p.officialPrice ? formatTicketVND(p.officialPrice) : "Contact"}</td>
                       <td>
-                        {p.govietstayPrice > 0 ? (<><b>{formatTicketVND(p.govietstayPrice)}</b><small>≈ {formatTicketUSD(p.govietstayPrice)} USD, for reference</small></>) : "Contact for latest price"}
+                        {listed(p) > 0 ? (<><b>{formatTicketVND(listed(p))}</b><small>≈ {formatTicketUSD(listed(p))} USD, for reference</small></>) : "Contact for latest price"}
                       </td>
                     </tr>
                   ))}
