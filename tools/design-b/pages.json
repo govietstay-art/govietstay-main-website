@@ -8,6 +8,18 @@
    [
     "(<!--gvs-plan-->)",
     "<!--slot:reviews-->\\1"
+   ],
+   [
+    "<dd>1,550,000 VND adult</dd>",
+    "<dd>1,550,000 VND adult · ≈ 60 USD</dd>"
+   ],
+   [
+    "<b>1,550,000 VND</b><span>adult</span>",
+    "<b>1,550,000 VND</b><span>adult · ≈ 60 USD</span>"
+   ],
+   [
+    "<span>child, by height policy</span>",
+    "<span>child, by height policy · ≈ 54 USD</span>"
    ]
   ],
   "skip": [
@@ -22,7 +34,7 @@
    "BOOKNOW",
    [
     "(<!--slot:book-->)",
-    "<p class=\"caption\">Trusted local support: <a href=\"mailto:booking@govietstay.com\">booking@govietstay.com</a> \u00b7 <a href=\"tel:+84937762607\">+84 937 762 607</a></p>\\1"
+    "<p class=\"caption\">Trusted local support: <a href=\"mailto:booking@govietstay.com\">booking@govietstay.com</a> · <a href=\"tel:+84937762607\">+84 937 762 607</a></p>\\1"
    ]
   ],
   "skip": [
@@ -40,15 +52,15 @@
    ],
    [
     "<b>W B</b></div>",
-    "<b>W B</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/wb-hoi-an.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+    "<b>W B</b> · <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/wb-hoi-an.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
    ],
    [
     "<b>Russian guest</b></div>",
-    "<b>Russian guest</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/russian-guest.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+    "<b>Russian guest</b> · <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/russian-guest.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
    ],
    [
     "<b>Ryan</b></div>",
-    "<b>Ryan</b> \u00b7 <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/ryan.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+    "<b>Ryan</b> · <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/ryan.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
    ]
   ]
  },
@@ -71,8 +83,12 @@
     "<!--slot:details-->\\1"
    ],
    [
-    "(<a role=\"listitem\" href=\"https://www\\.govietstay\\.com/vi\" lang=\"vi\">Ti\u1ebfng Vi\u1ec7t</a>)",
-    "\\1<a role=\"listitem\" href=\"https://www.govietstay.com/ar/phu-quoc-tours\" lang=\"ar\" dir=\"rtl\">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a>"
+    "(<a role=\"listitem\" href=\"https://www\\.govietstay\\.com/vi\" lang=\"vi\">Tiếng Việt</a>)",
+    "\\1<a role=\"listitem\" href=\"https://www.govietstay.com/ar/phu-quoc-tours\" lang=\"ar\" dir=\"rtl\">العربية</a>"
+   ],
+   [
+    "child\\ rates,\\ pickup,\\ holiday\\ surcharges\\ and\\ availability\\ are\\ confirmed\\ before\\ payment\\.</p>",
+    "child rates, pickup, holiday surcharges and availability are confirmed before payment.</p><p class=\"lead\" style=\"margin-top:var(--s3)\"><b>Boat day or land day?</b> The sea is generally calmer from November to April, which suits the island and boat trips. On a windy or rainy day, a land tour of the south or north of the island, or an evening in Sunset Town, is the better choice. We check the weather and your group's comfort before we confirm a tour and send any deposit link.</p>"
    ]
   ],
   "skip": [
@@ -316,7 +332,7 @@
    ],
    [
     "(<section class=\"part\" id=\"faq\">)",
-    "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">A relaxed Phu Quoc trip for parents or grandparents</h2><p>Three days at an easy pace: a private airport pickup and a short sunset walk on day one; on day two a land tour of the south of the island by car, with no speedboat, checked against the weather; a slow beach morning and a private ride to the airport on day three. Every step is quoted before you pay.</p><ul class=\"ticks\"><li>Tell us their ages, how far they walk comfortably and any dietary needs.</li><li>Want a birthday or anniversary surprise? Note it with your own contact so the details stay with you.</li></ul><p><a class=\"go\" href=\"https://www.govietstay.com/tours/phu-quoc#detail-land-tour-1-south\">South Phu Quoc land tour details</a> \u00b7 <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20a%20relaxed%20Phu%20Quoc%20trip%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
+    "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">A relaxed Phu Quoc trip for parents or grandparents</h2><p>Three days at an easy pace: a private airport pickup and a short sunset walk on day one; on day two a land tour of the south of the island by car, with no speedboat, checked against the weather; a slow beach morning and a private ride to the airport on day three. Every step is quoted before you pay.</p><ul class=\"ticks\"><li>Tell us their ages, how far they walk comfortably and any dietary needs.</li><li>Want a birthday or anniversary surprise? Note it with your own contact so the details stay with you.</li></ul><p><a class=\"go\" href=\"https://www.govietstay.com/tours/phu-quoc#detail-land-tour-1-south\">South Phu Quoc land tour details</a> · <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20a%20relaxed%20Phu%20Quoc%20trip%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
    ]
   ]
  },
@@ -382,7 +398,7 @@
   "edits": [
    [
     "(<section class=\"part\" id=\"faq\">)",
-    "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">An unhurried Central Vietnam day for older parents</h2><p>Give your parents time in Hoi An without a long walk or a rush. A private air-conditioned car, a flat walk through the old town by the river, lunch with a view of the water, then the lanterns in the evening. If steps are hard, we leave out Ba Na Hills and the Marble Mountains caves and plan shade and restroom stops instead.</p><ul class=\"ticks\"><li>Tell us how far they walk comfortably, and any dietary needs.</li><li>Planning a birthday, anniversary or retirement? Note it with your own contact, and we keep the surprise between you and us.</li><li>Before you fly, check that every character of the e-visa matches the passport, on the official site <a href=\"https://evisa.gov.vn/\" target=\"_blank\" rel=\"noopener\">evisa.gov.vn</a>.</li></ul><p><a class=\"go\" href=\"../tours/hoi-an-coconut-forest.html\">Hoi An &amp; coconut forest tour</a> \u00b7 <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20to%20plan%20a%20gentle%20Central%20Vietnam%20day%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
+    "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">An unhurried Central Vietnam day for older parents</h2><p>Give your parents time in Hoi An without a long walk or a rush. A private air-conditioned car, a flat walk through the old town by the river, lunch with a view of the water, then the lanterns in the evening. If steps are hard, we leave out Ba Na Hills and the Marble Mountains caves and plan shade and restroom stops instead.</p><ul class=\"ticks\"><li>Tell us how far they walk comfortably, and any dietary needs.</li><li>Planning a birthday, anniversary or retirement? Note it with your own contact, and we keep the surprise between you and us.</li><li>Before you fly, check that every character of the e-visa matches the passport, on the official site <a href=\"https://evisa.gov.vn/\" target=\"_blank\" rel=\"noopener\">evisa.gov.vn</a>.</li></ul><p><a class=\"go\" href=\"../tours/hoi-an-coconut-forest.html\">Hoi An &amp; coconut forest tour</a> · <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20to%20plan%20a%20gentle%20Central%20Vietnam%20day%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
    ]
   ]
  },
@@ -456,7 +472,41 @@
   "name": "BCruisePortShoreExcursions",
   "mock": "tpl/cruise.html",
   "route": "/en/cruise-port-shore-excursions",
-  "group3": "page"
+  "group3": "page",
+  "edits": [
+   [
+    "var\\ t=\\[\"Hello\\ GoVietStay,\\ I\\ need\\ a\\ private\\ shore\\ excursion\\ plan\\.\"",
+    "var t=[ok?\"Hello GoVietStay, I need a private shore excursion plan.\":\"Hello GoVietStay, I would like advice on a private shore excursion. Some details are not confirmed yet.\""
+   ],
+   [
+    "\"Ship:\\ \"\\+v\\(\"cq\\-ship\"\\)",
+    "\"Ship: \"+(v(\"cq-ship\")||\"Not sure yet\")"
+   ],
+   [
+    "\"Date:\\ \"\\+v\\(\"cq\\-date\"\\)",
+    "\"Date: \"+(v(\"cq-date\")||\"Not sure yet\")"
+   ],
+   [
+    "\"All\\-aboard\\ time:\\ \"\\+ab",
+    "\"All-aboard time: \"+(ab||\"Not sure yet\")"
+   ],
+   [
+    "a\\.setAttribute\\(\"aria\\-disabled\",String\\(!ok\\)\\);if\\(ok\\)a\\.href=",
+    "a.setAttribute(\"aria-disabled\",\"false\");a.href="
+   ],
+   [
+    ";else\\ a\\.removeAttribute\\(\"href\"\\)",
+    ""
+   ],
+   [
+    "h\\.textContent=msg;",
+    "if(!ok)msg=(msg?msg+\" \":\"\")+\"Not sure of the port or all-aboard time yet? You can still send this as a question. We help you check it and confirm the plan before any payment.\";h.textContent=msg;"
+   ],
+   [
+    "id=\"cq\\-go\"\\ aria\\-disabled=\"true\"",
+    "id=\"cq-go\" aria-disabled=\"false\" href=\"https://wa.me/84937762607\""
+   ]
+  ]
  },
  {
   "name": "BWinkSpaTuyetMassageDaNang",
@@ -580,7 +630,13 @@
   "name": "BEsim",
   "mock": "svc/esim.html",
   "route": "/esim",
-  "group4": "svc"
+  "group4": "svc",
+  "edits": [
+   [
+    "<dd>Check\\ before\\ you\\ pay:\\ on\\ most\\ phones\\ the\\ eSIM\\ option\\ sits\\ under\\ Settings\\ →\\ Mobile\\ data\\ \\(or\\ Cellular\\)\\.</dd>",
+    "<dd>Check before you pay: on most phones the eSIM option sits under Settings → Mobile data (or Cellular). Install the eSIM over Wi-Fi before you leave home, then switch mobile data to it after you land. If a phone in your group has no eSIM support, ask us about a local SIM instead.</dd>"
+   ]
+  ]
  },
  {
   "name": "BFreeEsim",
@@ -612,15 +668,15 @@
    ],
    [
     "(data-id=\"bana\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
-    "\\g<1>2.200.000 \u20ab\\g<2>2.100.000 \u20ab\\g<3><div>5 guests<b>2.100.000 \u20ab</b></div><div>6\u20137 guests<b>2.000.000 \u20ab</b></div><div>8\u20139 guests<b>1.900.000 \u20ab</b></div><div>10 guests<b>1.800.000 \u20ab</b></div>\\g<4>\\g<5>"
+    "\\g<1>2.200.000 ₫\\g<2>2.100.000 ₫\\g<3><div>5 guests<b>2.100.000 ₫</b></div><div>6–7 guests<b>2.000.000 ₫</b></div><div>8–9 guests<b>1.900.000 ₫</b></div><div>10 guests<b>1.800.000 ₫</b></div>\\g<4>\\g<5>"
    ],
    [
     "(data-id=\"hoian\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
-    "\\g<1>1.800.000 \u20ab\\g<2>1.700.000 \u20ab\\g<3><div>5 guests<b>1.700.000 \u20ab</b></div><div>6\u20137 guests<b>1.650.000 \u20ab</b></div><div>8\u20139 guests<b>1.550.000 \u20ab</b></div><div>10 guests<b>1.490.000 \u20ab</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
+    "\\g<1>1.800.000 ₫\\g<2>1.700.000 ₫\\g<3><div>5 guests<b>1.700.000 ₫</b></div><div>6–7 guests<b>1.650.000 ₫</b></div><div>8–9 guests<b>1.550.000 ₫</b></div><div>10 guests<b>1.490.000 ₫</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
    ],
    [
     "(data-id=\"cham\".*?<p class=\"reg\" style=\"font-weight:700\">)(</p>.*?<p class=\"g5\"[^>]*>)(</p>.*?<div class=\"tiers\">)(</div>.*?<span class=\"prop\">)(</span>)",
-    "\\g<1>1.350.000 \u20ab\\g<2>1.300.000 \u20ab\\g<3><div>5 guests<b>1.300.000 \u20ab</b></div><div>6\u20137 guests<b>1.250.000 \u20ab</b></div><div>8\u20139 guests<b>1.200.000 \u20ab</b></div><div>10 guests<b>1.150.000 \u20ab</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
+    "\\g<1>1.350.000 ₫\\g<2>1.300.000 ₫\\g<3><div>5 guests<b>1.300.000 ₫</b></div><div>6–7 guests<b>1.250.000 ₫</b></div><div>8–9 guests<b>1.200.000 ₫</b></div><div>10 guests<b>1.150.000 ₫</b></div>\\g<4> Russian-speaking guide pricing is reconfirmed when the group is confirmed.\\g<5>"
    ]
   ]
  },
