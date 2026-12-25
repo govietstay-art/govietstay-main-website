@@ -1,7 +1,10 @@
 import "./HtMore.css";
 // New Ho Tram experiences on request (Cicada forest family, Tam Bo hike, licensed fishing, golf day, scenic helicopter flight).
 // Quote first: no price is published until GoVietStay confirms it with the venue for the guest's date.
-// Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026). Photos: Wikimedia Commons, CC0.
+// Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026).
+// Layout (ops-hub #16 8058304656): three signature cards with a visual, the rest grouped by intent.
+// Photos: GoVietStay own (ht-forest) and Wikimedia Commons CC0 (forest trail). Golf and helicopter have no licensed
+// photo yet, so their cards use a drawn frame; no supplier or brochure photos.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
 type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string };
@@ -38,6 +41,45 @@ const cards: Card[] = [
     ask: "Hello GoVietStay, I would like to check scenic helicopter flight availability from Vung Tau Airport. Our preferred route, dates, number of passengers and Ho Tram hotel are:", cta: "Request flight availability" },
 ];
 
+const byN = (n: string) => cards.find((c) => c.n === n)!;
+const link = (c: Card) => ({ href: c.href ?? WA(c.ask), ...(c.href ? {} : { target: "_blank", rel: "noreferrer" }) });
+
+type Sig = { c: Card; kicker: string; img?: { src: string; alt: string; credit: string }; art?: "golf" | "heli" };
+const signature: Sig[] = [
+  { c: byN("01"), kicker: "Nature & family",
+    img: { src: "/b/sat/hotram/ht-forest.webp", alt: "Coastal forest near Ho Tram", credit: "Ho Tram coastal forest · Photo: GoVietStay" } },
+  { c: byN("08"), kicker: "Golf & slow coast", art: "golf" },
+  { c: byN("09"), kicker: "Premium · quote only", art: "heli" },
+];
+
+const groups: { title: string; lead: string; ns: string[] }[] = [
+  { title: "Nature and family", lead: "Easy days among the trees, planned around children and grandparents.", ns: ["03", "04", "05"] },
+  { title: "Adventure and sea", lead: "More active outings, each run only within the venue's or reserve's rules.", ns: ["02", "06", "07"] },
+];
+
+function Art({ kind }: { kind: "golf" | "heli" }) {
+  return (
+    <svg className="htm-art" viewBox="0 0 400 240" role="img" aria-label={kind === "golf" ? "Drawing of a coastal golf course" : "Drawing of a helicopter over the coast"}>
+      <rect width="400" height="240" fill="#efe5d1" />
+      <path d="M0 170 C80 150 140 185 220 165 C300 145 340 170 400 160 V240 H0Z" fill="#cfe0d3" />
+      <path d="M0 195 C90 180 170 210 260 192 C330 180 370 198 400 190 V240 H0Z" fill="#9cc3ae" />
+      {kind === "golf" ? (
+        <g fill="none" stroke="#0b6b4f" strokeWidth="3" strokeLinecap="round">
+          <path d="M250 160 V88" /><path d="M250 88 L282 100 L250 112" fill="#0b6b4f" />
+          <ellipse cx="250" cy="162" rx="34" ry="7" />
+          <circle cx="170" cy="170" r="5" fill="#fbfaf5" />
+        </g>
+      ) : (
+        <g fill="none" stroke="#0b6b4f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M150 62 H290" /><path d="M220 62 V74" />
+          <path d="M180 96 C180 80 200 74 222 74 H246 C262 74 268 88 266 100 C264 112 252 116 238 116 H200 C188 116 180 108 180 96Z" />
+          <path d="M180 92 H120 L108 80" /><path d="M204 116 L198 128 M240 116 L246 128 M190 128 H256" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 export default function HtMore() {
   return (
     <section className="HoTram_tours" id="forest-adventures" aria-labelledby="forest-adventures-title">
@@ -49,19 +91,50 @@ export default function HtMore() {
           we confirm the activities, the venue&apos;s safety rules, your guide&apos;s language and the total price in VND (with USD for reference) before you book. Nothing is due until we confirm.
         </p>
       </div>
-      <figure className="htm-fig">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/b/hotram-new/binh-chau-forest-trail.webp" alt="A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram" width={768} height={578} loading="lazy" />
-        <figcaption>Forest path in the Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0.</figcaption>
-      </figure>
-      <div className="HoTram_grid">
-        {cards.map((c) => (
-          <article className="HoTram_card" key={c.n} id={c.id}>
-            <div className="HoTram_cardTop"><span>{c.n}</span><small>{c.time}</small></div>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-            <a className="HoTram_primary" href={c.href ?? WA(c.ask)} {...(c.href ? {} : { target: "_blank", rel: "noreferrer" })} style={{ marginTop: "auto" }}>{c.cta ?? "Ask for a quote"}</a>
+      <div className="htm-sig">
+        {signature.map(({ c, kicker, img, art }) => (
+          <article className="htm-sigCard" key={c.n} id={c.id}>
+            <figure className="htm-sigVisual">
+              {img ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={img.src} alt={img.alt} width={1147} height={860} loading="lazy" />
+              ) : (
+                <Art kind={art!} />
+              )}
+              {img && <figcaption>{img.credit}</figcaption>}
+            </figure>
+            <div className="htm-sigBody">
+              <p className="htm-sigMeta"><span>{kicker}</span><span>{c.time}</span></p>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <a className="HoTram_primary" {...link(c)}>{c.cta ?? "Ask for a quote"}</a>
+            </div>
           </article>
+        ))}
+      </div>
+      <div className="htm-groups">
+        {groups.map((g, i) => (
+          <div className="htm-group" key={g.title}>
+            {i === 1 && (
+              <figure className="htm-groupFig">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/b/hotram-new/binh-chau-forest-trail.webp" alt="A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram" width={768} height={578} loading="lazy" />
+                <figcaption>Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0.</figcaption>
+              </figure>
+            )}
+            <h3>{g.title}</h3>
+            <p className="htm-groupLead">{g.lead}</p>
+            {g.ns.map((n) => {
+              const c = byN(n);
+              return (
+                <details className="htm-item" key={c.n}>
+                  <summary><b>{c.title}</b><small>{c.time}</small></summary>
+                  <p>{c.body}</p>
+                  <a className="HoTram_secondary" {...link(c)}>{c.cta ?? "Ask for a quote"}</a>
+                </details>
+              );
+            })}
+          </div>
         ))}
       </div>
       <div className="HoTram_grid htm-who" aria-label="Trips for two kinds of travelers">
