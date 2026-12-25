@@ -102,3 +102,5 @@
 .gvsb .htm-plan ol{margin:0 0 10px;padding-left:20px;display:grid;gap:8px}
 .gvsb .htm-plan li,.gvsb .htm-plan p{font-size:16px;line-height:1.55;color:#33493f}
 .gvsb .htm-plan p{margin:0 0 6px}
+/* QA 2303999: opening the sample plan must not stretch the card beside it */
+.gvsb .htm-who:has(.htm-plan[open]){align-items:start}

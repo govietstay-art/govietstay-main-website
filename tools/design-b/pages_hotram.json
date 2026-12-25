@@ -90,6 +90,10 @@
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*minera\\.vn/static[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
     "\\g<1><img src=\"illustration-hot-spring-sunrise.webp\" alt=\"Steaming hot spring pools at sunrise (illustrative photo taken in Thailand)\"\\g<2>03 · Hot Spring\\g<3>Hot Spring\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Binh Chau: Chae Son hot springs, Thailand. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%99-3.jpg\" target=\"_blank\" rel=\"noreferrer\">BerryJ</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>",
     "all"
+   ],
+   [
+    "light\\ forest\\ route\\ so\\ the\\ day\\ still\\ has\\ enough\\ time\\ for\\ the\\ coast\\ and\\ mineral\\ springs\\.",
+    "light forest route so the day still has enough time for the coast and mineral springs. Longer routes require a reserve-authorized guide; check available routes before you travel."
    ]
   ]
  },
@@ -245,7 +249,7 @@
    ],
    [
     "<p>Very\\ few\\ companies\\ organize\\ experiences\\ here\\ yet\\.",
-    "<p>Just inland, the Binh Chau–Phuoc Buu Nature Reserve protects more than 10,500 hectares of coastal woodland, freshwater wetlands and wildlife habitat, and its trees help shelter the land from wind and moving sand. Shaded forest paths are a very different experience from the city, though the area still has a tropical wet and dry season. Visit only designated areas, respect wildlife and check guided-trail access before you go; see <a href=\"/forest-ocean-hot-spring\">Forest · Ocean · Hot Spring</a>.</p><p>Very few companies organize experiences here yet."
+    "<p>Just inland, the Binh Chau–Phuoc Buu Nature Reserve recorded about 10,900 hectares in 2025, with coastal dipterocarp woodland, freshwater wetlands and roughly 17 km of shoreline. The forest helps shelter the coast from wind and shifting sand (sources: <a href=\"https://nbca.gov.vn/khu-du-tru-thien-nhien-binh-chau-phuoc-buu-ba-ria-vung-tau/\" target=\"_blank\" rel=\"noopener\">Vietnam Nature and Biodiversity Conservation Agency</a>; <a href=\"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/2018_qd-ttg_21102026-signed.signed.pdf#page=25\" target=\"_blank\" rel=\"noopener\">Decision 2018/QĐ-TTg, 2026</a>). Shaded forest paths are a very different experience from the city, though the area still has a tropical wet and dry season. Visit only designated areas, respect wildlife and check guided-trail access before you go; see <a href=\"/forest-ocean-hot-spring\">Forest · Ocean · Hot Spring</a>.</p><p>Very few companies organize experiences here yet."
    ]
   ]
  },

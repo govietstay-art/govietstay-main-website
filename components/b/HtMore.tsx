@@ -50,7 +50,7 @@ function Detail({ it }: { it: Item }) {
       <summary><b>{it.title}</b><small>{it.status === "hold" ? "Not open for booking yet" : it.duration}</small></summary>
       <div className="htm-detail">
         <div className="htm-dMain">
-          <p className="htm-dMeta">{it.format}</p>
+          {!(it.status === "hold" && it.format === "Not open for booking yet") && <p className="htm-dMeta">{it.format}</p>}
           <p>{it.summary}</p>
           {it.choose && <p className="htm-choose">{it.choose}</p>}
           {it.timeline && (
@@ -61,7 +61,7 @@ function Detail({ it }: { it: Item }) {
           {it.includes && <div className="htm-inc"><h4>Included</h4><ul>{it.includes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
           {it.excludes && <div className="htm-inc"><h4>Not included</h4><ul>{it.excludes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
           {it.note && <p className="htm-dNote">{it.note}</p>}
-          <p className="htm-price" data-price={it.code}>{it.status === "hold" ? "Not bookable yet." : "Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm."}</p>
+          {it.status !== "hold" && <p className="htm-price" data-price={it.code}>Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm.</p>}
           <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : "Ask for a quote"}</a>
         </div>
       </div>

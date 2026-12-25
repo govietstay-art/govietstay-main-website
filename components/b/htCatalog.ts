@@ -191,9 +191,9 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Binh Chau fishing port at sunrise. Our date, group size and hotel are:",
       },
       {
-        code: "HT-NIGHTSEA", title: "A night at sea with local fishers", duration: "Planning only", format: "Not open for booking yet", status: "hold",
-        summary: "For experienced, adventurous travelers, we are exploring a longer after-dark fishing trip with local fishing specialists. It is different from the before-dawn trip: longer, at night, and for adults who are fit and comfortable on a moving boat. We will only offer it once the vessel's licence, insurance, safety equipment, capacity and weather rules are confirmed.",
-        note: "No price and no booking. Until then, the Binh Chau fishing port at sunrise shows the fishing life from the shore.",
+        code: "HT-NIGHTSEA", title: "A night at sea with local fishers", duration: "Planning only", format: "Planned with local fishing specialists", status: "hold",
+        summary: "For experienced, adventurous travelers, we are exploring a longer after-dark fishing trip with local fishing specialists. It is different from the before-dawn trip: longer, at night, and for adults who are fit and comfortable on a moving boat. Not recommended for anyone prone to seasickness. We will only offer it once the vessel's license, insurance, safety equipment, capacity and weather rules are confirmed.",
+        note: "Until then, the Binh Chau fishing port at sunrise shows the fishing life from the shore.",
         ask: "Hello GoVietStay, please tell me if the night fishing trip opens. Our travel dates are:",
       },
     ],
