@@ -29,8 +29,18 @@ test("28 English tours: 15 Central Vietnam + 13 Phu Quoc, unique codes, Omakase 
 test("Central prices equal the live homepage tour cards (Ba Na child = 1,400,000 approved 23/12)", () => {
   // Design B replaced the old homepage component, so the published prices are pinned from the live file.
   const live = JSON.parse(read("tests/en-tour-request/live-home-prices.json")) as { cards: Record<string, [number | null, number | null]>; notes: string[] };
+  // Design B moved the homepage tour cards (titles, prices, price notes) from app/HomeClient.tsx to lib/homeTours.ts.
+  const src = read("lib/homeTours.ts");
+  const homeCard = (title: string) => {
+    const i = src.indexOf(`title: "${title}"`);
+    assert.ok(i > 0, title);
+    const seg = src.slice(i, i + 1500);
+    const a = /adult: (\w+)/.exec(seg)![1], c = /child: (\w+)/.exec(seg)![1];
+    return [a === "null" ? null : Number(a), c === "null" ? null : Number(c)];
+  };
   for (const t of EN_TOURS.filter((x) => x.region === "central" && x.mode === "estimate")) {
     const [a, c] = live.cards[t.name];
+    assert.deepEqual(homeCard(t.name), [a, c], t.code + ": lib/homeTours.ts differs from the live price");
     assert.equal(t.options[0].adult, a, t.code);
     if (t.code === "DN-BANA") assert.equal(t.options[0].child, 1400000);
     else assert.equal(t.options[0].child, c, t.code);
