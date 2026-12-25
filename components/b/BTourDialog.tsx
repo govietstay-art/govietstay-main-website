@@ -19,8 +19,9 @@ const usd = (n: number) => "≈ " + Math.round(n / 26000) + " USD";
 const HIDE_NOTE = new Set(["DN-BANA"]);
 // How each tour runs, as the homepage catalog row shows it (same source text, no new claims).
 const TYPE: Record<string, string> = {
-  // Only where lib/homeTours.ts itself says it (QA 25/12 08:18). DN-BANA, DN-MARBLE, DN-ATV and
-  // HA-BASKET have no tour type in the catalogue, so no line is shown until GoVietStay confirms it.
+  // From lib/homeTours.ts, plus four labels confirmed for the catalogue in ops-hub #16 8052396378 (25/12 08:38):
+  // Ba Na Hills, Marble Mountains and Basket Boat are joined tours (David 23/12 for the last two), Jungle ATV is private.
+  "DN-BANA": "Joined tour", "DN-MARBLE": "Joined tour", "HA-BASKET": "Joined tour", "DN-ATV": "Private tour",
   "DN-RAFTING": "Joined tour", "DN-HAIVAN": "Private tour", "DN-FOOD": "Joined tour", "DN-SUNSET": "Cruise package",
   "DN-OMAKASE": "Private customized journey", "DN-THANTAI": "Joined tour", "HA-NIGHT": "Joined tour", "HA-MEMORIES": "Joined tour",
   "HA-CHAM": "Joined tour", "HUE-CITY": "Joined tour", "HUE-TRAIN": "Joined tour",

@@ -154,7 +154,7 @@ export const PHU_QUOC_TOUR_DETAILS: Record<string, PhuQuocTourDetail> = {
       "Gam Ghi Island: additional snorkeling at a major coral area.",
       "May Rut Trong Island: lunch and beach relaxation.",
       "Hon Thom: Aquatopia Water Park.",
-      "Hon Thom cable car, approximately 25 minutes, with panoramic views over the islands and fishing villages.",
+      "Ride the Hon Thom cable car across the southern islands (about 15 minutes of riding time; allow extra time for boarding and queues), with panoramic views over the islands and fishing villages.",
       "Return to the hotel around 17:30."
     ],
     itineraryRu: [
@@ -361,7 +361,7 @@ export const PHU_QUOC_TOUR_DETAILS: Record<string, PhuQuocTourDetail> = {
       "Coconut Prison historical site.",
       "Sao Beach.",
       "Check in at An Thoi Cable Car Station.",
-      "Ride the Hon Thom cable car for about 25 minutes.",
+      "Ride the Hon Thom cable car across the southern islands (about 15 minutes of riding time; allow extra time for boarding and queues).",
       "Aquatopia Water Park with multiple themed zones and rides.",
       "Return to the hotel around 16:30."
     ],
