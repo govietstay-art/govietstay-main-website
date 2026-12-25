@@ -79,3 +79,5 @@
 .gvsb .carsall[open] summary::after{content:"–"}
 .gvsb .carsall .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .gvsb table.cars-all th{white-space:normal;min-width:150px}
+/* Ticket dialog buttons use the B WhatsApp button style (coordinator 25/12) */
+.gvsb .tkp button.cta{border:0;cursor:pointer;font:inherit;font-weight:900;margin-top:14px}
