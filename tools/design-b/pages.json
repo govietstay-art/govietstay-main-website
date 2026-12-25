@@ -623,6 +623,10 @@
    [
     "\\$\\('vp-inq'\\)\\.addEventListener\\('submit',function\\(\\)\\{[^}]*\\}\\)",
     ""
+   ],
+   [
+    "<li>You\\ leave\\ enough\\ working\\ days\\ for\\ processing\\ and\\ possible\\ corrections\\ before\\ your\\ flight\\.</li></ul>",
+    "<li>You leave enough working days for processing and possible corrections before your flight.</li><li>Once it is approved, check the e-visa again before you fly: every character of the name, passport number, date of birth and dates must match the passport, because one wrong character can stop you from boarding. Keep a printed or saved copy with you. The official portal is evisa.gov.vn.</li></ul>"
    ]
   ]
  },
