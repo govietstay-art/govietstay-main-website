@@ -381,6 +381,10 @@
    [
     "(<section class=\"part\" id=\"faq\">)",
     "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">A relaxed Phu Quoc trip for parents or grandparents</h2><p>Three days at an easy pace: a private airport pickup and a short sunset walk on day one; on day two a land tour of the south of the island by car, with no speedboat, checked against the weather; a slow beach morning and a private ride to the airport on day three. Every step is quoted before you pay.</p><ul class=\"ticks\"><li>Tell us their ages, how far they walk comfortably and any dietary needs.</li><li>Want a birthday or anniversary surprise? Note it with your own contact so the details stay with you.</li></ul><p><a class=\"go\" href=\"https://www.govietstay.com/tours/phu-quoc#detail-land-tour-1-south\">South Phu Quoc land tour details</a> · <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20a%20relaxed%20Phu%20Quoc%20trip%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
+   ],
+   [
+    "Ask\\ about\\ the\\ specific\\ departure\\ before\\ booking\\ rather\\ than\\ assuming\\ every\\ day\\ is\\ suitable\\.</div>",
+    "Ask about the specific departure before booking rather than assuming every day is suitable. Before confirming a boat trip, ask about child-size life jackets, lunch, the exact resort pickup and whether the operator can accommodate your child's needs. Pack a change of dry clothes.</div>"
    ]
   ]
  },
@@ -447,6 +451,10 @@
    [
     "(<section class=\"part\" id=\"faq\">)",
     "<section class=\"part\" id=\"with-parents\"><p class=\"eyebrow\">Traveling with your parents</p><h2 class=\"title\">An unhurried Central Vietnam day for older parents</h2><p>Give your parents time in Hoi An without a long walk or a rush. A private air-conditioned car, a flat walk through the old town by the river, lunch with a view of the water, then the lanterns in the evening. If steps are hard, we leave out Ba Na Hills and the Marble Mountains caves and plan shade and restroom stops instead.</p><ul class=\"ticks\"><li>Tell us how far they walk comfortably, and any dietary needs.</li><li>Planning a birthday, anniversary or retirement? Note it with your own contact, and we keep the surprise between you and us.</li><li>Before you fly, check that every character of the e-visa matches the passport, on the official site <a href=\"https://evisa.gov.vn/\" target=\"_blank\" rel=\"noopener\">evisa.gov.vn</a>.</li></ul><p><a class=\"go\" href=\"../tours/hoi-an-coconut-forest.html\">Hoi An &amp; coconut forest tour</a> · <a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20to%20plan%20a%20gentle%20Central%20Vietnam%20day%20for%20my%20parents.%20Their%20ages%2C%20how%20far%20they%20walk%20comfortably%20and%20our%20dates%20are%3A\" target=\"_blank\" rel=\"noopener\">Plan it on WhatsApp</a></p></section>\\1"
+   ],
+   [
+    "<li>Tell\\ us\\ how\\ far\\ they\\ walk\\ comfortably,\\ and\\ any\\ dietary\\ needs\\.</li>",
+    "<li>Tell us how far they walk comfortably, and any dietary needs.</li><li>Traveling with young children and grandparents? Tell us about stroller use, stairs, nap times and luggage so we can check the vehicle and plan suitable breaks before confirming your quote.</li>"
    ]
   ]
  },
@@ -662,7 +670,13 @@
   "name": "BVietnamHoneymoonPrivateTrip",
   "mock": "travel/vietnam-honeymoon-private-trip.html",
   "route": "/travel/vietnam-honeymoon-private-trip",
-  "group3": "page"
+  "group3": "page",
+  "edits": [
+   [
+    "We\\ ask\\ the\\ hotel\\ or\\ restaurant\\ what\\ they\\ offer\\ and\\ confirm\\ the\\ cost\\ in\\ writing\\ before\\ you\\ agree\\.",
+    "We ask the hotel or restaurant what they offer and confirm the cost in writing before you agree. If this is a surprise for your partner or parents, give us the organizer's preferred private contact. We can check cake, table or photo-stop options with you before anything is booked."
+   ]
+  ]
  },
  {
   "name": "BVisa",
