@@ -24,3 +24,9 @@
 .gvsb-dlg .dlg-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
 @media(max-width:600px){.gvsb-dlg .dlg-two{grid-template-columns:1fr}}
 .gvsb-dlg #dlg-form{margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}
+/* Quick facts under the overview: time, tour type, pickup, guide. */
+.gvsb-dlg .dlg-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0 6px;padding:14px 16px;background:#fbf5ea;border:1px solid #e8dcc6;border-radius:16px}
+.gvsb-dlg .dlg-facts div{min-width:0}
+.gvsb-dlg .dlg-facts dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4f5f55;margin:0}
+.gvsb-dlg .dlg-facts dd{margin:3px 0 0;color:#1e2a22;font-size:14.5px;line-height:1.45}
+@media(max-width:560px){.gvsb-dlg .dlg-facts{grid-template-columns:1fr}}

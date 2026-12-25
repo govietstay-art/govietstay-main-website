@@ -17,6 +17,19 @@ const vnd = (n: number) => n.toLocaleString("en-US") + " VND";
 const usd = (n: number) => "≈ " + Math.round(n / 26000) + " USD";
 // Ba Na Hills: the live pop-up note still shows the old morning/afternoon rates; the approved rate is in the catalog.
 const HIDE_NOTE = new Set(["DN-BANA"]);
+// How each tour runs, as the homepage catalog row shows it (same source text, no new claims).
+const TYPE: Record<string, string> = {
+  "DN-BANA": "Joined tour", "DN-MARBLE": "Joined tour", "DN-RAFTING": "Joined tour", "DN-HAIVAN": "Private tour",
+  "DN-FOOD": "Joined tour", "DN-SUNSET": "Cruise package", "DN-OMAKASE": "Private, tailor-made", "DN-ATV": "Private tour",
+  "DN-THANTAI": "Joined tour", "HA-NIGHT": "Joined tour", "HA-MEMORIES": "Joined tour", "HA-BASKET": "Joined tour",
+  "HA-CHAM": "Joined tour", "HUE-CITY": "Joined tour", "HUE-TRAIN": "Joined tour",
+};
+// Pickup: the tour's own itinerary line that mentions pickup, without its clock time.
+const pickupOf = (it?: string[]) => {
+  const x = it?.find((l) => /pick ?up|pickup/i.test(l));
+  return x ? x.replace(/^[\d:\s–\-/]+:\s*/, "") : "";
+};
+const guideOf = (inc?: string[]) => inc?.find((l) => /guide/i.test(l)) || "";
 
 function List({ title, items, ordered = false }: { title: string; items?: string[]; ordered?: boolean }) {
   if (!items?.length) return null;
@@ -61,6 +74,12 @@ export default function BTourDialog() {
           <h2 id="gvsb-dlg-h">{tour.name}</h2>
           {d?.duration ? <p className="dlg-meta">{d.duration}</p> : null}
           {d?.overview ? <p>{d.overview}</p> : null}
+          <dl className="dlg-facts">
+            {d?.duration ? <div><dt>Time</dt><dd>{d.duration}</dd></div> : null}
+            {TYPE[tour.code] ? <div><dt>Tour type</dt><dd>{TYPE[tour.code]}</dd></div> : null}
+            <div><dt>Pickup</dt><dd>{pickupOf(d?.itinerary) || "Arranged with your booking"}</dd></div>
+            <div><dt>Guide</dt><dd>{guideOf(d?.included) || "Confirmed with your booking"}. Need a Russian-speaking guide? Ask us before you book.</dd></div>
+          </dl>
           <section className="dlg-sec">
             <h3>Price</h3>
             {tour.mode === "quote" || !tour.options.length ? <p>Price on request. GoVietStay sends a quote for your date and group.</p> : (
