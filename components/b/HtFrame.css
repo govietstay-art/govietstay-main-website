@@ -64,3 +64,7 @@
 .gvsb .HoTram_visualCard figcaption .HoTram_credit{flex:1 1 auto;max-width:72%;font-size:12px;line-height:1.4;color:#33493f;text-align:right}
 .gvsb .HoTram_visualCard figcaption .HoTram_credit a{display:inline;font-size:inherit;opacity:1;margin:0;text-align:inherit;text-decoration:underline;color:inherit}
 @media(max-width:820px){.gvsb .HoTram_visualCard figcaption .HoTram_credit{display:block;max-width:none;text-align:left;margin-top:4px}}
+/* Own-photo credit ("Photo · GoVietStay") and illustrative captions: same 12px style as Commons credits */
+.gvsb .HoTram_visualCard figcaption > span{flex:1 1 auto;max-width:72%;font-size:12px;line-height:1.4;color:#33493f;text-align:right}
+@media(max-width:820px){.gvsb .HoTram_visualCard figcaption > span{display:block;max-width:none;text-align:left;margin-top:4px}}
+.gvsb .htm-sigVisual figcaption{white-space:normal;overflow:visible;text-overflow:clip}

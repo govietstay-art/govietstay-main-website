@@ -4,8 +4,8 @@ import { catalog, type Item } from "./htCatalog";
 // Quote first: no price is published until GoVietStay confirms it with the venue for the guest's date.
 // Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026).
 // Layout (ops-hub #16 8058304656): three signature cards with a visual, the rest grouped by intent.
-// Photos: GoVietStay own (ht-forest) and Wikimedia Commons CC0 (forest trail). Golf and helicopter have no licensed
-// photo yet, so their cards use a drawn frame; no supplier or brochure photos.
+// Photos: GoVietStay own, Wikimedia Commons CC0, and one public-domain illustrative golf photo (not The Bluffs);
+// no supplier or brochure photos.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
 type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string; more?: string };
@@ -32,7 +32,8 @@ type Sig = { c: Card; kicker: string; img?: { src: string; alt: string; credit: 
 const signature: Sig[] = [
   { c: byN("01"), kicker: "Nature & family",
     img: { src: "/b/sat/hotram/ht-forest.webp", alt: "Coastal forest near Ho Tram", credit: "Ho Tram coastal forest · Photo: GoVietStay" } },
-  { c: byN("08"), kicker: "Golf & slow coast", art: "golf" },
+  { c: byN("08"), kicker: "Golf & slow coast",
+    img: { src: "/b/sat/hotram/illustration-golf-palms-sea.webp", alt: "Golf fairway with palm trees by the sea (illustrative photo taken in Hawaii)", credit: "Illustrative photo, not The Bluffs: Wailea, Hawaii · Ndavies2, Wikimedia Commons, public domain" } },
   { c: byN("09"), kicker: "Premium · quote only",
     img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coast, not from the flight · GoVietStay" } },
 ];

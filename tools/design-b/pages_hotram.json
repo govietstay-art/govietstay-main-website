@@ -87,8 +87,8 @@
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?minera\\.vn/static(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*minera\\.vn/static[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\g<1><img src=\"illustration-hot-spring-sunrise.webp\" alt=\"Steaming hot spring pools at sunrise (illustrative photo taken in Thailand)\"\\g<2>03 · Hot Spring\\g<3>Hot Spring\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Binh Chau: Chae Son hot springs, Thailand. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%99-3.jpg\" target=\"_blank\" rel=\"noreferrer\">BerryJ</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>",
     "all"
    ]
   ]
@@ -193,8 +193,8 @@
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?Ho%20Tram%20night%20market(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ho%20Tram%20night%20market[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\g<1><img src=\"ho-tram-boats-on-beach.webp\" alt=\"Fishing boats pulled up on the beach at Mom Da, Ho Tram\"\\g<2>03 · Local Stop\\g<3>Local Stop\\g<4><a href=\"https://commons.wikimedia.org/wiki/File:M%E1%BB%8Fm_%C4%90%C3%A1_H%E1%BB%93_Tr%C3%A0m_13.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ]
   ]
@@ -305,18 +305,17 @@
     "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?Ho%20Tram%20night%20market(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ho%20Tram%20night%20market[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\g<1><img src=\"ho-tram-fishing-boats.webp\" alt=\"Fishing boats off the beach at Ho Tram\"\\g<2>01 · Fresh Catch\\g<3>Fresh Catch\\g<4><a href=\"https://commons.wikimedia.org/wiki/File:Views_from_beach_near_Hamptons_Pier_-71643.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?vcdn1-dulich\\.vnecdn\\.net(?:(?!</figure>).)*?</figure>",
-    "",
-    "all"
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*vcdn1-dulich\\.vnecdn\\.net[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\g<1><img src=\"illustration-vietnam-seafood-prawn-clams.webp\" alt=\"Prawns and clams on a table at a Vietnamese seafood eatery (illustrative photo)\"\\g<2>02 · Local Taste\\g<3>Local Taste\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Ho Tram: seafood in central Vietnam. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Coquillages_et_crevettes_au_Vietnam.jpg\" target=\"_blank\" rel=\"noreferrer\">Ji-Elle</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>"
    ],
    [
-    "<section class=\"HoTram_visualStory\" aria-label=\"[^\"]*\"></section>",
-    ""
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*vcdn1-dulich\\.vnecdn\\.net[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\g<1><img src=\"illustration-vietnam-seafood-clams-chili.webp\" alt=\"Clams stir-fried with lemongrass and chili (illustrative photo)\"\\g<2>03 · Second Taste\\g<3>Second Taste\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Ho Tram: seafood in central Vietnam. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Coquillages_au_Vietnam.jpg\" target=\"_blank\" rel=\"noreferrer\">Ji-Elle</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>"
    ]
   ]
  },
