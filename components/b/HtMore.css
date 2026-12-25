@@ -112,3 +112,11 @@
 .gvsb div.htm-price li b{font-size:16px;white-space:nowrap;color:#08251d}
 .gvsb div.htm-price li small{white-space:nowrap;color:#33493f;font-size:13px}
 .gvsb div.htm-price p{margin:0;font-size:13px;line-height:1.5;color:#33493f}
+/* Closed catalog rows show the 2-guest group price (coordinator 25/12 18:30) */
+.gvsb .htm-catNote{margin:0 0 12px;font-size:15px;color:#33493f}
+.gvsb .htm-item summary small .htm-sumPrice{white-space:nowrap;font-weight:700;color:#08251d;opacity:1}
+.gvsb .htm-item summary small .htm-sumPrice::before{content:" · ";font-weight:400;color:#33493f}
+@media(max-width:799px){
+ .gvsb .htm-item summary small .htm-sumPrice{display:block}
+ .gvsb .htm-item summary small .htm-sumPrice::before{content:none}
+}

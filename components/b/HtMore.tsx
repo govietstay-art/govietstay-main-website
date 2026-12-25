@@ -50,7 +50,7 @@ const usd = (v: number) => Math.round(v / 26000);
 function Detail({ it }: { it: Item }) {
   return (
     <details className={"htm-item" + (it.status === "hold" ? " htm-hold" : "")} data-code={it.code}>
-      <summary><b>{it.title}</b><small>{it.status === "hold" ? "Not open for booking yet" : it.duration}</small></summary>
+      <summary><b>{it.title}</b><small>{it.status === "hold" ? "Not open for booking yet" : <>{it.duration}<span className="htm-sumPrice">{it.prices ? `${vnd(it.prices[0])} VND for 2 guests` : "Quote on request"}</span></>}</small></summary>
       <div className="htm-detail">
         <div className="htm-dMain">
           {!(it.status === "hold" && it.format === "Not open for booking yet") && <p className="htm-dMeta">{it.format}</p>}
@@ -139,6 +139,7 @@ export default function HtMore() {
           </article>
         ))}
       </div>
+      <p className="htm-catNote">Prices are in VND, the total for your private group; open a package to see the price for 4 or 6 guests.</p>
       <div className="htm-groups" id="ho-tram-experience-catalog">
         {catalog.map((g) => (
           <div className="htm-group" key={g.id} id={g.id}>
