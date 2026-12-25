@@ -8,32 +8,18 @@
  */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { EN_TOUR_BY_CODE } from "../lib/enTourCatalog";
-import { buildInquiryPayload, clampCount, dedupeKey, DEDUPE_WINDOW_MS, estimate, pickOption, validate, vnd, MAX_GUESTS } from "../lib/enTourInquiry";
+import { buildInquiryPayload, clampCount, estimate, pickOption, validate, vnd, MAX_GUESTS } from "../lib/enTourInquiry";
 import { sendPublicInquiry } from "../lib/publicInquiryClient";
 import { browserToday, noServerDate, noSubscription } from "../lib/tourDate";
 
 const WA = "https://wa.me/84937762607";
 type Props = { tourCode: string; sourcePage: string };
 
-/** Codes of the last half hour, shared by all tabs. Keys are hashes, no guest details. */
-const CODES = "gvs_en_request_codes_v1";
-type Remembered = { k: string; code: string; at: number };
-function rememberedCodes(): Remembered[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(CODES) || "null");
-    return Array.isArray(v) ? v.filter((x) => typeof x?.code === "string" && Date.now() - x.at < DEDUPE_WINDOW_MS) : [];
-  } catch { return []; }
-}
-function rememberCode(k: string, code: string) {
-  try { localStorage.setItem(CODES, JSON.stringify([...rememberedCodes().filter((x) => x.k !== k), { k, code, at: Date.now() }].slice(-10))); } catch {}
-}
-
 export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
   const tour = EN_TOUR_BY_CODE[tourCode];
   const [f, setF] = useState({ optionId: tour?.options[0]?.id ?? "", fullName: "", whatsapp: "", email: "", tourDate: "", adults: "1", children: "0", infants: "0", childDetails: "", hotel: "", pickup: "", language: "English", request: "", website: "" });
-  const [state, setState] = useState<{ kind: "idle" | "sending" | "done" | "error"; code?: string; msg?: string; again?: boolean; test?: boolean }>({ kind: "idle" });
+  const [state, setState] = useState<{ kind: "idle" | "sending" | "done" | "error"; code?: string; msg?: string; test?: boolean }>({ kind: "idle" });
   const busy = useRef(false);
-  const second = useRef(false); // stays set until the second request is stored, so a retry is not mistaken for the first
   const minDate = useSyncExternalStore(noSubscription, browserToday, noServerDate);
   const okBox = useRef<HTMLDivElement>(null);
   useEffect(() => { if (state.kind === "done") okBox.current?.focus(); }, [state.kind]);
@@ -44,25 +30,14 @@ export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    await send(false);
-  }
-
-  /** separate = the guest chose to send the same details again as a second request. */
-  async function send(separate: boolean) {
-    if (separate) second.current = true;
-    if (busy.current || (state.kind === "done" && !separate)) return;
+    if (busy.current || state.kind === "done") return;
     if (f.website) return; // honeypot
     const err = validate(f);
     if (err) { setState({ kind: "error", msg: err }); return; }
     const payload = buildInquiryPayload(tour!, f, sourcePage);
-    const key = dedupeKey(payload);
-    const prev = rememberedCodes().find((x) => x.k === key)?.code;
-    if (prev && !second.current) { setState({ kind: "done", code: prev, again: true }); return; }
     busy.current = true; setState({ kind: "sending" });
     try {
       const r = await sendPublicInquiry(payload);
-      if (!r.test) rememberCode(key, r.inquiry_code);
-      second.current = false;
       setState({ kind: "done", code: r.inquiry_code, test: r.test === true });
     } catch {
       setState({ kind: "error", msg: "We could not confirm that your request arrived. Press send again: the same details will not create a second request. You can also send them on WhatsApp." });
@@ -75,7 +50,7 @@ export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
 
   if (state.kind === "done") return (
     <div id="bk-ok" className="pq-ok" role="status" tabIndex={-1} ref={okBox}>
-      <p className="caption" id="bk-ok-kind">{state.again ? "We already have this request" : priced ? "Request received" : "Quote request received"}</p>
+      <p className="caption" id="bk-ok-kind">{priced ? "Request received" : "Quote request received"}</p>
       <p>Request code: <b id="bk-code">{state.code}</b>{state.test ? " (Test only: nothing was saved.)" : ""}</p>
       <p className="muted" id="bk-ok-text">{priced
         ? "Your request is pending, not yet a confirmed tour, and nothing is due yet. GoVietStay checks availability and the final price, then sends you a secure payment link for the 30% deposit. Please do not transfer money before you receive that link."
@@ -87,7 +62,6 @@ export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
       </div>}
       <p className="pq-act">
         {!state.test && <a className="btn wa" id="bk-ask" href={waText(state.code)} target="_blank" rel="noopener noreferrer">Ask about my request on WhatsApp</a>}
-        {state.again && <button type="button" id="bk-separate" className="btn ghost" onClick={() => void send(true)}>This is a second group: send another request</button>}
       </p>
     </div>
   );

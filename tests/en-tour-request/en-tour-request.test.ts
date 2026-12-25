@@ -12,7 +12,7 @@ import { isBookableDate, lastBookableDate, vietnamToday } from "../../lib/tourDa
 import { attemptDone, attemptIdFor } from "../../lib/bookingRequestId";
 import { bookingWriteMode } from "../../lib/bookingWrites";
 import { bookingModeFor } from "../../lib/liveHosts";
-import { buildInquiryPayload, dedupeKey, estimate, validate } from "../../lib/enTourInquiry";
+import { buildInquiryPayload, estimate, validate } from "../../lib/enTourInquiry";
 
 const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const future = (days = 60) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
@@ -99,20 +99,12 @@ test("Payload fits the gateway rules for all 28 tours and never carries bank det
   }
 });
 
-test("Duplicate guard: same guest, tour, date and party give the same key; a different date does not", () => {
-  const t = EN_TOUR_BY_CODE["DN-BANA"];
-  const a = buildInquiryPayload(t, guest, "/tours/ba-na-hills");
-  const b = buildInquiryPayload(t, { ...guest, whatsapp: "+1-000-000-0000 " }, "/tours/ba-na-hills");
-  const c = buildInquiryPayload(t, { ...guest, tourDate: future(61) }, "/tours/ba-na-hills");
-  assert.equal(dedupeKey(a), dedupeKey(b));
-  assert.notEqual(dedupeKey(a), dedupeKey(c));
-  const m = EN_TOUR_BY_CODE["DN-MARBLE"];
-  const am = buildInquiryPayload(m, { ...guest, optionId: "morning" }, "/x"), pm = buildInquiryPayload(m, { ...guest, optionId: "afternoon" }, "/x");
-  assert.notEqual(dedupeKey(am), dedupeKey(pm), "changing morning to afternoon must reach the team");
-  assert.notEqual(dedupeKey(a), dedupeKey(buildInquiryPayload(t, { ...guest, hotel: "Other hotel" }, "/tours/ba-na-hills")));
+test("Duplicate guard: locked while sending, and no cross-tab memory that hides a later request", () => {
   const form = read("components/EnTourRequestForm.tsx");
   assert.match(form, /busy\.current/, "button is locked while sending");
-  assert.match(form, /rememberedCodes\(\)\.find/, "a repeat within 30 minutes shows the first code instead of saving again");
+  // Owner's rule (24/12): once a code exists, sending again from a new tab is a second request.
+  // Resends before an answer are covered by the attempt id test below.
+  assert.doesNotMatch(form, /localStorage/, "the form keeps no memory of its own between tabs");
 });
 
 test("Browser guard: a preview address gets a test code; a public address that may not save gets an error; neither calls the network", async () => {
