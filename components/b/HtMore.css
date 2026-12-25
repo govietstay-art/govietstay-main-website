@@ -55,3 +55,19 @@
 .gvsb .htm-sigMore p{font-size:14px;margin:0 0 6px}
 /* Round 3: caption readable on bright surf */
 .gvsb .htm-sigVisual figcaption{padding:5px 12px;font-size:12px;line-height:1.3;color:#fff;background:rgba(8,37,29,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+/* Catalog details (ops-hub #16 8059015864) */
+.gvsb .htm-groups{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.gvsb .htm-group{scroll-margin-top:90px}
+.gvsb .htm-detail{padding:0 0 14px}
+.gvsb .htm-dMeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--green);margin:0 0 8px}
+.gvsb .htm-choose{font-weight:700;margin:0 0 10px}
+.gvsb .htm-time{list-style:none;margin:6px 0 12px;padding:0;border-left:2px solid rgba(11,107,79,.3)}
+.gvsb .htm-time li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:4px 0 4px 12px;font-size:14px}
+.gvsb .htm-time b{font-weight:700}
+.gvsb .htm-inex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 10px}
+.gvsb .htm-inex h4{margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.gvsb .htm-inex ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}
+.gvsb .htm-dNote{font-size:14px;opacity:.75;margin:0 0 10px}
+.gvsb .htm-price{font-size:14px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fbfaf5;border:1px solid rgba(8,37,29,.1)}
+.gvsb .htm-hold summary b{opacity:.75}
+@media(max-width:640px){.gvsb .htm-inex{grid-template-columns:1fr}.gvsb .htm-time li{grid-template-columns:96px minmax(0,1fr)}}

@@ -1,4 +1,5 @@
 import "./HtMore.css";
+import { catalog, type Item } from "./htCatalog";
 // New Ho Tram experiences on request (Cicada forest family, Tam Bo hike, licensed fishing, golf day, scenic helicopter flight).
 // Quote first: no price is published until GoVietStay confirms it with the venue for the guest's date.
 // Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026).
@@ -13,24 +14,6 @@ const cards: Card[] = [
   { n: "01", time: "About 4–5 hours", title: "Forest discovery and a local lunch",
     body: "A guided woodland walk at Cicada, a few kilometers inland from the resorts, with the mini farm, maze and pottery village, then a Vietnamese home-style lunch. A gentle day for families and anyone who wants a break from the beach. A shorter version works for limited mobility.",
     ask: "Hello GoVietStay, I am interested in the Ho Tram forest discovery and local lunch. My date, group size, children's ages and hotel are:" },
-  { n: "02", time: "Half day", title: "Forest ATV and horseback riding",
-    body: "The forest walk and lunch, plus a short ATV ride on the venue's forest track or a horseback introduction. Riders must meet the venue's age, height, weight and health limits; we check these with you before quoting, and plan something else for anyone who prefers not to ride.",
-    ask: "Hello GoVietStay, I am interested in the Ho Tram forest ATV or horseback day. Riders' ages, heights and weights, our date and hotel are:" },
-  { n: "03", time: "2–3 hours on site", title: "Plant a tree and walk the forest",
-    body: "Plant a sapling with the venue team's tools and guidance, then explore the woodland trail and maze. A hands-on outing that children remember; add lunch if you like.",
-    ask: "Hello GoVietStay, I am interested in the Ho Tram tree planting and nature walk. My date, group size and hotel are:" },
-  { n: "04", time: "2 days, 1 night", title: "Forest camping and barbecue",
-    body: "Arrive in the afternoon, walk the forest, help set up camp, share a barbecue dinner and sleep in a tent; breakfast and a slow morning before your ride back. We confirm tent sizes, bathrooms, insects and weather for your date before you decide.",
-    ask: "Hello GoVietStay, I am interested in Ho Tram forest camping and barbecue. Our dates, group size, children's ages and hotel are:" },
-  { n: "05", time: "Groups of 15 or more", title: "Forest team day",
-    body: "A morning of easy, safe team games among the trees, rest time and a group lunch, planned around your group's abilities. For companies, families and friends traveling together.",
-    ask: "Hello GoVietStay, I would like a quote for a Ho Tram forest team day. Group size, date and hotel are:" },
-  { n: "06", time: "Morning", title: "Guided Tam Bo forest hike",
-    body: "A morning hike in the Binh Chau–Phuoc Buu Nature Reserve toward Tam Bo, a low forested peak. Only with a reserve-authorized guide on a permitted route; we confirm the route, length and difficulty before quoting.",
-    ask: "Hello GoVietStay, I am interested in a guided Tam Bo forest hike near Ho Tram. Our date, group size, fitness level and hotel are:" },
-  { n: "07", time: "Not open for booking yet", title: "Sea fishing trip (in preparation)",
-    body: "A concept we are still checking: we will only offer sea fishing on a boat licensed to carry visitors, with insurance and life jackets confirmed. Until then, the Binh Chau fishing port at sunrise, below, shows the fishing life from the shore.",
-    ask: "Hello GoVietStay, I am interested in the Binh Chau fishing port at sunrise. Our date, group size and hotel are:", cta: "Ask about the port visit" },
   { n: "08", time: "Full day", title: "The Bluffs golf, seafood and hot springs",
     body: "18 holes at The Bluffs, a local seafood lunch, the coastal road toward Ho Coc and Binh Chau's mineral pools before your ride back. Tee time on request.",
     ask: "", href: "/golf-and-resort-planning#bluffs-golf-day", cta: "See the golf day" },
@@ -54,10 +37,35 @@ const signature: Sig[] = [
     img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coast, not from the flight · GoVietStay" } },
 ];
 
-const groups: { title: string; lead: string; ns: string[] }[] = [
-  { title: "Nature and family", lead: "Easy days among the trees, planned around children and grandparents.", ns: ["03", "04", "05"] },
-  { title: "Adventure and sea", lead: "More active outings, each run only within the venue's or reserve's rules.", ns: ["02", "06", "07"] },
-];
+const groupImg: Record<string, { src: string; alt: string; credit: string }> = {
+  "forest-family": { src: "/b/hotram-new/binh-chau-forest-rocks.webp", alt: "Rocks and trees in the coastal forest near Ho Tram", credit: "Coastal forest near Ho Tram. Photo: Wikimedia Commons, CC0." },
+  "coast-hike": { src: "/b/hotram-new/binh-chau-forest-trail.webp", alt: "A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram", credit: "Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0." },
+};
+
+function Detail({ it }: { it: Item }) {
+  return (
+    <details className={"htm-item" + (it.status === "hold" ? " htm-hold" : "")} data-code={it.code}>
+      <summary><b>{it.title}</b><small>{it.status === "hold" ? "Not open for booking yet" : it.duration}</small></summary>
+      <div className="htm-detail">
+        <p className="htm-dMeta"><span>{it.duration}</span><span>{it.format}</span></p>
+        <p>{it.summary}</p>
+        {it.choose && <p className="htm-choose">{it.choose}</p>}
+        {it.timeline && (
+          <ol className="htm-time">{it.timeline.map(([t, d]) => <li key={t + d}><b>{t}</b><span>{d}</span></li>)}</ol>
+        )}
+        {(it.includes || it.excludes) && (
+          <div className="htm-inex">
+            {it.includes && <div><h4>Included</h4><ul>{it.includes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+            {it.excludes && <div><h4>Not included</h4><ul>{it.excludes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+          </div>
+        )}
+        {it.note && <p className="htm-dNote">{it.note}</p>}
+        <p className="htm-price" data-price={it.code}>{it.status === "hold" ? "Not bookable yet." : "Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm."}</p>
+        <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : "Ask for a quote"}</a>
+      </div>
+    </details>
+  );
+}
 
 function Art({ kind }: { kind: "golf" | "heli" }) {
   return (
@@ -120,28 +128,19 @@ export default function HtMore() {
           </article>
         ))}
       </div>
-      <div className="htm-groups">
-        {groups.map((g, i) => (
-          <div className="htm-group" key={g.title}>
-            {i === 1 && (
+      <div className="htm-groups" id="ho-tram-experience-catalog">
+        {catalog.map((g) => (
+          <div className="htm-group" key={g.id} id={g.id}>
+            {groupImg[g.id] && (
               <figure className="htm-groupFig">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/b/hotram-new/binh-chau-forest-trail.webp" alt="A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram" width={768} height={578} loading="lazy" />
-                <figcaption>Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0.</figcaption>
+                <img src={groupImg[g.id].src} alt={groupImg[g.id].alt} loading="lazy" />
+                <figcaption>{groupImg[g.id].credit}</figcaption>
               </figure>
             )}
             <h3>{g.title}</h3>
             <p className="htm-groupLead">{g.lead}</p>
-            {g.ns.map((n) => {
-              const c = byN(n);
-              return (
-                <details className="htm-item" key={c.n}>
-                  <summary><b>{c.title}</b><small>{c.time}</small></summary>
-                  <p>{c.body}</p>
-                  <a className="HoTram_secondary" {...link(c)}>{c.cta ?? "Ask for a quote"}</a>
-                </details>
-              );
-            })}
+            {g.items.map((it) => <Detail it={it} key={it.code} />)}
           </div>
         ))}
       </div>

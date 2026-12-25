@@ -1,0 +1,173 @@
+// Ho Tram experience catalog (draft, quote first). Content from ops-hub release-gates/en-2027/hotram-cicada
+// PRODUCT-HANDOFF.md (a4af01c) and ADVENTURE-AND-COASTAL-SEO-HANDOFF.md (518ca15), public English copy only.
+// No supplier rates, costs or margins in this file. Every price is confirmed with the guest before any deposit.
+
+export type Status = "quote" | "hold";
+export type Item = {
+  code: string;
+  title: string;
+  duration: string;
+  format: string;
+  summary: string;
+  timeline?: [string, string][];
+  includes?: string[];
+  excludes?: string[];
+  choose?: string;
+  note?: string;
+  status: Status;
+  ask: string;
+};
+export type Group = { id: string; title: string; lead: string; items: Item[] };
+
+const PRIVATE_CAR = "Private car from your Ho Tram resort; venue guide and activities may be shared";
+const VENUE_INCL = ["Private car to the venue and back (Ho Tram resort area)", "Venue entry", "Venue forest guide and listed equipment"];
+
+export const catalog: Group[] = [
+  {
+    id: "forest-family",
+    title: "Forest and family",
+    lead: "Gentle days at Cicada, a woodland venue a few kilometers inland from the resorts.",
+    items: [
+      {
+        code: "HT-NATURE", title: "Ho Tram Forest Discovery", duration: "About 3 hours with transfers", format: PRIVATE_CAR, status: "quote",
+        summary: "A gentle nature break: a guided woodland walk of 3–4 km if it suits your group, then the mini farm, maze and pottery village.",
+        timeline: [["Pickup", "Your Ho Tram resort"], ["On arrival", "Short orientation at Cicada"], ["Next 2–3 hours", "Guided walk, mini farm, maze, pottery village"], ["Afternoon", "Back at your resort"]],
+        includes: [...VENUE_INCL],
+        excludes: ["Lunch", "Horse, ATV and workshops", "Fishing gear"],
+        note: "A shorter, flatter version works for limited mobility; we confirm it with the venue.",
+        ask: "Hello GoVietStay, I am interested in the Ho Tram Forest Discovery. Our date, group size, ages and hotel are:",
+      },
+      {
+        code: "HT-NATURE-LUNCH", title: "Forest Discovery and Local Lunch", duration: "About 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        summary: "Our main forest day: the woodland walk and farm, then a Vietnamese home-style lunch before an easy ride back.",
+        timeline: [["Around 09:00", "Resort pickup"], ["Around 09:30", "Forest walk and mini farm"], ["Around 11:30", "Home-style lunch: two mains, a vegetable dish, soup, seasonal fruit"], ["12:30–13:30", "Free time, then back to your resort"]],
+        includes: [...VENUE_INCL, "Home-style lunch and drinking water"],
+        excludes: ["Horse, ATV and workshops", "Drinks beyond water"],
+        note: "Times are a suggestion; we plan the pace with you. Tell us about allergies or diets.",
+        ask: "Hello GoVietStay, I am interested in the Forest Discovery and Local Lunch. Our date, group size, ages, diets and hotel are:",
+      },
+      {
+        code: "HT-TREE", title: "Plant a Tree and Nature Walk", duration: "2–3 hours on site", format: PRIVATE_CAR, status: "quote",
+        summary: "Plant a sapling with the venue team's tools and guidance, then explore the woodland, maze and pottery village.",
+        timeline: [["Pickup", "Your Ho Tram resort"], ["On site", "Guided woodland walk"], ["Then", "Tree planting with instruction and tools"], ["Break", "Fruit and water, maze or pottery village"]],
+        includes: [...VENUE_INCL, "Tree planting with tools", "Fruit and water"],
+        excludes: ["Lunch (can be added)"],
+        note: "A hands-on outing children remember. We don't promise ownership of the tree.",
+        ask: "Hello GoVietStay, I am interested in Plant a Tree and Nature Walk at Ho Tram. Our date, group size and hotel are:",
+      },
+    ],
+  },
+  {
+    id: "forest-rides",
+    title: "Horseback and ATV days",
+    lead: "Riders must meet the venue's age, height, weight and health limits; we plan something else for anyone who prefers not to ride.",
+    items: [
+      {
+        code: "HT-HORSE15", title: "Forest Walk and Horse Introduction", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        summary: "A guided forest walk, lunch and a 15-minute horseback introduction on the venue's approved route.",
+        timeline: [["Pickup", "Your Ho Tram resort"], ["Morning", "Safety briefing and guided walk"], ["Midday", "Home-style lunch"], ["Afternoon", "15-minute horse introduction, free time, return"]],
+        includes: [...VENUE_INCL, "Lunch", "Horse introduction with venue safety gear"],
+        excludes: ["ATV", "Beach riding"],
+        ask: "Hello GoVietStay, I am interested in the Ho Tram forest walk and horse introduction. Riders' ages, heights and weights, our date and hotel are:",
+      },
+      {
+        code: "HT-ATV20", title: "Forest ATV Adventure", duration: "Half day, about 4–5 hours", format: PRIVATE_CAR, status: "quote",
+        summary: "The forest walk and lunch, plus a 20-minute ATV ride on the venue's forest track.",
+        timeline: [["Pickup", "Your Ho Tram resort"], ["Morning", "Safety briefing and guided walk"], ["Midday", "Home-style lunch"], ["Afternoon", "20-minute forest ATV, free time, return"]],
+        includes: [...VENUE_INCL, "Lunch", "ATV with venue safety gear"],
+        excludes: ["Horse riding", "Beach ATV"],
+        note: "ATVs are matched to riders' weights; a solo ride is not guaranteed.",
+        ask: "Hello GoVietStay, I am interested in the Ho Tram forest ATV adventure. Riders' ages, heights and weights, our date and hotel are:",
+      },
+      {
+        code: "HT-ACTIVITY07", title: "Forest Adventure and Creative Workshop", duration: "Full day, about 10:00–16:00 on site", format: PRIVATE_CAR, status: "quote",
+        summary: "One ride of your choice, horse or ATV, plus a creative nature art workshop.",
+        choose: "Choose one: 30 minutes on horseback OR 20 minutes on an ATV.",
+        timeline: [["10:00", "Arrival and briefing"], ["10:30", "Forest walk"], ["11:30", "Lunch"], ["13:00", "Horse or ATV"], ["13:45", "Creative workshop"], ["15:00", "Fruit break, then free time"], ["16:00", "Finish and return to your resort"]],
+        includes: [...VENUE_INCL, "Lunch and fruit", "One ride", "Workshop materials", "Insurance as listed by the venue"],
+        ask: "Hello GoVietStay, I am interested in the Ho Tram forest adventure and creative workshop (horse or ATV). Our date, group size, ages and hotel are:",
+      },
+      {
+        code: "HT-ACTIVITY05", title: "Full Forest Adventure", duration: "Full day, about 10:00–15:15 on site", format: PRIVATE_CAR, status: "quote",
+        summary: "For travelers who want both: 30 minutes on horseback AND 30 minutes on an ATV.",
+        timeline: [["10:00", "Arrival and briefing"], ["10:30", "Forest walk"], ["11:30", "Lunch"], ["13:00", "Horse, 30 minutes"], ["14:00", "ATV, 30 minutes"], ["14:45", "Fruit, then free time"], ["15:15", "Finish and return to your resort"]],
+        includes: [...VENUE_INCL, "Lunch and fruit", "Horse and ATV", "Insurance as listed by the venue"],
+        ask: "Hello GoVietStay, I am interested in the Full Forest Adventure (horse and ATV). Riders' ages, heights and weights, our date and hotel are:",
+      },
+      {
+        code: "HT-ACTIVITY06", title: "Full Forest Adventure with Day Camp", duration: "Full day, about 08:30–16:00 on site", format: PRIVATE_CAR, status: "quote",
+        summary: "The full adventure with both rides, plus a tent at the campsite to rest between activities. A day camp, not an overnight stay.",
+        includes: [...VENUE_INCL, "Lunch and fruit", "Horse and ATV", "Tent for daytime rest", "Insurance as listed by the venue"],
+        ask: "Hello GoVietStay, I am interested in the Full Forest Adventure with Day Camp. Riders' ages, heights and weights, our date and hotel are:",
+      },
+    ],
+  },
+  {
+    id: "forest-camping",
+    title: "Forest camping, 2 days and 1 night",
+    lead: "We confirm tent sizes, bathrooms, insects and weather for your date before you decide.",
+    items: [
+      {
+        code: "HT-CAMP01", title: "Forest Camp and BBQ", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        summary: "Walk the forest, help set up camp, share a barbecue dinner and an outdoor movie if conditions allow, and sleep in a tent.",
+        timeline: [["Day 1, around 13:45", "Arrival, forest walk, camp setup"], ["Evening", "BBQ dinner, outdoor movie if possible"], ["Day 2", "Breakfast and venue activities"], ["Around 10:00", "Pack up and return to your resort"]],
+        includes: [...VENUE_INCL, "Tent", "BBQ dinner and breakfast"],
+        excludes: ["Resort room", "Horse and ATV"],
+        ask: "Hello GoVietStay, I am interested in Ho Tram forest camping and BBQ. Our dates, group size, children's ages and hotel are:",
+      },
+      {
+        code: "HT-CAMP02", title: "Forest Camp with Adventure", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        summary: "The camp and BBQ, plus one ride.",
+        choose: "Choose one: 15 minutes on an ATV OR 20 minutes on horseback.",
+        includes: [...VENUE_INCL, "Tent", "BBQ dinner and breakfast", "One ride"],
+        ask: "Hello GoVietStay, I am interested in Ho Tram forest camping with one ride. Our dates, group size, ages and hotel are:",
+      },
+      {
+        code: "HT-CAMP03", title: "Forest Adventure Overnight", duration: "2 days, 1 night", format: PRIVATE_CAR, status: "quote",
+        summary: "Our fullest camp: three meals and both rides, horse and ATV, 30 minutes each.",
+        includes: [...VENUE_INCL, "Tent", "Three meals", "Horse and ATV"],
+        ask: "Hello GoVietStay, I am interested in the Ho Tram forest adventure overnight. Our dates, group size, ages and hotel are:",
+      },
+    ],
+  },
+  {
+    id: "forest-groups",
+    title: "Groups of 15 or more",
+    lead: "Quote only; the venue confirms the schedule, capacity and guide language for your date.",
+    items: [
+      {
+        code: "HT-TEAM", title: "Ho Tram Forest Team Day", duration: "About 09:00–14:00", format: "Group transfer from your Ho Tram resort", status: "quote",
+        summary: "Easy, safe team games among the trees, such as a clue hunt or relay, planned around your group's abilities, with rest time and a group lunch.",
+        includes: ["Group transfer", "Venue entry and team games", "Group lunch (booked at least 48 hours ahead)"],
+        ask: "Hello GoVietStay, I would like a quote for a Ho Tram forest team day. Group size, date and hotel are:",
+      },
+      {
+        code: "HT-CAMP04", title: "Team Forest Camp", duration: "2 days, 1 night", format: "Group transfer from your Ho Tram resort", status: "quote",
+        summary: "A forest walk, team building, meals and a night in tents for companies, families and friends traveling together.",
+        ask: "Hello GoVietStay, I would like a quote for a Ho Tram team forest camp. Group size, dates and hotel are:",
+      },
+    ],
+  },
+  {
+    id: "coast-hike",
+    title: "Reserve and coast",
+    lead: "Outings we only run with an authorized guide or a licensed operator.",
+    items: [
+      {
+        code: "HT-TAMBO", title: "Guided Tam Bo forest hike", duration: "Morning", format: "Private car; reserve-authorized guide", status: "quote",
+        summary: "A morning hike in the Binh Chau–Phuoc Buu Nature Reserve toward Tam Bo, a low forested peak. We confirm the route, length and difficulty before quoting.",
+        ask: "Hello GoVietStay, I am interested in a guided Tam Bo forest hike near Ho Tram. Our date, group size, fitness level and hotel are:",
+      },
+      {
+        code: "HT-WATERFALL", title: "Waterfall and riverside picnic", duration: "In preparation", format: "Not open for booking yet", status: "hold",
+        summary: "A countryside picnic by a waterfall inland from Ho Tram. We are still confirming the exact site, access and safe swimming area.",
+        ask: "Hello GoVietStay, please tell me when the Ho Tram waterfall picnic opens. Our travel dates are:",
+      },
+      {
+        code: "HT-FISHING", title: "Before-dawn sea fishing", duration: "In preparation", format: "Not open for booking yet", status: "hold",
+        summary: "We will only offer sea fishing on a boat licensed to carry visitors, with insurance and life jackets confirmed. Until then, see the Binh Chau fishing port at sunrise from the shore.",
+        ask: "Hello GoVietStay, I am interested in the Binh Chau fishing port at sunrise. Our date, group size and hotel are:",
+      },
+    ],
+  },
+];
