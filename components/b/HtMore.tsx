@@ -1,10 +1,10 @@
 import "./HtMore.css";
-// New Ho Tram experiences on request (Cicada forest family, Tam Bo hike, licensed fishing, golf day).
+// New Ho Tram experiences on request (Cicada forest family, Tam Bo hike, licensed fishing, golf day, scenic helicopter flight).
 // Quote first: no price is published until GoVietStay confirms it with the venue for the guest's date.
 // Source: ops-hub release-gates/en-2027/hotram-cicada (24 Dec 2026). Photos: Wikimedia Commons, CC0.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
-type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string };
+type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string };
 
 const cards: Card[] = [
   { n: "01", time: "About 4–5 hours", title: "Forest discovery and a local lunch",
@@ -31,6 +31,11 @@ const cards: Card[] = [
   { n: "08", time: "Full day", title: "The Bluffs golf, seafood and hot springs",
     body: "18 holes at The Bluffs, a local seafood lunch, the coastal road toward Ho Coc and Binh Chau's mineral pools before your ride back. Tee time on request.",
     ask: "", href: "/golf-and-resort-planning#bluffs-golf-day", cta: "See the golf day" },
+  // Scenic helicopter flights (ops-hub #16 8056940610, 25/12): flights depart from and return to Vung Tau Airport
+  // (VinaGroup / Ho Chi Minh City Press Center, checked 25/12). Quote only: no price until the operator confirms.
+  { n: "09", id: "helicopter-flights", time: "Flight about 40 minutes", title: "The Ho Tram coastline from above",
+    body: "A scenic helicopter flight from Vung Tau Airport along the Long Hai–Ho Tram coast, with our private car from your resort to the airport and back, and a seafood lunch on the way if you like. Other routes fly over Vung Tau, the Can Gio mangroves or the Saigon skyline. The flight starts and ends at Vung Tau Airport; it is not a helicopter transfer to Ho Tram. Flight days, minimum passenger numbers and weather decide what is possible, so we check availability and the full price with the operator before you book. Passengers bring a passport, are weighed with their hand luggage and answer basic health questions; tell us about anyone with mobility or health needs.",
+    ask: "Hello GoVietStay, I would like to check scenic helicopter flight availability from Vung Tau Airport. Our preferred route, dates, number of passengers and Ho Tram hotel are:", cta: "Request flight availability" },
 ];
 
 export default function HtMore() {
@@ -51,7 +56,7 @@ export default function HtMore() {
       </figure>
       <div className="HoTram_grid">
         {cards.map((c) => (
-          <article className="HoTram_card" key={c.n}>
+          <article className="HoTram_card" key={c.n} id={c.id}>
             <div className="HoTram_cardTop"><span>{c.n}</span><small>{c.time}</small></div>
             <h3>{c.title}</h3>
             <p>{c.body}</p>
