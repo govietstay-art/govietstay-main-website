@@ -19,8 +19,8 @@
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?Ho%20Tram%20night%20market(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ho%20Tram%20night%20market[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\1<img src=\"binh-chau-market.webp\" alt=\"Binh Chau day market in Xuyen Moc, 2013\"\\2Binh Chau Market\\3<a href=\"https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_B%C3%ACnh_Ch%C3%A2u.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Bùi Thụy Đào Nguyên, Wikimedia Commons</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 3.0</a>, cropped and resized",
     "all"
    ]
   ]
@@ -82,13 +82,13 @@
     "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?vietnamtourism\\.vn/imguploads(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*vietnamtourism\\.vn/imguploads[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\1<img src=\"ho-coc-lagoon-sandbar-2024.webp\" alt=\"Sandbar and lagoon at Ho Coc beach near Ho Tram\"\\2Ocean\\3<a href=\"https://commons.wikimedia.org/wiki/File:Doi_c%C3%A1t_ven_bi%E1%BB%83n_H%E1%BB%93_C%E1%BB%91c,_th%C3%A1ng_11-2024.png\" target=\"_blank\" rel=\"noreferrer\">Photo · Hoang1708, Wikimedia Commons</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized",
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?minera\\.vn/static(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*minera\\.vn/static[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\1<img src=\"binh-chau-hot-springs-crop.webp\" alt=\"The Binh Chau hot spring area in 2013\"\\2Binh Chau hot springs (2013)\\3<a href=\"https://commons.wikimedia.org/wiki/File:Su%E1%BB%91i_kho%C3%A1ng_n%C3%B3ng_B%C3%ACnh_Ch%C3%A2u.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Bùi Thụy Đào Nguyên, Wikimedia Commons</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 3.0</a>, cropped and resized",
     "all"
    ]
   ]
@@ -167,8 +167,8 @@
     "all"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?Ang%20HT%20Destination%20%283%29(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ang%20HT%20Destination%20%283%29[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\1<img src=\"ho-coc-beach-rocks-2013.webp\" alt=\"Rocks and sea at Ho Coc beach near Ho Tram\"\\2Hidden Coast\\3<a href=\"https://commons.wikimedia.org/wiki/File:Bi%E1%BB%83n_%E1%BB%9F_H%E1%BB%93_C%C3%B3c.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Bùi Thụy Đào Nguyên, Wikimedia Commons</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 3.0</a>, resized",
     "all"
    ]
   ]
@@ -188,8 +188,8 @@
     "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
    ],
    [
-    "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?AN%20HT%20Banner%20%284%29(?:(?!</figure>).)*?</figure>",
-    "",
+    "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*AN%20HT%20Banner%20%284%29[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
+    "\\1<img src=\"ho-tram-hamptons-pier-close.webp\" alt=\"The Hamptons sea-view pier on Ho Tram beach\"\\2Easy Coast\\3<a href=\"https://commons.wikimedia.org/wiki/File:Views_from_beach_near_Hamptons_Pier_-54199.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ],
    [
