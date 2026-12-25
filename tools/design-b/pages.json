@@ -20,6 +20,10 @@
    [
     "<span>child, by height policy</span>",
     "<span>child, by height policy · ≈ 54 USD</span>"
+   ],
+   [
+    "official\\ instructions\\.</div></details>",
+    "official instructions.</div></details><details><summary>Is Ba Na Hills manageable for older travelers?</summary><div class=\"body\">The cable car covers the mountain ascent, but there are stairs, slopes, queues and walking between attractions. Tell us about mobility needs before booking so we can confirm a suitable option; a private tour can be requested separately.</div></details>"
    ]
   ],
   "skip": [
@@ -35,6 +39,10 @@
    [
     "(<!--slot:book-->)",
     "<p class=\"caption\">Trusted local support: <a href=\"mailto:booking@govietstay.com\">booking@govietstay.com</a> · <a href=\"tel:+84937762607\">+84 937 762 607</a></p>\\1"
+   ],
+   [
+    "The\\ visibility\\ of\\ Hai\\ Van\\ Pass\\ is\\ never\\ guaranteed\\.</div></details>",
+    "The visibility of Hai Van Pass is never guaranteed.</div></details><details><summary>Traveling between hotels with large suitcases?</summary><div class=\"body\">Tell us the number and size of your bags before booking. We can check rail luggage arrangements or quote a separate vehicle for the bags if needed.</div></details>"
    ]
   ],
   "skip": [
@@ -61,6 +69,10 @@
    [
     "<b>Ryan</b></div>",
     "<b>Ryan</b> · <a class=\"go\" href=\"https://www.govietstay.com/tour/hoi-an-coconut-forest/reviews/ryan.png\" target=\"_blank\" rel=\"noreferrer\">View original</a></div>"
+   ],
+   [
+    "It\\ is\\ optional,\\ and\\ you\\ can\\ say\\ no\\.</div>",
+    "It is optional, and you can say no. If your group prefers a calmer basket-boat experience, request gentle rowing without spinning when you inquire. We will confirm the available arrangement and appropriate safety equipment before booking.</div>"
    ]
   ]
  },
@@ -89,6 +101,10 @@
    [
     "child\\ rates,\\ pickup,\\ holiday\\ surcharges\\ and\\ availability\\ are\\ confirmed\\ before\\ payment\\.</p>",
     "child rates, pickup, holiday surcharges and availability are confirmed before payment.</p><p class=\"lead\" style=\"margin-top:var(--s3)\"><b>Boat day or land day?</b> The sea is generally calmer from November to April, which suits the island and boat trips. On a windy or rainy day, a land tour of the south or north of the island, or an evening in Sunset Town, is the better choice. We check the weather and your group's comfort before we confirm a tour and send any deposit link.</p>"
+   ],
+   [
+    "<li>Public\\ holidays/Tet\\ may\\ have\\ a\\ surcharge\\ and\\ separate\\ availability\\.</li>",
+    "<li>Public holidays/Tet may have a surcharge and separate availability.</li><li>Check the exact pickup time and whether lunch, snorkeling equipment and towels are included in your chosen tour before confirming; the details vary by program.</li>"
    ]
   ],
   "skip": [
@@ -103,6 +119,10 @@
    [
     "<form class=\"bform\" onsubmit=\"return false\".*?</form>",
     "<!--slot:book-->"
+   ],
+   [
+    "dinner\\ and\\ the\\ current\\ show\\ schedule\\.</p></div></div>",
+    "dinner and the current show schedule.</p></div></div><p class=\"caption\" style=\"margin-top:var(--s3)\">A possible south-island day pairs a beach or local farm visit with a seafood lunch and Sunset Town; a private sea day can favor fewer snorkeling stops and longer breaks if the weather allows. We confirm route, meal and vessel details for your date.</p>"
    ]
   ]
  },
@@ -434,7 +454,13 @@
   "name": "BDaNangItinerary4Days",
   "mock": "travel/da-nang-itinerary-4-days.html",
   "route": "/travel/da-nang-itinerary-4-days",
-  "group": "eng"
+  "group": "eng",
+  "edits": [
+   [
+    "<p\\ class=\"ans\">Plan\\ 4\\ days\\ in\\ Da\\ Nang\\ by\\ area\\ instead\\ of\\ crossing\\ the\\ city\\ every\\ day:\\ one\\ day\\ for\\ Ba\\ Na\\ Hills\\ and\\ the\\ Golden\\ Bridge,\\ one\\ for\\ the\\ Marble\\ Mountains\\ and\\ an\\ evening\\ in\\ Hoi\\ An,\\ one\\ for\\ Hue\\ by\\ road\\ or\\ by\\ train,\\ and\\ one\\ flexible\\ beach,\\ food\\ or\\ departure\\ day\\.\\ Keep\\ Cham\\ Island\\ as\\ a\\ weather\\-permitting\\ extra\\.</p>",
+    "<p class=\"ans\">For a four-day trip including arrival and departure, keep Day 1 easy, spend Day 2 at Ba Na Hills, Day 3 in Hoi An, and protect Day 4 for your flight. Swap a full excursion for Hue if heritage matters more, or add another night to do both. Keep boat days flexible around sea conditions.</p>"
+   ]
+  ]
  },
  {
   "name": "BDaNangMassageGuide",
