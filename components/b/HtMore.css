@@ -44,3 +44,12 @@
 .gvsb .htm-item .HoTram_secondary{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px}
 @media(max-width:900px){.gvsb .htm-sig{grid-template-columns:1fr}.gvsb .htm-groups{grid-template-columns:1fr}}
 @media(max-width:400px){.gvsb .htm-sigBody{padding:16px}.gvsb .htm-group{padding:16px}.gvsb .htm-sigBody h3{font-size:22px}}
+/* Round 2: equal visual frames, short card bodies */
+.gvsb .htm-sigVisual{overflow:hidden}
+.gvsb .htm-sigVisual img,.gvsb .htm-sigVisual .htm-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gvsb .htm-sigMore{margin:-6px 0 16px;border-top:1px solid rgba(8,37,29,.12)}
+.gvsb .htm-sigMore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--green);list-style:none}
+.gvsb .htm-sigMore summary::-webkit-details-marker{display:none}
+.gvsb .htm-sigMore summary::after{content:"+";margin-left:auto;font-size:20px}
+.gvsb .htm-sigMore[open] summary::after{content:"–"}
+.gvsb .htm-sigMore p{font-size:14px;margin:0 0 6px}

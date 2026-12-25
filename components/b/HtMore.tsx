@@ -7,7 +7,7 @@ import "./HtMore.css";
 // photo yet, so their cards use a drawn frame; no supplier or brochure photos.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
-type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string };
+type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string; more?: string };
 
 const cards: Card[] = [
   { n: "01", time: "About 4–5 hours", title: "Forest discovery and a local lunch",
@@ -37,7 +37,8 @@ const cards: Card[] = [
   // Scenic helicopter flights (ops-hub #16 8056940610, 25/12): flights depart from and return to Vung Tau Airport
   // (VinaGroup / Ho Chi Minh City Press Center, checked 25/12). Quote only: no price until the operator confirms.
   { n: "09", id: "helicopter-flights", time: "Flight about 40 minutes", title: "The Ho Tram coastline from above",
-    body: "A scenic helicopter flight from Vung Tau Airport along the Long Hai–Ho Tram coast, with our private car from your resort to the airport and back, and a seafood lunch on the way if you like. Other routes fly over Vung Tau, the Can Gio mangroves or the Saigon skyline. The flight starts and ends at Vung Tau Airport; it is not a helicopter transfer to Ho Tram. Flight days, minimum passenger numbers and weather decide what is possible, so we check availability and the full price with the operator before you book. Passengers bring a passport, are weighed with their hand luggage and answer basic health questions; tell us about anyone with mobility or health needs.",
+    body: "A scenic helicopter flight from Vung Tau Airport along the Long Hai–Ho Tram coast, with our private car from your resort and back. The flight starts and ends at Vung Tau Airport. Flight days depend on weather and seats.",
+    more: "This is not a helicopter transfer to Ho Tram. Other routes fly over Vung Tau, the Can Gio mangroves or the Saigon skyline. Minimum passenger numbers apply, and we check availability and the full price with the operator before you book. Passengers bring a passport, are weighed with their hand luggage and answer basic health questions; tell us about anyone with mobility or health needs.",
     ask: "Hello GoVietStay, I would like to check scenic helicopter flight availability from Vung Tau Airport. Our preferred route, dates, number of passengers and Ho Tram hotel are:", cta: "Request flight availability" },
 ];
 
@@ -49,7 +50,8 @@ const signature: Sig[] = [
   { c: byN("01"), kicker: "Nature & family",
     img: { src: "/b/sat/hotram/ht-forest.webp", alt: "Coastal forest near Ho Tram", credit: "Ho Tram coastal forest · Photo: GoVietStay" } },
   { c: byN("08"), kicker: "Golf & slow coast", art: "golf" },
-  { c: byN("09"), kicker: "Premium · quote only", art: "heli" },
+  { c: byN("09"), kicker: "Premium · quote only",
+    img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coastline, not a photo from the flight · Photo: GoVietStay" } },
 ];
 
 const groups: { title: string; lead: string; ns: string[] }[] = [
@@ -97,7 +99,7 @@ export default function HtMore() {
             <figure className="htm-sigVisual">
               {img ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={img.src} alt={img.alt} width={1147} height={860} loading="lazy" />
+                <img src={img.src} alt={img.alt} loading="lazy" />
               ) : (
                 <Art kind={art!} />
               )}
@@ -107,6 +109,12 @@ export default function HtMore() {
               <p className="htm-sigMeta"><span>{kicker}</span><span>{c.time}</span></p>
               <h3>{c.title}</h3>
               <p>{c.body}</p>
+              {c.more && (
+                <details className="htm-sigMore">
+                  <summary>Conditions and other routes</summary>
+                  <p>{c.more}</p>
+                </details>
+              )}
               <a className="HoTram_primary" {...link(c)}>{c.cta ?? "Ask for a quote"}</a>
             </div>
           </article>
