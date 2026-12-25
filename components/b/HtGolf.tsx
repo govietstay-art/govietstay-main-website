@@ -41,7 +41,7 @@ export default function HtGolf() {
       <div className="htm-faq">
         <h3>Golf questions</h3>
         <dl>
-          <dt>How much does it cost?</dt><dd>Course fees change by weekday, weekend and holiday, so we quote the full day in VND (USD for reference) once you send your date and number of golfers.</dd>
+          <dt>How much does it cost?</dt><dd>Course fees change by weekday, weekend and holiday, so we quote the full day in VND (USD for reference) once you send your date and number of golfers. Published 2026 course rates apply only through December 31, 2026; for 2027 dates we confirm current fees and holiday rules in your quote before any deposit.</dd>
           <dt>Can a non-golfer come?</dt><dd>Yes. They join lunch, the coastal drive and the pools; we can plan a separate forest or resort morning for them while you play.</dd>
           <dt>Will we play as our own group?</dt><dd>Groups of 1–4 golfers are ideal. Two or three players may be paired with others unless the course confirms otherwise.</dd>
         </dl>

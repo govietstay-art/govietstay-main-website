@@ -7,7 +7,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -15,7 +15,7 @@
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Phuoc%20Hai%20Fishing%20Town[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>[^<]*</b>)<a [^>]*>[^<]*</a>",
-    "\\1<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo \u00b7 Syced, Wikimedia Commons, CC0</a>",
+    "\\1<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ],
    [
@@ -33,7 +33,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -54,7 +54,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -75,7 +75,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -101,7 +101,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -122,7 +122,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -136,6 +136,10 @@
     "https://images\\.pexels\\.com/photos/(?:31768446|31768450)/pexels-photo-(?:31768446|31768450)\\.jpeg\\?[^\"]*",
     "ht-beach.webp",
     "all"
+   ],
+   [
+    "<p>Further\\ information\\ ·\\ <a\\ href=\"https://thebluffshotram\\.com/rates/\">The\\ Bluffs</a></p>",
+    "<p>Further information · <a href=\"https://thegrandhotram.com/\">The Grand Ho Tram (The Bluffs course and resort)</a></p>"
    ]
   ]
  },
@@ -147,7 +151,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -155,11 +159,11 @@
    ],
    [
     "(<section class=\"HoTram_faq\">)",
-    "<section class=\"HoTram_tours\" aria-labelledby=\"more-forest-title\"><div class=\"HoTram_sectionHead\"><p>MORE FOREST DAYS</p><h2 id=\"more-forest-title\">Forest adventures and local flavors near Ho Tram</h2></div><p>Cicada discovery with lunch, ATV and horse rides, tree planting, camping with a barbecue, team days, the Tam Bo hike and a sunrise visit to the Binh Chau fishing port. Each one is planned on request and quoted before you pay.</p><p><a class=\"go\" href=\"https://hotram.govietstay.com/#forest-adventures\">See the forest days \u2192</a></p></section>\\1"
+    "<section class=\"HoTram_tours\" aria-labelledby=\"more-forest-title\"><div class=\"HoTram_sectionHead\"><p>MORE FOREST DAYS</p><h2 id=\"more-forest-title\">Forest adventures and local flavors near Ho Tram</h2></div><p>Cicada discovery with lunch, ATV and horse rides, tree planting, camping with a barbecue, team days, the Tam Bo hike and a sunrise visit to the Binh Chau fishing port. Each one is planned on request and quoted before you pay.</p><p><a class=\"go\" href=\"https://hotram.govietstay.com/#forest-adventures\">See the forest days →</a></p></section>\\1"
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ang%20HT%20Destination%20%284%29[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>[^<]*</b>)<a [^>]*>[^<]*</a>",
-    "\\1<img src=\"binh-chau-forest-trail.webp\" alt=\"A forest path in the Binh Chau\u2013Phuoc Buu Nature Reserve\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:November_2024,_Binh_Chau_-_Phuoc_Buu_nature_reserve,_along_South_of_central_road_25.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo \u00b7 Syced, Wikimedia Commons, CC0</a>",
+    "\\1<img src=\"binh-chau-forest-trail.webp\" alt=\"A forest path in the Binh Chau–Phuoc Buu Nature Reserve\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:November_2024,_Binh_Chau_-_Phuoc_Buu_nature_reserve,_along_South_of_central_road_25.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ],
    [
@@ -177,7 +181,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -203,7 +207,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -220,7 +224,11 @@
    ],
    [
     "<img src=\"https://images\\.pexels\\.com/photos/10017046/[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_homeGalleryImage\"/></div><figcaption>)Local Fishing Life</figcaption>",
-    "<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\1Local Fishing Life \u00b7 <a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo: Syced, CC0</a></figcaption>"
+    "<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\1Local Fishing Life · <a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo: Syced, CC0</a></figcaption>"
+   ],
+   [
+    "<details><summary>How\\ do\\ I\\ get\\ the\\ right\\ quote\\ quickly\\?</summary>",
+    "<details><summary>Is there anything to do outside the resorts?</summary><p>Yes. Ho Tram is built around its resorts, but there is local life close by: an early-morning fishing port, Ho Coc beach and its coastal forest, the Binh Chau mineral springs, forest activities at Cicada and golf at The Bluffs. We can arrange a private car between them.</p></details><details><summary>Is it safe to swim at Ho Tram beaches?</summary><p>Swim only where and when your resort or lifeguards say it is safe, follow any flags and staff instructions, and stay out of rough seas, late in the day or after drinking. Conditions change, so check locally on the day.</p></details><details><summary>How do I get the right quote quickly?</summary>"
    ]
   ]
  },
@@ -232,7 +240,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -256,7 +264,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -277,7 +285,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -307,7 +315,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -315,12 +323,12 @@
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Phuoc%20Hai%20Fishing%20Town[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>[^<]*</b>)<a [^>]*>[^<]*</a>",
-    "\\1<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo \u00b7 Syced, Wikimedia Commons, CC0</a>",
+    "\\1<img src=\"ho-tram-fishing-beach.webp\" alt=\"Traditional basket boats on Ho Tram beach\"\\2<a href=\"https://commons.wikimedia.org/wiki/File:Ho_Tram_beach_between_Charm_Resort_and_Novaworld_-98170.jpeg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
     "all"
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*AN%20HT%20Banner%20%284%29[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>[^<]*</b>)<a [^>]*>[^<]*</a>",
-    "\\1<img src=\"ht-beach.webp\" alt=\"The beach at Ho Tram from above\"\\2<a href=\"https://hotram.govietstay.com/\" target=\"_blank\" rel=\"noreferrer\">Photo \u00b7 GoVietStay</a>",
+    "\\1<img src=\"ht-beach.webp\" alt=\"The beach at Ho Tram from above\"\\2<a href=\"https://hotram.govietstay.com/\" target=\"_blank\" rel=\"noreferrer\">Photo · GoVietStay</a>",
     "all"
    ],
    [
@@ -338,7 +346,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",
@@ -362,7 +370,7 @@
   "edits": [
    [
     "(<img [^>]*class=\"HoTram_brandLogo\"/>)",
-    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram \u00b7 trusted local support</small></span>"
+    "\\1<span class=\"b-word\">GoVietStay<small>Ho Tram · trusted local support</small></span>"
    ],
    [
     "<nav class=\"HoTram_languages\" aria-label=\"Languages\">(.*?)</nav>",

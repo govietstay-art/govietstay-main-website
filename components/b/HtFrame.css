@@ -20,7 +20,7 @@
 /* Help button like the B home page: one blue "GoVietStay Assistant" Telegram pill ("Chat 24/7" on phones).
    WhatsApp stays in the header ("Ask a local"). While the hero is on screen the pill waits (b-hero-in). */
 .gvsb .HoTram_contactFloat{width:auto!important;right:16px!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;display:block!important;transition:opacity .25s ease,transform .25s ease}
-.gvsb .HoTram_floatWa{display:none!important}
+
 .gvsb .HoTram_floatTg{display:flex!important;align-items:center;gap:10px;width:auto!important;min-height:0!important;flex:none!important;background:#1676a3!important;color:#fff!important;border-radius:999px!important;padding:8px 14px 8px 8px!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:14px;font-weight:700}
 .gvsb .HoTram_floatTg svg{width:34px;height:34px;padding:7px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
 .gvsb .HoTram_floatTg span{font-size:0;line-height:1.25;white-space:nowrap}
@@ -52,3 +52,10 @@
 .gvsb .HoTram_factBox p{opacity:1!important;color:#4f5f55!important;border-top-color:#e8dcc6!important}
 .gvsb .HoTram_budget label{border-color:#e8dcc6!important}
 .gvsb .HoTram_budget input,.gvsb .HoTram_budget select{border-color:#cdbf9f!important;background:#fff!important;color:#1e2a22!important}
+/* 25/12: keep a WhatsApp way in always in view (header "Ask a local" scrolls away on phones), as on the
+   southern satellites: a round WhatsApp button left of the "Chat 24/7" pill. Both stay at least 44 px tall. */
+.gvsb .HoTram_contactFloat{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:8px!important}
+.gvsb .HoTram_contactFloat .HoTram_floatWa{position:static!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#1f8a4c!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(8,37,29,.22)}
+.gvsb .HoTram_floatWa svg{width:24px!important;height:24px!important}
+.gvsb .HoTram_floatWa span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+@media(max-width:767px){.gvsb .HoTram_floatTg{min-height:44px!important}.gvsb .HoTram_floatTg svg{width:34px!important;height:34px!important;padding:7px!important}}
