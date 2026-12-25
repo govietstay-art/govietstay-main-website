@@ -72,7 +72,6 @@ function Detail({ it }: { it: Item }) {
                 <figure key={f}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/b/sat/hotram/cicada/${f}.webp`} alt={CICADA_ALT[f]} loading="lazy" />
-                  <figcaption>Photo: Cicada</figcaption>
                 </figure>
               ))}
             </div>
@@ -180,6 +179,7 @@ export default function HtMore() {
           </div>
         ))}
       </div>
+      <p className="htm-photoNote">Photos inside the packages: Cicada Ho Tram.</p>
       <div className="HoTram_grid htm-who" aria-label="Trips for two kinds of travelers">
         <article className="HoTram_card">
           <div className="HoTram_cardTop"><span>For your parents</span><small>3 days, 2 nights</small></div>
