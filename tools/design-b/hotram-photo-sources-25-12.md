@@ -28,3 +28,20 @@ Giấy phép và tác giả đọc trực tiếp từ trang gốc trên Wikimedi
 - Views from beach near Hamptons Pier -41123: có ống chắn cát chiếm giữa ảnh.
 - Views from beach near Hamptons Pier -54910: dính dãy nhà tắm và bảng hiệu.
 - Suối khoáng nóng Bình Châu, bản không cắt: tượng voi, cá heo và người tắm; chỉ giữ bản cắt.
+
+## Cicada Ho Tram package photos (catalog on /ho-tram, commits 54b0661, c8d7789)
+
+Source: the Cicada Ho Tram 2026 service brochure (PDF) that David Tran (GoVietStay owner) shared on 24/12/2026; the 12 photos were extracted unchanged in ops-hub a4af01c (`release-gates/en-2027/hotram-cicada/photos/`).
+Permission to publish: David Tran, GoVietStay main chat, 25/12/2026 22:50 ICT, answering "Ảnh Cicada: họ đã cho đăng công khai chưa?": "3. công khai". Credit shown once under the catalog: "Photos inside the packages: Cicada Ho Tram."
+
+| File | Used in | Note |
+|---|---|---|
+| forest-lake | HT-NATURE, HT-NATURE-LUNCH, HT-ACTIVITY07 | no people |
+| mini-farm-deer, mini-farm-rabbit | HT-NATURE | animals only |
+| hiking-gear | HT-TREE | no people |
+| forest-horseback | HT-HORSE15, HT-ACTIVITY07/05/06, HT-CAMP02/03 | one rider, face covered by a mask |
+| local-vietnamese-meal, outdoor-bbq | NATURE-LUNCH, ACTIVITY05/06, CAMP01/03 | food only |
+| tent-view | HT-ACTIVITY06 | two people from behind |
+| forest-camping | HT-CAMP01/02/03/04 | tents, no people |
+| team-activity | HT-TEAM, HT-CAMP04 | group from a distance, faces small; QA to confirm |
+| guided-forest-walk, forest-atv | not used | guests' and children's faces clearly visible |
