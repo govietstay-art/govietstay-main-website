@@ -6,12 +6,10 @@
  * requested later from Payment Center, after GoVietStay confirms seats and price.
  */
 import type { EnTour, EnTourOption } from "./enTourCatalog";
-import { requestFingerprint } from "./bookingRequestId";
 import { isBookableDate, isCalendarDate } from "./tourDate";
 
 export const MAX_GUESTS = 40; // same rule as gvs_submit_public_inquiry: adults + children 1..40
 export const DEPOSIT_RATE = 0.3;
-export const DEDUPE_WINDOW_MS = 30 * 60 * 1000;
 
 export const clampCount = (v: unknown) => Math.max(0, Math.min(MAX_GUESTS, Math.floor(Number(v) || 0)));
 export const vnd = (v: number) => new Intl.NumberFormat("en-US").format(v) + " VND";
@@ -77,12 +75,4 @@ export function buildInquiryPayload(tour: EnTour, input: FormInput, sourcePage: 
     tour_date: input.tourDate, adults, children, hotel: (input.hotel || "").trim(),
     details: lines.join("\n").slice(0, 2000), language: input.language || "en", website: input.website || "",
   };
-}
-
-/**
- * Exactly the same details = same request. A changed option, hotel, pickup or child age is a new
- * request and must reach the team, so the key covers the whole payload.
- */
-export function dedupeKey(p: ReturnType<typeof buildInquiryPayload>) {
-  return "gvs-en-req|" + requestFingerprint({ ...p, whatsapp: p.whatsapp.replace(/\D/g, "") });
 }
