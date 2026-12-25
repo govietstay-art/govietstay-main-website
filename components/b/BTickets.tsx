@@ -12,7 +12,7 @@ import {
 
 type Form = Record<"fullName" | "whatsapp" | "email" | "travelDate" | "adults" | "children" | "hotel" | "pickupLocation" | "specialRequest", string>;
 // Guests see the listed (gate) price only; no GoVietStay discount line (Thang 25/12 22:50: "bỏ câu giảm 20 ngàn đi").
-// Tickets without a listed price keep the one price we have. lib/homeTickets.ts data is unchanged.
+// Tickets without a listed gate price show our own price, labelled "GoVietStay price". lib/homeTickets.ts is unchanged.
 const listed = (p: TicketPackage) => p.officialPrice ?? p.govietstayPrice;
 
 const empty: Form = { fullName: "", whatsapp: "", email: "", travelDate: "", adults: "", children: "", hotel: "", pickupLocation: "", specialRequest: "" };
@@ -83,7 +83,7 @@ export default function BTickets() {
                     <tr key={p.name}>
                       <th>{p.name}{p.details ? <small>{p.details}</small> : null}</th>
                       <td>
-                        {listed(p) > 0 ? (<><b>{formatTicketVND(listed(p))}</b><small>≈ {formatTicketUSD(listed(p))} USD, for reference</small></>) : "Contact for latest price"}
+                        {listed(p) > 0 ? (<><b>{formatTicketVND(listed(p))}</b><small>≈ {formatTicketUSD(listed(p))} USD, for reference{p.officialPrice ? "" : " · GoVietStay price, no listed gate price"}</small></>) : "Contact for latest price"}
                       </td>
                     </tr>
                   ))}
@@ -102,10 +102,10 @@ export default function BTickets() {
                 <label className="full"><span>Special requests</span>
                   <textarea name="specialRequest" rows={3} value={form.specialRequest} placeholder="Ticket type, preferred time, car transfer, children's height…" onChange={(e) => setForm({ ...form, specialRequest: e.target.value })} />
                 </label>
-                <button type="submit" className="cta">Send on WhatsApp</button>
+                <button type="submit" className="cta wa">Send on WhatsApp</button>
               </form>
             ) : (
-              <button type="button" className="cta" onClick={() => setAsking(true)}>Book this ticket</button>
+              <button type="button" className="cta wa" onClick={() => setAsking(true)}>Book this ticket</button>
             )}
           </div>
         </div>
