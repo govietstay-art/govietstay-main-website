@@ -93,3 +93,12 @@
  .gvsb .htm-time b,.gvsb .htm-time span{overflow-wrap:normal;word-break:normal}
  .gvsb .htm-groupFig img{height:150px}
 }
+/* Parents card: sample 2–3 day plan (ops-hub #16 8058698100) */
+.gvsb .htm-plan{margin:4px 0 18px;border-top:1px solid rgba(8,37,29,.12)}
+.gvsb .htm-plan summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--green);list-style:none}
+.gvsb .htm-plan summary::-webkit-details-marker{display:none}
+.gvsb .htm-plan summary::after{content:"+";margin-left:auto;font-size:20px}
+.gvsb .htm-plan[open] summary::after{content:"–"}
+.gvsb .htm-plan ol{margin:0 0 10px;padding-left:20px;display:grid;gap:8px}
+.gvsb .htm-plan li,.gvsb .htm-plan p{font-size:16px;line-height:1.55;color:#33493f}
+.gvsb .htm-plan p{margin:0 0 6px}

@@ -8,11 +8,12 @@ import { catalog, type Item } from "./htCatalog";
 // no supplier or brochure photos.
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
-type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string; more?: string };
+type Card = { n: string; time: string; title: string; body: string; ask: string; href?: string; cta?: string; id?: string; more?: string; moreLabel?: string };
 
 const cards: Card[] = [
   { n: "01", time: "About 4–5 hours", title: "Forest discovery and a local lunch",
-    body: "A guided woodland walk at Cicada, a few kilometers inland from the resorts, with the mini farm, maze and pottery village, then a Vietnamese home-style lunch. A gentle day for families and anyone who wants a break from the beach. A shorter version works for limited mobility.",
+    body: "A guided woodland walk at Cicada, a few kilometers inland from the resorts, with the mini farm, maze and pottery village, then a Vietnamese home-style lunch. Best for families and small groups, with private pickup from your resort.",
+    more: "The guided trail is about 3–4 km; ask for shorter venue activities if you prefer less walking. Optional horseback or ATV rides depend on the venue's rider rules and availability. Tell us each child's age and height, any mobility or dietary needs, and we confirm the pace, guide language and price before any deposit.", moreLabel: "Walking, rides and children",
     ask: "Hello GoVietStay, I am interested in the Ho Tram forest discovery and local lunch. My date, group size, children's ages and hotel are:" },
   { n: "08", time: "Full day", title: "The Bluffs golf, seafood and hot springs",
     body: "18 holes at The Bluffs, a local seafood lunch, the coastal road toward Ho Coc and Binh Chau's mineral pools before your ride back. Tee time on request.",
@@ -120,7 +121,7 @@ export default function HtMore() {
               <p>{c.body}</p>
               {c.more && (
                 <details className="htm-sigMore">
-                  <summary>Conditions and other routes</summary>
+                  <summary>{c.moreLabel ?? "Conditions and other routes"}</summary>
                   <p>{c.more}</p>
                 </details>
               )}
@@ -150,6 +151,15 @@ export default function HtMore() {
           <div className="HoTram_cardTop"><span>For your parents</span><small>3 days, 2 nights</small></div>
           <h3>An unhurried Ho Tram trip for your parents</h3>
           <p>A private car from Ho Chi Minh City (roughly two to three hours), a calm beach morning, a seafood lunch and, if they like, the mineral pools at Binh Chau. We keep walking short, plan shade and rest stops, and can keep a birthday or anniversary surprise between you and us.</p>
+          <details className="htm-plan">
+            <summary>A sample 2–3 day plan</summary>
+            <ol>
+              <li><b>Day 1:</b> private car from Ho Chi Minh City, check in at your own hotel, then the beach and dinner if the weather suits.</li>
+              <li><b>Day 2:</b> gentle forest venue activities or a quiet resort day; the Binh Chau mineral pools if they are open that day. On a 2-day trip, the drive back follows.</li>
+              <li><b>Day 3:</b> breakfast, an optional local market stop, then the drive back.</li>
+            </ol>
+            <p>Your hotel is booked separately; we quote the private car and any activities.</p>
+          </details>
           <a className="HoTram_primary" href={WA("Hello GoVietStay, I would like to plan a relaxed Ho Tram trip for my parents. Their ages, how far they walk comfortably, our dates and any celebration are:")} target="_blank" rel="noreferrer" style={{ marginTop: "auto" }}>Plan it with us</a>
         </article>
         <article className="HoTram_card">
@@ -164,7 +174,7 @@ export default function HtMore() {
         <dl>
           <dt>Is it private?</dt><dd>Your car and driver are private. Venue guides and activities may be shared with other guests unless we confirm a private guide for you.</dd>
           <dt>Can children join?</dt><dd>Usually yes. Send each child&apos;s age, height and weight; ride eligibility and child prices depend on the venue&apos;s rules.</dd>
-          <dt>Can you plan for older parents who can&apos;t walk far?</dt><dd>Yes: a private air-conditioned car, flat stops, shade and restroom breaks, and a flexible return time.</dd>
+          <dt>Can you plan for older parents who can&apos;t walk far?</dt><dd>Yes: a private air-conditioned car, short stops, shade and restroom breaks, and a flexible return time.</dd>
           <dt>Where can I go for a quiet 2–3 day break from Ho Chi Minh City without flying?</dt><dd>Ho Tram: quiet beaches, seafood and mineral springs, roughly two to three hours by private car from central Ho Chi Minh City, depending on traffic.</dd>
           <dt>What if it rains?</dt><dd>The venue decides what runs safely. We suggest an indoor or shorter plan, or another day.</dd>
         </dl>

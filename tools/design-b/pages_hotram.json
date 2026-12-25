@@ -111,6 +111,10 @@
     "https://images\\.pexels\\.com/photos/(?:31768446|31768450)/pexels-photo-(?:31768446|31768450)\\.jpeg\\?[^\"]*",
     "ht-beach.webp",
     "all"
+   ],
+   [
+    "Send your flight number, the airport code on your ticket, resort name, number of passengers and number of bags\\.",
+    "Send your flight number, the airport code on your ticket and your resort name. Tell us how many guests, suitcases, golf bags and child seats you need so we can match the vehicle to your party. If your family needs a rest stop or extra room, we can plan that before we confirm the transfer."
    ]
   ]
  },
