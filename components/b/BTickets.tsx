@@ -12,8 +12,8 @@ import {
 
 type Form = Record<"fullName" | "whatsapp" | "email" | "travelDate" | "adults" | "children" | "hotel" | "pickupLocation" | "specialRequest", string>;
 // Guests see the listed (gate) price only; no GoVietStay discount line (Thang 25/12 22:50: "bỏ câu giảm 20 ngàn đi").
-// Tickets without a listed price keep the one price we have. lib/homeTickets.ts data is unchanged.
-const listed = (p: TicketPackage) => p.officialPrice ?? p.govietstayPrice;
+// Tickets without a verified listed price show "Contact for latest price" (quote only). lib/homeTickets.ts is unchanged.
+const listed = (p: TicketPackage) => p.officialPrice ?? 0;
 
 const empty: Form = { fullName: "", whatsapp: "", email: "", travelDate: "", adults: "", children: "", hotel: "", pickupLocation: "", specialRequest: "" };
 const fields: [keyof Form, string, string][] = [
