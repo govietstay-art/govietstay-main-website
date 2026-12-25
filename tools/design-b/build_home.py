@@ -19,7 +19,7 @@ EXTRA=[('<div><h3>GoVietStay Stories</h3><p class="mut">Photos and notes from ou
 for a,b in EXTRA:
     assert s.count(a)==1,a
     s=s.replace(a,b)
-# 25/12 Thang: car table per vehicle from the 2026 rate sheet (exact figures, no markup); no 'from 350,000' line.
+# 25/12 Thang: car table per vehicle from the 2026 rate sheet; no 'from 350,000' line.
 C=json.load(open(os.path.join(os.path.dirname(__file__),'home_cars_2026.json')))
 assert s.count(C['old'])==1,'cars'
 s=s.replace(C['old'],C['new'])
