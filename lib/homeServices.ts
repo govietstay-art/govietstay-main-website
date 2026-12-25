@@ -14,8 +14,8 @@ export const services: Service[] = [
     icon: "🎫",
     title: "Tickets & Attractions",
     description:
-      "GoVietStay ticket prices are usually 20,000 VND lower than listed gate prices, with full local support.",
-    price: "GoVietStay rate = listed price - 20,000 VND",
+      "Attraction tickets at the listed price, with local help to choose the right ticket, time and transfer.",
+    price: "Listed ticket prices, confirmed before you pay",
     details: [
       "Ba Na Hills & Golden Bridge tickets",
       "Hoi An Memories Show tickets",
