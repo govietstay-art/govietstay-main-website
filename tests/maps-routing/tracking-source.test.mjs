@@ -15,3 +15,11 @@ test("Google Maps is separated from Google Search; other sources unchanged", () 
   assert.equal(canonicalSource("threads"), "threads");
   assert.equal(canonicalSource(""), "");
 });
+test("/go/* marketing cookie is decoded before it is split", () => {
+  const read = (cookie) => new Function("document", `var MARKETING_COOKIE="gvs_marketing_attribution_v1";\n${grab("s").split("\n")[0]}\n${grab("marketingCookie")}\nreturn marketingCookie();`)({ cookie });
+  for (const value of ["telegram%7Corganic%7Cru_profile%7Cprofile_link", "telegram|organic|ru_profile|profile_link"]) {
+    const m = read("a=1; gvs_marketing_attribution_v1=" + value);
+    assert.deepEqual([m.utm_source, m.utm_medium, m.utm_campaign, m.utm_content], ["telegram", "organic", "ru_profile", "profile_link"], value);
+  }
+  assert.equal(read("gvs_marketing_attribution_v1=bad%zz|x").utm_source, "bad%zz");
+});
