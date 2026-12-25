@@ -55,6 +55,20 @@ function internalHref(locale: HotramLocale, slug?: string) {
   return `${prefix}${slug ? `/${slug}` : ""}` || "/";
 }
 
+
+// Share images (og:image / twitter:image): GoVietStay's own Ho Tram photos only (Thang 25/12 18:20, item 3).
+// Replaces Pexels, vietnamtourism.vn and angsana.com images; title, description, canonical and URLs are unchanged.
+const OWN_SHARE = {
+  beach: { url: "/b/sat/hotram/og/ht-beach-1200x630.jpg", alt: "Ho Tram beach and coastline, Vietnam (photo: GoVietStay)" },
+  forest: { url: "/b/sat/hotram/og/ht-forest-1200x630.jpg", alt: "Coastal forest near Ho Tram, Vietnam (photo: GoVietStay)" },
+  fields: { url: "/b/sat/hotram/og/ht-ricefields-1200x630.jpg", alt: "Countryside near Ho Tram, Vietnam (photo: GoVietStay)" },
+} as const;
+const SHARE_BY_SLUG: Record<string, keyof typeof OWN_SHARE> = {
+  "forest-ocean-hot-spring": "forest", "hidden-ho-tram-expedition": "forest",
+  "a-day-as-a-local": "fields", "local-life": "fields", "cost-of-living": "fields", "where-to-live": "fields",
+};
+const shareImage = (slug?: string) => OWN_SHARE[(slug && SHARE_BY_SLUG[slug]) || "beach"];
+
 function hreflang(slug?: string) {
   const languages: Record<string, string> = {
     "x-default": publicUrl("en", slug),
@@ -113,18 +127,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "GoVietStay Ho Tram",
       title,
       description,
-      images: [
-        {
-          url: local?.image.src ?? tour?.visuals?.[0]?.src ?? hubVisuals[0].src,
-          alt: local?.title ?? tour?.visuals?.[0]?.alt ?? hubVisuals[0].alt,
-        },
-      ],
+      images: [{ url: shareImage(route.slug).url, width: 1200, height: 630, alt: shareImage(route.slug).alt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [local?.image.src ?? tour?.visuals?.[0]?.src ?? hubVisuals[0].src],
+      images: [shareImage(route.slug).url],
     },
   };
 }
