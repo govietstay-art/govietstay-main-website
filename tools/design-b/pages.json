@@ -472,7 +472,41 @@
   "name": "BCruisePortShoreExcursions",
   "mock": "tpl/cruise.html",
   "route": "/en/cruise-port-shore-excursions",
-  "group3": "page"
+  "group3": "page",
+  "edits": [
+   [
+    "var\\ t=\\[\"Hello\\ GoVietStay,\\ I\\ need\\ a\\ private\\ shore\\ excursion\\ plan\\.\"",
+    "var t=[ok?\"Hello GoVietStay, I need a private shore excursion plan.\":\"Hello GoVietStay, I would like advice on a private shore excursion. Some details are not confirmed yet.\""
+   ],
+   [
+    "\"Ship:\\ \"\\+v\\(\"cq\\-ship\"\\)",
+    "\"Ship: \"+(v(\"cq-ship\")||\"Not sure yet\")"
+   ],
+   [
+    "\"Date:\\ \"\\+v\\(\"cq\\-date\"\\)",
+    "\"Date: \"+(v(\"cq-date\")||\"Not sure yet\")"
+   ],
+   [
+    "\"All\\-aboard\\ time:\\ \"\\+ab",
+    "\"All-aboard time: \"+(ab||\"Not sure yet\")"
+   ],
+   [
+    "a\\.setAttribute\\(\"aria\\-disabled\",String\\(!ok\\)\\);if\\(ok\\)a\\.href=",
+    "a.setAttribute(\"aria-disabled\",\"false\");a.href="
+   ],
+   [
+    ";else\\ a\\.removeAttribute\\(\"href\"\\)",
+    ""
+   ],
+   [
+    "h\\.textContent=msg;",
+    "if(!ok)msg=(msg?msg+\" \":\"\")+\"Not sure of the port or all-aboard time yet? You can still send this as a question. We help you check it and confirm the plan before any payment.\";h.textContent=msg;"
+   ],
+   [
+    "id=\"cq\\-go\"\\ aria\\-disabled=\"true\"",
+    "id=\"cq-go\" aria-disabled=\"false\" href=\"https://wa.me/84937762607\""
+   ]
+  ]
  },
  {
   "name": "BWinkSpaTuyetMassageDaNang",
