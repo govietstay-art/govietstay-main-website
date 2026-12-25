@@ -329,6 +329,10 @@
    [
     "(</main>)",
     "<section class=\"part\" id=\"inquiry\"><h2 class=\"title\">Send an inquiry</h2><!--slot:book--></section>\\1"
+   ],
+   [
+    "<td>Main\\ extras</td><td>Island\\ hopping\\ \\+\\ lunch</td><td>Cable\\ car\\ \\+\\ Aquatopia\\ \\+\\ Kiss\\ Bridge</td></tr><tr><td>GoVietStay\\ reference</td><td>1,040,000\\ VND/guest</td><td>1,690,000\\ VND/guest</td></tr>",
+    "<td>Main extras</td><td>Island hopping + lunch</td><td>Island hopping, lunch, cable car + Aquatopia</td></tr><tr><td>GoVietStay reference</td><td>850,000 VND adult · 590,000 VND child (CANO TRIP)</td><td>1,700,000 VND adult · 1,190,000 VND child (CABLE CAR TRIP)</td></tr>"
    ]
   ]
  },
