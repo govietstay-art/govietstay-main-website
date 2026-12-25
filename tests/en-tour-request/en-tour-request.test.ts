@@ -98,8 +98,20 @@ test("Payload fits the gateway rules for all 28 tours and never carries bank det
     assert.ok(p.adults + p.children >= 1 && p.adults + p.children <= 40);
     assert.ok(!/beneficiary|swift|account number|MB Bank|transferred/i.test(JSON.stringify(p)), t.code);
     if (t.mode === "quote") assert.match(p.details, /Quote request/);
-    else if (o?.child === null) { assert.match(p.details, /QUOTE NEEDED/); assert.ok(!/VND;/.test(p.details), t.code); }
+    else if (o && (o.child === null || o.childByQuote) && p.children > 0) { assert.match(p.details, /QUOTE NEEDED/); assert.ok(!/VND;/.test(p.details), t.code); }
     else assert.match(p.details, /30% deposit after confirmation/);
+  }
+});
+
+test("Phu Quoc CANO and CABLE CAR: a child makes it a quote; adults alone keep the estimate", () => {
+  for (const code of ["PQ-CANO-TRIP", "PQ-CABLE-CAR-TRIP"]) {
+    const o = EN_TOUR_BY_CODE[code].options[0];
+    assert.equal(estimate(o, 2, 0).quoteOnly, false);
+    assert.equal(estimate(o, 2, 1).quoteOnly, true);
+    const p = buildInquiryPayload(EN_TOUR_BY_CODE[code], { ...guest, adults: 2, children: 1, childDetails: "age 8, 142 cm" }, "/tours/phu-quoc");
+    assert.match(p.details, /QUOTE NEEDED/);
+    assert.match(p.details, /142 cm/);
+    assert.doesNotMatch(p.details, /30% deposit after confirmation:/);
   }
 });
 
