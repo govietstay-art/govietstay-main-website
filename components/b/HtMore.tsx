@@ -34,7 +34,7 @@ const signature: Sig[] = [
   { c: byN("01"), kicker: "Nature & family",
     img: { src: "/b/sat/hotram/ht-forest.webp", alt: "Coastal forest near Ho Tram", credit: "Ho Tram coastal forest · Photo: GoVietStay" } },
   { c: byN("08"), kicker: "Golf & slow coast",
-    img: { src: "/b/sat/hotram/illustration-golf-palms-sea.webp", alt: "Golf fairway with palm trees by the sea (illustrative photo taken in Hawaii)", credit: "Illustrative photo, not The Bluffs: Wailea, Hawaii · Ndavies2, Wikimedia Commons, public domain" } },
+    img: { src: "/b/sat/hotram/the-bluffs-ho-tram-golf.webp", alt: "The Bluffs Ho Tram Strip clubhouse above the coastal sand dunes and fairway", credit: "The Bluffs Ho Tram Strip · Photo: GoVietStay" } },
   { c: byN("09"), kicker: "Premium · quote only",
     img: { src: "/b/sat/hotram/ht-beach.webp", alt: "Ho Tram beach and coastline from above", credit: "Ho Tram coast, not from the flight · GoVietStay" } },
 ];
@@ -44,7 +44,10 @@ const groupImg: Record<string, { src: string; alt: string; credit: string }> = {
   "coast-hike": { src: "/b/hotram-new/binh-chau-forest-trail.webp", alt: "A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram", credit: "Binh Chau–Phuoc Buu Nature Reserve. Photo: Syced, Wikimedia Commons, CC0." },
 };
 
+// Photos inside the packages: Cicada files by name; "gvs:" files are GoVietStay's own (26/12), in /b/sat/hotram/.
 const CICADA_ALT: Record<string, string> = {
+  "gvs:cacao-pod-open": "An opened cacao pod showing the sweet white pulp",
+  "gvs:cacao-tree-pods": "Cacao pods growing on the trunk of a cacao tree",
   "forest-lake": "Calm lake in the woodland at Cicada, Ho Tram",
   "hiking-gear": "Hat, boots, binoculars and a trail map on the forest floor",
   "mini-farm-deer": "Deer in the mini farm at Cicada",
@@ -71,7 +74,7 @@ function Detail({ it }: { it: Item }) {
               {it.photos.map((f) => (
                 <figure key={f}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/b/sat/hotram/cicada/${f}.webp`} alt={CICADA_ALT[f]} loading="lazy" />
+                  <img src={f.startsWith("gvs:") ? `/b/sat/hotram/${f.slice(4)}.webp` : `/b/sat/hotram/cicada/${f}.webp`} alt={CICADA_ALT[f]} loading="lazy" />
                 </figure>
               ))}
             </div>
@@ -179,7 +182,7 @@ export default function HtMore() {
           </div>
         ))}
       </div>
-      <p className="htm-photoNote">Photos inside the packages: Cicada Ho Tram.</p>
+      <p className="htm-photoNote">Photos inside the packages: Cicada Ho Tram; cacao photos: GoVietStay.</p>
       <div className="HoTram_grid htm-who" aria-label="Trips for two kinds of travelers">
         <article className="HoTram_card">
           <div className="HoTram_cardTop"><span>For your parents</span><small>3 days, 2 nights</small></div>

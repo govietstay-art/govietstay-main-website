@@ -323,7 +323,7 @@
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*vcdn1-dulich\\.vnecdn\\.net[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
-    "\\g<1><img src=\"illustration-vietnam-seafood-clams-chili.webp\" alt=\"Clams stir-fried with lemongrass and chili (illustrative photo)\"\\g<2>03 · Second Taste\\g<3>Second Taste\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Ho Tram: seafood in central Vietnam. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Coquillages_au_Vietnam.jpg\" target=\"_blank\" rel=\"noreferrer\">Ji-Elle</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>"
+    "\\g<1><img src=\"phuoc-hai-fishing-boats.webp\" alt=\"Local fishing boats anchored off Phuoc Hai, near Ho Tram\"\\g<2>03 · From the boats\\g<3>From the boats\\g<4><span class=\"HoTram_credit\">Fishing boats off Phuoc Hai, near Ho Tram. Photo: GoVietStay</span>"
    ]
   ]
  },
