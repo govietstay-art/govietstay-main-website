@@ -188,7 +188,7 @@ export default function HtMore() {
         <article className="HoTram_card">
           <div className="HoTram_cardTop"><span>For your parents</span><small>3 days, 2 nights</small></div>
           <h3>An unhurried Ho Tram trip for your parents</h3>
-          <p>A private car from Ho Chi Minh City (roughly two to three hours), a calm beach morning, a seafood lunch and, if they like, the mineral pools at Binh Chau. We keep walking short, plan shade and rest stops, and can keep a birthday or anniversary surprise between you and us.</p>
+          <p>A private car from Ho Chi Minh City (roughly 2.5 to 3.5 hours), a calm beach morning, a seafood lunch and, if they like, the mineral pools at Binh Chau. We keep walking short, plan shade and rest stops, and can keep a birthday or anniversary surprise between you and us.</p>
           <details className="htm-plan">
             <summary>A sample 2–3 day plan</summary>
             <ol>
@@ -213,7 +213,7 @@ export default function HtMore() {
           <dt>Is it private?</dt><dd>Your car and driver are private. Venue guides and activities may be shared with other guests unless we confirm a private guide for you.</dd>
           <dt>Can children join?</dt><dd>Usually yes. Send each child&apos;s age, height and weight; ride eligibility and child prices depend on the venue&apos;s rules.</dd>
           <dt>Can you plan for older parents who can&apos;t walk far?</dt><dd>Yes: a private air-conditioned car, short stops, shade and restroom breaks, and a flexible return time.</dd>
-          <dt>Where can I go for a quiet 2–3 day break from Ho Chi Minh City without flying?</dt><dd>Ho Tram: quiet beaches, seafood and mineral springs, roughly two to three hours by private car from central Ho Chi Minh City, depending on traffic.</dd>
+          <dt>Where can I go for a quiet 2–3 day break from Ho Chi Minh City without flying?</dt><dd>Ho Tram: quiet beaches, seafood and mineral springs, roughly 2.5 to 3.5 hours by private car from central Ho Chi Minh City, depending on traffic.</dd>
           <dt>What if it rains?</dt><dd>The venue decides what runs safely. We suggest an indoor or shorter plan, or another day.</dd>
         </dl>
       </div>

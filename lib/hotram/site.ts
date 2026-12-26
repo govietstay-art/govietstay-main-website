@@ -578,7 +578,7 @@ export const hubWhy = {
   kicker: "WHY HO TRAM",
   title: "Rừng vàng, biển bạc: golden forest, silver sea",
   paragraphs: [
-    "Vietnamese people describe this coast with an old saying: rừng vàng, biển bạc, golden forest and silver sea. Behind the beach lies one of the last intact coastal forests in southern Vietnam; inland, quiet lanes run past pepper, cashew and dragon-fruit gardens, rice fields and small streams, much like the Mekong Delta countryside but only about two hours from Saigon. The weather is warm all year.",
+    "Vietnamese people describe this coast with an old saying: rừng vàng, biển bạc, golden forest and silver sea. Behind the beach lies one of the last intact coastal forests in southern Vietnam; inland, quiet lanes run past pepper, cashew and dragon-fruit gardens, rice fields and small streams, much like the Mekong Delta countryside, about 2.5 to 3.5 hours by car from Saigon. The weather is warm all year.",
     "Our founder worked for years at Ho Tram's largest integrated resort, casino and golf complex and has lived in the area for years. That is why we plan Ho Tram around local people, the seasons and the small places that standard tours miss.",
     "Very few companies organize experiences here yet. You will often have a fishing harbour, a farm lane or a forest trail almost to yourself.",
   ],
@@ -631,9 +631,9 @@ export const travelTimes = {
   caption: "Getting to Ho Tram: typical travel times by road",
   head: ["From", "Typical time", "Good to know"],
   rows: [
-    ["Central Ho Chi Minh City", "About 2–3 hours", "Weekend and holiday traffic adds time; leave early."],
+    ["Central Ho Chi Minh City", "About 2.5–3.5 hours", "Weekend and holiday traffic adds time; leave early."],
     ["Long Thanh International Airport (LTH)", "About 1–1.5 hours", "Future option subject to confirmed commercial service and flight."],
-    ["Tan Son Nhat Airport (SGN)", "About 2–3 hours", "Crosses the city; allow a buffer for traffic."],
+    ["Tan Son Nhat Airport (SGN)", "About 2.5–3.5 hours", "Crosses the city; allow a buffer for traffic."],
     ["Phu My cruise port", "About 1–1.5 hours", "Shore days only with a safe return buffer."],
     ["Vung Tau", "About 1–1.5 hours", "Coastal road via Long Hai."],
     ["Mui Ne / Phan Thiet", "About 3–3.5 hours", "Coastal road; easy to combine both coasts."],
@@ -646,13 +646,13 @@ export const compareTable = {
   rows: [
     ["Feel", "Quiet coast, forest and countryside", "Busy seaside city", "Dunes, wind and fishing villages"],
     ["Best for", "Slow stays, families, golf, nature", "City beach, food, short trips", "Dunes, kitesurfing, longer stays"],
-    ["From HCMC", "About 2–3 h", "About 2 h", "About 4–5 h"],
+    ["From HCMC", "About 2.5–3.5 h", "About 2 h", "About 4–5 h"],
     ["Getting around", "Car or driver needed", "Walkable centre, taxis", "Car or driver for most sights"],
   ],
 };
 
 export const moreFaqs = [
-  { q: "How far is Ho Tram from Ho Chi Minh City?", a: "About 100–130 km depending on route. Allow about 2–3 hours by private car from central Ho Chi Minh City; weekends and holidays can add more. There is no train." },
+  { q: "How far is Ho Tram from Ho Chi Minh City?", a: "About 100–130 km depending on route. Allow about 2.5–3.5 hours by private car from central Ho Chi Minh City; weekends and holidays can add more. There is no train." },
   { q: "How far is Ho Tram from Long Thanh International Airport (LTH)?", a: "Roughly 1–1.5 hours by road, depending on traffic and your hotel. Always confirm which airport your flight uses before booking a transfer." },
   { q: "Can I visit Ho Tram on a cruise stop at Phu My?", a: "Yes, as a short private shore day. The drive is around 1–1.5 hours each way, so we keep it to one or two stops and plan the return with a generous buffer before all-aboard time." },
   { q: "How many days do I need in Ho Tram?", a: "One night works for a beach break with one outing. Two or three nights let you combine the countryside, the fishing coast and the forest or hot springs without rushing." },
