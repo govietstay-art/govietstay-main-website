@@ -210,7 +210,7 @@ export const catalog: Group[] = [
     lead: "Private days out with your own car and an English-speaking guide. Each one is quoted for your date after we confirm access, opening times and the guide.",
     items: [
       {
-        code: "HT-HISTORY", title: "Long Tan and Long Phuoc: history and remembrance", duration: "About 6 hours, 08:00–14:30", format: "Private car and English-speaking guide", status: "quote",
+        code: "HT-HISTORY", photos: ["gvs:long-phuoc-tunnels-gate-4x3", "gvs:long-tan-cross-rubber-plantation"], title: "Long Tan and Long Phuoc: history and remembrance", duration: "About 6 hours, 08:00–14:30", format: "Private car and English-speaking guide", status: "quote",
         summary: "A quiet, respectful day for travelers who want to understand the war years in this part of Vietnam, including Australian and New Zealand visitors to Long Tan. Your guide explains the history from more than one perspective. Access to memorial sites can change at short notice, so the order of the stops follows what is open on your date.",
         timeline: [["08:00", "Private pickup at your Ho Tram resort"], ["Around 09:00", "A local village and market, with background on the region"], ["Around 10:00", "The Long Phuoc tunnels heritage site if it is open that day; you can stay above ground if you prefer"], ["Around 11:00", "A quiet private visit to the Long Tan Cross site, and Nui Dat only where visits are allowed"], ["Around 12:15", "Vietnamese lunch"], ["Around 14:30", "Back at your resort"]],
         includes: ["Private car from your Ho Tram resort and back", "English-speaking guide", "Lunch", "Bottled water"],

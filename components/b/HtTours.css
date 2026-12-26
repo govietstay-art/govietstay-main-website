@@ -10,7 +10,7 @@
 .gvsb .htt-in h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0}
 .gvsb .htt-stretch{color:inherit;text-decoration:none}
 .gvsb .htt-stretch::after{content:"";position:absolute;inset:0}
-.gvsb .htt-desc{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#33493f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gvsb .htt-desc{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#33493f}
 .gvsb .htt-pr{margin:10px 0 0;font-size:20px;font-weight:700;color:#08251d;line-height:1.3}
 .gvsb .htt-pr small{display:block;font-size:13px;font-weight:400;color:#33493f;margin-top:2px}
 .gvsb .htt-prNo{font-size:17px}
@@ -41,7 +41,8 @@
  .gvsb .htt-in{padding:12px 14px 14px}
  .gvsb .htt-meta{font-size:12.5px;margin:0 0 4px}
  .gvsb .htt-in h3{font-size:17px;line-height:1.25}
- .gvsb .htt-desc{display:none}
+ .gvsb .htt-desc{font-size:13.5px;line-height:1.45;margin-top:4px}
+ .gvsb .htt-x[open] .htt-desc{display:none}
  .gvsb .htt-pr{font-size:16px;margin-top:6px}
  .gvsb .htt-pr small{display:block;font-size:12.5px}
  .gvsb .htt-prNo{font-size:15px}
