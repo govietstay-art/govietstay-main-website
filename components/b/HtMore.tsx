@@ -74,8 +74,8 @@ const IMG: Record<string, Img> = {
   "HT-NATURE-LUNCH": { src: C("forest-lake"), alt: "Calm lake in the woodland at Cicada, Ho Tram" },
   "HT-TREE": { src: C("hiking-gear"), alt: "Hat, boots, binoculars and a trail map on the forest floor" },
   "HT-HORSE15": { src: C("forest-horseback"), alt: "Rider on a horse on a forest trail at Cicada", pos: "50% 40%" },
-  "HT-ATV20": { src: "/b/hotram-new/binh-chau-forest-rocks.webp", alt: "Rocks and trees in the coastal forest near Ho Tram" },
-  "HT-ACTIVITY07": { src: C("mini-farm-rabbit"), alt: "Rabbit in the mini farm at Cicada" },
+  "HT-ATV20": { src: C("hiking-gear"), alt: "Hat, boots, binoculars and a trail map; the ATV day starts with a guided forest walk at Cicada", pos: "50% 70%" },
+  "HT-ACTIVITY07": { src: C("forest-lake"), alt: "The woodland lake at Cicada, the venue for this day", pos: "20% 60%" },
   "HT-ACTIVITY05": { src: C("local-vietnamese-meal"), alt: "Vietnamese home-style dishes on a wooden table" },
   "HT-ACTIVITY06": { src: C("tent-view"), alt: "View from inside a tent toward the forest and lake" },
   "HT-CAMP01": { src: C("outdoor-bbq"), alt: "Grilled meat, seafood and fried rice laid out for a camp BBQ" },
@@ -88,7 +88,7 @@ const IMG: Record<string, Img> = {
   "HT-COAST": { src: S("phuoc-hai-fishing-boats"), alt: "Fishing boats on the sea off Phuoc Hai", pos: "50% 65%" },
   "HT-COUNTRY": { src: S("cacao-farm-family"), alt: "A mother and her son holding fresh cacao pods on a cacao farm" },
   "Countryside by bicycle": { src: S("ht-ricefields"), alt: "Green rice fields and countryside near Ho Tram from above" },
-  "Mekong-style farm and fishing day": { src: S("illustration-mekong-lift-nets-ca-mau"), alt: "Lift nets over a canal in the Mekong Delta" },
+  "Mekong-style farm and fishing day": { src: S("cacao-tree-pods"), alt: "Cacao pods on a tree at a farm near Ho Tram", pos: "50% 78%" },
   "Binh Chau fishing port at sunrise": { src: S("ho-tram-fishing-boats"), alt: "Fishing boats at anchor off the Ho Tram coast" },
   "08": { src: S("the-bluffs-ho-tram-golf"), alt: "The Bluffs Ho Tram Strip clubhouse above the coastal sand dunes and fairway" },
   "09": { src: S("ht-beach"), alt: "Ho Tram beach and coastline from above" },
@@ -276,7 +276,6 @@ function Face({ r, i }: { r: Row; i: number }) {
 const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 const BYSA3 = "https://creativecommons.org/licenses/by-sa/3.0/";
 const BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0/";
-const BY2 = "https://creativecommons.org/licenses/by/2.0/";
 const F = (f: string) => "https://commons.wikimedia.org/wiki/File:" + f;
 
 export default function HtMore() {
@@ -313,9 +312,7 @@ export default function HtMore() {
         <a href={F("Doi_c%C3%A1t_ven_bi%E1%BB%83n_H%E1%BB%93_C%E1%BB%91c,_th%C3%A1ng_11-2024.png")} target="_blank" rel="noreferrer">Hoang1708</a>
         {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized); seafood illustration, not taken in Ho Tram, by{" "}
         <a href={F("Coquillages_et_crevettes_au_Vietnam.jpg")} target="_blank" rel="noreferrer">Ji-Elle</a>
-        {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized); Mekong Delta lift nets, not taken in Ho Tram, by{" "}
-        <a href={F("Fishing,_C%C3%A0_Mau.jpg")} target="_blank" rel="noreferrer">Viet Bach</a>
-        {" "}(<a href={BY2} target="_blank" rel="noreferrer">CC BY 2.0</a>, resized); the Long Tan Cross site by{" "}
+        {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized); the Long Tan Cross site by{" "}
         <a href={F("The_Memorial_Cross_in_the_Long_Tan_rubber_plantation.jpg")} target="_blank" rel="noreferrer">Tacintop</a>
         {" "}(public domain); forest, pier and boat photos by Syced and others (<a href={CC0} target="_blank" rel="noreferrer">CC0</a>).
       </p>
