@@ -13,7 +13,7 @@ import "./HtConcierge.css";
 // No star ratings, no room prices, no partner or agent claim. Resort photos wait for licensed images (Grok, #16).
 const WA = (t: string) => "https://wa.me/84937762607?text=" + encodeURIComponent(t);
 
-type Resort = { name: string; brand: string; fit: string; facts: string; where: string; img?: { src: string; alt: string } };
+type Resort = { name: string; brand: string; fit: string; facts: string; where: string; img?: { src: string; alt: string; pos?: string } };
 // Open now: each checked on the operator's own site or announcement, 26/12/2026.
 const RESORTS: Resort[] = [
   { name: "InterContinental Grand Ho Tram", brand: "InterContinental · IHG", where: "The Grand Ho Tram", fit: "Couples and golfers who want views over the dunes of The Bluffs.",
@@ -22,14 +22,15 @@ const RESORTS: Resort[] = [
     facts: "502 rooms and suites; sea views and a family-friendly style." },
   { name: "Ixora Ho Tram by Fusion", brand: "Ixora by Fusion", where: "The Grand Ho Tram", fit: "Longer stays and groups who like a residence with more space.",
     facts: "164 rooms and 46 villas beside the InterContinental and Holiday Inn towers.",
-    img: { src: "/b/sat/hotram/ixora-ho-tram-exterior.webp", alt: "The Ixora Ho Tram by Fusion building behind palm trees on the dunes" } },
+    img: { src: "/b/sat/hotram/guest-ixora-ho-tram-sign.webp", alt: "The Ixora Ho Tram by Fusion building and its sign above the sea", pos: "10% 20%" } },
   { name: "Ixora Grand Ho Tram by Fusion", brand: "Ixora by Fusion · opened 11 Dec 2026", where: "The Grand Ho Tram", fit: "Families and groups who want villas, pools and the newest rooms.",
     facts: "512 residences and suites and 63 villas on the beachfront, with two pools, a spa and a kids' corner." },
   { name: "Meliá Ho Tram Beach Resort", brand: "Meliá Hotels International · opened 2019", where: "Ho Tram beach", fit: "Couples and families who want a pool villa by the sea.",
     facts: "152 rooms and suites plus 61 villas.",
-    img: { src: "/b/sat/hotram/melia-ho-tram-exterior.webp", alt: "The Meliá Ho Tram Beach Resort building behind palm trees" } },
+    img: { src: "/b/sat/hotram/guest-melia-ho-tram-sign.webp", alt: "The Meliá Ho Tram sign in the garden, with the hotel building behind", pos: "30% 60%" } },
   { name: "Angsana Ho Tram", brand: "Angsana · Banyan Group", where: "Between Ho Tram and Binh Chau", fit: "Families and friends who want a suite or villa with its own pool.",
-    facts: "96 suites and villas on a 280-metre stretch of coast." },
+    facts: "96 suites and villas on a 280-metre stretch of coast.",
+    img: { src: "/b/sat/hotram/guest-angsana-ho-tram-swing.webp", alt: "Guests at breakfast facing the sea and the Angsana Ho Tram swing" } },
   { name: "Dhawa Ho Tram", brand: "Dhawa · Banyan Group", where: "Beside Angsana Ho Tram", fit: "Travelers who want a relaxed, casual beach stay.",
     facts: "Direct beach access, about 15 minutes by car from The Bluffs.",
     img: { src: "/b/sat/hotram/dhawa-ho-tram-exterior.webp", alt: "The Dhawa Ho Tram building with its purple logo" } },
@@ -83,8 +84,8 @@ export default function HtConcierge() {
         <p className="htc-resLead">International hotel brands line the beach from Ho Tram to Binh Chau, with more on the way. Book where you like; we can plan the car, tours and golf around your stay.</p>
         <figure className="htc-grand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/b/sat/hotram/grand-ho-tram-strip-dusk.webp" alt="A hotel tower of The Grand Ho Tram lit up at dusk" loading="lazy" />
-          <figcaption>The Grand Ho Tram, home to four of the resorts below.</figcaption>
+          <img src="/b/sat/hotram/guest-grand-ho-tram-aerial-dusk.webp" alt="The Grand Ho Tram and its beachfront from above at dusk" loading="lazy" />
+          <figcaption>The Grand Ho Tram from above, home to four of the resorts below.</figcaption>
         </figure>
         <h4 className="htc-grp">Open now</h4>
         <div className="htc-resGrid">
@@ -92,7 +93,7 @@ export default function HtConcierge() {
             <article className={"htc-resCard" + (r.img ? " htc-hasImg" : "")} key={r.name}>
               {r.img && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="htc-resImg" src={r.img.src} alt={r.img.alt} loading="lazy" />
+                <img className="htc-resImg" src={r.img.src} alt={r.img.alt} loading="lazy" style={r.img.pos ? { objectPosition: r.img.pos } : undefined} />
               )}
               <div className="htc-resIn">
               <p className="htc-brand">{r.brand}</p>
@@ -104,17 +105,26 @@ export default function HtConcierge() {
             </article>
           ))}
         </div>
+        <div className="htc-days" aria-label="Beach and pool days on the Ho Tram coast">
+          {[
+            ["guest-ho-tram-beach-daybed", "A guest resting on a beach daybed under the palms"],
+            ["guest-ho-tram-pool-sea", "A resort pool with umbrellas and sun loungers facing the sea"],
+            ["guest-ho-tram-jars-pond", "Clay jars standing in a still garden pool at a resort"],
+          ].map(([f, alt]) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={f} src={"/b/sat/hotram/" + f + ".webp"} alt={alt} loading="lazy" />
+          ))}
+          <p>Beach and pool days on the Ho Tram coast, from our guests.</p>
+        </div>
         <h4 className="htc-grp">Announced or in development</h4>
         <ul className="htc-soon">
           {SOON.map((r) => (
             <li key={r.name}><b>{r.name}</b><span className="htc-brand">{r.brand}</span><span>{r.note}</span></li>
           ))}
         </ul>
-        <p className="htc-src">Opening dates can change. Sources: the websites and announcements of The Grand Ho Tram, IHG, Fusion (August 2023 and 22 December 2026), Meliá (March 2019), Angsana and Dhawa, Hyatt (February 2021) and later press reports, Radisson (May 2024) and IHG (June 2026); Top 100 Golf Courses; Golf Digest via The Bluffs, 8 January 2018; GOLF.com, 2023. GoVietStay is independent of these hotels and the golf course. Photos from Wikimedia Commons: The Grand Ho Tram by{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:The_Grand_Ho_Tram_Strip_in_Vietnam(2).jpg" target="_blank" rel="noreferrer">VN1000</a>; Meliá and Dhawa by{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Meli%C3%A3_Ho_Tram,_ph%C6%B0%E1%BB%9Bc_thu%E1%BA%ADn,_xuy%C3%AAn_m%E1%BB%99c,_b%C3%A0_r%E1%BB%8Ba-v%C5%A9ng_t%C3%A0u.jpg" target="_blank" rel="noreferrer">Xuanphuocle</a>{" "}
-          (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized); Ixora by{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Ixora_resort,_Ho_Tram.jpg" target="_blank" rel="noreferrer">Syced</a> (CC0).</p>
+        <p className="htc-src">Opening dates can change. Sources: the websites and announcements of The Grand Ho Tram, IHG, Fusion (August 2023 and 22 December 2026), Meliá (March 2019), Angsana and Dhawa, Hyatt (February 2021) and later press reports, Radisson (May 2024) and IHG (June 2026); Top 100 Golf Courses; Golf Digest via The Bluffs, 8 January 2018; GOLF.com, 2023. GoVietStay is independent of these hotels and the golf course. Photos: shared by GoVietStay guests, except Dhawa, from Wikimedia Commons by{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Dhawa_Ho_Tram,_ph%C6%B0%E1%BB%9Bc_thu%E1%BA%ADn,_xuy%C3%AAn_m%E1%BB%99c,_b%C3%A0_r%E1%BB%8Ba-v%C5%A9ng_t%C3%A0u.jpg" target="_blank" rel="noreferrer">Xuanphuocle</a>{" "}
+          (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized).</p>
       </div>
 
       <div className="htc-more">
