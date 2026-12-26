@@ -82,7 +82,22 @@
 .gvsb table.cars-all th,.gvsb table.cars-all td{padding:8px 6px 8px 0}
 .gvsb table.cars-all tbody th{white-space:normal;min-width:0}
 .gvsb table.cars-all td small{font-size:11px}
-.gvsb .carsall .swipe{display:none;font-size:12px;color:#5b6470;margin:4px 0 0}
-@media(max-width:600px){.gvsb .carsall .swipe{display:block}.gvsb table.cars-all{min-width:520px}.gvsb table.cars-all tbody th{min-width:140px}}
+/* QA 25/12 23:26: under 768px each route is a block (route name, then each car size with VND and USD); no sideways scroll. */
+@media(max-width:767px){
+.gvsb table.cars-all,.gvsb table.cars-all tbody,.gvsb table.cars-all tr{display:block;width:100%}
+.gvsb table.cars-all thead{display:none}
+.gvsb table.cars-all tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.1)}
+.gvsb table.cars-all tbody th{grid-column:1/-1;padding:0;font-size:15px;border:0}
+.gvsb table.cars-all td{display:block;padding:8px 10px;border:0;background:#f6f3ec;border-radius:10px;font-size:14px;font-weight:700;white-space:normal}
+.gvsb table.cars-all td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:#5b6470}
+}
+@media(max-width:480px){
+.gvsb table.cars:not(.cars-all),.gvsb table.cars:not(.cars-all) tbody,.gvsb table.cars:not(.cars-all) tr{display:block;width:100%}
+.gvsb table.cars:not(.cars-all) thead{display:none}
+.gvsb table.cars:not(.cars-all) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.1)}
+.gvsb table.cars:not(.cars-all) tbody th{grid-column:1/-1;padding:0;font-size:15px;border:0}
+.gvsb table.cars:not(.cars-all) td{display:block;padding:8px;border:0;background:#f6f3ec;border-radius:10px;font-size:13px;font-weight:700;white-space:normal}
+.gvsb table.cars:not(.cars-all) td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:#5b6470}
+}
 /* Ticket dialog buttons use the B WhatsApp button style (coordinator 25/12) */
 .gvsb .tkp button.cta{border:0;cursor:pointer;font:inherit;font-weight:900;margin-top:14px}
