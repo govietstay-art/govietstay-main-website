@@ -99,9 +99,9 @@ const replies = {
   },
 
   hiddenGems: {
-    vi: `Nếu muốn chỗ local hơn ở Đà Nẵng, anh/chị có thể xem Sơn Trà, Cây Đa Ngàn Năm, Đỉnh Bàn Cờ, Ghềnh Bàng, Nam Ô hoặc các điểm ngắm Hải Vân.\n\nMẹo nhỏ: nên đi sáng sớm hoặc chiều mát, tránh nắng gắt.\n\nAnh/chị thích biển, núi hay chỗ chụp hình ạ?`,
-    en: `For more local places in Da Nang, you can explore Son Tra, Thousand-Year Banyan Tree, Ban Co Peak, Ghenh Bang, Nam O, or Hai Van viewpoints.\n\nSmall tip: early morning or late afternoon is usually better than midday heat.\n\nDo you prefer beach, mountain, or photo spots?`,
-    ru: `Если хотите более местные места в Дананге: Son Tra, Thousand-Year Banyan Tree, Ban Co Peak, Ghenh Bang, Nam O или смотровые точки Hai Van.\n\nСовет: лучше ехать утром или ближе к вечеру, не в сильную жару.\n\nВам больше нравится море, горы или места для фото?`,
+    vi: `Nếu muốn chỗ local hơn ở Đà Nẵng, anh/chị có thể xem Sơn Trà, Cây Đa Ngàn Năm, Đỉnh Bàn Cờ, Nam Ô hoặc các điểm ngắm Hải Vân.\n\nMẹo nhỏ: nên đi sáng sớm hoặc chiều mát, tránh nắng gắt.\n\nAnh/chị thích biển, núi hay chỗ chụp hình ạ?`,
+    en: `For more local places in Da Nang, you can explore Son Tra, Thousand-Year Banyan Tree, Ban Co Peak, Nam O, or Hai Van viewpoints.\n\nSmall tip: early morning or late afternoon is usually better than midday heat.\n\nDo you prefer beach, mountain, or photo spots?`,
+    ru: `Если хотите более местные места в Дананге: Son Tra, Thousand-Year Banyan Tree, Ban Co Peak, Nam O или смотровые точки Hai Van.\n\nСовет: лучше ехать утром или ближе к вечеру, не в сильную жару.\n\nВам больше нравится море, горы или места для фото?`,
   },
 
   itinerary: {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { secretGems } from "../data";
 import SecretGemClient from "./SecretGemClient";
 import { B_SECRETS } from "../../../components/b/bSecrets";
+import RestrictedNotice from "../_restricted/RestrictedNotice";
 
 export function generateStaticParams() {
   return secretGems.map((gem) => ({ slug: gem.slug }));
@@ -47,6 +48,8 @@ export default async function SecretGemPage({
     notFound();
   }
 
+  // Not open to visitors (Son Tra management board): access notice only, in every design.
+  if (gem.restricted) return <RestrictedNotice gem={gem} />;
   const B = B_SECRETS[gem.slug];
   // Design B where a B page exists; same metadata.
   if (B) return <B />;
