@@ -625,6 +625,14 @@
    [
     "(<section class=\"part\" id=\"schedule\">)",
     "\\1<script>(function(){var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},now=Date.now();document.querySelectorAll(\"#schedule .tablewrap\").forEach(function(w){var n=0;w.querySelectorAll(\"tbody tr\").forEach(function(r){var c=r.cells[0],p=c?c.textContent.trim().split(\" \").slice(-3):[];if(p.length===3&&p[1] in M){var end=Date.UTC(+p[2],M[p[1]],+p[0],17);if(now>end){r.remove();n++}}});if(n&&!w.querySelector(\"tbody tr\"))w.hidden=true;var cap=w.nextElementSibling;if(n&&cap&&cap.hasAttribute(\"data-passed\")){var t=+cap.getAttribute(\"data-passed\")+n;cap.textContent=t+\" earlier calls from the same list have already passed and are hidden.\"}})})();</script>"
+   ],
+   [
+    "<div\\ class=\"card\"><p\\ class=\"xd\">Northern\\ Vietnam</p><h4>Ha\\ Long</h4>",
+    "<div class=\"card\"><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-4px 0 12px\"><img src=\"../img/guests/ha-long-bay-viewpoint-guest.webp\" alt=\"Cruise boats among the limestone islands of Ha Long Bay, seen from a hilltop\" loading=\"lazy\" style=\"width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px\"><img src=\"../img/guests/ha-long-harbour-cruise-boats.webp\" alt=\"Cruise boats moored at a harbour in Ha Long\" loading=\"lazy\" style=\"width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px\"></div><p class=\"xd\">Northern Vietnam</p><h4>Ha Long</h4>"
+   ],
+   [
+    "<p\\ class=\"lp\">Send\\ your\\ ship\\ name,\\ cruise\\ date,\\ port,\\ docking\\ and\\ all\\-aboard\\ times,\\ group\\ size\\ and\\ preferred\\ language\\.",
+    "<p class=\"caption\" style=\"margin-top:8px\">Ha Long photos: shared by GoVietStay guests.</p><p class=\"lp\">Send your ship name, cruise date, port, docking and all-aboard times, group size and preferred language."
    ]
   ]
  },
