@@ -222,8 +222,20 @@
     "<div class=\"b-rt\"><details class=\"b-langs\"><summary aria-label=\"Languages\">Languages</summary><nav class=\"b-lmenu\" aria-label=\"Languages\">\\1</nav></details><a class=\"b-ask\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noopener noreferrer\">Ask a local</a></div>"
    ],
    [
-    "(<section class=\"HoTram_tours\" id=\"countryside\")",
+    "<section class=\"HoTram_tours\" id=\"countryside\".*?</section>",
+    ""
+   ],
+   [
+    "<section class=\"HoTram_tours\" id=\"six-experiences\">.*?</section>",
+    ""
+   ],
+   [
+    "(<section class=\"HoTram_tours\" id=\"luxury-concierge\")",
     "<!--slot:more-->\\1"
+   ],
+   [
+    ">Explore our six private Ho Tram tours<",
+    ">See all Ho Tram tours<"
    ],
    [
     "https://images\\.pexels\\.com/photos/(?:31768446|31768450)/pexels-photo-(?:31768446|31768450)\\.jpeg\\?[^\"]*",
