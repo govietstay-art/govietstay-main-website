@@ -95,6 +95,8 @@ def link(attrs):
             else: UNRESOLVED.append(h)
     if h and h.startswith(SITE): h=h[len(SITE):] or '/'
     if h is not None: attrs['href']=h
+    # Travel Kit cards: the city script rebuilds href from data-keepcity, so it must hold the resolved site path, not the mock file name.
+    if 'data-keepcity' in attrs and h: attrs['data-keepcity']=h.split('#')[0].split('?')[0]
 class P(HTMLParser):
     def __init__(s): super().__init__(convert_charrefs=False);s.o=[];s.scripts=[];s.styles=[];s.mode=None;s.buf='';s.skip=0
     def handle_starttag(s,t,a):
