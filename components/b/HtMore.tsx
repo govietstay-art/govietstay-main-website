@@ -46,7 +46,7 @@ const groupImg: Record<string, { src: string; alt: string; credit: string }> = {
 
 // Photos inside the packages: Cicada files by name; "gvs:" files are GoVietStay's own (26/12), in /b/sat/hotram/.
 const CICADA_ALT: Record<string, string> = {
-  "gvs:cacao-farm-family": "A mother and her son holding fresh cacao pods on a cacao farm near Ho Tram",
+  "gvs:cacao-farm-family": "A mother and her son holding fresh cacao pods on a cacao farm",
   "gvs:cacao-pod-open": "An opened cacao pod showing the sweet white pulp",
   "gvs:cacao-tree-pods": "Cacao pods growing on the trunk of a cacao tree",
   "forest-lake": "Calm lake in the woodland at Cicada, Ho Tram",
