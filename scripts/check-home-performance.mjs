@@ -28,23 +28,14 @@ try{
    assert.equal(r.status,200,p+": page unavailable");
    const preloads=(r.body.match(/<link[^>]+(?:rel="preload"|rel='preload')[^>]*>/gi)||[])
      .filter(tag=>/(?:imagesrcset|as="image")/.test(tag));
-   // The Russian home (2027 design) uses the Phu Quoc palm-sunset hero; keep the optimized responsive preload requirement for both locales.
-   if(p==="/"){
-     // Design B serves a pre-sized static hero (no image-optimizer work) plus the small header logo.
-     const hero=preloads.filter(tag=>tag.includes('href="/b/img/hero.webp"'));
-     assert.equal(hero.length,1,p+": expected one hero image preload, got "+JSON.stringify(preloads));
-     assert.ok(/fetchpriority="high"/i.test(hero[0]),p+": hero preload must be high priority");
-     assert.ok(preloads.every(tag=>tag===hero[0]||tag.includes('href="/b/img/logo.webp"')),p+": unexpected image preload "+JSON.stringify(preloads));
-     assert.ok((await stat("public/b/img/hero.webp")).size<=170_000,p+": hero image is too heavy");
-     assert.ok((await stat("public/b/img/logo.webp")).size<=10_000,p+": logo image is too heavy");
-   }else{
-   const expectedHero=p==="/ru"?"phu-quoc-island-bay.webp":"hero-hoian.webp";
+   // The Russian home (2027 design) uses the Phu Quoc palm-sunset hero; the English home (design B, approved 23/12) uses the
+   // Hoi An lantern-boat photo /b/img/hero.webp. Both must preload one optimized responsive hero only.
+   const expectedHero=p==="/ru"?"phu-quoc-island-bay.webp":"%2Fb%2Fimg%2Fhero.webp";
    const heroPreloads=preloads.filter(tag=>tag.includes(expectedHero)&&tag.includes("/_next/image?")&&/imagesrcset=/i.test(tag));
    assert.equal(preloads.length,1,p+": expected only one image preload");
    assert.equal(heroPreloads.length,1,p+": expected one optimized hero image preload, got "+JSON.stringify(preloads));
-   }
    assert.ok(!preloads.some(tag=>tag.includes("hero-hoian-new.png")),p+": heavy PNG still preloaded");
-   if(p!=="/")assert.ok(r.body.includes('sizes="100vw"'),p+": responsive hero sizes missing");
+   assert.ok(r.body.includes('sizes="100vw"'),p+": responsive hero sizes missing");
    assert.ok(!r.body.includes("/govietstay-partner-portal-v2.js"),p+": partner-only JS loaded on homepage");
    assert.ok(r.body.includes("/govietstay-partner-tracking.js"),p+": WhatsApp attribution missing");
    assert.ok(r.body.includes("GTM-WRPCZ9X3"),p+": GTM missing");
