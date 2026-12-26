@@ -21,7 +21,8 @@ const RESORTS: Resort[] = [
   { name: "Holiday Inn Resort Ho Tram Beach", brand: "Holiday Inn Resort · IHG", where: "The Grand Ho Tram", fit: "Families who want an easy, lively beach resort.",
     facts: "502 rooms and suites; sea views and a family-friendly style." },
   { name: "Ixora Ho Tram by Fusion", brand: "Ixora by Fusion", where: "The Grand Ho Tram", fit: "Longer stays and groups who like a residence with more space.",
-    facts: "164 rooms and 46 villas beside the InterContinental and Holiday Inn towers." },
+    facts: "164 rooms and 46 villas beside the InterContinental and Holiday Inn towers.",
+    img: { src: "/b/sat/hotram/ixora-ho-tram-exterior.webp", alt: "The Ixora Ho Tram by Fusion building behind palm trees on the dunes" } },
   { name: "Ixora Grand Ho Tram by Fusion", brand: "Ixora by Fusion · opened 11 Dec 2026", where: "The Grand Ho Tram", fit: "Families and groups who want villas, pools and the newest rooms.",
     facts: "512 residences and suites and 63 villas on the beachfront, with two pools, a spa and a kids' corner." },
   { name: "Meliá Ho Tram Beach Resort", brand: "Meliá Hotels International · opened 2019", where: "Ho Tram beach", fit: "Couples and families who want a pool villa by the sea.",
@@ -112,7 +113,8 @@ export default function HtConcierge() {
         <p className="htc-src">Opening dates can change. Sources: the websites and announcements of The Grand Ho Tram, IHG, Fusion (August 2023 and 22 December 2026), Meliá (March 2019), Angsana and Dhawa, Hyatt (February 2021) and later press reports, Radisson (May 2024) and IHG (June 2026); Top 100 Golf Courses; Golf Digest via The Bluffs, 8 January 2018; GOLF.com, 2023. GoVietStay is independent of these hotels and the golf course. Photos from Wikimedia Commons: The Grand Ho Tram by{" "}
           <a href="https://commons.wikimedia.org/wiki/File:The_Grand_Ho_Tram_Strip_in_Vietnam(2).jpg" target="_blank" rel="noreferrer">VN1000</a>; Meliá and Dhawa by{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Meli%C3%A3_Ho_Tram,_ph%C6%B0%E1%BB%9Bc_thu%E1%BA%ADn,_xuy%C3%AAn_m%E1%BB%99c,_b%C3%A0_r%E1%BB%8Ba-v%C5%A9ng_t%C3%A0u.jpg" target="_blank" rel="noreferrer">Xuanphuocle</a>{" "}
-          (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized).</p>
+          (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized); Ixora by{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Ixora_resort,_Ho_Tram.jpg" target="_blank" rel="noreferrer">Syced</a> (CC0).</p>
       </div>
 
       <div className="htc-more">
