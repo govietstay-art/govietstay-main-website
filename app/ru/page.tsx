@@ -18,10 +18,9 @@ const CANONICAL = `${BASE}/ru`;
 const UPDATED = "2026-12-12";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const TITLE = "Вьетнам с уверенностью: экскурсии и поддержка на русском | GoVietStay";
+const TITLE = "Экскурсии и трансферы во Вьетнаме — помощь на русском | GoVietStay";
 const DESCRIPTION =
-  "Местная команда GoVietStay во Вьетнаме: ответы в Telegram, виза и оплата, eSIM, частные экскурсии и трансферы на Фукуоке, в Дананге, Хойане и Хюэ. Цена и условия — до оплаты.";
-const OG_IMAGE = `${BASE}/og/govietstay-brand-card.jpg`;
+  "Дананг, Хойан, Хюэ и Фукуок. Подскажем, куда поехать, организуем встречу в аэропорту и заранее сообщим, сколько стоит поездка и что входит в цену.";
 
 export const metadata: Metadata = ruShare("/ru", {
   title: { absolute: TITLE },
@@ -47,11 +46,9 @@ export const metadata: Metadata = ruShare("/ru", {
     locale: "ru_RU",
     url: CANONICAL,
     siteName: "GoVietStay",
-    title: "Вьетнам с уверенностью — GoVietStay",
-    description: "Местная поддержка, которой можно доверять: до поездки, во время отдыха и в любой непредвиденной ситуации.",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Закат на пляже Фукуока" }],
+    description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Вьетнам с уверенностью — GoVietStay", description: DESCRIPTION, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", description: DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 });
 
@@ -273,20 +270,20 @@ export default function RussianHome() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroInner}>
           <div>
-            <p className={styles.heroEyebrow}>Дананг · Говорим по-русски</p>
-            <h1 id="hero-title">Вьетнам <em>с уверенностью</em></h1>
-            <p className={styles.heroSub}>Местная поддержка, которой можно доверять.</p>
+            <p className={styles.heroEyebrow}>Помощь на русском</p>
+            <h1 id="hero-title">Экскурсии и трансферы <em>во Вьетнаме</em></h1>
+            <p className={styles.heroSub}>Дананг, Хойан, Хюэ и Фукуок</p>
             <p className={styles.heroLead}>
-              Мы не просто организуем экскурсии. Мы помогаем вам чувствовать себя уверенно во Вьетнаме — до поездки, во время отдыха и в любой непредвиденной ситуации.
+              Хотите увидеть Хойан при свете фонарей или провести день на островах у Фукуока? Напишите, где вы остановитесь и на какие даты планируете поездку. Мы предложим маршрут и рассчитаем стоимость.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.btnTg} href={TG_HERO} {...ext}><Ico name="telegram" size={22} />Получить помощь в Telegram</a>
+              <a className={styles.btnTg} href={TG_HERO} {...ext}><Ico name="telegram" size={22} />Спросить в Telegram</a>
               <a className={styles.btnGhost} href="#catalog">Экскурсии и цены</a>
             </div>
             <ul className={styles.heroAssure}>
-              <li>Спросить — бесплатно и без обязательств</li>
-              <li>Цена и условия — письменно, до оплаты</li>
-              <li>Удобный способ оплаты подберём заранее</li>
+              <li>Можно просто задать вопрос — это бесплатно</li>
+              <li>До оплаты пришлём цену и список включённых услуг</li>
+              <li>По запросу проверим, свободен ли русскоязычный гид</li>
             </ul>
             <p className={styles.heroAlt}>Удобнее WhatsApp? <a href={WA} {...ext}>Напишите нам в WhatsApp</a></p>
           </div>
