@@ -190,12 +190,12 @@ function ItemBody({ it }: { it: Item }) {
               return (
                 <li key={i}><span>{n} guests</span>
                   {Number.isInteger(pp)
-                    ? <><b>{vnd(pp)} VND</b><small>per person · about {usd(pp)} USD · total {vnd(v)} VND</small></>
-                    : <><b>{vnd(v)} VND</b><small>total for the group · about {usd(v)} USD</small></>}
+                    ? <><b>{vnd(pp)} VND</b><small><span>per person · about {usd(pp)} USD</span><span>total {vnd(v)} VND for the group</span></small></>
+                    : <><b>about {vnd(Math.round(pp / 1000) * 1000)} VND</b><small><span>per person · about {usd(pp)} USD</span><span>total {vnd(v)} VND for the group</span></small></>}
                 </li>
               );
             })}</ul>
-            <p>Per adult, for a private group of that size, including your private car around the Ho Tram resort area. Children are priced by age and height; groups of 15 or more get a separate quote. USD is approximate. GoVietStay confirms the price and services for your date before taking any deposit.</p>
+            <p>Per adult, for a private group of that size; the group total is the price that applies. Prices include your private car around the Ho Tram resort area. Children are priced by age and height; groups of 15 or more get a separate quote. USD is approximate. GoVietStay confirms the price and services for your date before taking any deposit.</p>
           </div>
         ) : <p className="htm-price" data-price={it.code}>Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm.</p>)}
         <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : it.prices ? "Check your date" : "Ask for a quote"}</a>
