@@ -642,61 +642,121 @@
   "name": "BSecretBaiRang",
   "mock": "secret/bai-rang.html",
   "route": "/secret/bai-rang",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretBanCo",
   "mock": "secret/ban-co.html",
   "route": "/secret/ban-co",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretCayDaNganNam",
   "mock": "secret/cay-da-ngan-nam.html",
   "route": "/secret/cay-da-ngan-nam",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretGhenhBang",
   "mock": "secret/ghenh-bang.html",
   "route": "/secret/ghenh-bang",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretHaiVanQuan",
   "mock": "secret/hai-van-quan.html",
   "route": "/secret/hai-van-quan",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretHoaBac",
   "mock": "secret/hoa-bac.html",
   "route": "/secret/hoa-bac",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretMuiNghe",
   "mock": "secret/mui-nghe.html",
   "route": "/secret/mui-nghe",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretNamO",
   "mock": "secret/nam-o.html",
   "route": "/secret/nam-o",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretNuiChua",
   "mock": "secret/nui-chua.html",
   "route": "/secret/nui-chua",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BSecretSanVooc",
   "mock": "secret/san-vooc.html",
   "route": "/secret/san-vooc",
-  "group3": "secret"
+  "group3": "secret",
+  "edits": [
+   [
+    "(<p class=\"eyebrow\")(><a href=\"index\\.html\">← Secret Explorer</a>)([^<]*<span id=\"xp\">0</span>)(</p>)",
+    "\\1 style=\"flex-wrap:wrap;row-gap:4px\"\\2<span style=\"white-space:nowrap\">\\3</span>\\4"
+   ]
+  ]
  },
  {
   "name": "BTravelHub",
