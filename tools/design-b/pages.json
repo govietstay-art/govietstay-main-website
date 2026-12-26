@@ -105,6 +105,10 @@
    [
     "<li>Public\\ holidays/Tet\\ may\\ have\\ a\\ surcharge\\ and\\ separate\\ availability\\.</li>",
     "<li>Public holidays/Tet may have a surcharge and separate availability.</li><li>Check the exact pickup time and whether lunch, snorkeling equipment and towels are included in your chosen tour before confirming; the details vary by program.</li>"
+   ],
+   [
+    "(<img src=\")[^\"]*pq-land-tour-2-north-th\\.webp(\" alt=\")[^\"]*(\")",
+    "\\g<1>/b/img/t/pq-north-guests-govietstay.webp\\g<2>GoVietStay guests in the north of Phu Quoc\\g<3>"
    ]
   ],
   "skip": [
