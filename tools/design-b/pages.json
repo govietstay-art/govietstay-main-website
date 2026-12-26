@@ -190,6 +190,10 @@
    [
     "(<section[^>]*id=\"faq\")",
     "<!--slot:book-->\\1"
+   ],
+   [
+    "<img\\ src=\"\\.\\./\\.\\./img/t/r\\-9\\.webp\"\\ alt=\"The\\ Dragon\\ Bridge\\ lit\\ up\\ at\\ night\">",
+    "<img src=\"../../img/guests/da-nang-local-dishes.webp\" alt=\"Shrimp salad, grilled pork patties with rice noodles and crispy spring rolls on a guest table in Da Nang\">"
    ]
   ]
  },
