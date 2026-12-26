@@ -5,6 +5,8 @@ export default function YandexMetrika() {
     <>
       <Script id="yandex-metrika" strategy="lazyOnload">
         {`
+          // Preview copies must not report into the live counter.
+          if (/(^|\\.)govietstay\\.com$/.test(location.hostname)) {
           (function(m,e,t,r,i,k,a){
               m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
               m[i].l=1*new Date();
@@ -24,6 +26,7 @@ export default function YandexMetrika() {
               accurateTrackBounce:true,
               trackLinks:true
           });
+          }
         `}
       </Script>
 

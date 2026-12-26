@@ -1,3 +1,4 @@
+import { bookingWriteMode } from "../../../lib/bookingWrites";
 import { NextRequest, NextResponse } from "next/server";
 import { NEED_IDS, PLACE_IDS } from "../../../lib/localFood/finder";
 
@@ -139,6 +140,11 @@ export async function POST(request: NextRequest) {
     // tests out of real analytics without trusting a client event field.
     if (!process.env.VERCEL && ["127.0.0.1", "localhost", "[::1]"].includes(request.nextUrl.hostname)) {
       return NextResponse.json({ ok: true, skipped: "local" });
+    }
+    // Preview copies and other non-GoVietStay addresses never write to the live
+    // analytics table. Same host/environment rule as the booking routes.
+    if (bookingWriteMode(request) === "test") {
+      return NextResponse.json({ ok: true, skipped: "preview" });
     }
     const body = await request.json();
     const eventName = clean(body?.event_name, 80);

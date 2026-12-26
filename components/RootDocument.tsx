@@ -18,6 +18,8 @@ const gtmBootstrap = String.raw`(function(w,d){
  if(w.__gvsLoadGtm)return;
  w.__gvsLoadGtm=function(){
   if(w.__gvsGtmStarted)return;
+  // Preview copies must not report into the live GA4/Ads property.
+  if(w.location&&!/(^|\.)govietstay\.com$/.test(w.location.hostname))return;
   w.__gvsGtmStarted=true;
   w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
   var tag=d.createElement('script');tag.async=true;
