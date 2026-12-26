@@ -47,7 +47,9 @@ export default function SecretGemClient({ gem }: { gem: SecretGem }) {
   const nextGem = useMemo(() => {
     const index = secretGems.findIndex((item) => item.slug === gem.slug);
     if (index === -1) return secretGems[0];
-    return secretGems[(index + 1) % secretGems.length];
+    // Skip places that are closed to visitors.
+    const ahead = [...secretGems.slice(index + 1), ...secretGems.slice(0, index)];
+    return ahead.find((item) => !item.restricted) ?? secretGems[0];
   }, [gem.slug]);
 
   function completeQuest() {
@@ -122,7 +124,7 @@ Note: Guest uploaded a photo on Explorer Wall. Please ask them to send the photo
 
       <section className="relative overflow-hidden px-3 py-5 md:px-10 md:py-8">
         <div className="absolute inset-0 opacity-15">
-          <img src={gem.image} alt="" className="h-full w-full object-cover" />
+          <img src={gem.photo?.src ?? gem.image} alt="" className="h-full w-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-[#03140f]/90 to-[#03140f]" />
 
@@ -143,13 +145,14 @@ Note: Guest uploaded a photo on Explorer Wall. Please ask them to send the photo
               <div className="relative overflow-hidden bg-black">
                 <button
                   type="button"
-                  onClick={() => setShowImage(true)}
-                  className="block w-full cursor-zoom-in"
-                  aria-label="Open full guide image"
+                  onClick={() => !gem.photo && setShowImage(true)}
+                  disabled={Boolean(gem.photo)}
+                  className={gem.photo ? "block w-full" : "block w-full cursor-zoom-in"}
+                  aria-label={gem.photo ? gem.photo.alt : "Open full guide image"}
                 >
                   <img
-                    src={gem.image}
-                    alt={gem.title}
+                    src={gem.photo?.src ?? gem.image}
+                    alt={gem.photo?.alt ?? gem.title}
                     className="h-auto w-full object-contain"
                   />
                 </button>
@@ -158,6 +161,7 @@ Note: Guest uploaded a photo on Explorer Wall. Please ask them to send the photo
                 </div>
               </div>
 
+              {!gem.photo && (
               <button
                 type="button"
                 onClick={() => setShowImage(true)}
@@ -165,6 +169,7 @@ Note: Guest uploaded a photo on Explorer Wall. Please ask them to send the photo
               >
                 🔍 Tap image to zoom and read full guide
               </button>
+              )}
 
               <div className="p-5 md:p-6">
                 <h1 className="text-4xl font-black leading-tight md:text-6xl">{gem.title}</h1>

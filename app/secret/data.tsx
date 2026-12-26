@@ -19,6 +19,8 @@ export type SecretGem = {
   mapUrl: string;
   short: string;
   /** Set when the place is closed to visitors: the page shows an access notice instead of the guide. */
+  /** Set when the printed guide card is out of date: show this clean photo instead. The card file is kept for share previews. */
+  photo?: { src: string; alt: string };
   restricted?: { localName: string; cardImage: string; cardImageAlt: string };
   story: string;
   why: string[];
@@ -132,6 +134,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "ban-co",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "05",
     title: "Đỉnh Bàn Cờ",
     subtitle: "The chessboard peak of Da Nang",
@@ -157,6 +160,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "cay-da-ngan-nam",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "06",
     title: "Cây Đa Ngàn Năm Sơn Trà",
     subtitle: "The legendary banyan tree of Son Tra Peninsula",
@@ -263,6 +267,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "san-vooc",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "10",
     title: "Săn Voọc Chà Vá Chân Nâu",
     subtitle: "A rare encounter in the wild",
