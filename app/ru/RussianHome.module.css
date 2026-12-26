@@ -68,7 +68,7 @@
 .heroActions{display:flex;flex-wrap:wrap;gap:12px}
 .heroAlt{font-size:14px;color:var(--muted);margin:14px 0 0}
 .heroAlt a{color:var(--green2);text-decoration:underline!important;text-underline-offset:3px}
-.heroVisual{position:relative;padding:0 0 44px 44px}
+.heroVisual{min-width:0;position:relative;padding:0 0 44px 44px}
 .heroImg{width:100%;aspect-ratio:16/12;object-fit:cover;border-radius:30px;box-shadow:0 30px 60px rgba(15,61,48,.16)}
 .heroCard{position:absolute;left:0;bottom:0;margin:0;width:46%;background:#fff;border-radius:20px;padding:8px 8px 12px;box-shadow:0 20px 44px rgba(15,61,48,.18)}
 .heroCard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
