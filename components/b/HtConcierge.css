@@ -60,3 +60,8 @@
  .gvsb .htc-hasImg .htc-resImg{height:100%;aspect-ratio:auto}
  .gvsb .htc-hasImg .htc-resIn{padding:12px 14px}
 }
+/* Guest photos strip under the open resorts (David 26/12 23:29) */
+.gvsb .htc-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.gvsb .htc-days img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.gvsb .htc-days p{grid-column:1/-1;margin:0;font-size:13px;color:#5b6b66}
+@media(max-width:640px){.gvsb .htc-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gvsb .htc-days img:first-child{grid-column:1/-1;aspect-ratio:16/10}}
