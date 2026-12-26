@@ -28,7 +28,7 @@ const light: Record<string, string> = {
   "san-vooc": "/community/sanvooc.webp",
   "nam-o": "/community/namo.webp",
 };
-const hidden = secretGems.filter(g => light[g.slug]).slice(0, 6).map(g => ({
+const hidden = secretGems.filter(g => light[g.slug] && !g.restricted).slice(0, 6).map(g => ({
   slug: g.slug, number: g.number, title: g.title, subtitle: g.subtitle, area: g.area, image: light[g.slug],
 }));
 

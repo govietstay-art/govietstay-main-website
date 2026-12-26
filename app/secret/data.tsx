@@ -18,6 +18,10 @@ export type SecretGem = {
   bestTime: string;
   mapUrl: string;
   short: string;
+  /** Set when the place is closed to visitors: the page shows an access notice instead of the guide. */
+  /** Set when the printed guide card is out of date: show this clean photo instead. The card file is kept for share previews. */
+  photo?: { src: string; alt: string };
+  restricted?: { localName: string; cardImage: string; cardImageAlt: string };
   story: string;
   why: string[];
   localTips: string[];
@@ -53,6 +57,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "ghenh-bang",
+    restricted: { localName: "Hục Lỡ (Ghềnh Bàng)", cardImage: "/secret/son-tra-access-notice.webp", cardImageAlt: "Linh Ung Pagoda on Son Tra Peninsula, a permitted visiting area" },
     number: "02",
     title: "Ghềnh Bàng",
     subtitle: "The last wild corner of Sơn Trà",
@@ -103,6 +108,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "mui-nghe",
+    restricted: { localName: "Mũi Nghê", cardImage: "/secret/son-tra-access-notice.webp", cardImageAlt: "Linh Ung Pagoda on Son Tra Peninsula, a permitted visiting area" },
     number: "04",
     title: "Mũi Nghê",
     subtitle: "Where Da Nang sees the first sunrise",
@@ -128,24 +134,25 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "ban-co",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "05",
     title: "Đỉnh Bàn Cờ",
     subtitle: "The chessboard peak of Da Nang",
     area: "Sơn Trà District, Da Nang",
     image: "/secret/banco.png",
     badge: "Chess Peak Explorer",
-    category: "Viewpoint • Sunrise • Panorama",
+    category: "Viewpoint • Morning light • Panorama",
     difficulty: "Easy - Moderate",
-    bestTime: "05:00 – 08:00 / 16:30 – 18:30",
+    bestTime: "07:30 – 09:30 / 15:00 – 17:00",
     mapUrl: "https://www.google.com/maps/search/%C4%90%E1%BB%89nh+B%C3%A0n+C%E1%BB%9D+%C4%90%C3%A0+N%E1%BA%B5ng",
     short: "A panoramic viewpoint where mountains, sea and city meet.",
     story: "Đỉnh Bàn Cờ is one of the most iconic viewpoints in Da Nang, but it still feels special when you go at the right time.",
-    why: ["Breathtaking sunrise", "360° panorama", "Unique landmark", "Light trekking adventure"],
-    localTips: ["Start early to avoid heat.", "Bring water and wear good shoes.", "Weather changes quickly on Sơn Trà."],
+    why: ["Clear morning views", "360° panorama", "Unique landmark", "Light trekking adventure"],
+    localTips: ["Sơn Trà opens to visitors at 07:30. Go soon after that to avoid the heat.", "Stay on the marked route and do not pass warning signs.", "Bring water and wear good shoes.", "Weather changes quickly on Sơn Trà, and routes can close after storms."],
     perfectFor: ["Photographers", "Hikers", "Adventurers", "Nature lovers", "Solo travelers"],
     quests: [
       { icon: "♟️", title: "Find The Chessboard", task: "Reach the chessboard and take one quiet look over the city.", tip: "The view is the reward." },
-      { icon: "🌅", title: "Sky Watch", task: "Watch how the light changes over the sea and city.", tip: "Early morning or late afternoon gives the best colors." },
+      { icon: "🌅", title: "Sky Watch", task: "Watch how the light changes over the sea and city.", tip: "Morning after 07:30 or late afternoon gives the best colors." },
       { icon: "📸", title: "Panorama Shot", task: "Take one wide photo with city, sea and mountains.", tip: "Step back to include more of the landscape." },
       { icon: "🥾", title: "Short Climb", task: "Walk the final section slowly and carefully.", tip: "Small steps make the climb easier." },
       { icon: "🧘", title: "Make Your Move", task: "Pause for one minute and enjoy the silence.", tip: "This is a place to feel the scale of Da Nang." },
@@ -153,6 +160,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "cay-da-ngan-nam",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "06",
     title: "Cây Đa Ngàn Năm Sơn Trà",
     subtitle: "The legendary banyan tree of Son Tra Peninsula",
@@ -161,13 +169,13 @@ export const secretGems: SecretGem[] = [
     badge: "Son Tra Explorer",
     category: "Nature • Heritage • Rainforest",
     difficulty: "Easy",
-    bestTime: "06:00 – 09:00 / 15:30 – 17:30",
+    bestTime: "07:30 – 09:30 / 15:00 – 17:00",
     mapUrl: "https://www.google.com/maps/search/C%C3%A2y+%C4%90a+Ng%C3%A0n+N%C4%83m+S%C6%A1n+Tr%C3%A0",
     short: "One of Da Nang's most iconic natural treasures hidden inside Son Tra Peninsula.",
     story: "Estimated to be hundreds of years old, the Thousand-Year Banyan Tree is one of the most remarkable natural landmarks in Son Tra Peninsula. Its enormous roots, giant canopy and untouched rainforest surroundings make visitors feel as if they have stepped into another world.",
     why: ["Ancient heritage tree", "Massive aerial roots", "Rainforest atmosphere", "Great wildlife photography"],
     localTips: [
-      "Visit early morning for the best forest light.",
+      "Go soon after 07:30, when Sơn Trà opens, for the best forest light.",
       "Follow Hoàng Sa Road toward Son Tra Peninsula.",
       "Combine your visit with Ban Co Peak and Linh Ung Pagoda.",
       "Keep noise low and respect the protected forest.",
@@ -259,6 +267,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "san-vooc",
+    photo: { src: "/secret/son-tra-access-notice.webp", alt: "Linh Ung Pagoda on Son Tra Peninsula" },
     number: "10",
     title: "Săn Voọc Chà Vá Chân Nâu",
     subtitle: "A rare encounter in the wild",
@@ -267,12 +276,12 @@ export const secretGems: SecretGem[] = [
     badge: "Wildlife Explorer",
     category: "Wildlife • Nature • Conservation",
     difficulty: "Easy - Moderate",
-    bestTime: "05:30 – 08:30",
+    bestTime: "07:30 – 09:30",
     mapUrl: "https://www.google.com/maps/search/S%C6%A1n+Tr%C3%A0+Peninsula+red-shanked+douc+langur",
     short: "A meaningful wildlife experience searching for red-shanked douc langurs in their natural home.",
-    story: "Sơn Trà is home to rare red-shanked douc langurs. You may see them early in the morning if nature allows.",
+    story: "Sơn Trà is home to rare red-shanked douc langurs. You may see them in the morning if nature allows.",
     why: ["Wildlife encounter", "Local nature", "Scenic beauty", "Meaningful trip"],
-    localTips: ["Go early for the best chance.", "Stay quiet and keep your distance.", "Do not feed or touch animals."],
+    localTips: ["Go soon after 07:30, when Sơn Trà opens, for the best chance.", "Watch only from roads and marked routes; do not enter the forest.", "Stay quiet and keep your distance.", "Do not feed or touch animals."],
     perfectFor: ["Photographers", "Nature lovers", "Hikers", "Families", "Solo travelers"],
     quests: [
       { icon: "🐒", title: "Quiet Observation", task: "Move slowly and observe the treetops quietly.", tip: "Wildlife appears when humans are patient." },

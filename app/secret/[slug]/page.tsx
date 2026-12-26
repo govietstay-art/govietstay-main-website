@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { secretGems } from "../data";
 import SecretGemClient from "./SecretGemClient";
+import RestrictedNotice from "../_restricted/RestrictedNotice";
 
 export function generateStaticParams() {
   return secretGems.map((gem) => ({ slug: gem.slug }));
@@ -45,6 +46,8 @@ export default async function SecretGemPage({
   if (!gem) {
     notFound();
   }
+
+  if (gem.restricted) return <RestrictedNotice gem={gem} />;
 
   return <SecretGemClient gem={gem} />;
 }
