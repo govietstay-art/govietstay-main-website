@@ -130,3 +130,5 @@
 /* One source line for the Cicada package photos (Thang 25/12: not under every photo) */
 .gvsb .htm-photoNote{margin:12px 0 28px;font-size:12px;line-height:1.4;color:#33493f}
 .gvsb .htm-photos{margin-bottom:16px}
+/* 26/12: the two trip cards (parents, short on time) share the row at desktop instead of leaving a third empty column. */
+@media (min-width: 861px){.gvsb .HoTram_grid.htm-who{grid-template-columns:repeat(2,minmax(0,1fr))}}
