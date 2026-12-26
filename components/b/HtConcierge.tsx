@@ -33,13 +33,13 @@ const RESORTS: Resort[] = [
     facts: "Direct beach access, about 15 minutes by car from The Bluffs.",
     img: { src: "/b/sat/hotram/dhawa-ho-tram-exterior.webp", alt: "The Dhawa Ho Tram building with its purple logo" } },
 ];
-// Opening soon: dates are the operators' own where given; they can change.
+// Announced or in development: dates are the operators' own where given; they can change.
 const SOON: { name: string; brand: string; note: string }[] = [
   { name: "Hyatt Regency Ho Tram Resort and Spa and Residences", brand: "Hyatt", note: "Reported for 2027; Hyatt has not confirmed a date." },
   { name: "Maia Resort Ho Tram by Fusion", brand: "Fusion", note: "Opening date not yet confirmed by Fusion." },
   { name: "Radisson Blu Resort, Ho Tram", brand: "Radisson Hotel Group", note: "225 rooms, scheduled for 2028 (Radisson, May 2024)." },
   { name: "Regent Ho Tram", brand: "IHG", note: "220-key beachfront resort, opening in 2030 (IHG, June 2026)." },
-  { name: "Best Western Premier at Charm Resort Ho Tram", brand: "Best Western", note: "Reported under construction in June 2026; no date from Best Western." },
+  { name: "Best Western Premier at Charm Resort Ho Tram", brand: "Best Western", note: "Announced; Best Western has not given an opening date." },
 ];
 
 export default function HtConcierge() {
@@ -103,7 +103,7 @@ export default function HtConcierge() {
             </article>
           ))}
         </div>
-        <h4 className="htc-grp">Opening soon</h4>
+        <h4 className="htc-grp">Announced or in development</h4>
         <ul className="htc-soon">
           {SOON.map((r) => (
             <li key={r.name}><b>{r.name}</b><span className="htc-brand">{r.brand}</span><span>{r.note}</span></li>
