@@ -50,3 +50,7 @@
  .gvsb .htt-num{font-size:30px;right:10px;bottom:6px}
  .gvsb .htt-open{padding:0 14px 14px}
 }
+
+/* Per-person price rows: the note under each price on its own lines (coordinator 26/12 16:58). */
+.gvsb div.htm-price li small{display:flex;flex-direction:column;flex-basis:100%;white-space:normal}
+.gvsb div.htm-price li small span{display:block}
