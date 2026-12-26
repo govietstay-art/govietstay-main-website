@@ -183,9 +183,19 @@ function ItemBody({ it }: { it: Item }) {
         {it.code === "HT-NATURE-LUNCH" && <p className="htm-dNote"><b>{FOREST_LUNCH_MORE.label}:</b> {FOREST_LUNCH_MORE.text}</p>}
         {it.status !== "hold" && (it.prices ? (
           <div className="htm-price" data-price={it.code}>
-            <h4>Price for your private group</h4>
-            <ul>{it.prices.map((v, i) => <li key={i}><span>{[2, 4, 6][i]} guests</span><b>{vnd(v)} VND</b><small>about {usd(v)} USD</small></li>)}</ul>
-            <p>Total for the group of adults, including your private car around the Ho Tram resort area. Children are priced by age and height; groups of 15 or more get a separate quote. USD is approximate. GoVietStay confirms the price and services for your date before taking any deposit.</p>
+            <h4>Price per person</h4>
+            <ul>{it.prices.map((v, i) => {
+              const n = [2, 4, 6][i];
+              const pp = v / n;
+              return (
+                <li key={i}><span>{n} guests</span>
+                  {Number.isInteger(pp)
+                    ? <><b>{vnd(pp)} VND</b><small>per person · about {usd(pp)} USD · total {vnd(v)} VND</small></>
+                    : <><b>{vnd(v)} VND</b><small>total for the group · about {usd(v)} USD</small></>}
+                </li>
+              );
+            })}</ul>
+            <p>Per adult, for a private group of that size, including your private car around the Ho Tram resort area. Children are priced by age and height; groups of 15 or more get a separate quote. USD is approximate. GoVietStay confirms the price and services for your date before taking any deposit.</p>
           </div>
         ) : <p className="htm-price" data-price={it.code}>Price in VND (with USD for reference) confirmed for your group and date before you book. Nothing is due until we confirm.</p>)}
         <a className="HoTram_secondary" href={WA(it.ask)} target="_blank" rel="noreferrer">{it.status === "hold" ? (it.code === "HT-FISHING" ? "Ask about the port visit" : "Ask when it opens") : it.prices ? "Check your date" : "Ask for a quote"}</a>
@@ -199,7 +209,7 @@ type Row = { key: string; id?: string; title: string; meta: string; body: string
 
 function priceOf(it: Item): Row["price"] {
   if (it.status === "hold") return { main: "Not open for booking yet" };
-  if (it.prices) return { main: `${vnd(it.prices[0])} VND`, sub: `total for 2 guests · ≈ ${usd(it.prices[0])} USD` };
+  if (it.prices) return { main: `${vnd(it.prices[0] / 2)} VND`, sub: `per person for 2 guests · ≈ ${usd(it.prices[0] / 2)} USD` };
   return { main: "Quote on request", sub: "price confirmed before you book" };
 }
 
@@ -283,7 +293,7 @@ export default function HtMore() {
           guide language and total price before you book, and nothing is due until then.
         </p>
       </div>
-      <p className="htm-catNote">Prices in VND, with USD for reference. Tours 1 to 6: price per person for 2 guests. Other tours: total for a private group of 2.</p>
+      <p className="htm-catNote">Prices in VND per person, with USD for reference. Card prices are for 2 guests; open a tour to see other group sizes.</p>
       <div className="htt-grid" id="ho-tram-experience-catalog">
         {list.map((r, i) =>
           r.href ? (
