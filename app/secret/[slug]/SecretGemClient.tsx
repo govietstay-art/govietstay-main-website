@@ -47,7 +47,9 @@ export default function SecretGemClient({ gem }: { gem: SecretGem }) {
   const nextGem = useMemo(() => {
     const index = secretGems.findIndex((item) => item.slug === gem.slug);
     if (index === -1) return secretGems[0];
-    return secretGems[(index + 1) % secretGems.length];
+    // Skip places that are closed to visitors.
+    const ahead = [...secretGems.slice(index + 1), ...secretGems.slice(0, index)];
+    return ahead.find((item) => !item.restricted) ?? secretGems[0];
   }, [gem.slug]);
 
   function completeQuest() {
