@@ -117,6 +117,10 @@
    [
     "(<img src=\")[^\"]*pq-land-tour-2-north-th\\.webp(\" alt=\")[^\"]*(\")",
     "\\g<1>/b/img/t/pq-north-guests-govietstay.webp\\g<2>GoVietStay guests in the north of Phu Quoc\\g<3>"
+   ],
+   [
+    "(<!--slot:details-->)",
+    "<section class=\"part pq-yacht\" aria-labelledby=\"pq-yacht-h\"><h2 class=\"title\" id=\"pq-yacht-h\">A private yacht day</h2><p class=\"lead\" style=\"margin-top:var(--s3)\">Filmed with GoVietStay guests in Phu Quoc: a swim off the boat, the crew welcoming everyone aboard and dinner on deck. Private yacht days are quoted on request.</p><figure style=\"max-width:480px;margin:var(--s4) 0 0\"><video src=\"/b/video/phu-quoc-private-yacht-govietstay.mp4\" poster=\"/b/video/phu-quoc-private-yacht-poster.jpg\" width=\"720\" height=\"900\" preload=\"none\" controls muted loop playsinline aria-label=\"Private yacht day in Phu Quoc with GoVietStay guests\" style=\"display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#0e2233\"></video><figcaption class=\"caption\" style=\"margin-top:8px\">Private yacht day in Phu Quoc, with GoVietStay guests.</figcaption></figure><p style=\"margin-top:var(--s4)\"><a class=\"go\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20would%20like%20a%20private%20quote%3A%20Private%20yacht%20day%20in%20Phu%20Quoc\">Ask about a private yacht day</a></p></section>\\1"
    ]
   ],
   "skip": [
