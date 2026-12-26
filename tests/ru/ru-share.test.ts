@@ -40,8 +40,16 @@ test("unrelated Russian pages use the brand card, not Dragon Bridge or Phu Quoc 
   }
 });
 
-test("home uses a cleared brand card and Danang keeps Dragon Bridge", () => {
-  assert.match(image("/ru").url, /govietstay-brand-card\.jpg$/);
+test("home uses the Phu Quoc islands photo and Danang keeps Dragon Bridge", () => {
+  const home = image("/ru");
+  assert.equal(home.url, "https://www.govietstay.com/og/phu-quoc-islands.jpg");
+  assert.equal(home.width, 1200);
+  assert.equal(home.height, 630);
+  const title = "Экскурсии и трансферы во Вьетнаме";
+  const meta = ruShare("/ru", { title: { absolute: title } });
+  assert.equal(meta.openGraph?.title, title);
+  assert.equal(meta.twitter?.title, title);
+  assert.deepEqual(meta.twitter?.images, [{ url: home.url, alt: "Острова у Фукуока" }]);
   assert.match(image("/ru/danang").url, /da-nang-dragon-bridge\.jpg$/);
   assert.match(image("/ru/tours/ba-na-hills").url, /ba-na-hills\.jpg$/);
   assert.match(image("/ru/phu-quoc").url, /phu-quoc-islands\.jpg$/);
