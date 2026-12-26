@@ -132,3 +132,5 @@
 .gvsb .htm-photos{margin-bottom:16px}
 /* 26/12: the two trip cards (parents, short on time) share the row at desktop instead of leaving a third empty column. */
 @media (min-width: 861px){.gvsb .HoTram_grid.htm-who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 26/12: keep the pods in view on the portrait cacao tree photo. */
+.gvsb .htm-photos img[src*="cacao-tree-pods"]{object-position:50% 74%}
