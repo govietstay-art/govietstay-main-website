@@ -1,4 +1,5 @@
 import BEsim from "../../components/b/pages/BEsim/BEsim";
+import BEsimShortAnswer from "../../components/b/pages/BEsim/BEsimShortAnswer";
 import type { Metadata } from "next";
 import EsimShop from "./EsimShop";
 import "./esim.css";
@@ -27,8 +28,8 @@ export default function Page(){
  return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-      {/* Design B; metadata and structured data unchanged. */}
-      <BEsim />
+      {/* Design B frame around the working eSIM shop (plan picker, amounts, WhatsApp order and receipt, language, assistant); metadata and structured data unchanged. */}
+      <BEsim slots={{ shop: <EsimShop after={<BEsimShortAnswer />} /> }} />
     </>
   );
 }
