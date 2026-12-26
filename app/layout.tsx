@@ -84,10 +84,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestedLocale = (await headers()).get("x-govietstay-locale");
+  const requestHeaders = await headers();
+  const requestedLocale = requestHeaders.get("x-govietstay-locale");
   const locale = isKnownLocale(requestedLocale) ? requestedLocale! : "en";
-  // Analytics and visit tracking run only on the production deployment, so previews send nothing to the real stats.
-  const liveAnalytics = process.env.VERCEL_ENV === "production";
+  // Analytics and visit tracking run only on real GoVietStay addresses (www and branch domains such as
+  // hotram.govietstay.com, which Vercel serves as a preview), so *.vercel.app previews send nothing.
+  const host = (requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "").toLowerCase().split(":")[0];
+  const liveAnalytics = host === "govietstay.com" || host.endsWith(".govietstay.com");
 
   return (
     <html
