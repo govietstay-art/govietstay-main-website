@@ -30,6 +30,9 @@
 .gvsb .svcs{margin-top:28px}
 .gvsb .svcs>.ey{margin-bottom:14px}
 .gvsb .svcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+/* 26/12: the service cards had no inner padding, so text touched the edges and the rounded corner clipped the first letters. */
+.gvsb .svc{padding:20px 22px 22px}
+@media(max-width:560px){.gvsb .svc{padding:18px 18px 20px}}
 .gvsb .svc h3{font-family:var(--serif);font-size:20px;margin:0 0 6px}
 .gvsb .svc ul{margin:8px 0;padding-left:18px;font-size:14px;display:grid;gap:3px}
 .gvsb .svc .svp{font-weight:700;margin-top:6px}
@@ -101,3 +104,16 @@
 }
 /* Ticket dialog buttons use the B WhatsApp button style (coordinator 25/12) */
 .gvsb .tkp button.cta{border:0;cursor:pointer;font:inherit;font-weight:900;margin-top:14px}
+.gvsb .tkp .tkq{font-weight:700;color:#5b6470}
+/* #16 8070270599: Travel Board as linked tiles (start planning / tickets / transport); four free benefits row. */
+.gvsb .board .bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.gvsb .board .bt{display:flex;flex-direction:column;gap:3px;padding:14px 16px;background:#fff;border:1px solid #e8dcc6;border-radius:16px;text-decoration:none;color:var(--ink);min-height:44px}
+.gvsb .board .bt:hover{border-color:var(--ink)}
+.gvsb .board .bk{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#17614d}
+.gvsb .board .bt b{font-family:var(--serif);font-size:17px;line-height:1.25}
+.gvsb .board .bt small{font-size:13px;color:#5b6470}
+@media(max-width:980px){.gvsb .board .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gvsb .board .bgrid{grid-template-columns:minmax(0,1fr)}}
+.gvsb .perks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#1e2a22}
+.gvsb .perks small{font-weight:400;color:#5b6470}
+#cars{scroll-margin-top:16px}

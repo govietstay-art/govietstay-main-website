@@ -5,6 +5,8 @@ export type TicketPackage = {
   officialPrice?: number;
   govietstayPrice: number;
   details?: string;
+  /** No verified operator gate price yet (#42 8070626909): the B home shows "Check current price". */
+  quoteOnly?: boolean;
 };
 
 export type TicketAttraction = {
@@ -60,6 +62,7 @@ export const ticketAttractions: TicketAttraction[] = [
         officialPrice: 1250000,
         govietstayPrice: 1230000,
         details: "Includes food voucher according to Sun World policy.",
+        quoteOnly: true,
       },
       {
         name: "Local Resident Cable Car - Adult",
@@ -97,6 +100,7 @@ export const ticketAttractions: TicketAttraction[] = [
         name: "Memories Land Ticket - Child",
         officialPrice: 50000,
         govietstayPrice: 30000,
+        quoteOnly: true,
       },
       {
         name: "Show ECO Seat - Adult",
@@ -157,21 +161,25 @@ export const ticketAttractions: TicketAttraction[] = [
         name: "Entrance + Buffet - Adult",
         officialPrice: 950000,
         govietstayPrice: 930000,
+        quoteOnly: true,
       },
       {
         name: "Entrance + Buffet - Child",
         officialPrice: 600000,
         govietstayPrice: 580000,
+        quoteOnly: true,
       },
       {
         name: "Entrance + Buggy + Buffet - Adult",
         officialPrice: 1080000,
         govietstayPrice: 1060000,
+        quoteOnly: true,
       },
       {
         name: "Entrance + Buggy - Adult",
         officialPrice: 780000,
         govietstayPrice: 760000,
+        quoteOnly: true,
       },
       {
         name: "Afternoon Ticket - Adult",
@@ -202,11 +210,13 @@ export const ticketAttractions: TicketAttraction[] = [
         name: "Han River Cruise - Adult",
         govietstayPrice: 170000,
         details: "Popular evening cruise option in Da Nang.",
+        quoteOnly: true,
       },
       {
         name: "Han River Cruise - Child",
         govietstayPrice: 120000,
         details: "Child policy depends on cruise operator.",
+        quoteOnly: true,
       },
     ],
     notes: [
@@ -223,8 +233,8 @@ export const ticketAttractions: TicketAttraction[] = [
     description:
       "A fun indoor photo stop for families, kids and rainy-day plans in Da Nang.",
     packages: [
-      { name: "3D Art Museum - Adult", govietstayPrice: 160000 },
-      { name: "3D Art Museum - Child", govietstayPrice: 120000 },
+      { name: "3D Art Museum - Adult", govietstayPrice: 160000, quoteOnly: true },
+      { name: "3D Art Museum - Child", govietstayPrice: 120000, quoteOnly: true },
     ],
     notes: [
       "Good backup activity when the weather is rainy or too hot.",
@@ -241,70 +251,76 @@ export const ticketAttractions: TicketAttraction[] = [
     packages: [
       {
         name: "Standard Package - Adult",
-        officialPrice: 471000,
+        officialPrice: 490000,
         govietstayPrice: 451000,
         details: "Popular Nui Than Tai entrance package.",
       },
       {
         name: "Standard Package - Child",
-        officialPrice: 236000,
+        officialPrice: 245000,
         govietstayPrice: 216000,
         details: "Child rate from operator reference.",
       },
       {
         name: "Tich Loc Package - Adult",
-        officialPrice: 687000,
+        officialPrice: 755000,
         govietstayPrice: 667000,
       },
       {
         name: "Tich Loc Package - Child",
-        officialPrice: 344000,
+        officialPrice: 377500,
         govietstayPrice: 324000,
       },
       {
         name: "Duong Tue Phat Thu Package - Adult",
-        officialPrice: 342000,
+        officialPrice: 390000,
+        details: "For use after 14:00.",
         govietstayPrice: 322000,
       },
       {
         name: "Duong Tue Phat Thu Package - Child",
-        officialPrice: 171000,
+        officialPrice: 195000,
+        details: "For use after 14:00.",
         govietstayPrice: 151000,
       },
       {
         name: "Nap Khi Package - Adult",
-        officialPrice: 613000,
+        officialPrice: 670000,
         govietstayPrice: 593000,
       },
       {
         name: "Nap Khi Package - Child",
-        officialPrice: 306500,
+        officialPrice: 335000,
         govietstayPrice: 286500,
       },
       {
         name: "Nap Khi + Lunch Package - Adult",
         officialPrice: 843000,
         govietstayPrice: 823000,
+        quoteOnly: true,
       },
       {
         name: "Nap Khi + Lunch Package - Child",
         officialPrice: 421500,
         govietstayPrice: 401500,
+        quoteOnly: true,
       },
       {
         name: "One Day Tour Package - Adult",
         officialPrice: 843000,
         govietstayPrice: 823000,
+        quoteOnly: true,
       },
       {
         name: "One Day Tour Package - Child",
         officialPrice: 422000,
         govietstayPrice: 402000,
+        quoteOnly: true,
       },
     ],
     notes: [
-      "Prices are based on the 2026 Nui Than Tai public reference list shown by the supplier.",
-      "Children under 1m are usually free; children from 1m to under 1.39m are commonly charged child rate.",
+      "Prices follow the 2026 Nui Than Tai list on the Da Nang city tourism portal (14/04/2026). 2027 rates are confirmed before you pay.",
+      "Children under 1m enter free; children from 1m to under 1.4m pay 50% of the adult price.",
       "Opening hours are usually 08:00 - 17:00.",
       "GoVietStay can arrange private car transfer, ticket confirmation and full local support for families or groups.",
     ],
