@@ -27,7 +27,10 @@ export async function generateMetadata({
       title: `${gem.title} | GoVietStay Secret Explorer`,
       description: gem.short,
       url: canonical,
-      images: [{ url: lightPreviewImage(gem.image), alt: gem.title }],
+      // Closed places must not be shared with the old guide card (it shows the route).
+      images: [gem.restricted
+        ? { url: "/og/son-tra-access-notice.jpg", alt: gem.restricted.cardImageAlt }
+        : { url: lightPreviewImage(gem.image), alt: gem.title }],
     },
   };
 }
