@@ -47,7 +47,10 @@ function marketingCookie(){
    var a=document.cookie.split("; ");
    for(var i=0;i<a.length;i++){
      if(a[i].indexOf(MARKETING_COOKIE+"=")===0){
-       var v=a[i].substring(MARKETING_COOKIE.length+1).split("|");
+       var v=a[i].substring(MARKETING_COOKIE.length+1);
+       // The /go/* routes set this cookie URL-encoded ("|" arrives as %7C).
+       try{v=decodeURIComponent(v)}catch(e){}
+       v=v.split("|");
        return{
          utm_source:s(v[0],200),
          utm_medium:s(v[1],200),

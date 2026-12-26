@@ -9,6 +9,7 @@
  * No payment is taken here, no new backend, no database, no new dependency.
  * Private, personalised or non-standard trips are sent to the enquiry card instead.
  */
+import { attemptDone, attemptIdFor, sendTimeout } from "../../../lib/bookingRequestId";
 import { useMemo, useState } from "react";
 import { formatEurHint, formatVnd, germanFx } from "../../../lib/germanMarketConfig";
 import { germanBookingCopy, germanWhatsapp } from "../../../lib/markets/germany/hub";
@@ -57,7 +58,9 @@ export default function GermanBooking({ tours, quoteUrl }: Props) {
     if (adults + children < 1) return setError(c.errorGuests);
     setSubmitting(true);
     try {
+      const details = [tour.bookingCode, tourDate, adults, children, infants, fullName, contact, email, hotel, childDetails, request];
       const res = await fetch("/api/phu-quoc-booking-request", {
+        signal: sendTimeout(),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -74,10 +77,12 @@ export default function GermanBooking({ tours, quoteUrl }: Props) {
           request: request.trim(),
           language: "German",
           languageKey: "de",
+          requestId: attemptIdFor(details),
         }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) return setError(c.errorSend);
+      attemptDone(details);
       setResult({ booking_code: data.booking_code, total_vnd: data.total_vnd, deposit_due_vnd: data.deposit_due_vnd });
     } catch {
       setError(c.errorNetwork);

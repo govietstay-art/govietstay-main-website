@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Which build this is, for the booking forms in the browser (lib/liveHosts.ts). Both are set by Vercel.
+  env: {
+    NEXT_PUBLIC_GVS_BUILD_ENV: process.env.VERCEL_ENV || "",
+    NEXT_PUBLIC_GVS_BUILD_BRANCH: process.env.VERCEL_GIT_COMMIT_REF || "",
+  },
   // app/ has one root layout per language, so unmatched URLs need their own 404 page.
   experimental: { globalNotFound: true },
   // Third-party photos used on /ru pages are fetched once by GoVietStay's own
