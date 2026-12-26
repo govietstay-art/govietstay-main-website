@@ -86,6 +86,8 @@ export default async function RootLayout({
 }>) {
   const requestedLocale = (await headers()).get("x-govietstay-locale");
   const locale = isKnownLocale(requestedLocale) ? requestedLocale! : "en";
+  // Analytics and visit tracking run only on the production deployment, so previews send nothing to the real stats.
+  const liveAnalytics = process.env.VERCEL_ENV === "production";
 
   return (
     <html
@@ -95,10 +97,10 @@ export default async function RootLayout({
       className="h-full antialiased"
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
+        {liveAnalytics && <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
       </head>
       <body className="min-h-full flex flex-col">
-        <noscript>
+        {liveAnalytics && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WRPCZ9X3"
             height="0"
@@ -106,10 +108,10 @@ export default async function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
             title="Google Tag Manager"
           />
-        </noscript>
+        </noscript>}
         <HtmlLanguageSync />
-        <YandexMetrika />
-        <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>
+        {liveAnalytics && <YandexMetrika />}
+        {liveAnalytics && <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -227,7 +229,7 @@ export default async function RootLayout({
           }}
         />
         {children}
-              <script src="/govietstay-partner-tracking.js?v=20260924-wa-ga4-3" defer></script>
+              {liveAnalytics && <script src="/govietstay-partner-tracking.js?v=20260924-wa-ga4-3" defer></script>}
       </body>
     </html>
   );
