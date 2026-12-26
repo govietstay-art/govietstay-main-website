@@ -72,8 +72,8 @@ export default function SecretExplorerHome() {
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
-                  src={gem.restricted?.cardImage ?? gem.image}
-                  alt={gem.restricted?.cardImageAlt ?? gem.title}
+                  src={gem.restricted?.cardImage ?? gem.photo?.src ?? gem.image}
+                  alt={gem.restricted?.cardImageAlt ?? gem.photo?.alt ?? gem.title}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
 
