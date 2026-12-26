@@ -183,7 +183,7 @@ export function ConnectPageSchemas({ locale }: { locale: ConnectLocale }) {
     "local-food": entry("local-food")?.url,
     "local-experiences": locale === "ru"
       ? `${BASE}/ru/local-experiences/da-nang-night-bites-city-lights`
-      : `${BASE}/travel/local-experiences/da-nang-local-flavors-explorer`, // registry /local-experiences has no page (404); Work #8082725444
+      : entry("local-experiences")?.url,
     cruise: tw ? `${BASE}/tw/cruise-port-shore-excursions` : entry("cruise")?.url,
     stories: entry("stories")?.url,
   };
@@ -317,7 +317,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
     "local-food": entry("local-food")?.url,
     "local-experiences": locale === "ru"
       ? `${BASE}/ru/local-experiences/da-nang-night-bites-city-lights`
-      : `${BASE}/travel/local-experiences/da-nang-local-flavors-explorer`, // registry /local-experiences has no page (404); Work #8082725444
+      : entry("local-experiences")?.url,
     cruise: tw ? `${BASE}/tw/cruise-port-shore-excursions` : entry("cruise")?.url,
     stories: entry("stories")?.url,
   };

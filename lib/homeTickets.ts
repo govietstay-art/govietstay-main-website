@@ -7,6 +7,8 @@ export type TicketPackage = {
   details?: string;
   /** No verified operator gate price yet (#42 8070626909): the B home shows "Check current price". */
   quoteOnly?: boolean;
+  /** Last day (VN date, YYYY-MM-DD) the listed operator price is officially published for. After it, the B home shows "Check current price". */
+  validUntil?: string;
 };
 
 export type TicketAttraction = {
@@ -252,68 +254,80 @@ export const ticketAttractions: TicketAttraction[] = [
       {
         name: "Standard Package - Adult",
         officialPrice: 490000,
+        validUntil: "2026-12-31",
         govietstayPrice: 451000,
         details: "Popular Nui Than Tai entrance package.",
       },
       {
         name: "Standard Package - Child",
         officialPrice: 245000,
+        validUntil: "2026-12-31",
         govietstayPrice: 216000,
         details: "Child rate from operator reference.",
       },
       {
         name: "Tich Loc Package - Adult",
         officialPrice: 755000,
+        validUntil: "2026-12-31",
         govietstayPrice: 667000,
       },
       {
         name: "Tich Loc Package - Child",
         officialPrice: 377500,
+        validUntil: "2026-12-31",
         govietstayPrice: 324000,
       },
       {
         name: "Duong Tue Phat Thu Package - Adult",
         officialPrice: 390000,
+        validUntil: "2026-12-31",
         details: "For use after 14:00.",
         govietstayPrice: 322000,
       },
       {
         name: "Duong Tue Phat Thu Package - Child",
         officialPrice: 195000,
+        validUntil: "2026-12-31",
         details: "For use after 14:00.",
         govietstayPrice: 151000,
       },
       {
         name: "Nap Khi Package - Adult",
         officialPrice: 670000,
+        validUntil: "2026-12-31",
         govietstayPrice: 593000,
       },
       {
         name: "Nap Khi Package - Child",
         officialPrice: 335000,
+        validUntil: "2026-12-31",
         govietstayPrice: 286500,
       },
       {
         name: "Nap Khi + Lunch Package - Adult",
         officialPrice: 843000,
+        validUntil: "2026-12-31",
         govietstayPrice: 823000,
         quoteOnly: true,
       },
       {
         name: "Nap Khi + Lunch Package - Child",
         officialPrice: 421500,
+        validUntil: "2026-12-31",
         govietstayPrice: 401500,
         quoteOnly: true,
       },
       {
         name: "One Day Tour Package - Adult",
         officialPrice: 843000,
+        validUntil: "2026-12-31",
         govietstayPrice: 823000,
         quoteOnly: true,
       },
       {
         name: "One Day Tour Package - Child",
         officialPrice: 422000,
+        validUntil: "2026-12-31",
         govietstayPrice: 402000,
         quoteOnly: true,
       },

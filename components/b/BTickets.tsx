@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   formatTicketUSD,
   formatTicketVND,
@@ -13,7 +13,9 @@ import {
 type Form = Record<"fullName" | "whatsapp" | "email" | "travelDate" | "adults" | "children" | "hotel" | "pickupLocation" | "specialRequest", string>;
 // Guests see the operator's listed (gate) price only; no GoVietStay discount line (Thang 25/12 22:50: "bỏ câu giảm 20 ngàn đi").
 // Rows without a verified gate price (#42 8070626909) read "Check current price", on the card and in the WhatsApp message.
-const listed = (p: TicketPackage) => (p.quoteOnly ? 0 : p.officialPrice ?? 0);
+// A listed price past its published year (validUntil, VN date) also reads "Check current price" (#42 8084380590: Nui Than Tai 2026 list ends 31/12/2026).
+const vnToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+const listed = (p: TicketPackage, today?: string) => (p.quoteOnly || (p.validUntil && today && today > p.validUntil) ? 0 : p.officialPrice ?? 0);
 const CHECK = "Check current price";
 
 const empty: Form = { fullName: "", whatsapp: "", email: "", travelDate: "", adults: "", children: "", hotel: "", pickupLocation: "", specialRequest: "" };
@@ -30,7 +32,8 @@ const fields: [keyof Form, string, string][] = [
 
 // Same WhatsApp message as the current live homepage, so the team receives the request in the usual format.
 function message(t: TicketAttraction, f: Form) {
-  const pk = t.packages.map((p) => { const v = listed(p); return `- ${p.name}: ${v > 0 ? formatTicketVND(v) : CHECK}`; }).join("\n");
+  const today = vnToday();
+  const pk = t.packages.map((p) => { const v = listed(p, today); return `- ${p.name}: ${v > 0 ? formatTicketVND(v) : CHECK}`; }).join("\n");
   return (
     `TICKET BOOKING REQUEST - GoVietStay\n\n` +
     `Ticket: ${t.title}\n` +
@@ -54,6 +57,8 @@ export default function BTickets() {
   const [sel, setSel] = useState<TicketAttraction | null>(null);
   const [form, setForm] = useState<Form>(empty);
   const [asking, setAsking] = useState(false);
+  const [today, setToday] = useState<string>();
+  useEffect(() => setToday(vnToday()), []);
   const close = () => { setSel(null); setAsking(false); };
   return (
     <>
@@ -84,7 +89,7 @@ export default function BTickets() {
                     <tr key={p.name}>
                       <th>{p.name}{p.details ? <small>{p.details}</small> : null}</th>
                       <td>
-                        {listed(p) > 0 ? (<><b>{formatTicketVND(listed(p))}</b><small>≈ {formatTicketUSD(listed(p))} USD, for reference</small></>) : <span className="tkq">{CHECK}</span>}
+                        {listed(p, today) > 0 ? (<><b>{formatTicketVND(listed(p, today))}</b><small>≈ {formatTicketUSD(listed(p, today))} USD, for reference</small></>) : <span className="tkq">{CHECK}</span>}
                       </td>
                     </tr>
                   ))}
