@@ -47,3 +47,16 @@
 .gvsb .htc-soon .htc-brand{margin:0;font-size:12px}
 @media(max-width:640px){.gvsb .htc-soon{grid-template-columns:1fr}}
 @media(min-width:1001px){.gvsb .htc-resGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Resort photos (Grok #16 8090254198), photo first like the tour cards */
+.gvsb .htc-grand{margin:0 0 6px;border-radius:20px;overflow:hidden;position:relative}
+.gvsb .htc-grand img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover}
+.gvsb .htc-grand figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(8,37,29,.7))}
+.gvsb .htc-resCard.htc-hasImg{padding:0;border-top:1px solid rgba(8,37,29,.12);overflow:hidden}
+.gvsb .htc-resImg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.gvsb .htc-hasImg .htc-resIn{padding:14px 18px 16px}
+@media(max-width:640px){
+ .gvsb .htc-grand img{aspect-ratio:16/10}
+ .gvsb .htc-resCard.htc-hasImg{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .gvsb .htc-hasImg .htc-resImg{height:100%;aspect-ratio:auto}
+ .gvsb .htc-hasImg .htc-resIn{padding:12px 14px}
+}
