@@ -94,17 +94,25 @@ export default function SecretExplorerHome() {
                   <span className="rounded-full bg-[#06251b]/5 px-3 py-2">
                     {gem.category}
                   </span>
-                  <span className="rounded-full bg-[#06251b]/5 px-3 py-2">
-                    🏅 {gem.badge}
-                  </span>
+                  {!gem.restricted && (
+                    <span className="rounded-full bg-[#06251b]/5 px-3 py-2">
+                      🏅 {gem.badge}
+                    </span>
+                  )}
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#06251b]/70">
-                  {gem.short}
-                </p>
+                {gem.restricted ? (
+                  <p className="mt-4 rounded-2xl bg-[#fbe9e2] px-4 py-3 text-sm font-semibold leading-relaxed text-[#8a3a1f]">
+                    Not open to visitors. Please do not try to go there.
+                  </p>
+                ) : (
+                  <p className="mt-4 text-sm leading-relaxed text-[#06251b]/70">
+                    {gem.short}
+                  </p>
+                )}
 
                 <div className="mt-5 font-black text-emerald-800">
-                  Open secret mission →
+                  {gem.restricted ? "Read the access notice →" : "Open secret mission →"}
                 </div>
               </div>
             </Link>

@@ -2786,7 +2786,7 @@ export default function Home() {
                   {
                     icon: "🗺️",
                     title: "10 Hidden Gems First",
-                    text: "Ghềnh Bàng, Hòa Bắc, Đỉnh Bàn Cờ, Cây Đa Ngàn Năm, Săn Voọc Sơn Trà and more.",
+                    text: "Hòa Bắc, Đỉnh Bàn Cờ, Cây Đa Ngàn Năm, Săn Voọc Sơn Trà and more.",
                   },
                   {
                     icon: "🍜",

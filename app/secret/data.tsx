@@ -18,6 +18,8 @@ export type SecretGem = {
   bestTime: string;
   mapUrl: string;
   short: string;
+  /** Set when the place is closed to visitors: the page shows an access notice instead of the guide. */
+  restricted?: { localName: string };
   story: string;
   why: string[];
   localTips: string[];
@@ -53,6 +55,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "ghenh-bang",
+    restricted: { localName: "Hục Lỡ (Ghềnh Bàng)" },
     number: "02",
     title: "Ghềnh Bàng",
     subtitle: "The last wild corner of Sơn Trà",
@@ -103,6 +106,7 @@ export const secretGems: SecretGem[] = [
   },
   {
     slug: "mui-nghe",
+    restricted: { localName: "Mũi Nghê" },
     number: "04",
     title: "Mũi Nghê",
     subtitle: "Where Da Nang sees the first sunrise",
