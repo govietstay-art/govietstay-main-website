@@ -72,8 +72,8 @@ export default function SecretExplorerHome() {
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
-                  src={gem.image}
-                  alt={gem.title}
+                  src={gem.restricted?.cardImage ?? gem.image}
+                  alt={gem.restricted?.cardImageAlt ?? gem.title}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
 
@@ -85,14 +85,14 @@ export default function SecretExplorerHome() {
 
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <h3 className="text-3xl font-black">{gem.title}</h3>
-                  <p className="mt-1 text-sm text-white/80">{gem.subtitle}</p>
+                  <p className="mt-1 text-sm text-white/80">{gem.restricted ? "Access notice · not open to visitors" : gem.subtitle}</p>
                 </div>
               </div>
 
               <div className="p-5">
                 <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#06251b]/65">
                   <span className="rounded-full bg-[#06251b]/5 px-3 py-2">
-                    {gem.category}
+                    {gem.restricted ? "Sơn Trà Peninsula" : gem.category}
                   </span>
                   {!gem.restricted && (
                     <span className="rounded-full bg-[#06251b]/5 px-3 py-2">
