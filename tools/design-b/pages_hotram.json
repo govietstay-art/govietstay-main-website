@@ -302,6 +302,10 @@
    [
     "combining your stay with one of our six private local experiences\\.",
     "combining your stay with one of our private Ho Tram tours."
+   ],
+   [
+    "<section class=\"HoTram_tours\" id=\"luxury-concierge\".*?</section>",
+    "<!--slot:concierge-->"
    ]
   ]
  },
