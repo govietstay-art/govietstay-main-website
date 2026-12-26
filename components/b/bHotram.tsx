@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import HtMore from "./HtMore";
+import HtConcierge from "./HtConcierge";
 import HtGolf from "./HtGolf";
 import BHtADayAsALocal from "./pages/BHtADayAsALocal/BHtADayAsALocal";
 import BHtCostOfLiving from "./pages/BHtCostOfLiving/BHtCostOfLiving";
@@ -41,6 +42,6 @@ export const B_HOTRAM: Record<string, ComponentType<BSlots>> = {
 
 // New experiences placed into the existing pages (quote on request, no new URLs).
 export const B_HOTRAM_SLOTS: Record<string, () => Record<string, ReactNode>> = {
-  "": () => ({ more: <HtMore /> }),
+  "": () => ({ more: <HtMore />, concierge: <HtConcierge /> }),
   "golf-and-resort-planning": () => ({ golf: <HtGolf /> }),
 };
