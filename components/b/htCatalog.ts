@@ -228,7 +228,7 @@ export const catalog: Group[] = [
         ask: "Hello GoVietStay, I am interested in the Phuoc Hai, Minh Dam and Long Hai coast day. Our date, group size, walking preference and hotel are:",
       },
       {
-        code: "HT-COUNTRY", photos: ["gvs:cacao-pod-open", "gvs:cacao-tree-pods"], title: "Countryside, sheep and chocolate", duration: "About 6–7 hours, 08:00–15:15", format: "Private car and English-speaking guide", status: "quote",
+        code: "HT-COUNTRY", photos: ["gvs:cacao-farm-family", "gvs:cacao-pod-open", "gvs:cacao-tree-pods"], title: "Countryside, sheep and chocolate", duration: "About 6–7 hours, 08:00–15:15", format: "Private car and English-speaking guide", status: "quote",
         summary: "A gentle inland day for families: a short stop at the Suoi Nghe sheep field, then Binon Cacao, a cacao farm and chocolate maker, to see the farm, learn how chocolate is made and join a chocolate-making workshop when one can be arranged. A recent news report says only one flock remains at Suoi Nghe, so we check with the keeper first; if the sheep are not there, we tell you before you book and spend the time at the cacao farm or in the countryside instead.",
         choose: "Prefer just the chocolate? Ask for the cacao farm on its own, about 4–6 hours.",
         timeline: [["08:00", "Private pickup at your resort"], ["Around 09:00", "Suoi Nghe sheep field: a short, shaded stop if the keeper and flock are there, with no feeding or handling unless the keeper allows it"], ["Around 10:15", "Binon Cacao: the cacao farm, how chocolate is made, and a workshop when arranged"], ["Around 12:00", "Vietnamese lunch"], ["Around 13:00", "Café time and a walk on the paths open to visitors"], ["14:00–15:15", "Drive back to your resort"]],

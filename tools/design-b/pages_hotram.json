@@ -88,7 +88,7 @@
    ],
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*minera\\.vn/static[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
-    "\\g<1><img src=\"illustration-hot-spring-sunrise.webp\" alt=\"Steaming hot spring pools at sunrise (illustrative photo taken in Thailand)\"\\g<2>03 · Hot Spring\\g<3>Hot Spring\\g<4><span class=\"HoTram_credit\">Illustrative photo, not Binh Chau: Chae Son hot springs, Thailand. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%99-3.jpg\" target=\"_blank\" rel=\"noreferrer\">BerryJ</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>, resized</span>",
+    "\\g<1><img src=\"minera-hot-springs-binh-chau.webp\" alt=\"Guests relaxing in the covered mineral hot spring pools at Minera Hot Springs Binh Chau, near Ho Tram\"\\g<2>03 · Hot Spring\\g<3>Hot Spring\\g<4><span class=\"HoTram_credit\">Minera Hot Springs Binh Chau, with GoVietStay guests. Photo: GoVietStay</span>",
     "all"
    ],
    [
