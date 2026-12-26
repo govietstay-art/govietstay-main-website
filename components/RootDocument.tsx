@@ -3,6 +3,7 @@ import Script from "next/script";
 import HtmlLanguageSync from "./HtmlLanguageSync";
 import {isRtlLocale} from "../lib/seo/locales";
 import YandexMetrika from "./YandexMetrika";
+import { analyticsInBuild } from "../lib/analyticsGate";
 import MapsWelcomeEntry from "./marketing/MapsWelcomeEntry";
 import "../app/globals.css";
 
@@ -18,6 +19,8 @@ const gtmBootstrap = String.raw`(function(w,d){
  if(w.__gvsLoadGtm)return;
  w.__gvsLoadGtm=function(){
   if(w.__gvsGtmStarted)return;
+  // Preview copies must not report into the live GA4/Ads property.
+  if(w.location&&!/(^|\.)govietstay\.com$/.test(w.location.hostname))return;
   w.__gvsGtmStarted=true;
   w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
   var tag=d.createElement('script');tag.async=true;
@@ -110,6 +113,7 @@ export default function RootDocument({
   // Russian labels for the shared language footer on /ru pages only; other locales unchanged.
   const ruChrome = String(locale).startsWith("ru");
 
+  const analytics = analyticsInBuild(process.env.VERCEL_ENV, process.env.VERCEL_GIT_COMMIT_REF);
   return (
     <html
       lang={supplierRegistration ? "vi" : locale}
@@ -129,10 +133,10 @@ export default function RootDocument({
             dangerouslySetInnerHTML={{ __html: travelpayoutsVerificationBootstrap }}
           />
         ) : null}
-        {travelKit ? null : <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
+        {travelKit || !analytics ? null : <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
       </head>
       <body className="min-h-full flex flex-col" data-surface={supplierRegistration ? "supplier-registration" : travelKit ? "travel-kit" : undefined}>
-        {travelKit ? null : <noscript>
+        {travelKit || !analytics ? null : <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WRPCZ9X3"
             height="0"
@@ -142,7 +146,7 @@ export default function RootDocument({
           />
         </noscript>}
         {supplierRegistration ? null : <HtmlLanguageSync />}
-        {travelKit ? null : <YandexMetrika />}
+        {travelKit || !analytics ? null : <YandexMetrika />}
         {travelKit ? null : <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>}
         {travelKit ? null : <script
           type="application/ld+json"
@@ -313,7 +317,7 @@ export default function RootDocument({
             <a href="/in" hrefLang="en-IN" style={{ color: "#315c51" }}>English (India)</a>
           </nav>
         </footer>}
-        {travelKit ? null : <script src="/govietstay-partner-tracking.js?v=20261212-phase-b-privacy" defer></script>}
+        {travelKit || !analytics ? null : <script src="/govietstay-partner-tracking.js?v=20261212-phase-b-privacy" defer></script>}
       </body>
     </html>
   );
