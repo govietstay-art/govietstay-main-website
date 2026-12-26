@@ -28,8 +28,9 @@ try{
    assert.equal(r.status,200,p+": page unavailable");
    const preloads=(r.body.match(/<link[^>]+(?:rel="preload"|rel='preload')[^>]*>/gi)||[])
      .filter(tag=>/(?:imagesrcset|as="image")/.test(tag));
-   // The Russian home (2027 design) uses the Phu Quoc palm-sunset hero; keep the optimized responsive preload requirement for both locales.
-   const expectedHero=p==="/ru"?"phu-quoc-island-bay.webp":"hero-hoian.webp";
+   // The Russian home (2027 design) uses the Phu Quoc palm-sunset hero; the English home (design B, approved 23/12) uses the
+   // Hoi An lantern-boat photo /b/img/hero.webp. Both must preload one optimized responsive hero only.
+   const expectedHero=p==="/ru"?"phu-quoc-island-bay.webp":"%2Fb%2Fimg%2Fhero.webp";
    const heroPreloads=preloads.filter(tag=>tag.includes(expectedHero)&&tag.includes("/_next/image?")&&/imagesrcset=/i.test(tag));
    assert.equal(preloads.length,1,p+": expected only one image preload");
    assert.equal(heroPreloads.length,1,p+": expected one optimized hero image preload, got "+JSON.stringify(preloads));
