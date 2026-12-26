@@ -28,8 +28,8 @@ export default function Page(){
  return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-      {/* Design B frame around the working eSIM shop (plan picker, amounts, WhatsApp order and receipt, language, assistant); metadata and structured data unchanged. */}
-      <BEsim slots={{ shop: <EsimShop after={<BEsimShortAnswer />} /> }} />
+      {/* Design B frame around the working eSIM shop (plan picker, amounts, WhatsApp order and receipt, assistant; the B header carries the language menu); metadata and structured data unchanged. */}
+      <BEsim slots={{ shop: <EsimShop framed after={<BEsimShortAnswer />} /> }} />
     </>
   );
 }
