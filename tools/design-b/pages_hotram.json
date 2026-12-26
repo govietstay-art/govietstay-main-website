@@ -22,6 +22,11 @@
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ho%20Tram%20night%20market[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
     "\\1<img src=\"binh-chau-market.webp\" alt=\"Binh Chau day market in Xuyen Moc, 2013\"\\2Binh Chau Market\\3<span class=\"HoTram_credit\">Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Ch%E1%BB%A3_B%C3%ACnh_Ch%C3%A2u.jpg\" target=\"_blank\" rel=\"noreferrer\">Bùi Thụy Đào Nguyên</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 3.0</a>, cropped and resized</span>",
     "all"
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
+    "all"
    ]
   ]
  },
@@ -94,6 +99,11 @@
    [
     "light\\ forest\\ route\\ so\\ the\\ day\\ still\\ has\\ enough\\ time\\ for\\ the\\ coast\\ and\\ mineral\\ springs\\.",
     "light forest route so the day still has enough time for the coast and mineral springs. Longer routes require a reserve-authorized guide; check available routes before you travel."
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
+    "all"
    ]
   ]
  },
@@ -178,6 +188,11 @@
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ang%20HT%20Destination%20%283%29[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>[^<]*</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
     "\\1<img src=\"ho-coc-beach-rocks-2013.webp\" alt=\"Rocks and sea at Ho Coc beach near Ho Tram\"\\2Hidden Coast\\3<span class=\"HoTram_credit\">Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Bi%E1%BB%83n_%E1%BB%9F_H%E1%BB%93_C%C3%B3c.jpg\" target=\"_blank\" rel=\"noreferrer\">Bùi Thụy Đào Nguyên</a>, Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 3.0</a>, resized</span>",
     "all"
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
+    "all"
    ]
   ]
  },
@@ -203,6 +218,11 @@
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*Ho%20Tram%20night%20market[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
     "\\g<1><img src=\"ho-tram-boats-on-beach.webp\" alt=\"Fishing boats pulled up on the beach at Mom Da, Ho Tram\"\\g<2>03 · Local Stop\\g<3>Local Stop\\g<4><a href=\"https://commons.wikimedia.org/wiki/File:M%E1%BB%8Fm_%C4%90%C3%A1_H%E1%BB%93_Tr%C3%A0m_13.jpg\" target=\"_blank\" rel=\"noreferrer\">Photo · Syced, Wikimedia Commons, CC0</a>",
+    "all"
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
     "all"
    ]
   ]
@@ -274,6 +294,14 @@
    [
     "<td>About\\ 2–3\\ h</td>",
     "<td>About 2.5–3.5 h</td>"
+   ],
+   [
+    "<h1>Discover Ho Tram, at your own pace\\.</h1><p class=\"HoTram_lead\">Six signature private tours, The Bluffs golf travel, luxury resort stays and personal local support — all tailored to your trip\\.</p><div class=\"HoTram_heroActions\">.*?</div>",
+    "<h1>Ho Tram private tours: forest, sea and hot springs</h1><p class=\"HoTram_lead\">Day trips, forest camps, countryside rides and golf at The Bluffs, by private car with a local team.</p><div class=\"HoTram_heroActions\"><a class=\"HoTram_primary\" href=\"#six-experiences\">See all tours</a><a class=\"HoTram_secondary\" href=\"https://wa.me/84937762607?text=Hello%20GoVietStay%2C%20I%20am%20planning%20a%20private%20Ho%20Tram%20trip.\" target=\"_blank\" rel=\"noreferrer\">Ask GoVietStay</a></div>"
+   ],
+   [
+    "combining your stay with one of our six private local experiences\\.",
+    "combining your stay with one of our private Ho Tram tours."
    ]
   ]
  },
@@ -352,6 +380,11 @@
    [
     "(<figure class=\"HoTram_visualCard\"><div class=\"HoTram_visualFrame\">)<img src=\"[^\"]*vcdn1-dulich\\.vnecdn\\.net[^\"]*\" alt=\"[^\"]*\"( loading=\"lazy\" class=\"HoTram_visualImage\"/><span>)[^<]*(</span></div><figcaption><b>)[^<]*(</b>)<a [^>]*>[^<]*</a>",
     "\\g<1><img src=\"phuoc-hai-fishing-boats.webp\" alt=\"Local fishing boats anchored off Phuoc Hai, near Ho Tram\"\\g<2>03 · From the boats\\g<3>From the boats\\g<4><span class=\"HoTram_credit\">Fishing boats off Phuoc Hai, near Ho Tram. Photo: GoVietStay</span>"
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
+    "all"
    ]
   ]
  },
@@ -382,6 +415,11 @@
    [
     "<figure class=\"HoTram_visualCard\">(?:(?!</figure>).)*?Angsana%20HT%20Destination%20banner_0(?:(?!</figure>).)*?</figure>",
     "",
+    "all"
+   ],
+   [
+    "All six Ho Tram experiences",
+    "All Ho Tram tours",
     "all"
    ]
   ]

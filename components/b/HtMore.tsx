@@ -84,10 +84,11 @@ const IMG: Record<string, Img> = {
   "HT-TEAM": { src: C("team-activity"), alt: "Group games with a rope net and balance pipes in the forest" },
   "HT-CAMP04": { src: C("team-activity"), alt: "A group playing team games in the forest at Cicada", pos: "80% 50%" },
   "HT-TAMBO": { src: S("binh-chau-forest-trail"), alt: "A forest path in the Binh Chau–Phuoc Buu Nature Reserve near Ho Tram" },
+  "HT-HISTORY": { src: S("long-phuoc-tunnels-gate"), alt: "The gate of the Long Phuoc tunnels heritage site, seen across a garden", pos: "40% 60%" },
   "HT-COAST": { src: S("phuoc-hai-fishing-boats"), alt: "Fishing boats on the sea off Phuoc Hai", pos: "50% 65%" },
   "HT-COUNTRY": { src: S("cacao-farm-family"), alt: "A mother and her son holding fresh cacao pods on a cacao farm" },
   "Countryside by bicycle": { src: S("ht-ricefields"), alt: "Green rice fields and countryside near Ho Tram from above" },
-  "Mekong-style farm and fishing day": { src: S("cacao-tree-pods"), alt: "Cacao pods growing on a tree in a farm garden", pos: "50% 74%" },
+  "Mekong-style farm and fishing day": { src: S("illustration-mekong-lift-nets-ca-mau"), alt: "Lift nets over a canal in the Mekong Delta" },
   "Binh Chau fishing port at sunrise": { src: S("ho-tram-fishing-boats"), alt: "Fishing boats at anchor off the Ho Tram coast" },
   "08": { src: S("the-bluffs-ho-tram-golf"), alt: "The Bluffs Ho Tram Strip clubhouse above the coastal sand dunes and fairway" },
   "09": { src: S("ht-beach"), alt: "Ho Tram beach and coastline from above" },
@@ -96,11 +97,48 @@ const IMG: Record<string, Img> = {
   "HT-NIGHTSEA": { src: S("ho-tram-fishing-beach"), alt: "Round basket boats and fishing boats on the shore near Ho Tram" },
 };
 
+// One complete short sentence per card, so nothing is cut mid-sentence (coordinator 26/12). Details are unchanged.
+const SHORT: Record<string, string> = {
+  "/forest-ocean-hot-spring": "Coastal forest, a wild beach and natural mineral springs in one private day.",
+  "/a-day-as-a-local": "Fishing life, local markets, countryside and food instead of resort sightseeing.",
+  "/sunrise-to-sunset": "A sunrise and a sunset by the sea, with the middle of the day free at your resort.",
+  "/hidden-ho-tram-expedition": "The more active route: old forest and quiet corners of the coast.",
+  "/omakase-ho-tram": "A food-led day built around your appetite and what is freshest that day.",
+  "/ho-tram-resort-discovery": "One local stop and one food or coffee stop, then back to your resort.",
+  "HT-NATURE": "A gentle woodland walk, then the mini farm, maze and pottery village.",
+  "HT-NATURE-LUNCH": "The woodland walk and farm, then a Vietnamese home-style lunch.",
+  "HT-TREE": "Plant a sapling with the venue team, then explore the woodland.",
+  "HT-HORSE15": "A guided forest walk, lunch and a 15-minute horseback introduction.",
+  "HT-ATV20": "The forest walk and lunch, plus a 20-minute ATV ride on the forest track.",
+  "HT-ACTIVITY07": "One ride of your choice, horse or ATV, plus a nature art workshop.",
+  "HT-ACTIVITY05": "30 minutes on horseback and 30 minutes on an ATV in one day.",
+  "HT-ACTIVITY06": "Both rides, plus a tent at the campsite to rest between activities.",
+  "HT-CAMP01": "Walk the forest, share a barbecue dinner and sleep in a tent.",
+  "HT-CAMP02": "The forest camp and barbecue, plus one ride.",
+  "HT-CAMP03": "Our fullest camp: three meals and both rides, horse and ATV.",
+  "HT-TEAM": "Easy team games among the trees, with rest time and a group lunch.",
+  "HT-CAMP04": "Team building, meals and a night in tents for groups traveling together.",
+  "HT-TAMBO": "A morning hike in the nature reserve toward Tam Bo, a low forested peak.",
+  "HT-HISTORY": "A quiet, respectful day at the Long Phuoc tunnels and the Long Tan Cross.",
+  "HT-COAST": "A fishing village, the Minh Dam mountains and the temple by the sea.",
+  "HT-COUNTRY": "The Suoi Nghe sheep field, then a cacao farm to see how chocolate is made.",
+  "Countryside by bicycle": "Flat lanes past pepper, cashew and dragon-fruit gardens, with a village lunch.",
+  "Mekong-style farm and fishing day": "A day with a farming family: garden work, simple fishing and cooking together.",
+  "Binh Chau fishing port at sunrise": "Boats coming in at first light and the morning seafood market.",
+  "sig-08": "18 holes at The Bluffs, a seafood lunch and Binh Chau's mineral pools.",
+  "sig-09": "A scenic flight from Vung Tau Airport along the Long Hai–Ho Tram coast.",
+  "HT-WATERFALL": "A countryside picnic by a waterfall. We are still confirming the site.",
+  "HT-FISHING": "Only on a boat licensed to carry visitors. Not open yet.",
+  "HT-NIGHTSEA": "A longer after-dark fishing trip that we are still planning.",
+};
+
 // Photos inside an opened package: Cicada files by name; "gvs:" files are GoVietStay's own (26/12), in /b/sat/hotram/.
 const CICADA_ALT: Record<string, string> = {
   "gvs:cacao-farm-family": "A mother and her son holding fresh cacao pods on a cacao farm",
   "gvs:cacao-pod-open": "An opened cacao pod showing the sweet white pulp",
   "gvs:cacao-tree-pods": "Cacao pods growing on the trunk of a cacao tree",
+  "gvs:long-phuoc-tunnels-gate-4x3": "The gate of the Long Phuoc tunnels heritage site",
+  "gvs:long-tan-cross-rubber-plantation": "The memorial cross at the Long Tan battle site in a rubber plantation",
   "forest-lake": "Calm lake in the woodland at Cicada, Ho Tram",
   "hiking-gear": "Hat, boots, binoculars and a trail map on the forest floor",
   "mini-farm-deer": "Deer in the mini farm at Cicada",
@@ -156,23 +194,7 @@ function ItemBody({ it }: { it: Item }) {
   );
 }
 
-// Drawn picture where no photo of the place exists yet (history day).
-function Art() {
-  return (
-    <svg className="htt-ph htt-art" viewBox="0 0 400 250" role="img" aria-label="Drawing of quiet countryside with trees and fields">
-      <rect width="400" height="250" fill="#efe5d1" />
-      <path d="M0 150 C70 120 150 140 220 125 C290 110 340 128 400 118 V250 H0Z" fill="#cfe0d3" />
-      <path d="M0 190 C90 170 170 200 260 182 C330 170 370 188 400 180 V250 H0Z" fill="#9cc3ae" />
-      <g fill="#0b6b4f" opacity=".85">
-        <rect x="88" y="96" width="5" height="44" /><circle cx="90" cy="92" r="16" />
-        <rect x="122" y="104" width="5" height="36" /><circle cx="124" cy="100" r="13" />
-        <rect x="300" y="84" width="6" height="44" /><circle cx="303" cy="80" r="18" />
-      </g>
-    </svg>
-  );
-}
-
-type Row = { key: string; id?: string; title: string; meta: string; body: string; img?: Img; art?: boolean;
+type Row = { key: string; id?: string; title: string; meta: string; body: string; img?: Img;
   price: { main: string; sub?: string }; href?: string; open?: ReactNode; hold?: boolean };
 
 function priceOf(it: Item): Row["price"] {
@@ -187,7 +209,7 @@ function rows(): Row[] {
   const fromItem = (code: string): Row => {
     const it = item(code);
     return { key: code, id: "tour-" + code, title: it.title, meta: it.status === "hold" ? it.duration : it.duration + " · private car", body: it.summary,
-      img: IMG[code], art: code === "HT-HISTORY", price: priceOf(it), open: <ItemBody it={it} />, hold: it.status === "hold" };
+      img: IMG[code], price: priceOf(it), open: <ItemBody it={it} />, hold: it.status === "hold" };
   };
   const six: Row[] = SIX.map((t) => ({ key: t.href, title: t.title, meta: t.time + " · private", body: t.body, img: IMG[t.href], href: t.href,
     price: { main: `${vnd(t.pp)} VND`, sub: `per person for 2 guests · ≈ ${usd(t.pp)} USD` } }));
@@ -225,14 +247,14 @@ function rows(): Row[] {
 function Face({ r, i }: { r: Row; i: number }) {
   return (
     <>
-      {r.art ? <Art /> : r.img && (
+      {r.img && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="htt-ph" src={r.img.src} alt={r.img.alt} loading="lazy" style={r.img.pos ? { objectPosition: r.img.pos } : undefined} />
       )}
       <div className="htt-in">
         <p className="htt-meta">{r.meta}</p>
         <h3>{r.href ? <a className="htt-stretch" href={r.href}>{r.title}</a> : r.title}</h3>
-        <p className="htt-desc">{r.body}</p>
+        <p className="htt-desc">{SHORT[r.key] ?? r.body}</p>
         <p className={"htt-pr" + (r.price.sub ? "" : " htt-prNo")}>{r.price.main}{r.price.sub && <> <small>{r.price.sub}</small></>}</p>
         <p className="htt-more">{r.href ? "View details →" : <><span className="htt-closed">View details ↓</span><span className="htt-opened">Hide details ↑</span></>}</p>
       </div>
@@ -244,6 +266,7 @@ function Face({ r, i }: { r: Row; i: number }) {
 const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 const BYSA3 = "https://creativecommons.org/licenses/by-sa/3.0/";
 const BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+const BY2 = "https://creativecommons.org/licenses/by/2.0/";
 const F = (f: string) => "https://commons.wikimedia.org/wiki/File:" + f;
 
 export default function HtMore() {
@@ -274,13 +297,17 @@ export default function HtMore() {
         )}
       </div>
       <p className="htm-photoNote">
-        Photos: GoVietStay; forest venue packages: Cicada Ho Tram. From Wikimedia Commons: Binh Chau market and Ho Coc beach by{" "}
+        Photos: GoVietStay, including the Long Phuoc tunnels; forest venue packages: Cicada Ho Tram. From Wikimedia Commons: Binh Chau market and Ho Coc beach by{" "}
         <a href={F("Ch%E1%BB%A3_B%C3%ACnh_Ch%C3%A2u.jpg")} target="_blank" rel="noreferrer">Bùi Thụy Đào Nguyên</a>
         {" "}(<a href={BYSA3} target="_blank" rel="noreferrer">CC BY-SA 3.0</a>, cropped and resized; <a href={F("Bi%E1%BB%83n_%E1%BB%9F_H%E1%BB%93_C%C3%B3c.jpg")} target="_blank" rel="noreferrer">beach file</a>); Ho Coc lagoon by{" "}
         <a href={F("Doi_c%C3%A1t_ven_bi%E1%BB%83n_H%E1%BB%93_C%E1%BB%91c,_th%C3%A1ng_11-2024.png")} target="_blank" rel="noreferrer">Hoang1708</a>
         {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped and resized); seafood illustration, not taken in Ho Tram, by{" "}
         <a href={F("Coquillages_et_crevettes_au_Vietnam.jpg")} target="_blank" rel="noreferrer">Ji-Elle</a>
-        {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized); forest, pier and boat photos by Syced and others (<a href={CC0} target="_blank" rel="noreferrer">CC0</a>).
+        {" "}(<a href={BYSA4} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, resized); Mekong Delta lift nets, not taken in Ho Tram, by{" "}
+        <a href={F("Fishing,_C%C3%A0_Mau.jpg")} target="_blank" rel="noreferrer">Viet Bach</a>
+        {" "}(<a href={BY2} target="_blank" rel="noreferrer">CC BY 2.0</a>, resized); the Long Tan Cross site by{" "}
+        <a href={F("The_Memorial_Cross_in_the_Long_Tan_rubber_plantation.jpg")} target="_blank" rel="noreferrer">Tacintop</a>
+        {" "}(public domain); forest, pier and boat photos by Syced and others (<a href={CC0} target="_blank" rel="noreferrer">CC0</a>).
       </p>
       <div className="HoTram_grid htm-who" aria-label="Trips for two kinds of travelers">
         <article className="HoTram_card">
