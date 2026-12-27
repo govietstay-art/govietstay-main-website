@@ -179,6 +179,8 @@ def scope_css(css):
             if not x: continue
             if x in(':root','html','body','html,body'): r.append('.'+SCOPE);continue
             x=re.sub(r'^(html|body|:root)\b','.'+SCOPE,x)
+            m=re.match(r'^(\.(?:bars-off|tg-hide))\b(.*)$',x)
+            if m: r.append(m.group(1)+' .'+SCOPE+m.group(2));continue  # 27/12: these classes sit on <html>, outside the scope root
             if x=='a': r.append('.'+SCOPE+' :where(a)');continue  # QA 25/12: keep the base link rule below slotted components' own link colours
             if x.startswith('.'+SCOPE): r.append(x)
             elif x.startswith('html.') or x.startswith('html '): r.append(x)
