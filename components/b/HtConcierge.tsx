@@ -87,6 +87,14 @@ export default function HtConcierge() {
           <img src="/b/sat/hotram/guest-grand-ho-tram-aerial-dusk.webp" alt="The Grand Ho Tram and its beachfront from above at dusk" loading="lazy" />
           <figcaption>The Grand Ho Tram from above, home to four of the resorts below.</figcaption>
         </figure>
+        {/* SOURCE TO BE CONFIRMED BY DAVID before release: both look like the resort's own photos (27/12). */}
+        <div className="htc-grandMore">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/b/sat/hotram/the-grand-ho-tram-pool-bar.webp" alt="A swim-up pool bar at The Grand Ho Tram, with a resort tower behind" width={1000} height={648} loading="lazy" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/b/sat/hotram/the-grand-ho-tram-spa.webp" alt="A guest in the spa at The Grand Ho Tram" width={900} height={600} loading="lazy" />
+          <p>The pool bar and the spa at The Grand Ho Tram.</p>
+        </div>
         <h4 className="htc-grp">Open now</h4>
         <div className="htc-resGrid">
           {RESORTS.map((r) => (

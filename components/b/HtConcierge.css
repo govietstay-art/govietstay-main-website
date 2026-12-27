@@ -65,3 +65,5 @@
 .gvsb .htc-days img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .gvsb .htc-days p{grid-column:1/-1;margin:0;font-size:13px;color:#5b6b66}
 @media(max-width:640px){.gvsb .htc-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gvsb .htc-days img:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+
+.gvsb .htc-grandMore{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:8px 0 6px}.gvsb .htc-grandMore img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}.gvsb .htc-grandMore p{grid-column:1/-1;margin:0;font-size:13px;color:#5b6b66}
