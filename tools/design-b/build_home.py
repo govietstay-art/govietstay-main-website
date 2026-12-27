@@ -67,6 +67,9 @@ _css=('<style>.mfab{display:none}@media(max-width:767px){'
  '.bars-off .mbar .mfab{display:flex}}'
  '@media(prefers-reduced-motion:reduce){.mbar,.mbar a{transition:none!important}}</style></head>')
 assert s.count('</head>')==1; s=s.replace('</head>',_css)
+# 27/12 #16 8111367208 (Work, relaying David's review of the footer): drop the trailing ", 24/7" from the office line only.
+_o='Office 07:30–22:00 daily · WhatsApp +84 937 762 607, 24/7</span>'; assert s.count(_o)==1,'office line'
+s=s.replace(_o,'Office 07:30–22:00 daily · WhatsApp +84 937 762 607</span>')
 open(T,'w',encoding='utf-8').write(s)
 subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'mock2jsx.py'),T,'/home/claude/govietstay-main-website/components/b/home','BHome','gvsb'],check=True)
 os.remove(T)
