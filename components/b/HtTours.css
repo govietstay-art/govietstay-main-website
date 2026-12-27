@@ -32,17 +32,43 @@
 .gvsb .htt-x[open]>summary .htt-ph{height:100%;aspect-ratio:auto;min-height:200px}
 .gvsb .htt-x[open] .htt-desc{display:none}
 @media(max-width:1000px){.gvsb .htt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Phones: large picture cards swiped sideways, the same as "Six favorite day tours" on the English home (Thang 27/12). */
+/* Phones: compact rows with the photo first, like the tour rows on the English home. */
 @media(max-width:640px){
- .gvsb .htt-grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1*max(4vw,16px));padding-right:max(4vw,16px);scrollbar-width:none}
- .gvsb .htt-grid>.htt-card{flex:0 0 82%;min-width:0;scroll-snap-align:start}
- .gvsb .htt-ph{aspect-ratio:4/3}
- .gvsb .htt-more{color:var(--chili,#d9432f);font-weight:900}
- /* An opened tour widens so its plan and prices stay readable; its photo stays on top. */
- .gvsb .htt-grid>.htt-x[open]{flex-basis:100%}
- .gvsb .htt-x[open]>summary{display:block}
- .gvsb .htt-x[open]>summary .htt-ph{height:auto;min-height:0;aspect-ratio:4/3}
+ .gvsb .htt-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .gvsb .htt-card{border-radius:18px}
+ .gvsb .htt-card>summary,.gvsb article.htt-card,.gvsb .htt-x[open]>summary{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start}
+ .gvsb .htt-ph,.gvsb .htt-x[open]>summary .htt-ph{width:112px;height:100%;min-height:132px;aspect-ratio:auto;border-radius:0}
+ .gvsb .htt-in{padding:12px 14px 14px}
+ .gvsb .htt-meta{font-size:12.5px;margin:0 0 4px}
+ .gvsb .htt-in h3{font-size:17px;line-height:1.25}
+ .gvsb .htt-desc{font-size:13.5px;line-height:1.45;margin-top:4px}
+ .gvsb .htt-x[open] .htt-desc{display:none}
+ .gvsb .htt-pr{font-size:16px;margin-top:6px}
+ .gvsb .htt-pr small{display:block;font-size:12.5px}
+ .gvsb .htt-prNo{font-size:15px}
+ .gvsb .htt-more{margin-top:6px;padding-right:0}
+ .gvsb .htt-num{font-size:30px;right:10px;bottom:6px}
  .gvsb .htt-open{padding:0 14px 14px}
+}
+
+/* Six signature days first, the rest behind "See all", like the English home (Thang 27/12). */
+.gvsb .htt-all{max-width:1220px;margin:22px auto 0;border-top:1px solid rgba(8,37,29,.12);border-bottom:1px solid rgba(8,37,29,.12)}
+.gvsb .htt-all>summary{cursor:pointer;font-weight:900;padding:16px 0;list-style:none;color:var(--chili,#d9432f)}
+.gvsb .htt-all>summary::-webkit-details-marker{display:none}
+.gvsb .htt-all>.htt-grid{margin-bottom:18px}
+/* Phones: the six are large picture cards swiped sideways, as "Six favorite day tours" on the English home. */
+@media(max-width:640px){
+ .gvsb .htt-grid.htt-top{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1*max(4vw,16px));padding-right:max(4vw,16px);scrollbar-width:none}
+ .gvsb .htt-top>.htt-card{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+ .gvsb .htt-top .htt-card>summary,.gvsb .htt-top article.htt-card,.gvsb .htt-top .htt-x[open]>summary{display:block}
+ .gvsb .htt-top .htt-ph,.gvsb .htt-top .htt-x[open]>summary .htt-ph{width:100%;height:auto;min-height:0;aspect-ratio:4/3}
+ .gvsb .htt-top .htt-in{padding:16px 20px 20px}
+ .gvsb .htt-top .htt-in h3{font-size:22px}
+ .gvsb .htt-top .htt-pr{font-size:20px}
+ .gvsb .htt-top .htt-num{font-size:52px;right:18px;bottom:8px}
+ .gvsb .htt-top .htt-more{color:var(--chili,#d9432f);font-weight:900;padding-right:56px}
+ /* An opened tour takes the full width so its plan and prices stay readable. */
+ .gvsb .htt-top>.htt-x[open]{flex-basis:100%}
 }
 
 /* Per-person price rows: the note under each price on its own lines (coordinator 26/12 16:58). */

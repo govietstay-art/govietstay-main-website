@@ -1,3 +1,4 @@
+import HtOpenLinked from "./HtOpenLinked";
 import "./HtMore.css";
 import type { ReactNode } from "react";
 import "./HtTours.css";
@@ -278,6 +279,16 @@ const BYSA3 = "https://creativecommons.org/licenses/by-sa/3.0/";
 const BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0/";
 const F = (f: string) => "https://commons.wikimedia.org/wiki/File:" + f;
 
+const card = (r: Row, i: number) =>
+  r.href ? (
+    <article className="htt-card" key={r.key}><Face r={r} i={i} /></article>
+  ) : (
+    <details className={"htt-card htt-x" + (r.hold ? " htt-hold" : "")} key={r.key} id={r.id} data-code={r.key}>
+      <summary><Face r={r} i={i} /></summary>
+      <div className="htt-open">{r.open}</div>
+    </details>
+  );
+
 export default function HtMore() {
   const list = rows();
   return (
@@ -293,17 +304,13 @@ export default function HtMore() {
         </p>
       </div>
       <p className="htm-catNote">Prices in VND per person, with USD for reference. Card prices are for 2 guests; open a tour to see other group sizes.</p>
-      <div className="htt-grid" id="ho-tram-experience-catalog">
-        {list.map((r, i) =>
-          r.href ? (
-            <article className="htt-card" key={r.key}><Face r={r} i={i} /></article>
-          ) : (
-            <details className={"htt-card htt-x" + (r.hold ? " htt-hold" : "")} key={r.key} id={r.id} data-code={r.key}>
-              <summary><Face r={r} i={i} /></summary>
-              <div className="htt-open">{r.open}</div>
-            </details>
-          ),
-        )}
+      <div id="ho-tram-experience-catalog">
+        <div className="htt-grid htt-top">{list.slice(0, 6).map(card)}</div>
+        <details className="htt-all">
+          <summary>See all {list.length} Ho Tram tours →</summary>
+          <div className="htt-grid">{list.slice(6).map((r, i) => card(r, i + 6))}</div>
+        </details>
+        <HtOpenLinked />
       </div>
       <p className="htm-photoNote">
         Photos: GoVietStay, including the Long Phuoc tunnels; forest venue packages: Cicada Ho Tram. From Wikimedia Commons: Binh Chau market and Ho Coc beach by{" "}
