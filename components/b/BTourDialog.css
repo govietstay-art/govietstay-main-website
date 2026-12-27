@@ -30,3 +30,13 @@
 .gvsb-dlg .dlg-facts dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4f5f55;margin:0}
 .gvsb-dlg .dlg-facts dd{margin:3px 0 0;color:#1e2a22;font-size:14.5px;line-height:1.45}
 @media(max-width:560px){.gvsb-dlg .dlg-facts{grid-template-columns:1fr}}
+
+/* Shared request fields inside the Central Vietnam tour modal. Reuse the
+   responsive field treatment from BPhuQuocTours, scoped to this dialog. */
+.gvsb-dlg .bform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--c-white);border:1.5px solid var(--c-line);border-radius:22px;padding:20px;margin-top:16px}
+.gvsb-dlg .bform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;min-width:0}
+.gvsb-dlg .bform .full{grid-column:1/-1}
+.gvsb-dlg .bform input:not(.hp),.gvsb-dlg .bform select,.gvsb-dlg .bform textarea{display:block;width:100%;min-width:0;max-width:100%;font:400 16px/1.4 var(--f-text);padding:11px 12px;border:1.5px solid #9a9386;border-radius:12px;background:var(--c-paper);color:var(--c-ink);min-height:46px;box-sizing:border-box}
+.gvsb-dlg .bform textarea{min-height:96px;resize:vertical}
+.gvsb-dlg .bform input:not(.hp):focus,.gvsb-dlg .bform select:focus,.gvsb-dlg .bform textarea:focus{outline:2px solid var(--herb);outline-offset:-2px;border-color:var(--herb)}
+@media(max-width:600px){.gvsb-dlg .bform{grid-template-columns:minmax(0,1fr);padding:14px}}
