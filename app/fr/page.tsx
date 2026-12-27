@@ -3,8 +3,8 @@ import { lightPreviewImage } from "../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { frenchSeoGuides } from "../../lib/frenchSeoGuides";
 import "../../components/b/home/BHome.css";
-import BTourDialog from "../../components/b/BTourDialog";
-import { EN_TOUR_BY_CODE } from "../../lib/enTourCatalog";
+import RequestDialog from "./RequestDialog";
+import { catalogue, Excursion } from "./Excursion";
 import s from "./Hub.module.css";
 
 const canonical = "https://www.govietstay.com/fr";
@@ -244,7 +244,7 @@ export default function FrenchHub() {
           ))}
         </div>
         <aside className="north">
-          <h3>Vous arrivez en croisière ?</h3>
+          <h3>Vous arrivez en croisière ?</h3>
           <p>
             Phu My et Phuoc An sont deux ports distincts. Pour une escale à
             Saïgon, à Chan May ou en baie d’Ha Long, indiquez le navire, le quai
@@ -275,47 +275,9 @@ export default function FrenchHub() {
           {catalogue.map(([area, items], index) => (
             <div key={area} id={index === 0 ? "centre" : "ile"}>
               <h3>{area}</h3>
-              {items.map(([code, title, type = "En groupe"]) => {
-                const tour = EN_TOUR_BY_CODE[code];
-                const price =
-                  tour.mode === "quote"
-                    ? "Sur devis"
-                    : tour.options
-                        .map((o) =>
-                          [
-                            options[o.id],
-                            o.adult.toLocaleString("fr-FR") + " VND / adulte",
-                          ]
-                            .filter(Boolean)
-                            .join(" · "),
-                        )
-                        .join(" / ");
-                const message = `Bonjour, pouvez-vous confirmer cette excursion ? ${title} (${code}) — ${type} — ${price}. Date et nombre de voyageurs : `;
-                const href =
-                  tour.region === "central"
-                    ? "#tour-" + code
-                    : "/tours/phu-quoc?tour=" +
-                      encodeURIComponent(code.slice(3).replaceAll("-", " ")) +
-                      "#book";
-                return (
-                  <details key={code} data-code={code}>
-                    <summary>
-                      {title}
-                      <small>{type}</small>
-                      <strong>{price}</strong>
-                    </summary>
-                    <a
-                      href={
-                        "https://wa.me/84937762607?text=" +
-                        encodeURIComponent(message)
-                      }
-                    >
-                      Confirmer le tarif sur WhatsApp
-                    </a>
-                    <a href={href}>Fiche et demande en anglais →</a>
-                  </details>
-                );
-              })}
+              {items.map(([code]) => (
+                <Excursion key={code} code={code} />
+              ))}
             </div>
           ))}
         </div>
@@ -353,9 +315,7 @@ export default function FrenchHub() {
           <a href="/">English</a>
         </div>
       </footer>
-      <div lang="en">
-        <BTourDialog />
-      </div>
+      <RequestDialog />
     </main>
   );
 }
@@ -390,53 +350,6 @@ const regions: [string, string, string, [string, string][]][] = [
       ["Ho Tram", "https://hotram.govietstay.com/"],
       ["Mui Ne", "https://muine.govietstay.com/"],
       ["Projet de Long Thanh", "https://longthanh.govietstay.com/en"],
-    ],
-  ],
-];
-
-const options: Record<string, string> = {
-  morning: "Matin",
-  afternoon: "Après-midi",
-  single: "Solo",
-  tandem: "En duo",
-};
-const catalogue: [string, [string, string, string?][]][] = [
-  [
-    "Centre du Vietnam",
-    [
-      ["HA-NIGHT", "Hoi An aux lanternes · entrées incluses"],
-      ["HUE-CITY", "Cité impériale de Hué · transport et entrées"],
-      ["DN-BANA", "Ba Na Hills et pont d’Or · téléphérique aller-retour"],
-      ["HUE-TRAIN", "Hué · train depuis Da Nang et voiture sur place"],
-      ["DN-MARBLE", "Montagnes de Marbre · transfert et entrées"],
-      ["HA-BASKET", "Hoi An · barque ronde et cours de cuisine"],
-      ["HA-CHAM", "Îles Cham · aller-retour en bateau rapide"],
-      ["HA-MEMORIES", "Spectacle Hoi An Memories et transfert"],
-      ["DN-HAIVAN", "Col des Nuages à moto avec guide", "En privé"],
-      ["DN-FOOD", "Da Nang · dégustations et croisière"],
-      ["DN-THANTAI", "Nui Than Tai · entrée et bains thermaux"],
-      ["DN-RAFTING", "Rafting à Hoa Phu Thanh et transfert"],
-      ["DN-ATV", "Quad en forêt, casque et barbecue", "En privé"],
-      ["DN-SUNSET", "Croisière Aphrodite et dîner", "Forfait croisière"],
-      ["DN-OMAKASE", "Omakase à Da Nang · programme personnalisé", "En privé"],
-    ],
-  ],
-  [
-    "Phu Quoc",
-    [
-      ["PQ-TRIP-3", "Trois îles en bateau"],
-      ["PQ-TRIP-2", "Pêche et plongée avec masque et tuba"],
-      ["PQ-TRIP-4", "Trois îles et téléphérique de Hon Thom"],
-      ["PQ-OPTION-2", "Pêche au calamar à la tombée de la nuit"],
-      ["PQ-CANO-TRIP", "Îles du sud en bateau rapide"],
-      ["PQ-CABLE-CAR-TRIP", "Quatre îles et téléphérique de Hon Thom"],
-      ["PQ-BBQ-TRIP", "Deux îles et barbecue au coucher du soleil"],
-      ["PQ-LUXURY-TRIP", "Trois îles en bateau rapide"],
-      ["PQ-ISLAND-LIFE", "Découverte de la vie insulaire"],
-      ["PQ-CAMPING", "May Rut Trong · deux jours et une nuit en camping"],
-      ["PQ-LAND-TOUR-1", "Sud de l’île · huit étapes"],
-      ["PQ-LAND-TOUR-2", "Nord de l’île · kayak et déjeuner"],
-      ["PQ-LAND-TOUR-4", "Sud de l’île et téléphérique"],
     ],
   ],
 ];

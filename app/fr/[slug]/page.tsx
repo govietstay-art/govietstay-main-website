@@ -59,11 +59,11 @@ export async function generateMetadata({
       images: [lightPreviewImage(image)],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: process.env.VERCEL_ENV !== "preview",
+      follow: process.env.VERCEL_ENV !== "preview",
       googleBot: {
-        index: true,
-        follow: true,
+        index: process.env.VERCEL_ENV !== "preview",
+        follow: process.env.VERCEL_ENV !== "preview",
         "max-image-preview": "large",
         "max-snippet": -1,
         "max-video-preview": -1,

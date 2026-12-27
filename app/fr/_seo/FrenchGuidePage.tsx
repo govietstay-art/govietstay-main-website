@@ -1,5 +1,8 @@
 import type { FrenchSeoGuide } from "../../../lib/frenchSeoGuides";
-import styles from "../../ko/_seo/KoreanSeoGuidePage.module.css";
+import "../../../components/b/home/BHome.css";
+import RequestDialog from "../RequestDialog";
+import { Excursion } from "../Excursion";
+import s from "../Hub.module.css";
 
 export default function FrenchGuidePage({
   guide,
@@ -8,6 +11,8 @@ export default function FrenchGuidePage({
   guide: FrenchSeoGuide;
   related: FrenchSeoGuide[];
 }) {
+  const [image, caption, advice, codes] = editorial[guide.slug];
+  const [heading, subtitle] = guide.h1.split(" : ");
   const canonical = `https://www.govietstay.com/fr/${guide.slug}`;
   const whatsapp =
     "https://wa.me/84937762607?text=" +
@@ -77,7 +82,7 @@ export default function FrenchGuidePage({
   };
 
   return (
-    <main className={styles.page} lang="fr">
+    <main className={`gvsb ${s.hub}`} lang="fr">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -91,162 +96,213 @@ export default function FrenchGuidePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <header className={styles.nav}>
-        <a href="/fr" className={styles.brand}>
-          <img src="/logo.png" alt="GoVietStay" />
+      <header className="w top">
+        <a className="brand" href="/fr">
+          <img src="/b/img/logo.webp" width="44" height="44" alt="" />
           <span>
-            <b>GoVietStay</b>
-            <small>GUIDE LOCAL · VIETNAM</small>
+            GoVietStay<small>Vietnam en français</small>
           </span>
         </a>
-        <nav>
-          <a href="/fr">Accueil France</a>
+        <nav aria-label="Guides">
+          <a href="/fr">Accueil</a>
           <a href="/fr/phu-quoc-que-faire">Phu Quoc</a>
-          <a href="/fr/centre-vietnam-da-nang-hoi-an-hue">Centre Vietnam</a>
+          <a href="/fr/centre-vietnam-da-nang-hoi-an-hue">Centre du Vietnam</a>
         </nav>
-      </header>
-
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <div>
-            <p className={styles.eyebrow}>{guide.eyebrow}</p>
-            <h1>{guide.h1}</h1>
-            <p className={styles.lead}>{guide.description}</p>
-            <div className={styles.meta}>
-              <span>Mis à jour {guide.updated}</span>
-              <span>GoVietStay · équipe locale Vietnam</span>
-              <span>Voyage privé sur demande</span>
-            </div>
-          </div>
-          <aside className={styles.answerCard}>
-            <small>EN 30 SECONDES</small>
-            <p>{guide.summary}</p>
-          </aside>
+        <div className="rt">
+          <a className="hdr-wa" href={whatsapp}>
+            WhatsApp
+          </a>
         </div>
-      </section>
-
-      <section className={styles.quickWrap}>
-        {guide.quick.map((item, index) => (
-          <div key={item}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <b>{item}</b>
+      </header>
+      <section className={`w hero2 ${s.cover}`}>
+        <div className="htxt">
+          <a className="go" href="/fr#guides">
+            ← Guides en français
+          </a>
+          <h1 className="serif">
+            {heading}
+            {subtitle && (
+              <>
+                {" "}
+                : <i>{subtitle}</i>
+              </>
+            )}
+          </h1>
+          <p className={s.note}>{advice}</p>
+          <div className="hcta2">
+            <a href="#tarifs" className="cta wa">
+              Excursions et tarifs ↓
+            </a>
+            <a className="go" href="#sommaire">
+              Sommaire
+            </a>
           </div>
-        ))}
-      </section>
-
-      <div className={styles.layout}>
-        <article className={styles.article}>
-          <div className={styles.intro}>
-            <p>
-              Ce guide privilégie les informations utiles avant la vente. Les horaires,
-              tarifs, conditions météo et prestations incluses peuvent évoluer : vérifiez-les
-              à nouveau pour vos dates exactes avant toute réservation.
-            </p>
+        </div>
+        <figure className="postcard">
+          <div className="pc-photo">
+            <img
+              src={`/b/img/${image}.webp`}
+              alt={caption}
+              fetchPriority="high"
+            />
           </div>
-
-          {guide.sections.map((section) => (
-            <section key={section.title} className={styles.section}>
+          <figcaption>
+            {caption}
+            <span className="pm">Vietnam</span>
+          </figcaption>
+        </figure>
+      </section>
+      <div className={`w sec ${s.reading}`}>
+        <aside id="sommaire" className={s.panel}>
+          <h2>Dans ce guide</h2>
+          {guide.sections.map((section, i) => (
+            <a key={section.title} href={"#partie-" + i}>
+              {section.title}
+            </a>
+          ))}
+          <a href="#avant">À vérifier avant de réserver</a>
+          <a href="#questions">Questions fréquentes</a>
+        </aside>
+        <article className={s.prose}>
+          <p className="ey">À retenir</p>
+          <p>{guide.summary}</p>
+          <ul>
+            {guide.quick.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {guide.sections.map((section, i) => (
+            <section key={section.title} id={"partie-" + i}>
               <h2>{section.title}</h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {section.body.map((t) => (
+                <p key={t}>{t}</p>
               ))}
             </section>
           ))}
-
-          <section className={`${styles.section} ${styles.checkSection}`}>
-            <p className={styles.kicker}>CHECKLIST À GARDER</p>
+          <section id="avant">
             <h2>À vérifier avant de réserver</h2>
-            <div className={styles.checkGrid}>
-              {guide.checklist.map((item) => (
-                <div key={item}>✓ {item}</div>
+            <ul>
+              {guide.checklist.map((t) => (
+                <li key={t}>{t}</li>
               ))}
-            </div>
+            </ul>
           </section>
-
-          <section className={styles.section}>
-            <p className={styles.kicker}>QUESTIONS FRÉQUENTES</p>
-            <h2>Ce que les voyageurs demandent souvent</h2>
-            <div className={styles.faqList}>
-              {guide.faqs.map((faq) => (
-                <details key={faq.q}>
-                  <summary>
-                    {faq.q}
-                    <span>＋</span>
-                  </summary>
-                  <p>{faq.a}</p>
-                </details>
-              ))}
-            </div>
+          <section id="questions">
+            <h2>Questions fréquentes</h2>
+            {guide.faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </section>
         </article>
-
-        <aside className={styles.side}>
-          <div className={styles.sticky}>
-            <p className={styles.kicker}>ASSISTANCE LOCALE AU VIETNAM</p>
-            <h3>
-              Dates · voyageurs · hôtel
-              <br />Commencez par ces trois informations.
-            </h3>
-            <p>
-              Nous vérifions l'itinéraire, les transferts et les prestations disponibles
-              pour vos dates. Un guide francophone, lorsqu'il est demandé, reste soumis à
-              disponibilité et doit être confirmé séparément.
-            </p>
-            <a
-              className={styles.whatsapp}
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Écrire sur WhatsApp
-            </a>
-            <a className={styles.internal} href={guide.primaryHref}>
-              {guide.primaryLabel} →
-            </a>
-          </div>
-        </aside>
       </div>
-
-      <section className={styles.related}>
-        <div className={styles.relatedHead}>
-          <p className={styles.kicker}>POURSUIVRE LA PRÉPARATION</p>
-          <h2>Guides complémentaires</h2>
+      <section id="tarifs" className="w sec">
+        <p className="ey">Repères de prix</p>
+        <h2>Deux idées d’excursion</h2>
+        <p>
+          Tarifs indicatifs par personne. Ouvrez chaque fiche pour voir les
+          étapes, les repas et les frais à prévoir. Les prestations privées font
+          l’objet d’un devis distinct.
+        </p>
+        <div className={s.lists}>
+          {codes.map((code) => (
+            <Excursion key={code} code={code} />
+          ))}
         </div>
-        <div className={styles.relatedGrid}>
+        <a className="go" href="/fr#experiences">
+          Toutes les excursions et leurs tarifs →
+        </a>
+      </section>
+      <section className="w sec">
+        <h2>Préparer la suite</h2>
+        <div className={s.guides}>
           {related.map((item) => (
-            <a key={item.slug} href={`/fr/${item.slug}`}>
-              <small>GUIDE VIETNAM · 2027</small>
-              <strong>{item.h1}</strong>
-              <span>Lire le guide →</span>
+            <a key={item.slug} href={"/fr/" + item.slug}>
+              {item.h1.split(" :")[0]} →
             </a>
           ))}
-          <a href="/fr" className={styles.featuredRelated}>
-            <small>COMMENCER ICI</small>
-            <strong>Préparer son voyage au Vietnam : Phu Quoc, Da Nang, Hoi An et Hué</strong>
-            <span>Voir le hub français →</span>
-          </a>
+          <a href={guide.primaryHref}>{guide.primaryLabel} →</a>
         </div>
       </section>
-
-      <section className={styles.finalCta}>
-        <p>GOVIETSTAY · TRUSTED LOCAL SUPPORT</p>
-        <h2>
-          Moins de catalogue.
-          <br />Plus de réponses adaptées à votre voyage.
-        </h2>
-        <div>
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-            Parler de mon voyage
+      <footer className="w sec">
+        <h2>Une question sur votre séjour ?</h2>
+        <p>
+          Indiquez vos dates, le nombre de voyageurs et votre hôtel. Un guide
+          francophone doit être demandé et confirmé avant tout acompte.
+        </p>
+        <div className="hcta2">
+          <a className="cta wa" href={whatsapp}>
+            Écrire sur WhatsApp
           </a>
-          <a href="/fr">Guides en français</a>
+          <a href="/social">Tous nos contacts · en anglais</a>
         </div>
-      </section>
-
-      <footer className={styles.footer}>
-        <a href="/fr">GoVietStay · Vietnam en français</a>
-        <span>Da Nang · Hoi An · Hué · Phu Quoc</span>
-        <span>Mis à jour {guide.updated}</span>
+        <p className={s.note}>
+          Guide mis à jour le{" "}
+          {new Date(guide.updated).toLocaleDateString("fr-FR", {
+            timeZone: "UTC",
+          })}
+        </p>
       </footer>
+      <RequestDialog />
     </main>
   );
 }
+
+const editorial: Record<string, [string, string, string, [string, string]]> = {
+  "voyage-vietnam-sur-mesure": [
+    "hero",
+    "Hoi An à la tombée du jour",
+    "Commencez par une étape qui vous tient à cœur. Réservez ensuite les trajets qui la rendent possible et gardez une demi-journée libre à chaque changement de région.",
+    ["DN-OMAKASE", "HUE-TRAIN"],
+  ],
+  "vietnam-en-famille": [
+    "pc-4",
+    "En barque ronde à Cam Thanh",
+    "Pour une première sortie avec les enfants, essayez le marché et l’atelier de cuisine à Hoi An le matin. Gardez l’après-midi pour la piscine ou la sieste.",
+    ["HA-BASKET", "DN-THANTAI"],
+  ],
+  "guide-francophone-vietnam": [
+    "pc-5",
+    "La Cité impériale de Hué",
+    "Si vous ne retenez qu’une visite guidée, pensez à la citadelle de Hué. Demandez une confirmation écrite de la langue et du supplément éventuel avant l’acompte.",
+    ["HUE-CITY", "HA-NIGHT"],
+  ],
+  "phu-quoc-que-faire": [
+    "x-4islands",
+    "Le téléphérique de Hon Thom",
+    "Pour une journée dans le sud, choisissez entre une longue pause sur la plage et une traversée en téléphérique avec arrêt au parc aquatique.",
+    ["PQ-TRIP-3", "PQ-CABLE-CAR-TRIP"],
+  ],
+  "phu-quoc-quand-partir": [
+    "r-pq",
+    "Les îles au sud de Phu Quoc",
+    "Pour une sortie sur les récifs, vérifiez l’état de la mer la veille. Si la traversée est reportée, les poivrières et la pagode Ho Quoc offrent une autre façon de découvrir le sud.",
+    ["PQ-TRIP-2", "PQ-LAND-TOUR-1"],
+  ],
+  "phu-quoc-ou-loger": [
+    "x-4islands",
+    "Au-dessus des îles du sud",
+    "Repérez votre hôtel par rapport au port d’An Thoi et à la rivière Cua Can. Avant de réserver, vérifiez si le transfert est compris depuis votre quartier.",
+    ["PQ-LAND-TOUR-2", "PQ-LAND-TOUR-4"],
+  ],
+  "phu-quoc-excursions-privees": [
+    "pc-6",
+    "Départ en bateau rapide",
+    "Une place en petit groupe ne vous réserve pas le bateau. Comparez les deux sorties collectives ci-dessous avec un devis pour le bateau entier, équipage et repas compris ou détaillés à part.",
+    ["PQ-LUXURY-TRIP", "PQ-ISLAND-LIFE"],
+  ],
+  "da-nang-que-faire": [
+    "pc-2",
+    "Le pont d’Or à Ba Na Hills",
+    "Gardez une journée pour Ba Na Hills. Pour une sortie plus courte, explorez les montagnes de Marbre puis rejoignez le littoral de Son Tra.",
+    ["DN-BANA", "DN-MARBLE"],
+  ],
+  "centre-vietnam-da-nang-hoi-an-hue": [
+    "r-central",
+    "Le pont japonais de Hoi An",
+    "Depuis Da Nang, consacrez une soirée aux lanternes de Hoi An et une autre journée à Hué. Le train du matin longe la côte avant la visite de la citadelle.",
+    ["HA-NIGHT", "HUE-TRAIN"],
+  ],
+};
