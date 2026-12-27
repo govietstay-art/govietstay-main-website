@@ -70,7 +70,7 @@ export default function BTourDialog() {
         {tour ? <>
           {d?.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="dlg-img" src={d.image} alt={tour.name} loading="lazy" />
+            <img key={code} className="dlg-img" src={d.image} alt={tour.name} decoding="async" />
           ) : null}
           {d?.category ? <p className="dlg-ey">{d.category}</p> : null}
           <h2 id="gvsb-dlg-h">{tour.name}</h2>
