@@ -48,6 +48,25 @@ s=s[:_m]+('<p class="fjourney" id="journey-gift">Booked with us? <a href="#my-jo
  '<div class="intl flang" aria-label="Guides in other languages">'+_intl.strip()+'</div>\n  ')+s[_m:]
 _css='<style>.foot{padding-top:40px!important;padding-bottom:28px!important}.foot .fseal{width:84px!important;height:84px!important;margin:0 0 10px!important}.foot .fhead h2{font-size:clamp(24px,2.6vw,32px);margin:4px 0 6px}.foot .fsub{max-width:60ch;opacity:.85;margin:0 0 14px}.foot .fjourney{margin:16px 0 0;font-size:15px}.foot .fjourney a{color:inherit;font-weight:700}.foot .flang{margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.7;background:none!important;color:inherit}.foot .flang p{margin:0 0 4px}.foot .flang a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style></head>'
 assert s.count('</head>')==1; s=s.replace('</head>',_css)
+# 27/12 11:29 Thang ("Kéo lên kéo xuống phải giữ được cái bottom"): on phones the bottom bar no longer leaves the screen.
+# Scrolling down shrinks it to one round button at the bottom left (Telegram stays small at the right); scrolling up,
+# the top or the end of the page, or a tap on the round button opens all six links again. Same six hrefs.
+_o='<nav class="mbar" aria-label="Quick links">'; assert s.count(_o)==1,'mbar'
+s=s.replace(_o,_o+'<button type="button" class="mfab" aria-label="Show quick links" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></button>')
+_o='function s(v){if(v==h)return;h=v;d.classList.toggle("bars-off",!!v)}'; assert s.count(_o)==1,'bars s'
+s=s.replace(_o,'function s(v){if(v==h)return;h=v;d.classList.toggle("bars-off",!!v);var F=document.querySelector(".mfab");F&&F.setAttribute("aria-expanded",v?"false":"true")}')
+_o='addEventListener("focusin",function(){h&&k()&&s(0)})'; assert s.count(_o)==1,'bars focus'
+s=s.replace(_o,_o+';var F0=document.querySelector(".mfab");F0&&F0.addEventListener("click",function(){s(0);F0.blur()})')
+_css=('<style>.mfab{display:none}@media(max-width:767px){'
+ '.mbar{width:100%;right:auto;overflow:hidden;transition:width .3s ease,left .3s ease,bottom .3s ease,border-radius .3s ease,padding .3s ease,box-shadow .3s ease!important}'
+ '.mbar a{transition:opacity .2s ease .14s}'
+ '.mfab{all:unset;box-sizing:border-box;display:none;width:52px;height:52px;align-items:center;justify-content:center;color:#f6d48b;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}'
+ '.mfab svg{width:22px;height:22px;fill:currentColor}.mfab:focus-visible{outline:3px solid #f6d48b;outline-offset:2px}'
+ '.bars-off .mbar{transform:none!important;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:0;gap:0;grid-template-columns:52px;border-radius:26px;box-shadow:0 10px 24px rgba(0,0,0,.3)}'
+ '.bars-off .mbar a{position:absolute;opacity:0;visibility:hidden;pointer-events:none;transition:none}'
+ '.bars-off .mbar .mfab{display:flex}}'
+ '@media(prefers-reduced-motion:reduce){.mbar,.mbar a{transition:none!important}}</style></head>')
+assert s.count('</head>')==1; s=s.replace('</head>',_css)
 open(T,'w',encoding='utf-8').write(s)
 subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'mock2jsx.py'),T,'/home/claude/govietstay-main-website/components/b/home','BHome','gvsb'],check=True)
 os.remove(T)
