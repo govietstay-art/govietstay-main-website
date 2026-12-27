@@ -1,8 +1,14 @@
+import Services from "./Services";
+import Postcard from "./Postcard";
+import PrivateTour from "./PrivateTour";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
-import {lightPreviewImage} from "../../lib/seo/previewImage";
+import { lightPreviewImage } from "../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import { frenchSeoGuides } from "../../lib/frenchSeoGuides";
-import styles from "../ko/_seo/KoreanSeoGuidePage.module.css";
+import "../../components/b/home/BHome.css";
+import RequestDialog from "./RequestDialog";
+import { catalogue, Excursion } from "./Excursion";
+import s from "./Hub.module.css";
 
 const canonical = "https://www.govietstay.com/fr";
 const image = "https://www.govietstay.com/hero-hoian-new.png";
@@ -58,11 +64,11 @@ export const metadata: Metadata = {
     images: [lightPreviewImage(image)],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
     googleBot: {
-      index: true,
-      follow: true,
+      index: process.env.VERCEL_ENV !== "preview",
+      follow: process.env.VERCEL_ENV !== "preview",
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
@@ -71,6 +77,22 @@ export const metadata: Metadata = {
 };
 
 const faq = [
+  {
+    q: "Le billet pour Ba Na Hills comprend-il le trajet depuis Da Nang ?",
+    a: "Le billet de téléphérique et le transfert depuis votre hôtel sont deux prestations distinctes. Comparez le prix des billets pour chaque voyageur et celui de la voiture pour tout le groupe avec la formule d’excursion accompagnée.",
+  },
+  {
+    q: "Quel véhicule choisir pour une famille à Da Nang ?",
+    a: "Les catégories de 4, 7, 16 et 29 places indiquent la taille du véhicule. Précisez le nombre de voyageurs, les valises, la poussette et vos besoins de siège enfant pour faire confirmer la capacité, les équipements et le prix total.",
+  },
+  {
+    q: "À Hué, faut-il réserver un chauffeur ou un guide francophone ?",
+    a: "Pour aller d’un tombeau à l’autre, demandez un devis pour la voiture avec chauffeur. Pour comprendre les rites de la cour impériale pendant la visite, demandez aussi un guide francophone. Vérifiez si les billets, le déjeuner et le retour à votre hôtel sont compris dans le total.",
+  },
+  {
+    q: "Que se passe-t-il si la mer est mauvaise à Phu Quoc ?",
+    a: "L’ordre des îles ou le parcours peut changer. Avant de verser un acompte, demandez par écrit ce qui est prévu en cas de report ou d’annulation, notamment les frais éventuels et les conditions de remboursement.",
+  },
   {
     q: "Par où commencer pour un premier voyage au Vietnam ?",
     a: "Commencez par la durée, puis choisissez deux ou trois régions cohérentes. Ensuite seulement, réservez les transferts et les grandes excursions qui ont besoin d'être confirmés à l'avance.",
@@ -144,7 +166,7 @@ export default function FrenchHub() {
   };
 
   return (
-    <main className={styles.page} lang="fr">
+    <main className={`gvsb ${s.hub}`} lang="fr">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -158,163 +180,183 @@ export default function FrenchHub() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <header className={styles.nav}>
-        <a href="/fr" className={styles.brand}>
-          <img src="/logo.png" alt="GoVietStay" />
+      <header className="w top">
+        <a className="brand" href="/fr">
+          <img src="/b/img/logo.webp" alt="" width="44" height="44" />
           <span>
-            <b>GoVietStay</b>
-            <small>VIETNAM · GUIDE EN FRANÇAIS</small>
+            GoVietStay<small>Vietnam en français</small>
           </span>
         </a>
-        <nav>
-          <a href="/fr/phu-quoc-que-faire">Phu Quoc</a>
-          <a href="/fr/centre-vietnam-da-nang-hoi-an-hue">Centre Vietnam</a>
-          <a href="/fr/voyage-vietnam-sur-mesure">Sur mesure</a>
+        <nav aria-label="Sommaire">
+          <a href="#etapes">Destinations</a>
+          <a href="#experiences">Excursions et tarifs</a>
+          <a href="#services">Billets et voitures</a>
+          <a href="#guides">Guides</a>
         </nav>
-      </header>
-
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <div>
-            <p className={styles.eyebrow}>VIETNAM · FRANCE · 2027</p>
-            <h1>Voyage au Vietnam 2027 : comprendre d'abord, réserver ensuite</h1>
-            <p className={styles.lead}>
-              Phu Quoc, Da Nang, Hoi An et Hué. Nous avons regroupé les questions que les
-              voyageurs francophones posent réellement : quand partir, où loger, que faire,
-              comment voyager en famille et quand le privé apporte une vraie valeur.
-            </p>
-            <div className={styles.meta}>
-              <span>Mis à jour 2026-09-15</span>
-              <span>GoVietStay · équipe locale Vietnam</span>
-              <span>Informations avant réservation</span>
-            </div>
-          </div>
-          <aside className={styles.answerCard}>
-            <small>COMMENCER ICI</small>
-            <p>
-              Définissez d'abord vos dates, le nombre de nuits et deux priorités. Pour un
-              séjour balnéaire, commencez par Phu Quoc. Pour culture, cuisine et patrimoine,
-              regardez le Centre du Vietnam. Pour un itinéraire complet, partez du guide sur mesure.
-            </p>
-          </aside>
+        <div className="rt">
+          <a className="hdr-wa" href={whatsapp}>
+            WhatsApp
+          </a>
         </div>
-      </section>
-
-      <section className={styles.quickWrap}>
-        <div><span>01</span><b>Phu Quoc : plage et excursions</b></div>
-        <div><span>02</span><b>Da Nang : base pratique</b></div>
-        <div><span>03</span><b>Hoi An & Hué : patrimoine</b></div>
-        <div><span>04</span><b>Privé : seulement quand utile</b></div>
-      </section>
-
-      <div className={styles.layout}>
-        <article className={styles.article}>
-          <div className={styles.intro}>
-            <p>
-              Les recherches françaises autour du Vietnam montrent un intérêt fort pour le
-              voyage sur mesure, le guide francophone, le voyage en famille, ainsi que des
-              questions très concrètes comme « que faire », « quand partir » et « où loger ».
-              Cette section répond d'abord à ces intentions de recherche au lieu de transformer
-              chaque page en catalogue de tours.
-            </p>
+      </header>
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2">
+            <span className="dot" />
+            Équipe locale à Da Nang
+          </p>
+          <h1 className="serif">
+            Le Vietnam
+            <br />
+            <i>à votre rythme</i>
+          </h1>
+          <PrivateTour subject="Vietnam · étapes souhaitées : …" />
+          <div className="hcta2">
+            <a className="go" href="#experiences">
+              Excursions et tarifs ↓
+            </a>
+            <a className="go" href="#services">
+              Billets et voitures ↓
+            </a>
+            <a className="go" href="#etapes">
+              Choisir mes étapes
+            </a>
           </div>
-
-          <section className={styles.section}>
-            <p className={styles.kicker}>PHU QUOC</p>
-            <h2>Une destination à organiser par zone et par météo</h2>
-            <p>
-              À Phu Quoc, la position de l'hôtel, le nord ou le sud de l'île et les conditions
-              de mer ont plus d'impact sur le programme qu'une longue liste d'attractions.
-              Commencez par la météo et la zone où dormir, puis choisissez les activités.
-            </p>
-          </section>
-
-          <section className={styles.section}>
-            <p className={styles.kicker}>CENTRE DU VIETNAM</p>
-            <h2>Da Nang, Hoi An et Hué doivent être pensées comme trois expériences différentes</h2>
-            <p>
-              Da Nang est pratique et balnéaire, Hoi An se vit particulièrement bien en fin de
-              journée, et Hué demande davantage de temps pour l'histoire. Les regrouper est logique,
-              mais les visiter au même rythme ne l'est pas.
-            </p>
-          </section>
-
-          <section className={styles.section}>
-            <p className={styles.kicker}>GUIDES 2027</p>
-            <h2>Choisissez la question qui correspond à votre voyage</h2>
-            <div className={styles.relatedGrid}>
-              {frenchSeoGuides.map((guide) => (
-                <a key={guide.slug} href={`/fr/${guide.slug}`}>
-                  <small>{guide.eyebrow}</small>
-                  <strong>{guide.h1}</strong>
-                  <span>Lire le guide →</span>
+        </div>
+        <Postcard />
+      </section>
+      <section className="w sec" id="etapes">
+        <p className="ey">Carnet de route</p>
+        <h2>Où poser ses valises ?</h2>
+        <div className={s.grid}>
+          {regions.map(([image, title, copy, links]) => (
+            <article key={image}>
+              <img
+                alt=""
+                loading="lazy"
+                width="640"
+                height="400"
+                src={`/b/img/r-${image}.webp`}
+              />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              {links.map(([label, url]) => (
+                <a key={label} href={url}>
+                  {label} {url.startsWith("/fr/") ? "→" : "· en anglais"}
                 </a>
               ))}
-            </div>
-          </section>
-
-          <section className={styles.section}>
-            <p className={styles.kicker}>FAQ</p>
-            <h2>Avant de commencer votre itinéraire</h2>
-            <div className={styles.faqList}>
-              {faq.map((item) => (
-                <details key={item.q}>
-                  <summary>
-                    {item.q}
-                    <span>＋</span>
-                  </summary>
-                  <p>{item.a}</p>
-                </details>
+            </article>
+          ))}
+        </div>
+        <aside className="north">
+          <h3>Vous arrivez en croisière ?</h3>
+          <p>
+            Phu My et Phuoc An sont deux ports distincts. Pour une escale à
+            Saïgon, à Chan May ou en baie d’Ha Long, indiquez le navire, le quai
+            et l’heure limite de retour à bord. Excursions sur devis. Aucun
+            circuit à Hanoï au catalogue pour le moment.
+          </p>
+          <a className="go" href="/en/cruise-port-shore-excursions">
+            Vérifier mon escale · en anglais
+          </a>
+        </aside>
+      </section>
+      <Services />
+      <section className="w sec" id="experiences">
+        <p className="ey">
+          Excursions au départ de Da Nang, Hoi An et Phu Quoc
+        </p>
+        <h2>Quel budget prévoir ?</h2>
+        <p>
+          Tarifs indicatifs par adulte en dôngs vietnamiens (VND). Le prix en
+          groupe ne couvre pas une visite privée en français. Pour les enfants,
+          précisez leur âge et leur taille. Prix total, langue du guide et
+          disponibilités à confirmer avant tout acompte.
+        </p>
+        <p className={s.jump}>
+          <a href="#centre">Centre du Vietnam ↓</a>
+          <a href="#ile">Phu Quoc ↓</a>
+          <a href="#guides">Guides ↓</a>
+        </p>
+        <div className={s.lists}>
+          {catalogue.map(([area, items], index) => (
+            <div key={area} id={index === 0 ? "centre" : "ile"}>
+              <h3>{area}</h3>
+              {items.map(([code]) => (
+                <Excursion key={code} code={code} />
               ))}
             </div>
-          </section>
-        </article>
-
-        <aside className={styles.side}>
-          <div className={styles.sticky}>
-            <p className={styles.kicker}>ASSISTANCE LOCALE</p>
-            <h3>
-              Dates · voyageurs · régions
-              <br />Trois informations suffisent pour commencer.
-            </h3>
-            <p>
-              Nous pouvons vérifier les transferts, excursions privées et la disponibilité d'un
-              guide demandé selon vos dates. Les conditions finales sont toujours confirmées avant paiement.
-            </p>
-            <a
-              className={styles.whatsapp}
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Écrire sur WhatsApp
-            </a>
-            <a className={styles.internal} href="/fr/voyage-vietnam-sur-mesure">
-              Préparer un voyage sur mesure →
-            </a>
-          </div>
-        </aside>
-      </div>
-
-      <section className={styles.finalCta}>
-        <p>GOVIETSTAY · TRUSTED LOCAL SUPPORT</p>
-        <h2>
-          Votre voyage n'a pas besoin de plus d'étapes.
-          <br />Il a besoin d'un meilleur rythme.
-        </h2>
-        <div>
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-            Parler de mon voyage
-          </a>
-          <a href="/fr/phu-quoc-que-faire">Découvrir Phu Quoc</a>
+          ))}
         </div>
       </section>
-
-      <footer className={styles.footer}>
-        <a href="/fr">GoVietStay · Vietnam en français</a>
-        <span>Da Nang · Hoi An · Hué · Phu Quoc</span>
-        <span>Mis à jour 2026-09-15</span>
+      <section className="w sec" id="guides">
+        <p className="ey">Guides gratuits en français</p>
+        <h2>Avant de partir</h2>
+        <div className={s.guides}>
+          {frenchSeoGuides.map((g) => (
+            <a key={g.slug} href={"/fr/" + g.slug}>
+              {g.h1.split(" :")[0]} →
+            </a>
+          ))}
+        </div>
+        {faq.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+      <footer className="w sec">
+        <h2>Parlons de votre itinéraire</h2>
+        <p>
+          Envoyez vos dates, vos étapes et le nombre de voyageurs. Besoin d’un
+          transfert privé ? Précisez votre lieu de départ et votre destination.
+        </p>
+        <div className="hcta2">
+          <a href={whatsapp} className="cta wa">
+            Écrire sur WhatsApp
+          </a>
+          <a className="go" href="/social">
+            Tous nos contacts · en anglais
+          </a>
+          <a href="/">English</a>
+        </div>
       </footer>
+      <RequestDialog />
     </main>
   );
 }
+
+const regions: [string, string, string, [string, string][]][] = [
+  [
+    "central",
+    "Da Nang, Hoi An et Hué",
+    "Installez-vous à Da Nang pour rejoindre Hoi An en fin d’après-midi. Réservez une journée entière à Hué. Pour le trajet, comparez le train côtier et la route par le col des Nuages.",
+    [
+      ["Da Nang", "/fr/da-nang-que-faire"],
+      ["Hoi An", "/travel/hoi-an-day-trip-from-da-nang"],
+      ["Hué en train", "/tours/heritage-train-da-nang-hue"],
+    ],
+  ],
+  [
+    "pq",
+    "Phu Quoc",
+    "Pour les sorties en mer, privilégiez le sud de l’île. Gardez une journée libre pour pouvoir décaler la balade si la mer est agitée.",
+    [
+      ["Où loger", "/fr/phu-quoc-ou-loger"],
+      ["Quand partir", "/fr/phu-quoc-quand-partir"],
+      ["Sorties en mer", "/tours/phu-quoc"],
+    ],
+  ],
+  [
+    "south",
+    "Saïgon et la côte sud",
+    "Après Hô Chi Minh-Ville, choisissez entre les plages de Ho Tram et les dunes de Mui Ne. Pour le futur aéroport de Long Thanh, vérifiez le code sur votre billet avant de prévoir un transfert.",
+    [
+      ["Saïgon", "https://saigon.govietstay.com/"],
+      ["Ho Tram", "https://hotram.govietstay.com/"],
+      ["Mui Ne", "https://muine.govietstay.com/"],
+      ["Projet de Long Thanh", "https://longthanh.govietstay.com/en"],
+    ],
+  ],
+];
