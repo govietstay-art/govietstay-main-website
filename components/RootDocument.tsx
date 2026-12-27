@@ -133,6 +133,8 @@ export default function RootDocument({
             dangerouslySetInnerHTML={{ __html: travelpayoutsVerificationBootstrap }}
           />
         ) : null}
+        {/* 27/12 David: a page opened from a link starts at its top. Some in-app browsers (Google app with Translate) kept the previous page's scroll depth and opened guides at the footer. Only for a fresh navigation without #hash; Back/Forward and reload keep their position; stops as soon as the reader touches or scrolls. */}
+        <script id="gvs-start-top" dangerouslySetInnerHTML={{ __html: '(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="navigate"||location.hash)return;var m=0,f=function(){m=1};["touchstart","wheel","keydown","mousedown"].forEach(function(e){addEventListener(e,f,{once:true,passive:true})});var t=function(){if(!m&&(window.scrollY||0)>0)scrollTo(0,0)};addEventListener("DOMContentLoaded",t);addEventListener("load",t);addEventListener("pageshow",function(e){if(!e.persisted)setTimeout(t,0)})}catch(e){}})();' }} />
         {travelKit || !analytics ? null : <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
       </head>
       <body className="min-h-full flex flex-col" data-surface={supplierRegistration ? "supplier-registration" : travelKit ? "travel-kit" : undefined}>

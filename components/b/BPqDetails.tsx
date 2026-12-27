@@ -1,5 +1,6 @@
 import { PHU_QUOC_PUBLISHED_RATES } from "../../lib/phuQuocPublishedRates";
 import { PHU_QUOC_TOUR_DETAILS } from "../../lib/phuQuocTourDetails";
+import BPqOpen from "./BPqOpen";
 
 const vnd = (n: number) => n.toLocaleString("en-US") + " VND";
 const usd = (n: number) => "≈ " + Math.round(n / 26000) + " USD";
@@ -10,6 +11,7 @@ const RU_GUIDE = "https://wa.me/84937762607?text=" + encodeURIComponent("Hello! 
 export default function BPqDetails() {
   return (
     <section className="part" id="tour-details" aria-labelledby="pq-details-h">
+      <BPqOpen />
       <h2 className="title" id="pq-details-h">Tour details: times, itinerary and what is included</h2>
       <div className="pqd-ru">
         <p><b>Need a Russian-speaking guide?</b></p>
@@ -22,7 +24,7 @@ export default function BPqDetails() {
           if (!d) return null;
           return (
             <details className="pqd" id={"detail-" + r.slug} key={key}>
-              <summary><span><b>{r.name}</b><small>{d.time} · {d.transportEn}</small></span><span className="pqd-p">{vnd(r.adult)} <small>{usd(r.adult)} · adult</small></span></summary>
+              <summary><span><b>{r.name}</b><small>{d.time} · {d.transportEn}</small></span><span className="pqd-p">{vnd(r.adult)} <small>{usd(r.adult)} · adult</small><em className="pqd-more" aria-hidden="true">Itinerary and what is included</em></span></summary>
               <div className="pqd-b">
                 <p className="pqd-px">Adult {vnd(r.adult)} ({usd(r.adult)}) · Child {vnd(r.child)} ({usd(r.child)}). VND is the price you pay; USD is for reference.</p>
                 <h3>Itinerary</h3>

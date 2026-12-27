@@ -117,3 +117,13 @@
 .gvsb .perks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;font-weight:700;color:#1e2a22}
 .gvsb .perks small{font-weight:400;color:#5b6470}
 #cars{scroll-margin-top:16px}
+
+/* 27/12 Phu Quoc tour details: rows read as tappable, and an opened row is not hidden under the browser bar */
+.gvsb .pqd{scroll-margin-top:84px}
+.gvsb .pqd .pqd-more{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:var(--c-terracotta,#b4532a)}
+.gvsb .pqd .pqd-more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.gvsb .pqd[open] .pqd-more::after{transform:rotate(-135deg) translateY(-2px)}
+.gvsb .pqd[open] .pqd-more{opacity:.7}
+.gvsb .pqd summary:hover .pqd-more,.gvsb .pqd summary:focus-visible .pqd-more{text-decoration:underline}
+.gvsb .pqd[open]{box-shadow:0 0 0 2px rgba(180,83,42,.25)}
+@media(max-width:560px){.gvsb .pqd .pqd-more{justify-content:flex-start}}
