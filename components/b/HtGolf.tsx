@@ -21,7 +21,7 @@ export default function HtGolf() {
         Start with 18 holes at The Bluffs, savor a local seafood lunch, then follow Ho Tram&apos;s coastal road toward Ho Coc and end the afternoon in Binh Chau&apos;s mineral pools
         before your private ride back. We arrange the tee time on request and confirm the day&apos;s road conditions and the complete price before you book.
       </p>
-      {/* SOURCE TO BE CONFIRMED BY DAVID before release (looks like the resort's own photo, 27/12). */}
+      {/* The Grand's own photo; David confirmed 27/12 22:31 that The Grand lets us use it. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="htm-golfPhoto" src="/b/sat/hotram/the-bluffs-golf-cart.webp" alt="Two golfers and a golf cart on a fairway at The Bluffs Ho Tram" width={1000} height={750} loading="lazy" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
