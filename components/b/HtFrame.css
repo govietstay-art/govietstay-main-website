@@ -71,3 +71,9 @@
 /* 25/12 coordinator note: room inside photo cards so title and credit don't touch the card edge */
 .gvsb .HoTram_visualCard figcaption{padding:12px 16px 16px}
 @media(max-width:820px){.gvsb .HoTram_visualCard figcaption{padding:12px 14px 14px}}
+
+/* 27/12: the page end had three stacked gaps for the chat buttons (page 72px + wrapper 84px + footer
+   110px), leaving an empty dark block and a cream strip. Keep one gap, inside the dark footer. */
+.gvsb:has(.HoTram_footer){padding-bottom:0}
+.gvsb .HoTram_page:has(.HoTram_footer){padding-bottom:0}
+.gvsb .HoTram_page .HoTram_footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
