@@ -49,3 +49,5 @@ body:has(.gvsb footer.foot) .gvs-langfoot a{color:rgba(255,255,255,.86)!importan
 body:has(.gvsb footer.foot) .gvs-langfoot a:hover,body:has(.gvsb footer.foot) .gvs-langfoot a:focus-visible{color:#fff!important}
 body:has(.gvsb footer.foot) .gvsb:has(footer.foot){padding-bottom:0!important}
 @media(max-width:767px){.gvs-langfoot a{scroll-margin-bottom:96px}}
+/* A page with its own fixed contact bar (Russian home): leave room below the language links so the bar never covers the last row. */
+body:has(.gvs-fixedbar) .gvs-langfoot{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}

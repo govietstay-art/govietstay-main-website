@@ -698,7 +698,7 @@ export default function RussianHome() {
         </div>
       </footer>
 
-      <div className={styles.mobileBar} aria-label="Связаться с GoVietStay">
+      <div className={`${styles.mobileBar} gvs-fixedbar`} aria-label="Связаться с GoVietStay">
         <a className={styles.mobileTours} href="#catalog">Экскурсии</a>
         <a className={styles.mobileTg} href={TG_BAR} {...ext}><Ico name="telegram" size={18} />Telegram</a>
         <a className={styles.mobileWa} href={WA} {...ext} aria-label="WhatsApp"><Ico name="whatsapp" size={18} color="#178049" /><span>WhatsApp</span></a>
