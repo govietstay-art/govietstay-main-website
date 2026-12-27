@@ -210,3 +210,21 @@
   grid-template-columns: 76px 1fr;
   column-gap: 14px;
 }
+.hub .privateTour {
+  margin-top: 20px;
+}
+.hub .privateTour strong {
+  display: block;
+  color: var(--herb);
+  font: 700 clamp(21px, 2vw, 27px)/1.15 var(--serif);
+  text-wrap: balance;
+}
+.hub .privateTour p {
+  margin: 10px 0 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hub .privateTour a {
+  text-align: center;
+  padding-inline: 16px;
+}

@@ -1,3 +1,4 @@
+import { privateQuote } from "./PrivateTour";
 import data from "./tours.fr.json";
 import { EN_TOUR_BY_CODE } from "../../lib/enTourCatalog";
 import s from "./Hub.module.css";
@@ -66,7 +67,7 @@ export function Excursion({ code }: { code: string }) {
               .join(" · "),
           )
           .join(" / ");
-  const message = `Bonjour, pouvez-vous confirmer cette excursion ? ${title} (${code}) — ${type} — ${price}. Date et nombre de voyageurs : `;
+  const message = `Bonjour, pouvez-vous confirmer cette excursion ? ${title} (${code}) — ${type} — ${price}. Pouvez-vous préciser le total en VND, le lieu de prise en charge, la langue de la visite et les conditions d’annulation ? Date et nombre de voyageurs : `;
   const href =
     tour.region === "central"
       ? "#tour-" + code
@@ -111,12 +112,17 @@ export function Excursion({ code }: { code: string }) {
         {detail.children && <p>{detail.children}</p>}
         <p>{detail.note}</p>
         <p>
-          Guide francophone sur demande uniquement, à confirmer avant tout
-          acompte.
+          Pour une visite privée en français, demandez un devis distinct. Guide
+          francophone à confirmer avant tout acompte.
         </p>
+        <a href={privateQuote(title + " (" + code + ")")}>
+          Demander cette visite en privé avec un guide francophone →
+        </a>
       </div>
       <a href={"https://wa.me/84937762607?text=" + encodeURIComponent(message)}>
-        Confirmer le tarif sur WhatsApp
+        {type === "En groupe"
+          ? "Vérifier le tarif en groupe sur WhatsApp"
+          : "Demander le tarif sur WhatsApp"}
       </a>
       <a href={href}>Formulaire en anglais →</a>
     </details>

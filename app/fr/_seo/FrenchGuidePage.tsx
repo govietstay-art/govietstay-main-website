@@ -1,3 +1,4 @@
+import PrivateTour from "../PrivateTour";
 import type { FrenchSeoGuide } from "../../../lib/frenchSeoGuides";
 import "../../../components/b/home/BHome.css";
 import RequestDialog from "../RequestDialog";
@@ -128,9 +129,9 @@ export default function FrenchGuidePage({
               </>
             )}
           </h1>
-          <p className={s.note}>{advice}</p>
+          <PrivateTour subject={heading} />
           <div className="hcta2">
-            <a href="#tarifs" className="cta wa">
+            <a href="#tarifs" className="go">
               Excursions et tarifs ↓
             </a>
             <a className="go" href="#sommaire">
@@ -165,6 +166,9 @@ export default function FrenchGuidePage({
         </aside>
         <article className={s.prose}>
           <p className="ey">À retenir</p>
+          <p>
+            <strong>{advice}</strong>
+          </p>
           <p>{guide.summary}</p>
           <ul>
             {guide.quick.map((t) => (
@@ -182,6 +186,17 @@ export default function FrenchGuidePage({
           <section id="avant">
             <h2>À vérifier avant de réserver</h2>
             <ul>
+              {[
+                "guide-francophone-vietnam",
+                "da-nang-que-faire",
+                "centre-vietnam-da-nang-hoi-an-hue",
+              ].includes(guide.slug) && (
+                <li>
+                  Pour les temples et les pagodes, prévoyez une tenue qui couvre
+                  les épaules et les jambes. Pensez à retirer votre chapeau en
+                  entrant.
+                </li>
+              )}
               {guide.checklist.map((t) => (
                 <li key={t}>{t}</li>
               ))}

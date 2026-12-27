@@ -1,3 +1,4 @@
+import PrivateTour from "./PrivateTour";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import { lightPreviewImage } from "../../lib/seo/previewImage";
 import type { Metadata } from "next";
@@ -74,6 +75,14 @@ export const metadata: Metadata = {
 };
 
 const faq = [
+  {
+    q: "À Hué, faut-il réserver un chauffeur ou un guide francophone ?",
+    a: "Pour aller d’un tombeau à l’autre, demandez un devis pour la voiture avec chauffeur. Pour comprendre les rites de la cour impériale pendant la visite, demandez aussi un guide francophone. Vérifiez si les billets, le déjeuner et le retour à votre hôtel sont compris dans le total.",
+  },
+  {
+    q: "Que se passe-t-il si la mer est mauvaise à Phu Quoc ?",
+    a: "L’ordre des îles ou le parcours peut changer. Avant de verser un acompte, demandez par écrit ce qui est prévu en cas de report ou d’annulation, notamment les frais éventuels et les conditions de remboursement.",
+  },
   {
     q: "Par où commencer pour un premier voyage au Vietnam ?",
     a: "Commencez par la durée, puis choisissez deux ou trois régions cohérentes. Ensuite seulement, réservez les transferts et les grandes excursions qui ont besoin d'être confirmés à l'avance.",
@@ -190,22 +199,15 @@ export default function FrenchHub() {
             <br />
             <i>à votre rythme</i>
           </h1>
-          <p className="d">
-            Une soirée à Hoi An, une journée à Hué ou trois îles au large de Phu
-            Quoc ? Choisissez vos excursions et gardez du temps pour flâner.
-          </p>
+          <PrivateTour subject="Vietnam · étapes souhaitées : …" />
           <div className="hcta2">
-            <a className="cta wa" href="#experiences">
-              Voir les excursions et tarifs ↓
+            <a className="go" href="#experiences">
+              Excursions et tarifs ↓
             </a>
             <a className="go" href="#etapes">
               Choisir mes étapes
             </a>
           </div>
-          <p className={s.note}>
-            Guide francophone sur demande, à confirmer pour vos dates avant tout
-            acompte.
-          </p>
         </div>
         <figure className="postcard">
           <div className="pc-photo">
@@ -262,9 +264,10 @@ export default function FrenchHub() {
         </p>
         <h2>Quel budget prévoir ?</h2>
         <p>
-          Tarifs indicatifs par adulte en dôngs vietnamiens (VND). Pour les
-          enfants, précisez leur âge et leur taille. Prix total, langue du guide
-          et disponibilités à confirmer avant tout acompte.
+          Tarifs indicatifs par adulte en dôngs vietnamiens (VND). Le prix en
+          groupe ne couvre pas une visite privée en français. Pour les enfants,
+          précisez leur âge et leur taille. Prix total, langue du guide et
+          disponibilités à confirmer avant tout acompte.
         </p>
         <p className={s.jump}>
           <a href="#centre">Centre du Vietnam ↓</a>
