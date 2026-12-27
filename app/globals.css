@@ -40,3 +40,11 @@ body {
 .animate-scroll:hover {
   animation-play-state: paused;
 }
+
+/* 27/12 David ("Đổi nền tối"): on Design B pages the shared language-guides footer joins the dark
+   B footer, with no cream strip between them. Same links, text and hrefLang; colour and spacing only. */
+body:has(.gvsb footer.foot) .gvs-langfoot{background:#1e2a22!important;border-top:1px solid rgba(255,255,255,.14)!important;margin-top:0!important;padding:14px 20px 22px!important}
+body:has(.gvsb footer.foot) .gvs-langfoot strong{color:#f6d48b!important}
+body:has(.gvsb footer.foot) .gvs-langfoot a{color:rgba(255,255,255,.86)!important;text-underline-offset:2px}
+body:has(.gvsb footer.foot) .gvs-langfoot a:hover,body:has(.gvsb footer.foot) .gvs-langfoot a:focus-visible{color:#fff!important}
+body:has(.gvsb footer.foot) .gvsb:has(footer.foot){padding-bottom:0!important}
