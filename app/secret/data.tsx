@@ -89,7 +89,7 @@ export const secretGems: SecretGem[] = [
     badge: "Secret Beach Explorer",
     category: "Beach • Peace • Clear Water",
     difficulty: "Easy",
-    bestTime: "06:30 – 09:00",
+    bestTime: "07:30 – 09:30",
     mapUrl: "https://www.google.com/maps/search/B%C3%A3i+R%E1%BA%A1ng+S%C6%A1n+Tr%C3%A0+%C4%90%C3%A0+N%E1%BA%B5ng",
     short: "A peaceful beach escape on Sơn Trà with blue water, rocks and quiet corners.",
     story: "Tucked away on the eastern side of Sơn Trà, Bãi Rạng offers a calmer feeling than the busy city beaches.",
