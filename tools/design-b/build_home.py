@@ -31,6 +31,23 @@ s,_n=_re.subn(r'<div class="guests" id="travelers">.*?</div>',lambda m:'<div cla
 C=json.load(open(os.path.join(os.path.dirname(__file__),'home_cars_2026.json')))
 assert s.count(C['old'])==1,'cars'
 s=s.replace(C['old'],C['new'])
+# 27/12 owner review (#16 8111039359): compact bottom area. The big journal panel and the
+# language rows move into a shorter footer; the three-step cards go; one WhatsApp CTA.
+# Every href, the #journey-gift / #my-journey / #contact / Yandex ids and the office line stay.
+_j=_re.search(r'\n<section class="w sec" id="journey-gift" aria-labelledby="h-j">.*?</section>',s,_re.S); assert _j,'journal'
+s=s[:_j.start()]+s[_j.end():]
+_i=_re.search(r'\n<section class="w sec" aria-label="Guides in other languages"[^>]*>\s*<div class="intl">(.*?)</div>\s*</section>',s,_re.S); assert _i,'intl'
+_intl=_i.group(1); s=s[:_i.start()]+s[_i.end():]
+_f=_re.search(r'(<p class="ey">Plan your Vietnam journey</p>\s*<h2>Three steps, one local contact\.</h2>\s*<div class="steps3">.*?</div>\s*</div>\s*)(<div class="fl">)',s,_re.S); assert _f,'steps'
+s=s[:_f.start()]+('<div class="fhead"><div><p class="ey">Plan your Vietnam journey</p><h2>One local team, from first message to last day.</h2>'
+ '<p class="fsub">Send your dates, guests and hotel or ship. We reply with a realistic plan and the total price before any payment.</p></div></div>\n  ')+_f.group(2)+s[_f.end():]
+_fl=_re.search(r'(<div class="fl">)<a class="cta butter" href="https://wa.me/84937762607">Plan on WhatsApp</a>',s); assert _fl,'cta'
+s=s[:_fl.start()]+'<div class="fl"><a class="cta butter" href="https://wa.me/84937762607">Plan my trip on WhatsApp</a>'+s[_fl.end():]
+_m=s.find('<div class="fmeta" id="govietstay-yandex-business-info">'); assert _m>0,'fmeta'
+s=s[:_m]+('<p class="fjourney" id="journey-gift">Booked with us? <a href="#my-journey">📖 Open My Vietnam Journey</a>, your private travel journal.</p>\n  '
+ '<div class="intl flang" aria-label="Guides in other languages">'+_intl.strip()+'</div>\n  ')+s[_m:]
+_css='<style>.foot{padding-top:40px!important;padding-bottom:28px!important}.foot .fseal{width:84px!important;height:84px!important;margin:0 0 10px!important}.foot .fhead h2{font-size:clamp(24px,2.6vw,32px);margin:4px 0 6px}.foot .fsub{max-width:60ch;opacity:.85;margin:0 0 14px}.foot .fjourney{margin:16px 0 0;font-size:15px}.foot .fjourney a{color:inherit;font-weight:700}.foot .flang{margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.7;background:none!important;color:inherit}.foot .flang p{margin:0 0 4px}.foot .flang a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style></head>'
+assert s.count('</head>')==1; s=s.replace('</head>',_css)
 open(T,'w',encoding='utf-8').write(s)
 subprocess.run([sys.executable,os.path.join(os.path.dirname(__file__),'mock2jsx.py'),T,'/home/claude/govietstay-main-website/components/b/home','BHome','gvsb'],check=True)
 os.remove(T)
