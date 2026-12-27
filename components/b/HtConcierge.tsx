@@ -17,7 +17,8 @@ type Resort = { name: string; brand: string; fit: string; facts: string; where: 
 // Open now: each checked on the operator's own site or announcement, 26/12/2026.
 const RESORTS: Resort[] = [
   { name: "InterContinental Grand Ho Tram", brand: "InterContinental · IHG", where: "The Grand Ho Tram", fit: "Couples and golfers who want views over the dunes of The Bluffs.",
-    facts: "541 rooms; sea views or views over The Bluffs' sand dunes." },
+    facts: "541 rooms; sea views or views over The Bluffs' sand dunes.",
+    img: { src: "/b/sat/hotram/guest-intercontinental-ho-tram-pool-dusk.webp", alt: "The InterContinental Grand Ho Tram tower above its pool at dusk", pos: "50% 40%" } },
   { name: "Holiday Inn Resort Ho Tram Beach", brand: "Holiday Inn Resort · IHG", where: "The Grand Ho Tram", fit: "Families who want an easy, lively beach resort.",
     facts: "502 rooms and suites; sea views and a family-friendly style." },
   { name: "Ixora Ho Tram by Fusion", brand: "Ixora by Fusion", where: "The Grand Ho Tram", fit: "Longer stays and groups who like a residence with more space.",
