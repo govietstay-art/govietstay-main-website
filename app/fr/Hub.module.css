@@ -228,3 +228,41 @@
   text-align: center;
   padding-inline: 16px;
 }
+.hub .show figcaption {
+  min-height: 76px;
+  line-height: 1.2;
+}
+.show .pause {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  color: white;
+  background: rgba(20, 37, 29, 0.76);
+  cursor: pointer;
+}
+.pause:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.hub .cover h1 i {
+  display: block;
+  font-size: 0.67em;
+  margin-top: 10px;
+}
+@media (min-width: 900px) {
+  .hub .cover h1 {
+    font-size: clamp(36px, 3.4vw, 48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub .show img:global(.sl) {
+    display: block;
+    transition: none;
+  }
+}

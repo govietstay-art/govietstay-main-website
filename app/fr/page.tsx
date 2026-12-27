@@ -1,3 +1,4 @@
+import Postcard from "./Postcard";
 import PrivateTour from "./PrivateTour";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import { lightPreviewImage } from "../../lib/seo/previewImage";
@@ -209,18 +210,7 @@ export default function FrenchHub() {
             </a>
           </div>
         </div>
-        <figure className="postcard">
-          <div className="pc-photo">
-            <img
-              src="/b/img/hero.webp"
-              alt="Barques illuminées sur la rivière à Hoi An"
-              fetchPriority="high"
-            />
-          </div>
-          <figcaption>
-            Hoi An au crépuscule<span className="pm">Vietnam</span>
-          </figcaption>
-        </figure>
+        <Postcard />
       </section>
       <section className="w sec" id="etapes">
         <p className="ey">Carnet de route</p>

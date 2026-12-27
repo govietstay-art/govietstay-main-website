@@ -1,3 +1,4 @@
+import Postcard from "../Postcard";
 import PrivateTour from "../PrivateTour";
 import type { FrenchSeoGuide } from "../../../lib/frenchSeoGuides";
 import "../../../components/b/home/BHome.css";
@@ -139,19 +140,21 @@ export default function FrenchGuidePage({
             </a>
           </div>
         </div>
-        <figure className="postcard">
-          <div className="pc-photo">
-            <img
-              src={`/b/img/${image}.webp`}
-              alt={caption}
-              fetchPriority="high"
-            />
-          </div>
-          <figcaption>
-            {caption}
-            <span className="pm">Vietnam</span>
-          </figcaption>
-        </figure>
+        <Postcard
+          first={image}
+          caption={caption}
+          region={
+            guide.slug.startsWith("phu-quoc")
+              ? "island"
+              : [
+                    "da-nang-que-faire",
+                    "centre-vietnam-da-nang-hoi-an-hue",
+                    "guide-francophone-vietnam",
+                  ].includes(guide.slug)
+                ? "centre"
+                : "vietnam"
+          }
+        />
       </section>
       <div className={`w sec ${s.reading}`}>
         <aside id="sommaire" className={s.panel}>
