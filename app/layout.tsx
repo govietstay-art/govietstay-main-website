@@ -84,8 +84,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestedLocale = (await headers()).get("x-govietstay-locale");
+  const requestHeaders = await headers();
+  const requestedLocale = requestHeaders.get("x-govietstay-locale");
   const locale = isKnownLocale(requestedLocale) ? requestedLocale! : "en";
+  // Analytics and visit tracking run only on real GoVietStay addresses (www and branch domains such as
+  // hotram.govietstay.com, which Vercel serves as a preview), so *.vercel.app previews send nothing.
+  const host = (requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "").toLowerCase().split(":")[0];
+  const liveAnalytics = host === "govietstay.com" || host.endsWith(".govietstay.com");
 
   return (
     <html
@@ -95,10 +100,10 @@ export default async function RootLayout({
       className="h-full antialiased"
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
+        {liveAnalytics && <script dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />}
       </head>
       <body className="min-h-full flex flex-col">
-        <noscript>
+        {liveAnalytics && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WRPCZ9X3"
             height="0"
@@ -106,10 +111,10 @@ export default async function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
             title="Google Tag Manager"
           />
-        </noscript>
+        </noscript>}
         <HtmlLanguageSync />
-        <YandexMetrika />
-        <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>
+        {liveAnalytics && <YandexMetrika />}
+        {liveAnalytics && <Script id="govietstay-gtm-lazy" strategy="lazyOnload">{`window.__gvsLoadGtm && window.__gvsLoadGtm();`}</Script>}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -227,7 +232,7 @@ export default async function RootLayout({
           }}
         />
         {children}
-              <script src="/govietstay-partner-tracking.js?v=20260924-wa-ga4-3" defer></script>
+              {liveAnalytics && <script src="/govietstay-partner-tracking.js?v=20260924-wa-ga4-3" defer></script>}
       </body>
     </html>
   );

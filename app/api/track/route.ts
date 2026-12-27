@@ -20,6 +20,13 @@ function looksLikeBot(ua: string) {
 
 export async function POST(request: NextRequest) {
   try {
+    // Same rule as app/layout.tsx: only real GoVietStay addresses record visits, so private
+    // *.vercel.app previews never write into the live analytics table.
+    const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").toLowerCase().split(":")[0];
+    if (host !== "govietstay.com" && !host.endsWith(".govietstay.com")) {
+      return NextResponse.json({ok:true, skipped:"preview"});
+    }
+
     const body = await request.json();
     const eventName = clean(body?.event_name, 80);
     if (!ALLOWED_EVENTS.has(eventName)) {

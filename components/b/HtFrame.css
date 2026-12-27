@@ -1,0 +1,79 @@
+/* Ho Tram pages in the same frame as the B home page (coordinator 25/12 00:15):
+   cream background, 1152px content with 24px gutters, home-style header, compact help buttons. */
+.gvsb .HoTram_page{--paper:#fbf5ea;background:#fbf5ea!important}
+.gvsb .HoTram_tours,.gvsb .HoTram_faq{background:#fbf5ea!important;padding-left:24px;padding-right:24px}
+.gvsb .HoTram_tours>*,.gvsb .HoTram_faq>*{max-width:1152px;margin-left:auto!important;margin-right:auto!important}
+.gvsb .HoTram_header{max-width:1200px;padding:14px 24px;gap:12px;flex-wrap:nowrap}
+.gvsb .HoTram_brand{gap:10px}
+.gvsb .HoTram_brandLogo{width:44px!important;height:44px!important;border:1px solid #e8dcc6;background:#fff}
+.gvsb .b-word{font:800 15px/1.2 system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:#1e2a22}
+.gvsb .b-word small{display:block;font-weight:400;font-size:12px;color:#5c6b61;margin-top:2px}
+.gvsb .b-rt{display:flex;align-items:center;gap:8px;margin-left:auto}
+.gvsb .b-langs{position:relative}
+.gvsb .b-langs>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1.5px solid #1e2a22;border-radius:999px;background:#fff;color:#1e2a22;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.gvsb .b-langs>summary::-webkit-details-marker{display:none}
+.gvsb .b-langs>summary::before{content:"🌐";font-size:15px}
+.gvsb .b-lmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:200px;background:#fff;border:1px solid #e8dcc6;border-radius:18px;padding:10px;display:grid;gap:4px;box-shadow:0 24px 50px -20px rgba(30,42,34,.4)}
+.gvsb .b-lmenu a{display:flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:10px;text-decoration:none;color:#1e2a22;font-size:14px}
+.gvsb .b-lmenu a:hover{background:#fbf5ea}
+.gvsb .b-ask{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;background:#1fa155;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+/* Help button like the B home page: one blue "GoVietStay Assistant" Telegram pill ("Chat 24/7" on phones).
+   WhatsApp stays in the header ("Ask a local"). While the hero is on screen the pill waits (b-hero-in). */
+.gvsb .HoTram_contactFloat{width:auto!important;right:16px!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;display:block!important;transition:opacity .25s ease,transform .25s ease}
+
+.gvsb .HoTram_floatTg{display:flex!important;align-items:center;gap:10px;width:auto!important;min-height:0!important;flex:none!important;background:#1676a3!important;color:#fff!important;border-radius:999px!important;padding:8px 14px 8px 8px!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:14px;font-weight:700}
+.gvsb .HoTram_floatTg svg{width:34px;height:34px;padding:7px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+.gvsb .HoTram_floatTg span{font-size:0;line-height:1.25;white-space:nowrap}
+.gvsb .HoTram_floatTg span::before{content:"GoVietStay Assistant";display:block;font-size:14px;font-weight:700}
+.gvsb .HoTram_floatTg span::after{content:"Telegram \00B7  Support 24/7";display:block;font-size:12px;font-weight:400;opacity:.85}
+.b-hero-in .gvsb .HoTram_contactFloat{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+@media(max-width:740px){
+.gvsb .HoTram_header{padding:10px 16px;gap:8px}
+.gvsb .HoTram_brandLogo{width:38px!important;height:38px!important}
+.gvsb .b-word small{display:none}
+.gvsb .b-langs>summary{padding:8px 10px;font-size:0}
+.gvsb .b-langs>summary::before{font-size:16px}
+.gvsb .b-lmenu{position:fixed;left:12px;right:12px;top:64px}
+.gvsb .b-ask{padding:8px 14px}
+.gvsb .HoTram_tours,.gvsb .HoTram_faq{padding-left:16px;padding-right:16px}
+.gvsb .HoTram_page{padding-bottom:72px}
+.gvsb .HoTram_contactFloat{right:12px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+.gvsb .HoTram_floatTg{padding:5px 14px 5px 5px!important;gap:8px}
+.gvsb .HoTram_floatTg svg{width:30px;height:30px;padding:6px}
+.gvsb .HoTram_floatTg span::before{content:"Chat 24/7";font-size:13px;font-weight:800}
+.gvsb .HoTram_floatTg span::after{content:none}
+}
+/* QA 25/12 00:49: the image fills the hero and story frames (the live site uses Next Image "fill"). */
+.gvsb .HoTram_heroVisual>.HoTram_heroImage,.gvsb .HoTram_visualFrame>.HoTram_visualImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* QA 25/12 01:09: design B turns the dark tour fact box and the cost calculator into light cards,
+   so their text (white on the live site) must turn dark too. */
+.gvsb .HoTram_factBox,.gvsb .HoTram_factBox b,.gvsb .HoTram_factBox div,.gvsb .HoTram_budget,.gvsb .HoTram_budget h2,.gvsb .HoTram_budget h3,.gvsb .HoTram_budget p,.gvsb .HoTram_budget label,.gvsb .HoTram_budget output,.gvsb .HoTram_budget span{color:#1e2a22!important}
+.gvsb .HoTram_factBox small{opacity:1!important;color:#4f5f55!important}
+.gvsb .HoTram_factBox p{opacity:1!important;color:#4f5f55!important;border-top-color:#e8dcc6!important}
+.gvsb .HoTram_budget label{border-color:#e8dcc6!important}
+.gvsb .HoTram_budget input,.gvsb .HoTram_budget select{border-color:#cdbf9f!important;background:#fff!important;color:#1e2a22!important}
+/* 25/12: keep a WhatsApp way in always in view (header "Ask a local" scrolls away on phones), as on the
+   southern satellites: a round WhatsApp button left of the "Chat 24/7" pill. Both stay at least 44 px tall. */
+.gvsb .HoTram_contactFloat{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:8px!important}
+.gvsb .HoTram_contactFloat .HoTram_floatWa{position:static!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#1f8a4c!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(8,37,29,.22)}
+.gvsb .HoTram_floatWa svg{width:24px!important;height:24px!important}
+.gvsb .HoTram_floatWa span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+@media(max-width:767px){.gvsb .HoTram_floatTg{min-height:44px!important}.gvsb .HoTram_floatTg svg{width:34px!important;height:34px!important;padding:7px!important}}
+/* Photo credits: one readable line (QA 25/12, 1f1b6cd) */
+.gvsb .HoTram_visualCard figcaption a{font-size:12px;opacity:.85;line-height:1.4}
+.gvsb .HoTram_visualCard figcaption .HoTram_credit{flex:1 1 auto;max-width:72%;font-size:12px;line-height:1.4;color:#33493f;text-align:right}
+.gvsb .HoTram_visualCard figcaption .HoTram_credit a{display:inline;font-size:inherit;opacity:1;margin:0;text-align:inherit;text-decoration:underline;color:inherit}
+@media(max-width:820px){.gvsb .HoTram_visualCard figcaption .HoTram_credit{display:block;max-width:none;text-align:left;margin-top:4px}}
+/* Own-photo credit ("Photo · GoVietStay") and illustrative captions: same 12px style as Commons credits */
+.gvsb .HoTram_visualCard figcaption > span{flex:1 1 auto;max-width:72%;font-size:12px;line-height:1.4;color:#33493f;text-align:right}
+@media(max-width:820px){.gvsb .HoTram_visualCard figcaption > span{display:block;max-width:none;text-align:left;margin-top:4px}}
+.gvsb .htm-sigVisual figcaption{white-space:normal;overflow:visible;text-overflow:clip}
+/* 25/12 coordinator note: room inside photo cards so title and credit don't touch the card edge */
+.gvsb .HoTram_visualCard figcaption{padding:12px 16px 16px}
+@media(max-width:820px){.gvsb .HoTram_visualCard figcaption{padding:12px 14px 14px}}
+
+/* 27/12: the page end had three stacked gaps for the chat buttons (page 72px + wrapper 84px + footer
+   110px), leaving an empty dark block and a cream strip. Keep one gap, inside the dark footer. */
+.gvsb:has(.HoTram_footer){padding-bottom:0}
+.gvsb .HoTram_page:has(.HoTram_footer){padding-bottom:0}
+.gvsb .HoTram_page .HoTram_footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
