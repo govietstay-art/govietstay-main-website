@@ -1,0 +1,212 @@
+.hub.hub {
+  --wa: #187447;
+  --chili: #a53221;
+  padding-bottom: 64px;
+}
+.hub :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.hub .note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.hub h2 + p {
+  margin-top: 14px;
+  max-width: 72ch;
+}
+.grid,
+.lists,
+.guides {
+  display: grid;
+  gap: 28px;
+  margin: 30px 0;
+}
+.grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.hub .grid h3 {
+  margin: 18px 0 8px;
+}
+.grid p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.grid a,
+.guides a,
+.hub details a {
+  display: block;
+  color: #206444;
+  font-weight: 700;
+  padding: 10px 0;
+  text-underline-offset: 4px;
+}
+.guides {
+  gap: 4px 24px;
+}
+.hub details {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.hub summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 30px 10px 0;
+}
+.hub summary::-webkit-details-marker {
+  display: none;
+}
+.hub summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 12px;
+  color: var(--herb);
+  font-size: 22px;
+}
+.hub details[open] summary::after {
+  content: "−";
+}
+.lists small,
+.lists strong {
+  display: block;
+  font-size: 15px;
+}
+.lists small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.lists strong {
+  color: var(--chili);
+}
+@media (min-width: 780px) {
+  .grid,
+  .guides {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lists {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+  }
+}
+.hub .jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--herb);
+  font-weight: 700;
+  margin-top: 16px;
+}
+.jump a {
+  padding: 8px 0;
+  text-underline-offset: 4px;
+}
+.hub .thumb {
+  width: 76px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 14px;
+  grid-row: 1 / 4;
+  margin-top: 2px;
+}
+.hub summary {
+  display: flow-root;
+}
+.program {
+  padding: 14px 18px;
+  background: var(--card);
+  border-radius: 16px;
+  line-height: 1.65;
+}
+.hub .program p + p,
+.program h4 {
+  margin: 12px 0 0;
+}
+.program ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.program li {
+  margin-bottom: 10px;
+}
+.program li::marker {
+  color: var(--herb);
+  font-weight: bold;
+}
+.hub .cover h1 {
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.hub .cover .note {
+  font-size: 17px;
+}
+.reading {
+  display: grid;
+  gap: 32px;
+}
+.prose {
+  line-height: 1.75;
+  font-size: 17px;
+}
+.hub .prose h2,
+.hub .reading h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.prose section {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.hub .prose p {
+  margin: 14px 0;
+}
+.hub .prose ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.hub .prose li {
+  margin: 10px 0;
+}
+.panel {
+  background: var(--card);
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  align-self: start;
+}
+.panel > a {
+  display: block;
+  padding: 10px 0;
+  text-underline-offset: 4px;
+}
+.hub .panel p {
+  margin: 14px 0;
+}
+.hub .panel .cta {
+  display: flex;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .reading {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 60px;
+  }
+  .panel {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 20px;
+  }
+}
+.hub details[data-code] summary {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  column-gap: 14px;
+}

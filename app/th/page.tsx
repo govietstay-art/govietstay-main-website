@@ -1,43 +1,203 @@
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import Link from "next/link";
-import Image from "next/image";
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import PublicInquiryForm from "../../components/PublicInquiryForm";
+import "../../components/b/home/BHome.css";
+import RequestDialog from "./RequestDialog";
+import { catalogue, Excursion } from "./Excursion";
+import s from "./Hub.module.css";
 
-export const metadata:Metadata={
- title:"ทัวร์ส่วนตัวดานัง ฮอยอัน เว้ และฟูก๊วก | GoVietStay",
- description:"เที่ยวเวียดนามกับคนที่คุณเลือก ทัวร์ส่วนตัวดานัง บานาฮิลล์ ฮอยอัน เว้ และฟูก๊วก มีรถรับส่งและทีมท้องถิ่นช่วยดูแล ขอราคาได้ก่อนจอง",
- alternates:{canonical:"https://www.govietstay.com/th",languages:hreflangFor("https://www.govietstay.com/th", {"th-TH":"https://www.govietstay.com/th"})},
- openGraph:{title:"เที่ยวดานัง ฮอยอัน และฟูก๊วกกับ GoVietStay",description:"เลือกทัวร์วันเดียว หรือจัดทริปส่วนตัวตามวันเดินทางของคุณ",images:["https://www.govietstay.com/og/hoi-an-lanterns.jpg"]},
+export const metadata: Metadata = {
+  title: "ทัวร์ส่วนตัวดานัง ฮอยอัน เว้ และฟูก๊วก | GoVietStay",
+  description: "เที่ยวเวียดนามกับคนที่คุณเลือก ทัวร์ส่วนตัวดานัง บานาฮิลล์ ฮอยอัน เว้ และฟูก๊วก มีรถรับส่งและทีมท้องถิ่นช่วยดูแล ขอราคาได้ก่อนจอง",
+  alternates: { canonical: "https://www.govietstay.com/th", languages: hreflangFor("https://www.govietstay.com/th", { "th-TH": "https://www.govietstay.com/th" }) },
+  openGraph: { title: "เที่ยวดานัง ฮอยอัน และฟูก๊วกกับ GoVietStay", description: "เลือกทัวร์วันเดียว หรือจัดทริปส่วนตัวตามวันเดินทางของคุณ", images: ["https://www.govietstay.com/og/hoi-an-lanterns.jpg"] },
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
 };
-const cards=[
- {title:"บานาฮิลล์และสะพานมือ",detail:"ชมสะพานทองคำ เที่ยวสวนสนุกบนภูเขา เลือกวันเดินทางได้",price:"1,550,000 ดอง / คน",img:"/tour/bana.jpg",href:"/th/ba-na-hills-private-tour"},
- {title:"ฮอยอันและเรือกระด้ง",detail:"ล่องเรือกระด้ง เดินเล่นเมืองเก่า ชมโคมไฟยามเย็น",price:"1,250,000 ดอง / คน",img:"/tour/hoian.jpg",href:"/th/hoi-an-private-tour"},
- {title:"แพ็กเกจดานัง 4 วัน 3 คืน",detail:"เหมาะกับครอบครัวและกลุ่มเพื่อน ปรับแผนเที่ยวได้",price:"ขอราคาตามจำนวนคน",img:"/tour/hoian.jpg",href:"/th/da-nang-private-package-4d3n"}
-];
-export default function ThaiHome(){
- return <main className="mx-auto max-w-6xl px-4 py-8 text-slate-900">
- <section className="overflow-hidden rounded-3xl bg-slate-900 text-white">
-  <div className="relative h-60 md:h-96"><Image src="/tour/hoian.jpg" alt="เมืองเก่าฮอยอัน เวียดนาม" fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 1100px"/></div>
-  <div className="p-6 md:p-9">
-   <p className="text-sm text-emerald-200">GoVietStay · ดูแลโดยทีมงานท้องถิ่นในเวียดนาม</p>
-   <h1 className="mt-2 text-3xl font-bold md:text-5xl">เที่ยวเวียดนามแบบส่วนตัว ในสไตล์ของคุณ</h1>
-   <p className="mt-3 max-w-3xl leading-8">อยากเที่ยวดานัง ฮอยอัน เว้ หรือฟูก๊วกกับครอบครัวหรือเพื่อน ๆ? บอกเราว่าอยากไปไหนและมีเวลากี่วัน เราช่วยจัดรถและโปรแกรมให้เหมาะกับทริปของคุณ</p>
-   <Link href="/th/request-tour" className="mt-5 inline-block rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white">สอบถามราคาและวันเดินทาง</Link>
-  </div>
- </section>
- <section className="py-10"><h2 className="mb-5 text-2xl font-bold">ทริปยอดนิยม</h2><div className="grid gap-5 md:grid-cols-3">
- {cards.map(c=><article key={c.href} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div className="relative h-48"><Image src={c.img} alt={c.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw"/></div><div className="p-5"><h3 className="text-xl font-bold">{c.title}</h3><p className="mt-2 text-slate-600">{c.detail}</p><p className="mt-3 font-semibold text-emerald-800">{c.price}</p><Link href={c.href} className="mt-4 inline-block font-semibold underline">ดูรายละเอียดทัวร์</Link></div></article>)}
- </div></section>
- <section className="rounded-2xl bg-emerald-50 p-6"><h2 className="text-2xl font-bold">เลือกหลายทัวร์ก็ได้</h2><p className="mt-2 leading-7">อยากไปทั้งบานาฮิลล์ ฮอยอัน และเว้? เลือกเที่ยววันไหนก่อนก็ได้ แล้วให้เราช่วยจัดเป็นโปรแกรมเดียวกัน ราคาทัวร์วันเดียวเป็นราคาเริ่มต้นสำหรับโปรแกรมภาษาอังกฤษ ส่วนรถส่วนตัวและไกด์ภาษาไทยแจ้งราคาเมื่อทราบจำนวนคนและวันเดินทาง</p><div className="mt-5"><PublicInquiryForm productCode="TH-PRIVATE-COMBO" productName="เลือกทัวร์ดานัง ฮอยอัน เว้ ฟูก๊วก" sourcePage="/th" locale="th"/></div></section>
 
- <section className="my-12"><h2 className="text-2xl font-bold">เที่ยวแบบไหนเหมาะกับคุณ?</h2><div className="mt-5 grid gap-4 md:grid-cols-3">
- <div className="rounded-2xl border p-5"><h3 className="text-lg font-bold">ทัวร์วันเดียว</h3><p className="mt-2 leading-7">ถ้ามีเวลาน้อย เลือกเที่ยวบานาฮิลล์ ฮอยอัน หรือเว้ทีละวัน พร้อมรายละเอียดจุดรับและวันเดินทางที่ชัดเจน</p></div>
- <div className="rounded-2xl border p-5"><h3 className="text-lg font-bold">เที่ยวส่วนตัวกับครอบครัว</h3><p className="mt-2 leading-7">มีเด็กหรือผู้สูงอายุ? แจ้งจำนวนคนและความต้องการ เราช่วยจัดรถส่วนตัวและแนะนำเส้นทางที่ไม่เร่งรีบ</p></div>
- <div className="rounded-2xl border p-5"><h3 className="text-lg font-bold">จัดทริปหลายวัน</h3><p className="mt-2 leading-7">วางแผนเที่ยว 3–5 วัน เลือกโรงแรม รถรับส่งสนามบิน และทัวร์ได้ตามงบและเที่ยวบิน</p></div>
- </div></section>
- <section className="my-12 rounded-2xl bg-slate-50 p-6"><h2 className="text-2xl font-bold">เลือกทัวร์หลายวันให้คุ้มเวลา</h2><p className="mt-3 leading-7">ถ้ามาดานัง 3–4 วัน แนะนำให้แยกบานาฮิลล์และฮอยอันคนละวัน จะได้เดินเที่ยวและถ่ายรูปสบาย ๆ ส่วนใครมีเวลาเพิ่มอีกวัน สามารถเลือกไปเว้เพื่อชมพระราชวังและสถานที่สำคัญทางประวัติศาสตร์ได้ หากเดินทางช่วงปลายปี ควรเผื่อเวลาไว้สำหรับวันฝนตกด้วย</p><p className="mt-3 leading-7">สนใจฟูก๊วก? ทีมงานช่วยจัดรถรับส่งสนามบิน ที่พัก และทัวร์เกาะให้ได้เช่นกัน แจ้งเมืองที่ต้องการเที่ยวในแบบฟอร์มได้เลย</p></section>
- <section className="my-12"><h2 className="text-2xl font-bold">ก่อนจองควรรู้อะไรบ้าง?</h2><div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-xl border p-4"><h3 className="font-bold">ราคาเหมือนกันทุกกลุ่มไหม?</h3><p className="mt-2 leading-7">ทัวร์วันเดียวมีราคาอ้างอิงตามโปรแกรมที่ระบุ ส่วนรถส่วนตัวและแพ็กเกจหลายวันคิดราคาตามจำนวนผู้เดินทางและบริการที่เลือก</p></div><div className="rounded-xl border p-4"><h3 className="font-bold">อยากได้ไกด์ภาษาไทย?</h3><p className="mt-2 leading-7">แจ้งวันเดินทางก่อน ทีมงานจะตรวจสอบไกด์ภาษาไทยที่ว่างและแจ้งราคาให้ก่อนตัดสินใจ</p></div><div className="rounded-xl border p-4"><h3 className="font-bold">ยังไม่จองโรงแรมได้ไหม?</h3><p className="mt-2 leading-7">ได้ แจ้งพื้นที่ที่อยากพักหรือจำนวนห้อง เราช่วยแนะนำตัวเลือกตามงบได้</p></div><div className="rounded-xl border p-4"><h3 className="font-bold">ส่งคำขอแล้วต้องจ่ายเลยไหม?</h3><p className="mt-2 leading-7">ยังไม่ต้องชำระเงิน ทีมงานจะตรวจสอบรายละเอียดและยืนยันราคาให้ก่อนจอง</p></div></div></section>
- <footer className="py-8 text-sm text-slate-600">GoVietStay · Da Nang · Hoi An · Hue · Phu Quoc</footer>
- </main>
+const whatsapp =
+  "https://wa.me/84937762607?text=" +
+  encodeURIComponent("สวัสดีครับ/ค่ะ กำลังวางแผนเที่ยวเวียดนาม วันที่เดินทาง จำนวนคน และเมืองที่อยากไปคือ ");
+
+const regions: [string, string, string, [string, string][]][] = [
+  [
+    "central",
+    "ดานัง ฮอยอัน และเว้",
+    "พักที่ดานังแล้วไปฮอยอันช่วงเย็นได้ ส่วนเว้ควรเผื่อทั้งวัน ถ้าเดินทางระหว่างเมือง ลองเทียบรถไฟเลียบชายฝั่งกับเส้นทางผ่านไฮวันพาส",
+    [
+      ["บานาฮิลล์", "/th/ba-na-hills-private-tour"],
+      ["ฮอยอันและเรือกระด้ง", "/th/hoi-an-private-tour"],
+      ["ดานัง 4 วัน 3 คืน", "/th/da-nang-private-package-4d3n"],
+    ],
+  ],
+  [
+    "pq",
+    "ฟูก๊วก",
+    "ถ้าอยากออกทะเล ทางใต้ของเกาะสะดวกกว่า เผื่อวันว่างไว้หนึ่งวัน เผื่อต้องเลื่อนทริปเรือเมื่อคลื่นแรง",
+    [["ทัวร์ฟูก๊วก", "/tours/phu-quoc"]],
+  ],
+  [
+    "south",
+    "ไซ่ง่อนและชายฝั่งทางใต้",
+    "จากโฮจิมินห์ เลือกได้ทั้งหาดโฮจอมหรือเนินทรายมุยเน่ ถ้าจะต่อเครื่องที่สนามบินลองถั่น ตรวจรหัสสนามบินในตั๋วก่อนนัดรถรับส่ง",
+    [
+      ["ไซ่ง่อน", "https://saigon.govietstay.com/"],
+      ["โฮจอม", "https://hotram.govietstay.com/"],
+      ["มุยเน่", "https://muine.govietstay.com/"],
+      ["ลองถั่น", "https://longthanh.govietstay.com/en"],
+    ],
+  ],
+];
+
+export default function ThaiHome() {
+  return (
+    <main className={`gvsb ${s.hub}`} lang="th">
+      <header className="w top">
+        <a className="brand" href="/th">
+          <img src="/b/img/logo.webp" alt="" width="44" height="44" />
+          <span>
+            GoVietStay<small>ทีมท้องถิ่นในเวียดนาม</small>
+          </span>
+        </a>
+        <nav aria-label="เมนูหน้านี้">
+          <a href="#etapes">จุดหมาย</a>
+          <a href="#experiences">ทัวร์และราคา</a>
+          <a href="#ask">สอบถาม</a>
+        </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={whatsapp}>WhatsApp</a>
+        </div>
+      </header>
+
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2"><span className="dot" />GoVietStay · ดูแลโดยทีมงานท้องถิ่นในเวียดนาม</p>
+          <h1 className="serif">เที่ยวเวียดนามแบบส่วนตัว ในสไตล์ของคุณ</h1>
+          <p className="d">อยากเที่ยวดานัง ฮอยอัน เว้ หรือฟูก๊วกกับครอบครัวหรือเพื่อน ๆ? บอกเราว่าอยากไปไหนและมีเวลากี่วัน เราช่วยจัดรถและโปรแกรมให้เหมาะกับทริปของคุณ</p>
+          <div className="hcta2">
+            <a className="cta wa" href="#experiences">ดูทัวร์และราคา ↓</a>
+            <Link className="go" href="/th/request-tour">สอบถามราคาและวันเดินทาง</Link>
+          </div>
+          <p className={s.note}>ไกด์ภาษาไทยแจ้งได้เมื่อขอ และยืนยันตามวันเดินทางก่อนวางมัดจำ ยังไม่ต้องชำระเงินตอนส่งคำขอ</p>
+        </div>
+        <figure className="postcard">
+          <div className="pc-photo">
+            <img src="/b/img/hero.webp" alt="เมืองเก่าฮอยอัน เวียดนาม" fetchPriority="high" />
+          </div>
+          <figcaption>ฮอยอันยามค่ำ<span className="pm">เวียดนาม</span></figcaption>
+        </figure>
+      </section>
+
+      <section className="w sec" id="etapes">
+        <p className="ey">เลือกจุดหมาย</p>
+        <h2>อยากไปที่ไหนในเวียดนาม?</h2>
+        <div className={s.grid}>
+          {regions.map(([image, title, copy, links]) => (
+            <article key={image}>
+              <img alt="" loading="lazy" width="640" height="400" src={`/b/img/r-${image}.webp`} />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              {links.map(([label, url]) => (
+                <a key={label} href={url}>
+                  {label} {url.startsWith("/th") ? "→" : "· ภาษาอังกฤษ"}
+                </a>
+              ))}
+            </article>
+          ))}
+        </div>
+        <aside className="north">
+          <h3>มากับเรือสำราญ?</h3>
+          <p>ฟูหมีและเฟือกอันเป็นคนละท่า หากแวะไซ่ง่อน จ่ามมาย หรือฮาลอง แจ้งชื่อเรือ ท่าเรือ และเวลาที่ต้องกลับขึ้นเรือ ทัวร์รับส่งคิดราคาตามคำขอ ตอนนี้ยังไม่มีโปรแกรมฮานอยในแคตตาล็อก</p>
+          <a className="go" href="/en/cruise-port-shore-excursions">ดูทัวร์รับจากท่าเรือ · ภาษาอังกฤษ</a>
+        </aside>
+      </section>
+
+      <section className="w sec" id="th-approved">
+        <p className="ey">ราคาที่หน้าภาษาไทยใช้อยู่</p>
+        <h2>ทริปยอดนิยม</h2>
+        <div className={s.grid}>
+          <article>
+            <h3>บานาฮิลล์และสะพานมือ</h3>
+            <p>ชมสะพานทองคำ เที่ยวสวนสนุกบนภูเขา เลือกวันเดินทางได้</p>
+            <p><strong>1,550,000 ดอง / คน</strong></p>
+            <a href="/th/ba-na-hills-private-tour">ดูรายละเอียดทัวร์ →</a>
+          </article>
+          <article>
+            <h3>ฮอยอันและเรือกระด้ง</h3>
+            <p>ล่องเรือกระด้ง เดินเล่นเมืองเก่า ชมโคมไฟยามเย็น</p>
+            <p><strong>1,250,000 ดอง / คน</strong></p>
+            <a href="/th/hoi-an-private-tour">ดูรายละเอียดทัวร์ →</a>
+          </article>
+          <article>
+            <h3>แพ็กเกจดานัง 4 วัน 3 คืน</h3>
+            <p>เหมาะกับครอบครัวและกลุ่มเพื่อน ปรับแผนเที่ยวได้</p>
+            <p><strong>ขอราคาตามจำนวนคน</strong></p>
+            <a href="/th/da-nang-private-package-4d3n">ดูรายละเอียดทัวร์ →</a>
+          </article>
+        </div>
+      </section>
+
+      <section className="w sec" id="experiences">
+        <p className="ey">ทัวร์จากดานัง ฮอยอัน และฟูก๊วก</p>
+        <h2>เตรียมงบเท่าไรดี?</h2>
+        <p>ราคาอ้างอิงต่อผู้ใหญ่ เป็นเงินดองเวียดนาม (VND) ไม่ใช่ยอดรวมของทั้งกลุ่ม ทัวร์ร่วมและทัวร์ส่วนตัวแยกป้ายไว้ เด็กให้แจ้งอายุและส่วนสูง ราคารวม ภาษาไกด์ และที่ว่าง ยืนยันก่อนวางมัดจำ</p>
+        <p className={s.jump}>
+          <a href="#centre">ภาคกลาง ↓</a>
+          <a href="#ile">ฟูก๊วก ↓</a>
+          <a href="#ask">สอบถาม ↓</a>
+        </p>
+        <div className={s.lists}>
+          {catalogue.map(([area, items], index) => (
+            <div key={area} id={index === 0 ? "centre" : "ile"}>
+              <h3>{area}</h3>
+              {items.map((code) => (
+                <Excursion key={code} code={code} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="w sec" id="ask">
+        <h2>เลือกหลายทัวร์ก็ได้</h2>
+        <p>อยากไปทั้งบานาฮิลล์ ฮอยอัน และเว้? เลือกเที่ยววันไหนก่อนก็ได้ แล้วให้เราช่วยจัดเป็นโปรแกรมเดียวกัน ราคาทัวร์วันเดียวเป็นราคาเริ่มต้นสำหรับโปรแกรมภาษาอังกฤษ ส่วนรถส่วนตัวและไกด์ภาษาไทยแจ้งราคาเมื่อทราบจำนวนคนและวันเดินทาง</p>
+        <PublicInquiryForm productCode="TH-PRIVATE-COMBO" productName="เลือกทัวร์ดานัง ฮอยอัน เว้ ฟูก๊วก" sourcePage="/th" locale="th" />
+      </section>
+
+      <section className="w sec">
+        <h2>ก่อนจองควรรู้อะไรบ้าง?</h2>
+        <details>
+          <summary>ราคาเหมือนกันทุกกลุ่มไหม?</summary>
+          <p>ทัวร์วันเดียวมีราคาอ้างอิงตามโปรแกรมที่ระบุ ส่วนรถส่วนตัวและแพ็กเกจหลายวันคิดราคาตามจำนวนผู้เดินทางและบริการที่เลือก</p>
+        </details>
+        <details>
+          <summary>อยากได้ไกด์ภาษาไทย?</summary>
+          <p>แจ้งวันเดินทางก่อน ทีมงานจะตรวจสอบไกด์ภาษาไทยที่ว่างและแจ้งราคาให้ก่อนตัดสินใจ</p>
+        </details>
+        <details>
+          <summary>ยังไม่จองโรงแรมได้ไหม?</summary>
+          <p>ได้ แจ้งพื้นที่ที่อยากพักหรือจำนวนห้อง เราช่วยแนะนำตัวเลือกตามงบได้</p>
+        </details>
+        <details>
+          <summary>ส่งคำขอแล้วต้องจ่ายเลยไหม?</summary>
+          <p>ยังไม่ต้องชำระเงิน ทีมงานจะตรวจสอบรายละเอียดและยืนยันราคาให้ก่อนจอง</p>
+        </details>
+      </section>
+
+      <footer className="w sec">
+        <h2>เล่าแผนเที่ยวให้เราฟังได้เลย</h2>
+        <p>ส่งวันที่เดินทาง เมืองที่อยากไป และจำนวนคน หากต้องการรถรับส่งส่วนตัว โปรดระบุจุดรับและจุดส่ง</p>
+        <div className="hcta2">
+          <a href={whatsapp} className="cta wa">ทัก WhatsApp</a>
+          <a className="go" href="/social">ช่องทางติดต่อทั้งหมด · ภาษาอังกฤษ</a>
+          <a href="/">English</a>
+        </div>
+        <p>GoVietStay · Da Nang · Hoi An · Hue · Phu Quoc</p>
+      </footer>
+      <RequestDialog />
+    </main>
+  );
 }
