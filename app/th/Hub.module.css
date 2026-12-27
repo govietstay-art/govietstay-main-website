@@ -210,3 +210,98 @@
   grid-template-columns: 76px 1fr;
   column-gap: 14px;
 }
+.hub .tkd {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+.hub .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 4px 16px 0 0;
+  color: #206444;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.extra {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+}
+.extra h3 {
+  margin-bottom: 8px;
+}
+.extra p {
+  color: var(--muted);
+}
+@media (min-width: 760px) {
+  .extra {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.program .lead {
+  font-weight: 600;
+}
+.program ul {
+  margin: 4px 0 0;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.program ol {
+  margin: 4px 0 0;
+}
+.program li {
+  margin-bottom: 4px;
+  font-size: 14.5px;
+}
+.program .meta {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.program .priceLine {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.program .fine {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .hub :global(#cars) table,
+  .hub :global(#cars) tbody,
+  .hub :global(#cars) tr,
+  .hub :global(#cars) td {
+    display: block;
+  }
+  .hub :global(#cars) thead {
+    display: none;
+  }
+  .hub :global(#cars) tbody tr {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .hub :global(#cars) tbody th {
+    display: block;
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+  .hub :global(#cars) tbody td {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 0;
+    padding: 2px 0;
+  }
+  .hub :global(#cars) tbody td::before {
+    content: attr(data-l);
+    font-family: var(--sans);
+    font-weight: 500;
+    color: var(--muted);
+  }
+}

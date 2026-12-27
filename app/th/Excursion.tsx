@@ -1,5 +1,6 @@
 import { EN_TOUR_BY_CODE } from "../../lib/enTourCatalog";
 import s from "./Hub.module.css";
+import { TH_TOUR_DETAILS } from "./tourDetailsTh";
 
 const images: Record<string, string> = {
   "DN-BANA": "/b/img/t/ba-na-hills-tour-golden-bridge-from-da-nang-th.webp",
@@ -100,6 +101,7 @@ export function Excursion({ code }: { code: string }) {
   const title = titles[code];
   const type = kind[code] || "ทัวร์ร่วม";
   const price = priceText(code);
+  const d = TH_TOUR_DETAILS[code];
   const message = "สวัสดีครับ/ค่ะ สนใจทัวร์ " + title + " (" + code + ") — " + type + " — " + price + " วันที่เดินทางและจำนวนคน: ";
   const href =
     tour.region === "central"
@@ -114,17 +116,46 @@ export function Excursion({ code }: { code: string }) {
         <strong>{price}</strong>
       </summary>
       <div className={s.program}>
-        <p>{tour.name}</p>
-        <p>ราคาเป็นเงินดองเวียดนามต่อผู้ใหญ่ ไม่ใช่ราคารวมทั้งกลุ่ม ราคาสุดท้าย ภาษาไกด์ และที่ว่าง ยืนยันก่อนวางมัดจำ</p>
-        {tour.options.map((o) => (
-          <p key={o.id}>
-            <b>เด็ก{optionLabel[o.id] ? " · " + optionLabel[o.id] : ""}</b>
-            {" · "}
-            {o.child == null ? "สอบถามราคา" : vnd(o.child)}
-            {o.childByQuote ? " เป็นราคาอ้างอิง ขึ้นกับอายุหรือส่วนสูง" : ""}
-          </p>
-        ))}
-        <p>ไกด์ภาษาไทยมีเมื่อขอและต้องยืนยันตามวันเดินทาง ไม่ได้รับประกันว่าจะมี</p>
+        {d ? (
+          <>
+            {d.summary ? <p className={s.lead}>{d.summary}</p> : null}
+            <p className={s.meta}><b>เวลา</b> · {d.duration}</p>
+            {d.highlights?.length ? (
+              <>
+                <h4>ไฮไลต์</h4>
+                <ul>{d.highlights.map((x) => <li key={x}>{x}</li>)}</ul>
+              </>
+            ) : null}
+            <h4>โปรแกรม</h4>
+            <ol>{d.itinerary.map((x) => <li key={x}>{x}</li>)}</ol>
+            <h4>ราคารวม</h4>
+            <ul>{d.included.map((x) => <li key={x}>{x}</li>)}</ul>
+            {d.notIncluded?.length ? (
+              <>
+                <h4>ราคาไม่รวม</h4>
+                <ul>{d.notIncluded.map((x) => <li key={x}>{x}</li>)}</ul>
+              </>
+            ) : null}
+            {d.childPolicy?.length ? (
+              <>
+                <h4>เงื่อนไขเด็ก</h4>
+                <ul>{d.childPolicy.map((x) => <li key={x}>{x}</li>)}</ul>
+              </>
+            ) : null}
+            {d.note ? <p className={s.meta}>{d.note}</p> : null}
+          </>
+        ) : null}
+        <p className={s.priceLine}>
+          {tour.options.map((o) => (
+            <span key={o.id}>
+              <b>เด็ก{optionLabel[o.id] ? " · " + optionLabel[o.id] : ""}</b>
+              {" · "}
+              {o.child == null ? "สอบถามราคา" : vnd(o.child)}
+              {o.childByQuote ? " เป็นราคาอ้างอิง ขึ้นกับอายุหรือส่วนสูง" : ""}
+            </span>
+          ))}
+        </p>
+        <p className={s.fine}>ราคาเป็นเงินดองเวียดนามต่อผู้ใหญ่ ราคาสุดท้าย ที่ว่าง และไกด์ภาษาไทย (มีเมื่อขอ) ยืนยันก่อนวางมัดจำ</p>
       </div>
       <a href={"https://wa.me/84937762607?text=" + encodeURIComponent(message)}>
         ยืนยันราคานี้ทาง WhatsApp

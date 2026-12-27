@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import PublicInquiryForm from "../../components/PublicInquiryForm";
 import "../../components/b/home/BHome.css";
 import RequestDialog from "./RequestDialog";
+import HeroPostcard from "./HeroPostcard";
+import PracticalServices from "./PracticalServices";
 import { catalogue, Excursion } from "./Excursion";
 import s from "./Hub.module.css";
 
@@ -65,6 +67,7 @@ export default function ThaiHome() {
         <nav aria-label="เมนูหน้านี้">
           <a href="#etapes">จุดหมาย</a>
           <a href="#experiences">ทัวร์และราคา</a>
+          <a href="#tickets">ตั๋วและรถ</a>
           <a href="#ask">สอบถาม</a>
         </nav>
         <div className="rt">
@@ -83,12 +86,7 @@ export default function ThaiHome() {
           </div>
           <p className={s.note}>ไกด์ภาษาไทยแจ้งได้เมื่อขอ และยืนยันตามวันเดินทางก่อนวางมัดจำ ยังไม่ต้องชำระเงินตอนส่งคำขอ</p>
         </div>
-        <figure className="postcard">
-          <div className="pc-photo">
-            <img src="/b/img/hero.webp" alt="เมืองเก่าฮอยอัน เวียดนาม" fetchPriority="high" />
-          </div>
-          <figcaption>ฮอยอันยามค่ำ<span className="pm">เวียดนาม</span></figcaption>
-        </figure>
+        <HeroPostcard />
       </section>
 
       <section className="w sec" id="etapes">
@@ -160,6 +158,8 @@ export default function ThaiHome() {
           ))}
         </div>
       </section>
+
+      <PracticalServices />
 
       <section className="w sec" id="ask">
         <h2>เลือกหลายทัวร์ก็ได้</h2>
