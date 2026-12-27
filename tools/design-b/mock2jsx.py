@@ -95,6 +95,8 @@ def link(attrs):
             else: UNRESOLVED.append(h)
     if h and h.startswith(SITE): h=h[len(SITE):] or '/'
     if h is not None: attrs['href']=h
+    # Travel Kit cards: the city script rebuilds href from data-keepcity, so it must hold the resolved site path, not the mock file name.
+    if 'data-keepcity' in attrs and h: attrs['data-keepcity']=h.split('#')[0].split('?')[0]
 class P(HTMLParser):
     def __init__(s): super().__init__(convert_charrefs=False);s.o=[];s.scripts=[];s.styles=[];s.mode=None;s.buf='';s.skip=0
     def handle_starttag(s,t,a):
@@ -177,6 +179,8 @@ def scope_css(css):
             if not x: continue
             if x in(':root','html','body','html,body'): r.append('.'+SCOPE);continue
             x=re.sub(r'^(html|body|:root)\b','.'+SCOPE,x)
+            m=re.match(r'^(\.(?:bars-off|tg-hide))\b(.*)$',x)
+            if m: r.append(m.group(1)+' .'+SCOPE+m.group(2));continue  # 27/12: these classes sit on <html>, outside the scope root
             if x=='a': r.append('.'+SCOPE+' :where(a)');continue  # QA 25/12: keep the base link rule below slotted components' own link colours
             if x.startswith('.'+SCOPE): r.append(x)
             elif x.startswith('html.') or x.startswith('html '): r.append(x)
