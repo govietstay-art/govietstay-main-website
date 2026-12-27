@@ -1,3 +1,4 @@
+import Services from "./Services";
 import Postcard from "./Postcard";
 import PrivateTour from "./PrivateTour";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
@@ -76,6 +77,14 @@ export const metadata: Metadata = {
 };
 
 const faq = [
+  {
+    q: "Le billet pour Ba Na Hills comprend-il le trajet depuis Da Nang ?",
+    a: "Le billet de téléphérique et le transfert depuis votre hôtel sont deux prestations distinctes. Comparez le prix des billets pour chaque voyageur et celui de la voiture pour tout le groupe avec la formule d’excursion accompagnée.",
+  },
+  {
+    q: "Quel véhicule choisir pour une famille à Da Nang ?",
+    a: "Les catégories de 4, 7, 16 et 29 places indiquent la taille du véhicule. Précisez le nombre de voyageurs, les valises, la poussette et vos besoins de siège enfant pour faire confirmer la capacité, les équipements et le prix total.",
+  },
   {
     q: "À Hué, faut-il réserver un chauffeur ou un guide francophone ?",
     a: "Pour aller d’un tombeau à l’autre, demandez un devis pour la voiture avec chauffeur. Pour comprendre les rites de la cour impériale pendant la visite, demandez aussi un guide francophone. Vérifiez si les billets, le déjeuner et le retour à votre hôtel sont compris dans le total.",
@@ -181,6 +190,7 @@ export default function FrenchHub() {
         <nav aria-label="Sommaire">
           <a href="#etapes">Destinations</a>
           <a href="#experiences">Excursions et tarifs</a>
+          <a href="#services">Billets et voitures</a>
           <a href="#guides">Guides</a>
         </nav>
         <div className="rt">
@@ -204,6 +214,9 @@ export default function FrenchHub() {
           <div className="hcta2">
             <a className="go" href="#experiences">
               Excursions et tarifs ↓
+            </a>
+            <a className="go" href="#services">
+              Billets et voitures ↓
             </a>
             <a className="go" href="#etapes">
               Choisir mes étapes
@@ -248,6 +261,7 @@ export default function FrenchHub() {
           </a>
         </aside>
       </section>
+      <Services />
       <section className="w sec" id="experiences">
         <p className="ey">
           Excursions au départ de Da Nang, Hoi An et Phu Quoc
