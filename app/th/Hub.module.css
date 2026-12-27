@@ -305,3 +305,115 @@
     color: var(--muted);
   }
 }
+
+
+/* Hero postcard manual controls */
+.pcCap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pcCapText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pcControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pcBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pcBtn:hover,
+.pcBtn:focus-visible {
+  border-color: var(--chili);
+  background: #fff6e6;
+  outline: none;
+}
+.pcCount {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thai child landing page directory on /th */
+.dirGroups {
+  display: grid;
+  gap: 24px;
+  margin-top: 22px;
+}
+.dirGroup h3 {
+  font-size: 19px;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.dirGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.dirCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.dirCard:hover {
+  border-color: var(--chili);
+  transform: translateY(-2px);
+}
+.dirCard strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.dirCard span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.dirCard em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chili);
+  margin-top: auto;
+  padding-top: 4px;
+}
+@media (max-width: 900px) {
+  .dirGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .dirGrid {
+    grid-template-columns: 1fr;
+  }
+}

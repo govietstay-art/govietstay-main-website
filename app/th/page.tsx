@@ -7,6 +7,7 @@ import RequestDialog from "./RequestDialog";
 import HeroPostcard from "./HeroPostcard";
 import PracticalServices from "./PracticalServices";
 import { catalogue, Excursion } from "./Excursion";
+import { THAI_DIRECTORY_GROUPS } from "./_data/thaiGuides";
 import s from "./Hub.module.css";
 
 export const metadata: Metadata = {
@@ -33,22 +34,24 @@ const regions: [string, string, string, [string, string][]][] = [
       ["บานาฮิลล์", "/th/ba-na-hills-private-tour"],
       ["ฮอยอันและเรือกระด้ง", "/th/hoi-an-private-tour"],
       ["ดานัง 4 วัน 3 คืน", "/th/da-nang-private-package-4d3n"],
+      ["ทัวร์เว้และรถไฟ", "/th/hue-private-tour"],
+      ["เกาะจาม", "/th/cham-island"],
     ],
   ],
   [
     "pq",
     "ฟูก๊วก",
     "ถ้าอยากออกทะเล ทางใต้ของเกาะสะดวกกว่า เผื่อวันว่างไว้หนึ่งวัน เผื่อต้องเลื่อนทริปเรือเมื่อคลื่นแรง",
-    [["ทัวร์ฟูก๊วก", "/tours/phu-quoc"]],
+    [["ทัวร์ฟูก๊วก 13 โปรแกรม", "/th/phu-quoc"], ["รถรับส่งสนามบิน PQC", "/th/phu-quoc-airport-transfer"]],
   ],
   [
     "south",
     "ไซ่ง่อนและชายฝั่งทางใต้",
     "จากโฮจิมินห์ เลือกได้ทั้งหาดโฮจอมหรือเนินทรายมุยเน่ ถ้าจะต่อเครื่องที่สนามบินลองถั่น ตรวจรหัสสนามบินในตั๋วก่อนนัดรถรับส่ง",
     [
-      ["ไซ่ง่อน", "https://saigon.govietstay.com/"],
-      ["โฮจอม", "https://hotram.govietstay.com/"],
-      ["มุยเน่", "https://muine.govietstay.com/"],
+      ["โฮจิมินห์ (ไทย)", "/th/ho-chi-minh"],
+      ["โฮจอม (ไทย)", "/th/ho-tram"],
+      ["มุยเน่ (ไทย)", "/th/mui-ne"],
       ["ลองถั่น", "https://longthanh.govietstay.com/en"],
     ],
   ],
@@ -68,6 +71,7 @@ export default function ThaiHome() {
           <a href="#etapes">จุดหมาย</a>
           <a href="#experiences">ทัวร์และราคา</a>
           <a href="#tickets">ตั๋วและรถ</a>
+          <a href="#guides">คู่มือเที่ยว</a>
           <a href="#ask">สอบถาม</a>
         </nav>
         <div className="rt">
@@ -160,6 +164,28 @@ export default function ThaiHome() {
       </section>
 
       <PracticalServices />
+
+      <section className="w sec" id="guides" aria-labelledby="th-guides">
+        <p className="ey">คู่มือและหน้าย่อยภาษาไทย</p>
+        <h2 id="th-guides">เจาะลึกทุกเส้นทาง ตั๋ว รถส่วนตัว วีซ่า และ eSIM</h2>
+        <p>เลือกดูรายละเอียดเฉพาะจุดหมายและบริการที่คนไทยนิยมจองมากที่สุด ครบทั้งภาคกลาง ฟูก๊วก และภาคใต้</p>
+        <div className={s.dirGroups}>
+          {THAI_DIRECTORY_GROUPS.map((group) => (
+            <div key={group.title} className={s.dirGroup}>
+              <h3>{group.title}</h3>
+              <div className={s.dirGrid}>
+                {group.items.map((item) => (
+                  <Link key={item.slug} href={`/th/${item.slug}`} className={s.dirCard}>
+                    <strong>{item.label}</strong>
+                    <span>{item.desc}</span>
+                    <em>อ่านรายละเอียด →</em>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="w sec" id="ask">
         <h2>เลือกหลายทัวร์ก็ได้</h2>

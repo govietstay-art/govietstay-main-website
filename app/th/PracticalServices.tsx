@@ -108,7 +108,9 @@ export default function PracticalServices() {
           <h3>eSIM เวียดนาม</h3>
           <p>เตรียมเน็ตมือถือไว้ก่อนถึงเวียดนาม ดูแพ็กเกจ eSIM และวิธีติดตั้งได้ในหน้า eSIM ของเรา</p>
           <p className={s.links}>
-            <a href="/esim">ดู eSIM เวียดนาม · ภาษาอังกฤษ</a>
+            <Link href="/th/vietnam-esim">คู่มือ eSIM เวียดนาม (ภาษาไทย) →</Link>
+            <Link href="/th/vietnam-visa-for-thai">คู่มือวีซ่าเวียดนาม 30 วัน →</Link>
+            <a href="/esim">ดูแพ็กเกจ eSIM · ภาษาอังกฤษ</a>
             <a href="/en/free-vietnam-esim">eSIM ฟรีสำหรับผู้มาครั้งแรก · ภาษาอังกฤษ</a>
           </p>
         </article>

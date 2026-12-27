@@ -1,8 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import s from "./Hub.module.css";
 
 // Same postcard slideshow as the EN homepage hero (BHome): 5 s interval, cross-fade,
-// lazy next image, paused while the tab is hidden, static when prefers-reduced-motion.
+// paused while the tab is hidden, static when prefers-reduced-motion, plus accessible
+// manual prev/next controls for mobile and desktop users.
 const slides = [
   { src: "/b/img/hero.webp", alt: "เมืองเก่าฮอยอัน เวียดนาม", cap: "ฮอยอันยามค่ำ" },
   { src: "/b/img/pc-2.webp", alt: "แขกของเราบนสะพานทองที่บานาฮิลล์", cap: "สะพานทอง บานาฮิลล์" },
@@ -13,61 +15,107 @@ const slides = [
 ];
 
 export default function HeroPostcard() {
-  const box = useRef<HTMLDivElement>(null);
-  const cap = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = box.current, c = cap.current;
-    if (!el || !c) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const imgs = Array.from(el.querySelectorAll("img"));
-    let i = 0;
-    let t: ReturnType<typeof setInterval> | null = null;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const load = (n: number) => {
-      const m = imgs[n];
-      if (m && m.dataset.src && !m.getAttribute("src")) m.src = m.dataset.src;
-    };
-    const show = (n: number) => {
-      load((n + 1) % imgs.length);
-      imgs.forEach((m, k) => { if (k > 0) m.classList.toggle("on", k === n); });
-      c.style.opacity = "0";
-      timers.push(setTimeout(() => { c.textContent = imgs[n].dataset.cap || ""; c.style.opacity = "1"; }, 350));
-    };
-    const next = () => {
-      const n = (i + 1) % imgs.length;
-      load(n);
-      if (n > 0 && !imgs[n].complete) return;
-      i = n;
-      show(i);
-    };
-    const start = () => { if (!t) t = setInterval(next, 5000); };
-    const stop = () => { if (t) clearInterval(t); t = null; };
-    const boot = () => { load(1); start(); };
-    if (document.readyState === "complete") boot();
-    else window.addEventListener("load", boot);
-    const vis = () => (document.hidden ? stop() : start());
-    document.addEventListener("visibilitychange", vis);
-    return () => {
-      stop();
-      timers.forEach(clearTimeout);
-      window.removeEventListener("load", boot);
-      document.removeEventListener("visibilitychange", vis);
-    };
+  const [index, setIndex] = useState(0);
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({ 0: true, 1: true });
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const reducedMotionRef = useRef(false);
+
+  const ensureLoaded = useCallback((idx: number) => {
+    const nextIdx = (idx + 1) % slides.length;
+    const prevIdx = (idx - 1 + slides.length) % slides.length;
+    setLoaded((prev) => {
+      if (prev[idx] && prev[nextIdx] && prev[prevIdx]) return prev;
+      return { ...prev, [idx]: true, [nextIdx]: true, [prevIdx]: true };
+    });
   }, []);
+
+  const stopTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const startTimer = useCallback(() => {
+    if (reducedMotionRef.current || document.hidden) return;
+    stopTimer();
+    timerRef.current = setInterval(() => {
+      setIndex((curr) => {
+        const next = (curr + 1) % slides.length;
+        ensureLoaded(next);
+        return next;
+      });
+    }, 5000);
+  }, [ensureLoaded, stopTimer]);
+
+  useEffect(() => {
+    reducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ensureLoaded(0);
+    if (!reducedMotionRef.current) {
+      startTimer();
+    }
+    const onVisibility = () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stopTimer();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [ensureLoaded, startTimer, stopTimer]);
+
+  const goTo = useCallback(
+    (nextIdx: number) => {
+      const normalized = (nextIdx + slides.length) % slides.length;
+      ensureLoaded(normalized);
+      setIndex(normalized);
+      startTimer();
+    },
+    [ensureLoaded, startTimer],
+  );
+
   return (
-    <figure className="postcard">
-      <div className="pc-photo" ref={box}>
-        {slides.map((sl, k) =>
-          k === 0 ? (
-            <img key={sl.src} src={sl.src} alt={sl.alt} fetchPriority="high" data-cap={sl.cap} />
-          ) : (
-            <img key={sl.src} className="sl" data-src={sl.src} alt={sl.alt} data-cap={sl.cap} />
-          ),
-        )}
+    <figure className="postcard" aria-roledescription="carousel" aria-label="ภาพบรรยากาศทริปเวียดนามของ GoVietStay">
+      <div className="pc-photo">
+        {slides.map((sl, k) => {
+          const isLoaded = Boolean(loaded[k]);
+          return (
+            <img
+              key={sl.src}
+              src={isLoaded ? sl.src : undefined}
+              data-src={sl.src}
+              alt={sl.alt}
+              fetchPriority={k === 0 ? "high" : undefined}
+              className={k === 0 ? undefined : `sl${k === index ? " on" : ""}`}
+              aria-hidden={k !== index}
+            />
+          );
+        })}
       </div>
-      <figcaption>
-        <span id="pcc" ref={cap}>{slides[0].cap}</span>
-        <span className="pm">เวียดนาม</span>
+      <figcaption className={s.pcCap}>
+        <span id="pcc" className={s.pcCapText}>{slides[index].cap}</span>
+        <div className={s.pcControls}>
+          <button
+            type="button"
+            className={s.pcBtn}
+            onClick={() => goTo(index - 1)}
+            aria-label="ภาพก่อนหน้า"
+          >
+            ‹
+          </button>
+          <span className={s.pcCount} aria-live="polite">
+            {index + 1} / {slides.length}
+          </span>
+          <button
+            type="button"
+            className={s.pcBtn}
+            onClick={() => goTo(index + 1)}
+            aria-label="ภาพถัดไป"
+          >
+            ›
+          </button>
+        </div>
       </figcaption>
     </figure>
   );
