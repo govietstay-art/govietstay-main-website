@@ -317,7 +317,7 @@ export default function RootDocument({
             <a href="/in" hrefLang="en-IN" style={{ color: "#315c51" }}>English (India)</a>
           </nav>
         </footer>}
-        {travelKit || !analytics ? null : <script src="/govietstay-partner-tracking.js?v=20261212-phase-b-privacy" defer></script>}
+        {travelKit || !analytics ? null : <script src="/govietstay-partner-tracking.js?v=20261227-form-attribution" defer></script>}
       </body>
     </html>
   );

@@ -280,12 +280,13 @@ function trackProduct(){
 var bookingSent=[];
 function trackBookingStart(e){
  var t=e&&e.target;if(!t||!t.closest||!newEventsAllowed())return;
- var f=t.closest("form[data-gvs-booking-form]");if(!f)return;
+ // Opted in: forms marked data-gvs-booking-form, the shared EN tour form, cruise and group quote forms.
+ var f=t.closest("form[data-gvs-booking-form],form#bk-form[data-tour-code],form#cq,form#gq");if(!f)return;
  var tag=(t.tagName||"").toLowerCase();if(tag!=="input"&&tag!=="select"&&tag!=="textarea")return;
  if(t.type==="hidden"||t.tabIndex===-1||t.getAttribute("aria-hidden")==="true")return;
  if(bookingSent.indexOf(f)>=0)return;bookingSent.push(f);
  var md={},pr=productSlug();if(pr)md.product=pr;
- var code=s(f.getAttribute("data-gvs-form-code")||"",60);if(/^[A-Za-z0-9_-]{1,60}$/.test(code))md.form_code=code;
+ var code=s(f.getAttribute("data-gvs-form-code")||f.getAttribute("data-tour-code")||{cq:"cruise-quote",gq:"group-deals-quote"}[f.id]||"",60);if(/^[A-Za-z0-9_-]{1,60}$/.test(code))md.form_code=code;
  sendNew("booking_start",md)
 }
 function hookWindowOpen(){

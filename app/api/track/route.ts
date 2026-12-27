@@ -1,3 +1,4 @@
+import { TRACKING_FORM_CODES } from "../../../lib/trackingFormCodes";
 import { analyticsAllowed } from "../../../lib/analyticsGate";
 import { NextRequest, NextResponse } from "next/server";
 import { NEED_IDS, PLACE_IDS } from "../../../lib/localFood/finder";
@@ -21,7 +22,6 @@ const FOOD_CHANNELS = new Set(["whatsapp", "telegram", "form"]);
 // Product ids = tours.slug.
 const PHASE_B_PRODUCTS = new Set(["ba-na-hills","cham-island","hoi-an-coconut","hoi-an-memory","hue-day-tour","linh-ung-marble-hoi-an","airport-transfer","phu-quoc","phu-quoc-3-islands","phu-quoc-3-islands-cable-car","phu-quoc-4-islands","phu-quoc-airport-private-car","phu-quoc-north-island","phu-quoc-safari","phu-quoc-south-island","phu-quoc-sunset-squid-fishing","phu-quoc-vinwonders","phu-quoc-vinwonders-safari"]);
 const PHASE_B_TG_KINDS = new Set(["bot", "contact"]);
-const FORM_CODES = new Set(["ru-by-minsk-pq-2026","th-private-combo","th-tour-request","hoi-an-coconut-night","vietnam-visa-consultation"]);
 // Controlled identifiers only: start_param must begin with a known site/locale prefix, form_code
 // must be a known form code or a known product slug (optionally "-ru"). Anything else is dropped.
 function safeStart(v: unknown) {
@@ -31,7 +31,7 @@ function safeStart(v: unknown) {
 function safeFormCode(v: unknown) {
   const s = String(v ?? "").trim().toLowerCase();
   const base = s.replace(/-ru$/, "");
-  return FORM_CODES.has(s) || PHASE_B_PRODUCTS.has(base) ? s : "";
+  return TRACKING_FORM_CODES.has(s) || PHASE_B_PRODUCTS.has(base) ? s : "";
 }
 function safeProduct(v: unknown) {
   const s = String(v ?? "").trim().toLowerCase();
