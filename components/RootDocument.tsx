@@ -272,6 +272,7 @@ export default function RootDocument({
         {!travelKit && ["en", "ru", "zh-TW"].includes(locale) ? <MapsWelcomeEntry locale={locale} /> : null}
         {children}
         {travelKit ? null : <footer
+          className="gvs-langfoot"
           aria-label={ruChrome ? "Путеводители GoVietStay на разных языках" : "GoVietStay language travel guides"}
           style={{
             borderTop: "1px solid #e7e1d5",
