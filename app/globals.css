@@ -48,3 +48,4 @@ body:has(.gvsb footer.foot) .gvs-langfoot strong{color:#f6d48b!important}
 body:has(.gvsb footer.foot) .gvs-langfoot a{color:rgba(255,255,255,.86)!important;text-underline-offset:2px}
 body:has(.gvsb footer.foot) .gvs-langfoot a:hover,body:has(.gvsb footer.foot) .gvs-langfoot a:focus-visible{color:#fff!important}
 body:has(.gvsb footer.foot) .gvsb:has(footer.foot){padding-bottom:0!important}
+@media(max-width:767px){.gvs-langfoot a{scroll-margin-bottom:96px}}
