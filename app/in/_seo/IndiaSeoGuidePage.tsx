@@ -59,10 +59,20 @@ const WA="https://wa.me/84937762607?text="+encodeURIComponent(`Hello from /in/${
     ],
   };
 
+  const faqs = guide.slug === "vietnam-visa-for-indians"
+    ? [
+        {
+          q: "Does the Phu Quoc visa exemption cover a visit to mainland Vietnam on an Indian passport?",
+          a: "No. An island-only exemption does not cover a stay in Ho Chi Minh City, Da Nang or Hanoi. If you plan to visit the mainland, check which visa or separate exemption you need before travelling. For a connecting flight, ask your airline whether you must clear immigration or collect and recheck bags. Confirm your full route and entry point with Vietnam Immigration using the official links on this page.",
+        },
+        ...guide.faqs,
+      ]
+    : guide.faqs;
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: guide.faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
       acceptedAnswer: { "@type": "Answer", text: faq.a },
@@ -154,7 +164,7 @@ const WA="https://wa.me/84937762607?text="+encodeURIComponent(`Hello from /in/${
             <p className={styles.kicker}>FAQ</p>
             <h2>Questions Indian travellers ask</h2>
             <div className={styles.faqs}>
-              {guide.faqs.map((faq) => (
+              {faqs.map((faq) => (
                 <details key={faq.q}>
                   <summary>{faq.q}<span>＋</span></summary>
                   <p>{faq.a}</p>

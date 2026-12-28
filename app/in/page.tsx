@@ -60,6 +60,10 @@ import RequestDialog from "./RequestDialog";
 import Services from "./Services";
 const faq = [
   [
+    "Can I rely on UPI for everyday payments in Vietnam?",
+    "Keep a backup. A local QR code alone does not mean you can pay with your Indian UPI app. Check with your bank and the merchant first. Carry some Vietnamese dong (VND) for small purchases and a card enabled for international use. Ask about fees before paying and record shared expenses in VND so everyone can check their share.",
+  ],
+  [
     "How should we plan a Diwali break with grandparents and children?",
     "Start with your flight times. Leave arrival day free, choose one longer outing the next day and keep a rest morning before Hoi An. Send your exact holiday dates and room locations together so we can check pickup time, availability and supplements.",
   ],
@@ -73,7 +77,7 @@ const faq = [
   ],
   [
     "Can we arrange Jain, vegan or vegetarian meals?",
-    "Tell us what each guest avoids, including onion, garlic, root vegetables, egg, dairy or fish sauce. Mention allergies, shared utensils and spice preferences separately. Ask us to check with the kitchen before paying. If the buffet cannot meet your needs, plan a separate meal.",
+    "If you need a pure-veg kitchen, say so when you enquire. Tell us what each guest avoids, including onion, garlic, root vegetables, egg, dairy or fish sauce. Mention allergies, shared utensils and spice preferences separately. Ask us to check with the kitchen before paying. If the buffet cannot meet your needs, plan a separate meal.",
   ],
   [
     "Should we book a private car or a tour?",
