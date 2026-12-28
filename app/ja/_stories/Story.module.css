@@ -1,0 +1,279 @@
+.story {
+  --green: #126641;
+  --red: #a73923;
+  background: #fbf6ed;
+  color: #233b32;
+  font:
+    17px/1.9 system-ui,
+    "Yu Gothic",
+    sans-serif;
+  overflow-wrap: anywhere;
+  padding: 0 max(19px, calc((100% - 1100px) / 2)) 105px;
+}
+.story * {
+  box-sizing: border-box;
+}
+.story a {
+  color: var(--green);
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+.story header,
+.story header a,
+.hero,
+.options,
+.more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.story header {
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #ded7ca;
+  font-size: 14px;
+}
+.story header a:first-child {
+  font:
+    bold 20px Georgia,
+    serif;
+  text-decoration: none;
+  color: #20382d;
+  gap: 6px;
+}
+.story h1,
+.story h2,
+.story h3,
+.options b {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+.hero {
+  gap: 5%;
+  padding: 48px 0;
+}
+.hero > div {
+  flex: 1;
+}
+.kicker,
+.options small {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 750;
+}
+.story h1 {
+  font-size: clamp(26px, 6.9vw, 43px);
+  margin: 14px 0;
+}
+.story p {
+  margin: 12px 0;
+}
+.story strong {
+  color: var(--green);
+}
+.story figure {
+  margin: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px #422f151a;
+}
+.hero figure {
+  width: 48%;
+  transform: rotate(1.4deg);
+}
+.story figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.story figcaption {
+  color: #545e55;
+  font-size: 14px;
+  padding: 6px 4px 0;
+}
+.options,
+.copy {
+  max-width: 770px;
+  margin: auto;
+}
+.options {
+  align-items: stretch;
+  gap: 16px;
+}
+.options a {
+  flex: 1;
+  background: #e4eddf;
+  border-radius: 21px;
+  padding: 20px 24px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #314538;
+}
+.options a:last-child {
+  background: #f6e4ce;
+}
+.options a:hover {
+  outline: 2px solid var(--green);
+}
+.options b {
+  display: block;
+  font-size: clamp(19px, 2vw, 26px);
+  margin: 5px 0;
+}
+.story h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  margin: 2em 0 0.6em;
+  scroll-margin-top: 24px;
+}
+.story h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.copy aside {
+  padding: 22px;
+  background: #fffdf8;
+  border: 1px solid #e4daca;
+  border-radius: 20px;
+  margin: 24px 0;
+}
+.copy ol {
+  counter-reset: day;
+  list-style: none;
+  padding: 0;
+}
+.copy ol li {
+  padding: 0 0 26px 54px;
+  position: relative;
+  counter-increment: day;
+}
+.copy ol li:before {
+  content: counter(day, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  line-height: 38px;
+  border-radius: 50%;
+  color: white;
+  background: #246248;
+  text-align: center;
+  font: bold 17px/38px Georgia;
+}
+.copy ol li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 42px;
+  bottom: 4px;
+  border-left: 2px dotted #b6b9a6;
+}
+.copy ul {
+  padding-left: 1.3em;
+}
+.copy ul li {
+  margin: 15px 0;
+}
+.copy .moment {
+  max-width: 565px;
+  margin: 34px auto;
+}
+.story table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  background: white;
+  line-height: 1.65;
+}
+.story th,
+.story td {
+  padding: 14px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd6c8;
+}
+.story thead {
+  background: #24553e;
+  color: white;
+}
+.story th:first-child {
+  width: 31%;
+}
+.story details {
+  border-bottom: 1px solid #ddd4c1;
+  padding: 16px 0;
+}
+.story summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.quote {
+  background: #e4eddf;
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 24px;
+  margin: 40px 0;
+}
+.quote h2 {
+  margin-top: 0;
+}
+.quote p {
+  white-space: pre-line;
+}
+.quote a {
+  display: inline-block;
+  background: #187447;
+  color: white;
+  border-radius: 18px;
+  text-decoration: none;
+  padding: 14px 20px;
+  margin: 8px 0 16px;
+}
+.quote small {
+  display: block;
+}
+.more {
+  align-items: start;
+  flex-direction: column;
+}
+.more a {
+  padding: 8px 0;
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    padding: 25px 0;
+  }
+  .hero figure {
+    width: 98%;
+    margin: 18px auto 3px;
+  }
+  .story {
+    font-size: 16px;
+  }
+  .options {
+    gap: 9px;
+  }
+  .options a {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .story td,
+  .story th {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+  .story header a:first-child {
+    font-size: 17px;
+  }
+  .story header {
+    font-size: 13px;
+  }
+  .copy aside {
+    padding: 16px;
+  }
+  .story h2 {
+    margin-top: 1.6em;
+  }
+}

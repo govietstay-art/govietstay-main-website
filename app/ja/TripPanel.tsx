@@ -106,6 +106,20 @@ export default function TripPanel({ path }: { path: string }) {
         </>
       )}
       <nav className={`w ${s.guides}`} aria-label="旅の手配">
+        {[
+          "/ja/airport-transfer-charter",
+          "/ja/hoi-an",
+          "/ja/tours/marble-mountains-son-tra",
+        ].includes(path) && (
+          <a href="/ja/da-nang-last-day">荷物と空港送迎、帰国日の計画 →</a>
+        )}
+        {["/ja/da-nang", "/ja/hoi-an", "/ja/tours/ba-na-hills"].includes(
+          path,
+        ) && (
+          <a href="/ja/da-nang-family-itinerary">
+            家族で楽しむ3泊・4泊のモデルコース →
+          </a>
+        )}
         <a href="/ja#tours">全ツアー →</a>
         <a href="/ja#services">入場券と専用車 →</a>
         <a href="/esim">eSIM（英語） →</a>

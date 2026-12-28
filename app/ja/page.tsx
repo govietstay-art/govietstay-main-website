@@ -247,6 +247,12 @@ export default function Page() {
           </details>
         ))}
         <div className={s.guides}>
+          <a href="/ja/da-nang-last-day">
+            ダナン最終日、深夜便までの過ごし方 →
+          </a>
+          <a href="/ja/da-nang-family-itinerary">
+            子連れでダナンとホイアン、3泊と4泊を比較 →
+          </a>
           <a href="/ja/airport-transfer-charter">空港送迎・専用車の選び方 →</a>
           <a href="/esim">eSIM（英語） →</a>
           <a href="/social">公式窓口（英語） →</a>
