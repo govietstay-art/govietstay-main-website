@@ -87,7 +87,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
     e.preventDefault();
     setError(null);
     if (!fullName.trim() || !contact.trim() || !tourDate) {
-      setError("お名前・ご連絡先（LINE ID または WhatsApp／電話番号）・ご希望日をご入力ください。");
+      setError("お名前・ご連絡先（WhatsApp／電話番号）・ご希望日をご入力ください。");
       return;
     }
     if (adults + children < 1) {
@@ -120,7 +120,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) {
-        setError("リクエストの送信を確認できませんでした。お手数ですが LINE または WhatsApp より直接ご連絡ください。");
+        setError("リクエストの送信を確認できませんでした。お手数ですが WhatsApp より直接ご連絡ください。");
         return;
       }
       attemptDone(details);
@@ -130,7 +130,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
         deposit_due_vnd: data.deposit_due_vnd,
       });
     } catch {
-      setError("通信エラーが発生しました。LINE または WhatsApp より直接ご相談いただけます。");
+      setError("通信エラーが発生しました。WhatsApp より直接ご相談いただけます。");
     } finally {
       setSubmitting(false);
     }
@@ -222,11 +222,11 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
               />
             </div>
             <div className={styles.formRow}>
-              <label htmlFor="pq-contact">連絡先（LINE ID または WhatsApp／電話番号） *</label>
+              <label htmlFor="pq-contact">連絡先（WhatsApp／電話番号） *</label>
               <input
                 id="pq-contact"
                 type="text"
-                placeholder="例：+81 90-xxxx-xxxx / LINE ID"
+                placeholder="例：+81 90-xxxx-xxxx"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 required
@@ -299,7 +299,7 @@ export default function JapanesePhuQuocBooking({ initialCode = "TRIP 3" }: { ini
               {submitting ? "送信中..." : "この内容で空き確認・予約リクエストを送る"}
             </button>
             <p className={styles.bookingFootnote}>
-              ※混載ツアーは英語ガイドが基本です。プライベートボート・日本語ガイド希望や特注行程は下のLINE／WhatsAppより個別にご相談ください。
+              ※混載ツアーは英語ガイドが基本です。プライベートボート・日本語ガイド希望や特注行程は下のWhatsAppより個別にご相談ください。
             </p>
           </div>
         </form>

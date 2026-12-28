@@ -1,9 +1,8 @@
+import TripPanel from "../TripPanel";
 import styles from "./JapaneseDetail.module.css";
-import JapaneseStickyBar from "./JapaneseStickyBar";
 import type { JapaneseProductPage } from "./japan2027Products";
 
 const WA = "https://wa.me/84937762607";
-const LINE_ADD = "https://line.me/ti/p/VWxCn8-3Tz";
 const EMAIL = "mailto:govietstay@gmail.com";
 
 export default function JapaneseDetailPage({ page }: { page: JapaneseProductPage }) {
@@ -74,7 +73,6 @@ export default function JapaneseDetailPage({ page }: { page: JapaneseProductPage
           <a href="/ja/hue">フエ</a>
           <a href="/ja/phu-quoc">フーコック</a>
           <a href="/ja/airport-transfer-charter">空港送迎・専用車</a>
-          <a className={styles.lineNav} href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
           <a className={styles.navCta} href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
       </header>
@@ -115,7 +113,6 @@ export default function JapaneseDetailPage({ page }: { page: JapaneseProductPage
               <span>{page.priceNote}</span>
             </div>
             <div className={styles.heroActions}>
-              <a className={styles.btnLine} href={LINE_ADD} target="_blank" rel="noreferrer">LINEで空き・料金を確認</a>
               <a className={styles.btnWa} href={wa} target="_blank" rel="noreferrer">WhatsAppで相談</a>
               <a className={styles.btnGhost} href={EMAIL}>メールで相談</a>
             </div>
@@ -198,12 +195,12 @@ export default function JapaneseDetailPage({ page }: { page: JapaneseProductPage
               {page.anchorSection.bullets.map((b) => <li key={b}>{b}</li>)}
             </ul>
             <div className={styles.heroActions}>
-              <a className={styles.btnLine} href={LINE_ADD} target="_blank" rel="noreferrer">LINEで個別相談する</a>
               <a className={styles.btnGhost} href={wa} target="_blank" rel="noreferrer">WhatsAppで日程を伝える</a>
             </div>
           </section>
         )}
 
+        <TripPanel path={page.canonicalPath} />
         <section className={styles.faq}>
           <p className={styles.kicker}>FAQ · よくある質問</p>
           <h2>出発前に確認しておきたいこと</h2>
@@ -244,7 +241,6 @@ export default function JapaneseDetailPage({ page }: { page: JapaneseProductPage
         </nav>
       </div>
 
-      <JapaneseStickyBar lineUrl={LINE_ADD} whatsappUrl={wa} emailUrl={EMAIL} />
     </main>
   );
 }

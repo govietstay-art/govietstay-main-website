@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: page.seoTitle },
     description: page.seoDescription,
     alternates: { canonical: url, languages: hreflangFor(url) },
-    robots: { index: true, follow: true },
+    robots: { index: process.env.VERCEL_ENV !== "preview", follow: process.env.VERCEL_ENV !== "preview" },
     openGraph: {
       type: "article",
       locale: "ja_JP",

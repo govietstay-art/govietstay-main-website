@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: AIRPORT_TRANSFER_PAGE.seoTitle },
   description: AIRPORT_TRANSFER_PAGE.seoDescription,
   alternates: { canonical: url },
-  robots: { index: true, follow: true },
+  robots: { index: process.env.VERCEL_ENV !== "preview", follow: process.env.VERCEL_ENV !== "preview" },
   openGraph: {
     type: "article",
     locale: "ja_JP",

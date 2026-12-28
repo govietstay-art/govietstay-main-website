@@ -1,19 +1,18 @@
+import TripPanel from "../../TripPanel";
 import { hreflangFor } from "../../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import styles from "../../_shared/JapaneseDetail.module.css";
-import JapaneseStickyBar from "../../_shared/JapaneseStickyBar";
 import JapanesePhuQuocBooking from "../../_shared/JapanesePhuQuocBooking";
 import { PHU_QUOC_PUBLISHED_RATES } from "../../../../lib/phuQuocPublishedRates";
 
 const WA = "https://wa.me/84937762607?text=" + encodeURIComponent("こんにちは。フーコック島のツアー（またはプライベートボート）について相談したいです。");
-const LINE_ADD = "https://line.me/ti/p/VWxCn8-3Tz";
 const EMAIL = "mailto:govietstay@gmail.com";
 
 export const metadata: Metadata = {
   title: { absolute: "フーコック島ツアー一覧・料金比較・予約リクエスト（日本語） | GoVietStay" },
   description: "フーコック南部の島巡り3島・4島ボート、ホントム・ケーブルカー、サンセットBBQの公式公開料金比較と予約リクエスト。宿泊エリア別の移動感覚・船酔い対策まで日本語で整理。",
   alternates: { canonical: "https://www.govietstay.com/ja/tours/phu-quoc", languages: hreflangFor("https://www.govietstay.com/ja/tours/phu-quoc") },
-  robots: { index: true, follow: true },
+  robots: { index: process.env.VERCEL_ENV !== "preview", follow: process.env.VERCEL_ENV !== "preview" },
   openGraph: {
     type: "website",
     locale: "ja_JP",
@@ -155,7 +154,6 @@ export default function Page() {
           <a href="/ja/hue">フエ</a>
           <a href="/ja/phu-quoc">フーコック</a>
           <a href="/ja/airport-transfer-charter">空港送迎・専用車</a>
-          <a className={styles.lineNav} href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
           <a className={styles.navCta} href={WA} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
       </header>
@@ -184,14 +182,13 @@ export default function Page() {
           </div>
           <div className={styles.heroBody}>
             <p className={styles.kicker}>PHU QUOC TOURS · 公式公開料金カタログ</p>
-            <h1>フーコック島ツアー一覧・料金比較（全5コース）</h1>
+            <h1>フーコック島ツアー一覧・料金比較（おすすめ5コース）</h1>
             <p className={styles.lead}>
               南部3島・4島ボート、ホントム・ケーブルカー、サンセットBBQを公式公開料金（大人・子ども別）で一覧比較。
-              標準混載コースは下のフォームから合計・30%デポジット目安を自動計算してリクエストでき、プライベート船はLINE／WhatsAppで個別にお見積りします。
+              標準混載コースは下のフォームから合計・30%デポジット目安を自動計算してリクエストでき、プライベート船はWhatsAppで個別にお見積りします。
             </p>
             <div className={styles.heroActions}>
               <a className={styles.btnWa} href="#pq-booking">料金計算・予約リクエストへ</a>
-              <a className={styles.btnLine} href={LINE_ADD} target="_blank" rel="noreferrer">LINEでプライベート相談</a>
             </div>
           </div>
         </section>
@@ -215,7 +212,6 @@ export default function Page() {
                   </ul>
                   <div className={styles.heroActions}>
                     <a className={styles.btnWa} href="#pq-booking" data-pq-code={pkg.code}>このコースをフォームで計算・確認</a>
-                    <a className={styles.btnGhost} href={LINE_ADD} target="_blank" rel="noreferrer">LINEで空き確認</a>
                   </div>
                 </div>
               </article>
@@ -223,6 +219,7 @@ export default function Page() {
           })}
         </section>
 
+        <TripPanel path={"/ja/tours/phu-quoc"} />
         <JapanesePhuQuocBooking initialCode="TRIP 3" />
 
         <section className={styles.consultBox}>
@@ -232,7 +229,6 @@ export default function Page() {
             ご家族やグループでの貸切スピードボート、日本語ガイド確認、フーコック空港送迎・島内専用車チャーターは、宿泊エリア（北部／中心／南部）と人数に合わせて個別にお見積りします。
           </p>
           <div className={styles.heroActions}>
-            <a className={styles.btnLine} href={LINE_ADD} target="_blank" rel="noreferrer">LINEで貸切相談</a>
             <a className={styles.btnGhost} href={WA} target="_blank" rel="noreferrer">WhatsAppで相談</a>
             <a className={styles.btnGhost} href={EMAIL}>メールで相談</a>
           </div>
@@ -261,7 +257,6 @@ export default function Page() {
         </nav>
       </div>
 
-      <JapaneseStickyBar lineUrl={LINE_ADD} whatsappUrl={WA} emailUrl={EMAIL} />
     </main>
   );
 }

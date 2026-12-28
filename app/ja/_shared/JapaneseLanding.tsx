@@ -1,5 +1,5 @@
+import TripPanel from "../TripPanel";
 import styles from "./JapaneseLanding.module.css";
-import JapaneseStickyBar from "./JapaneseStickyBar";
 import { japan2027AddonsByPath } from "./japan2027Addons";
 
 export type JapaneseLandingConfig = {
@@ -23,8 +23,6 @@ export type JapaneseLandingConfig = {
 };
 
 const WA = "https://wa.me/84937762607";
-const LINE_ADD = "https://line.me/ti/p/VWxCn8-3Tz";
-const LINE_PHONE = "+84 937 762 607";
 const EMAIL = "mailto:govietstay@gmail.com";
 
 const heroByPath: Record<string, { src: string; alt: string; credit?: string }> = {
@@ -51,39 +49,6 @@ const heroByPath: Record<string, { src: string; alt: string; credit?: string }> 
   },
 };
 
-const toursByPath: Record<string, Array<{ title: string; meta: string; price: string; href: string }>> = {
-  "/ja": [
-    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "ダナン · 1日", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/ba-na-hills" },
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "ホイアン · 午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
-    { title: "フエ王宮・歴史ツアー", meta: "フエ · 1日", price: "1,450,000 VND〜 / 大人", href: "/ja/tours/hue-day-trip" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "ダナン / ホイアン · 海", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
-    { title: "マーブルマウンテン＆ソンチャ", meta: "ダナン · 半日", price: "850,000 VND〜 / 大人", href: "/ja/tours/marble-mountains-son-tra" },
-    { title: "フーコック 3島ボート", meta: "フーコック · 1日", price: "820,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-3" },
-  ],
-  "/ja/da-nang": [
-    { title: "バーナーヒルズ＆ゴールデンブリッジ", meta: "1日", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/ba-na-hills" },
-    { title: "マーブルマウンテン＆ソンチャ", meta: "半日", price: "850,000 VND〜 / 大人", href: "/ja/tours/marble-mountains-son-tra" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
-  ],
-  "/ja/hoi-an": [
-    { title: "ホイアン旧市街＋ココナッツ村", meta: "午後〜夜", price: "1,250,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest" },
-    { title: "バスケットボート＋クッキングクラス", meta: "ローカル体験", price: "900,000 VND〜 / 大人", href: "/ja/tours/hoi-an-coconut-forest#cooking-consult" },
-    { title: "チャム島スピードボート＆シュノーケリング", meta: "海の1日", price: "950,000 VND〜 / 大人", href: "/ja/tours/cham-island" },
-    { title: "ホイアン・メモリーズショー", meta: "夜の文化体験", price: "2,400,000 VND〜 / 大人", href: "/ja/tours/hoi-an-memories" },
-  ],
-  "/ja/hue": [
-    { title: "フエ王宮・歴史ツアー", meta: "車 · 1日", price: "1,450,000 VND〜 / 大人", href: "/ja/tours/hue-day-trip" },
-    { title: "フエ王宮＋景観列車", meta: "列車＋観光", price: "1,500,000 VND〜 / 大人", href: "/ja/tours/heritage-train-da-nang-hue" },
-  ],
-  "/ja/phu-quoc": [
-    { title: "南部フィッシング＆シュノーケリング", meta: "ボート", price: "650,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-2" },
-    { title: "3島ボート", meta: "島巡り＋シュノーケリング", price: "820,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-3" },
-    { title: "3島＋ホントム・ケーブルカー", meta: "島巡り＋ケーブルカー", price: "1,600,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#trip-4" },
-    { title: "4島＋ホントム・ケーブルカー", meta: "人気の1日コース", price: "1,700,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#cable-car-trip" },
-    { title: "2島＋サンセットBBQ", meta: "午後〜夜", price: "1,550,000 VND〜 / 大人", href: "/ja/tours/phu-quoc#bbq-trip" },
-  ],
-};
 
 const galleryByPath: Record<string, Array<{ src: string; alt: string; caption: string }>> = {
   "/ja": [
@@ -201,7 +166,6 @@ const galleryByPath: Record<string, Array<{ src: string; alt: string; caption: s
 export default function JapaneseLanding({ config }: { config: JapaneseLandingConfig }) {
   const url = `https://www.govietstay.com${config.canonicalPath}`;
   const hero = heroByPath[config.canonicalPath] ?? heroByPath["/ja"];
-  const tours = toursByPath[config.canonicalPath] ?? toursByPath["/ja"];
   const gallery = galleryByPath[config.canonicalPath] ?? galleryByPath["/ja"];
   const addon = japan2027AddonsByPath[config.canonicalPath] ?? japan2027AddonsByPath["/ja"];
   const schema = {
@@ -251,7 +215,6 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
           <a href="/ja/hue" aria-current={config.canonicalPath === "/ja/hue" ? "page" : undefined}>フエ</a>
           <a href="/ja/phu-quoc" aria-current={config.canonicalPath === "/ja/phu-quoc" ? "page" : undefined}>フーコック</a>
           <a href="/ja/airport-transfer-charter">空港送迎・専用車</a>
-          <a className={styles.lineNav} href={LINE_ADD} target="_blank" rel="noreferrer">LINE</a>
           <a className={styles.navCta} href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
       </header>
@@ -275,7 +238,6 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
           <h2>{config.lead}</h2>
           <div className={styles.actions}>
             <a href="#guide">旅のポイントを見る</a>
-            <a href={LINE_ADD} target="_blank" rel="noreferrer">LINEで相談</a>
             <a href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
           </div>
           <div className={styles.chips}>
@@ -291,13 +253,11 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
           <span>ご家族、カップル、小グループ向けに、専用車と日本語ガイドを組み合わせたプライベート旅行を手配できます。ダナン、ホイアン、フエを中心に、日程・人数・訪問先に合わせて調整します。日本語ガイドは事前予約制で、日程と空き状況を確認してから確定します。</span>
         </div>
         <div className={styles.privateGuideActions}>
-          <a href={LINE_ADD} target="_blank" rel="noreferrer">LINEで日本語ガイドを確認</a>
           <a href={wa} target="_blank" rel="noreferrer">WhatsAppで相談</a>
         </div>
       </section>
 
-      <section className={styles.contactStrip} aria-label="Contact options">
-        <div><b>LINE</b><span>電話番号検索: {LINE_PHONE}</span><a href={LINE_ADD} target="_blank" rel="noreferrer">LINEを開く →</a></div>
+      <section className={styles.contactStrip} aria-label="お問い合わせ">
         <div><b>WhatsApp</b><span>+84 937 762 607</span><a href={wa} target="_blank" rel="noreferrer">メッセージ →</a></div>
         <div><b>Email</b><span>govietstay@gmail.com</span><a href={EMAIL}>メール →</a></div>
       </section>
@@ -309,7 +269,8 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
         <a href="/ja/phu-quoc"><small>PHU QUOC</small><b>フーコック</b><span>海・島・リゾート滞在 →</span></a>
       </section>
 
-      <section className={styles.content} id="guide">
+      <TripPanel path={config.canonicalPath} />
+        <section className={styles.content} id="guide">
         {config.sections.map((s, i) => (
           <article className={styles.section} key={s.title}>
             <div className={styles.num}>{String(i + 1).padStart(2, "0")}</div>
@@ -370,28 +331,6 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
         </div>
       </section>
 
-      <section className={styles.tours}>
-        <div className={styles.heading}>
-          <p>TOURS &amp; PRICES</p>
-          <h2>人気ツアーと参考料金</h2>
-          <div className={styles.guideBadge}>日本語ガイド付きプライベートツアー対応 · 要事前確認</div>
-          <span>表示料金は現在の公開「〜」料金です。子ども料金、ホテル送迎、空き状況、祝日追加料金、ガイド言語、含まれるサービスは予約前に確認します。</span>
-        </div>
-        <div className={styles.tourGrid}>
-          {tours.map((tour) => (
-            <a className={styles.tourCard} href={tour.href} key={tour.title}>
-              <small>{tour.meta}</small>
-              <h3>{tour.title}</h3>
-              <strong>{tour.price}</strong>
-              <span>詳細を見る →</span>
-            </a>
-          ))}
-        </div>
-        <div className={styles.priceActions}>
-          <a href={LINE_ADD} target="_blank" rel="noreferrer">LINEで料金確認</a>
-          <a href={wa} target="_blank" rel="noreferrer">WhatsAppで空き確認</a>
-        </div>
-      </section>
 
       <section className={styles.travelers}>
         <div className={styles.heading}>
@@ -435,12 +374,10 @@ export default function JapaneseLanding({ config }: { config: JapaneseLandingCon
       <section className={styles.final}>
         <div><h2>{config.ctaTitle}</h2><span>{config.ctaText}</span></div>
         <div className={styles.finalActions}>
-          <a href={LINE_ADD} target="_blank" rel="noreferrer">LINEで相談</a>
           <a href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
       </section>
 
-      <JapaneseStickyBar lineUrl={LINE_ADD} whatsappUrl={wa} emailUrl={EMAIL} />
     </main>
   );
 }
