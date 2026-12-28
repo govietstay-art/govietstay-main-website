@@ -1,108 +1,364 @@
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
-import type {Metadata} from "next";
-import {philippinesSeoPages} from "../../lib/philippinesSeoPages";
-import {philippinesMarketConfig} from "../../lib/philippinesMarketConfig";
-import {philippinesHubVisuals,philippinesGuestPhotos,getPhilippinesVisual} from "../../lib/philippinesVisuals";
+import type { Metadata } from "next";
+import { philippinesSeoPages } from "../../lib/philippinesSeoPages";
 import styles from "./PhilippinesHub.module.css";
-
-export const metadata:Metadata={
-  title:{absolute:"Vietnam DIY & Private Tours for Filipinos 2026–2027 | Da Nang · Hoi An · Phu Quoc"},
-  description:"GoVietStay Philippines: DIY-friendly Vietnam local support, private tours, airport transfer, Ba Na Hills, Hoi An, Cham Island and Phu Quoc with clear from-prices and WhatsApp help.",
-  alternates:{canonical:"https://www.govietstay.com/ph",languages:hreflangFor("https://www.govietstay.com/ph", {"en-PH":"https://www.govietstay.com/ph"})},
-  robots:{index:true,follow:true},
-  openGraph:{type:"website",url:"https://www.govietstay.com/ph",title:"GoVietStay for Filipino Travelers | DIY + Private Vietnam",description:"Book your flight and hotel yourself. We handle the part that gets complicated once you arrive.",locale:"en_PH",siteName:"GoVietStay",images:[{url:"https://www.govietstay.com/og/hoi-an-lanterns.jpg",alt:"Vietnam travel with GoVietStay"}]},
-  twitter:{card:"summary_large_image",images:["https://www.govietstay.com/og/hoi-an-lanterns.jpg"]}
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Vietnam DIY & Private Tours for Filipinos 2026–2027 | Da Nang · Hoi An · Phu Quoc",
+  },
+  description:
+    "GoVietStay Philippines: DIY-friendly Vietnam local support, private tours, airport transfer, Ba Na Hills, Hoi An, Cham Island and Phu Quoc with clear from-prices and WhatsApp help.",
+  alternates: {
+    canonical: "https://www.govietstay.com/ph",
+    languages: hreflangFor("https://www.govietstay.com/ph", {
+      "en-PH": "https://www.govietstay.com/ph",
+    }),
+  },
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.govietstay.com/ph",
+    title: "GoVietStay for Filipino Travelers | DIY + Private Vietnam",
+    description:
+      "Book your flight and hotel yourself. We handle the part that gets complicated once you arrive.",
+    locale: "en_PH",
+    siteName: "GoVietStay",
+    images: [
+      {
+        url: "https://www.govietstay.com/og/hoi-an-lanterns.jpg",
+        alt: "Vietnam travel with GoVietStay",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://www.govietstay.com/og/hoi-an-lanterns.jpg"],
+  },
 };
 
-const bySlug=(slug:string)=>philippinesSeoPages.find(p=>p.slug===slug);
-const featured=["ba-na-hills-private-flex","hoi-an-coconut-lantern","cham-island-tour","phu-quoc-3-islands","phu-quoc-4-islands-hon-thom"];
-
-function price(slug:string){
-  const p=bySlug(slug); if(!p?.priceKey)return "Get a quote";
-  const x=philippinesMarketConfig.prices[p.priceKey]; if(!x)return "Get a quote";
-  return `From ₱${new Intl.NumberFormat("en-PH").format(x.approxPhp)} · ${new Intl.NumberFormat("vi-VN").format(x.fromVnd)} VND`;
-}
-
-export default function PhilippinesHub(){
-  const schema={"@context":"https://schema.org","@type":"CollectionPage",name:"GoVietStay Philippines",url:"https://www.govietstay.com/ph",inLanguage:"en-PH"};
-  return <main className={styles.page} lang="en-PH">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-
-    <div className={styles.top}><span>PHILIPPINES → VIETNAM</span><b>Da Nang · Hoi An · Hue · Phu Quoc</b><a href="/travel">Global English →</a></div>
-    <header className={styles.nav}>
-      <a href="/ph" className={styles.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay"/><span><b>GoVietStay</b><small>FOR FILIPINO TRAVELERS</small></span></a>
-      <nav><a href="#danang">Da Nang</a><a href="#private">Private</a><a href="#phuquoc">Phu Quoc</a><a href="#prices">Prices</a><a className={styles.cta} href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav>
-    </header>
-
-    <section className={styles.hero}>
-      <div className={styles.heroMain}>
-        <img src={philippinesHubVisuals.hero} alt="Hoi An lantern evening for Filipino travelers" fetchPriority="high"/>
-        <div className={styles.shade}/>
-        <div className={styles.heroCopy}>
-          <p>DIY TRAVEL · PRIVATE WHEN IT MATTERS · LOCAL HELP WHEN PLANS CHANGE</p>
-          <h1>Book the flight and hotel yourself. <em>We handle the complicated part after you land.</em></h1>
-          <h2>For couples, families and barkadas who want Vietnam without joining a package-tour bus: airport transfer, Ba Na Hills, Hoi An, private cars, island tours and real local support.</h2>
-          <div className={styles.actions}><a href="#danang">Explore Da Nang</a><a href="#phuquoc">Explore Phu Quoc</a><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div>
-          <div className={styles.proof}><span>✓ 21-day visa-free for ordinary PH passport*</span><span>✓ Real local photos</span><span>✓ Private options for your own group</span></div>
+import "../../components/b/home/BHome.css";
+import s from "../in/Hub.module.css";
+import Postcard from "../in/Postcard";
+import Tours, { quote } from "./Tours";
+import RequestDialog from "../in/RequestDialog";
+import Services from "./Services";
+const offerLabels: Record<string, string> = {
+  bana: "Ba Na flexible day",
+  hoian: "Coconut forest & lanterns",
+  cham: "Cham Island",
+  hue: "Hue",
+  dadTransfer: "Da Nang airport",
+  pq3: "Three islands",
+  pq4: "Four islands & Hon Thom",
+};
+const faq = [
+  [
+    "Can I use GCash for Grab rides in Vietnam?",
+    "Check the payment methods shown in Grab for your Vietnam pickup before you book. A GCash wallet linked in the Philippines may not appear for that ride. Carry VND and check with your bank that your card works abroad. Confirm fees before converting your pocket money.",
+  ],
+  [
+    "How do we plan a DIY Vietnam trip for Holy Week?",
+    "Compare flights from Manila, Clark or Cebu for your actual dates, including connections, bags and time off work. Keep one base for a short break and check holiday pickup times and supplements before booking side trips.",
+  ],
+  [
+    "How much should each person in our barkada set aside?",
+    "Start with the confirmed amount for your vehicle, driver and any waiting time. Divide it among the people sharing the ride. Add each person’s tickets, meals and optional activities. Keep a separate line for children until the operator checks age and height.",
+  ],
+  [
+    "Can we book just one private day?",
+    "Yes, you can request a private day even if you booked your own flights and hotel. Specify whether you need a car, a guide or both. Public attractions and cable cars may still be shared. Confirm the itinerary and group total before paying.",
+  ],
+  [
+    "What if our flights arrive at different times?",
+    "Send all flight numbers, local arrival dates, checked bags and hotel addresses. Compare one pickup with waiting time against two separate rides. For a flight just after midnight, check the calendar date carefully.",
+  ],
+  [
+    "Can we request a particular meal or guide language?",
+    "Send each guest’s requirements, allergies and preferred language with your trip dates. Ask for written confirmation of the menu, availability and any extra cost before a deposit.",
+  ],
+  [
+    "Do we need a visa for a short trip?",
+    "Check the current rules for your passport, length of stay and route with the Vietnamese authorities. Entry is subject to immigration checks. See our passport guide for the official source.",
+  ],
+];
+const groups = [
+  {
+    title: "Before you fly",
+    slugs: [
+      "vietnam-visa-free-for-filipinos",
+      "manila-to-danang",
+      "da-nang-vs-phu-quoc",
+    ],
+  },
+  {
+    title: "Da Nang, Hoi An and Hue",
+    slugs: philippinesSeoPages
+      .filter(
+        (p) =>
+          !p.slug.includes("phu-quoc") &&
+          !["vietnam-visa-free-for-filipinos", "manila-to-danang"].includes(
+            p.slug,
+          ),
+      )
+      .map((p) => p.slug),
+  },
+  {
+    title: "Phu Quoc",
+    slugs: philippinesSeoPages
+      .filter(
+        (p) => p.slug.includes("phu-quoc") && p.slug !== "da-nang-vs-phu-quoc",
+      )
+      .map((p) => p.slug),
+  },
+];
+export default function PhilippinesHub() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "GoVietStay Philippines",
+    url: "https://www.govietstay.com/ph",
+    inLanguage: "en-PH",
+  };
+  return (
+    <main className={`gvsb ${s.hub} ${styles.market}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map(([name, text]) => ({
+              "@type": "Question",
+              name,
+              acceptedAnswer: { "@type": "Answer", text },
+            })),
+          }),
+        }}
+      />
+      <header className="w top">
+        <a href="/ph" className="brand">
+          <img
+            fetchPriority="low"
+            src="/b/img/logo.webp"
+            width="44"
+            height="44"
+            alt=""
+          />
+          <span>
+            GoVietStay<small>Philippines · English</small>
+          </span>
+        </a>
+        <nav>
+          <a href="#areas">Where to go</a>
+          <a href="#tours">Tours</a>
+          <a href="#services">Tickets & cars</a>
+          <a href="#guides">Guides</a>
+        </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={quote("Vietnam")}>
+            WhatsApp
+          </a>
         </div>
+      </header>
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2">
+            <span className="dot" />
+            Philippines to Vietnam · DIY trips
+          </p>
+          <h1 className="serif">
+            Book the flight and hotel yourself.{" "}
+            <i>We handle the complicated part after you land.</i>
+          </h1>
+          <p className={s.note}>
+            Plan a private day with your family or split a ride with your
+            barkada. Compare the cost for the whole group before choosing your
+            tours.
+          </p>
+          <div className="hcta2">
+            <a className="go" href={quote("a family or small group trip")}>
+              Plan a private trip →
+            </a>
+            <a className="go" href="#tours">
+              Compare tours
+            </a>
+          </div>
+          <div className={s.jump}>
+            <a href="#cars">Private cars</a>
+            <a href="#tickets">Tickets</a>
+            <a href="/ph/manila-to-danang">Manila arrivals</a>
+            <a href="/ph/vietnam-visa-free-for-filipinos">eTravel &amp; visa</a>
+            <a href="#guides">DIY guides</a>
+          </div>
+        </div>
+        <Postcard />
+      </section>
+      <section className="w sec" id="areas">
+        <p className="ey">Choose a base</p>
+        <h2>One region, a little more time</h2>
+        <div className={s.grid}>
+          <article id="danang">
+            <img
+              loading="lazy"
+              src="/b/img/r-central.webp"
+              alt="Japanese Bridge in Hoi An"
+            />
+            <h3>Da Nang, Hoi An & Hue</h3>
+            <p>
+              Keep Da Nang as your base. Give Ba Na Hills its own day and save
+              Hoi An for a cooler evening. Add Hue for the imperial city and
+              coastal train ride.
+            </p>
+            <a href="/ph/da-nang-4d3n-itinerary">Four days in Da Nang →</a>
+            <a href="#central">See Central Vietnam tours</a>
+          </article>
+          <article id="phuquoc">
+            <img
+              loading="lazy"
+              src="/b/img/r-pq.webp"
+              alt="Islands off Phu Quoc"
+            />
+            <h3>Phu Quoc</h3>
+            <p>
+              For a honeymoon, leave a free day between the boat trip and your
+              flight. With children, compare time on the water with a land tour
+              before choosing.
+            </p>
+            <a href="#phu-quoc">Compare island trips →</a>
+            <a href="/ph/phu-quoc-free-travel">Phu Quoc guide</a>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-south.webp"
+              alt="Southern Vietnam"
+            />
+            <h3>Saigon & the coast</h3>
+            <p>
+              Pair Ho Chi Minh City with one beach stay. Pick Ho Tram for resort
+              time or Mui Ne for sand dunes. Check your airport code on your
+              ticket. Long Thanh is for planning only.
+            </p>
+            <div className={s.jump}>
+              {["Saigon", "Ho Tram", "Mui Ne", "Long Thanh"].map((n) => (
+                <a
+                  key={n}
+                  href={
+                    "https://" +
+                    n.toLowerCase().replace(" ", "") +
+                    ".govietstay.com/" +
+                    (n === "Long Thanh" ? "en" : "")
+                  }
+                >
+                  {n} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        </div>
+        <aside className="north">
+          <div>
+            <h3>Hanoi, Ha Long or a cruise call?</h3>
+            <p>
+              For a Hanoi stay, compare a Ha Long day trip with an overnight
+              cruise. Ask us to check the pier, transfer time and sailing date
+              before booking. For a shore excursion, share the ship, exact
+              terminal and all-aboard time. Phu My and Phuoc An are different
+              pickups.
+            </p>
+            <div className={s.jump}>
+              <a href="/en/cruise-port-shore-excursions">
+                Chan May, Tien Sa & other ports →
+              </a>
+              <a href={quote("Hanoi and Ha Long")}>Check northern options</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section className={s.dining} id="private">
+        <img
+          loading="lazy"
+          src="/b/img/gr-family.webp"
+          alt="Travelers on a GoVietStay outing"
+        />
+        <div>
+          <p className="ey">Make the day yours</p>
+          <h2>One van, different plans</h2>
+          <p>
+            Taking your parents and kids to Hoi An? Ask for a short walking
+            route, a shaded lunch stop and an easy pickup point. For friends
+            joining after lunch, agree on one meeting place and check the extra
+            stop with the driver.
+          </p>
+          <div className={s.jump}>
+            <a href="/ph/da-nang-family-travel">Family pace →</a>
+            <a href="/ph/da-nang-barkada-trip">Barkada budget →</a>
+            <a href="/ph/last-day-hoi-an-airport">Last day with bags →</a>
+          </div>
+        </div>
+      </section>
+      <div id="prices">
+        <div className="w">
+          <p className={s.note}>
+            Standard tours below use published VND prices. Selected Philippines
+            offers have separate conditions. Ask for the rate for your travel
+            date before comparing.
+          </p>
+          <div className={s.jump}>
+            {philippinesSeoPages
+              .filter((p) => p.priceKey)
+              .map((p) => (
+                <a key={p.slug} href={"/ph/" + p.slug + "#price"}>
+                  {offerLabels[p.priceKey!]} →
+                </a>
+              ))}
+          </div>
+        </div>
+        <Tours />
       </div>
-      <aside className={styles.answer}>
-        <small>START WITH 5 DETAILS</small><h2>No need to choose a tour yet.</h2>
-        {["Travel date","How many people","Kids / seniors?","Hotel or resort","What you actually enjoy"].map((x,i)=><div key={x}><b>0{i+1}</b><span>{x}</span></div>)}
-        <a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Send it on WhatsApp</a>
-        <p>No payment until the price and inclusions are confirmed.</p>
-      </aside>
-    </section>
-
-    <section className={styles.quick}>
-      <a href="/ph/vietnam-visa-free-for-filipinos"><small>VISA</small><b>21 days visa-free*</b><span>Official rule →</span></a>
-      <a href="/ph/manila-to-danang"><small>FLIGHT</small><b>Manila → Da Nang</b><span>Arrival plan →</span></a>
-      <a href="/ph/da-nang-family-travel"><small>FAMILY</small><b>Slow it down</b><span>Kids + parents →</span></a>
-      <a href="/ph/da-nang-barkada-trip"><small>BARKADA</small><b>Split a private van</b><span>Your own schedule →</span></a>
-    </section>
-
-    <section className={styles.section} id="danang">
-      <div className={styles.head}><div><p>01 · DA NANG / HOI AN</p><h2>What Filipino DIY travelers actually need after landing.</h2></div><span>Klook is excellent at instant booking. GoVietStay's job is different: flexible local support, private routing and somebody to message when weather, pickup or family plans change.</span></div>
-      <div className={styles.cards}>{featured.slice(0,3).map(slug=>{const p=bySlug(slug)!;const v=getPhilippinesVisual(p.slug,p.destination);return <a href={`/ph/${slug}`} key={slug}><div className={styles.photo}><img src={v.hero} alt={p.h1} loading="lazy"/><span>{p.destination}</span></div><div className={styles.body}><h3>{p.h1}</h3><p>{p.hook}</p><div><strong>{price(slug)}</strong><b>See details →</b></div></div></a>})}</div>
-    </section>
-
-    <section className={styles.priceZone} id="prices">
-      <div className={styles.priceIntro}><p>02 · PHILIPPINES LAUNCH RATES</p><h2>Competitive enough to get the click. Clear enough to keep the trust.</h2><span>Major OTAs set the benchmark, but we do not need fake ₱0 hooks. These are real selected-date 'from' rates. VND is the official booking currency; PHP is a live-market estimate captured when this pack was built.</span></div>
-      <div className={styles.priceGrid}>{featured.map(slug=>{const p=bySlug(slug)!;const x=p.priceKey?philippinesMarketConfig.prices[p.priceKey]:null;return <a href={`/ph/${slug}`} key={slug}><small>{p.destination}</small><h3>{p.h1}</h3><strong>{x?`From ₱${new Intl.NumberFormat("en-PH").format(x.approxPhp)}`:"Quote"}</strong><b>{x?`${new Intl.NumberFormat("vi-VN").format(x.fromVnd)} VND`:""}</b><span>Confirm date + inclusions →</span></a>})}</div>
-      <p className={styles.disclaimer}>{philippinesMarketConfig.priceDisclaimer}</p>
-    </section>
-
-    <section className={styles.privateZone} id="private">
-      <div className={styles.privatePhoto}><img src="/happy-travelers/02462467f09771c928865.jpg" alt="GoVietStay private family travel" loading="lazy"/></div>
-      <div className={styles.privateCopy}><p>03 · PRIVATE / FAMILY / BARKADA</p><h2>Private does not have to mean luxury. Sometimes it simply means nobody else controls your clock.</h2><div>{["Your group only","Flexible pickup","Kids & senior pace","Food/photo stops","No useless shopping stops"].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}</div><a href="/ph/da-nang-private-tour">Build a private day →</a></div>
-    </section>
-
-    <section className={styles.phu} id="phuquoc">
-      <div className={styles.phuText}><p>04 · PHU QUOC</p><h2>Resort first. Island days second.</h2><span>Phu Quoc is a separate market, not a side page under Da Nang. For Filipino families and couples, the strongest products are resort-based planning, 3 islands, 4 islands + Hon Thom, Safari, VinWonders and private transport.</span><div><a href="/ph/phu-quoc-free-travel">DIY guide</a><a href="/ph/phu-quoc-family-travel">Family</a><a href="/ph/phu-quoc-private-car">Private car</a></div></div>
-      <div className={styles.phuCards}>{featured.slice(3).concat(["sunset-town-phu-quoc"]).map(slug=>{const p=bySlug(slug)!;const v=getPhilippinesVisual(p.slug,p.destination);return <a href={`/ph/${slug}`} key={slug}><img src={v.hero} alt={p.h1} loading="lazy"/><div><small>{p.destination}</small><h3>{p.h1}</h3><b>{price(slug)}</b><span>View →</span></div></a>})}</div>
-    </section>
-
-    <section className={styles.why}>
-      <div className={styles.head}><div><p>05 · WHY DIRECT LOCAL?</p><h2>We are not trying to replace your favorite booking app.</h2></div></div>
-      <div className={styles.whyGrid}>
-        <div><b>01</b><h3>When plans change</h3><p>Weather, sea conditions, a delayed flight or a tired child are exactly when local support matters.</p></div>
-        <div><b>02</b><h3>Private that is actually private</h3><p>If the booking says private car/tour, you do not get random strangers added to that confirmed private component.</p></div>
-        <div><b>03</b><h3>Pricing you can compare</h3><p>VND official price + PHP estimate, with the actual inclusions confirmed before payment.</p></div>
-        <div><b>04</b><h3>Real trip photos</h3><p>We use real GoVietStay route and guest assets instead of creating a fake perfect holiday with AI.</p></div>
-      </div>
-    </section>
-
-    <section className={styles.guests}>
-      <div className={styles.head}><div><p>06 · REAL GUESTS</p><h2>See real trips before you buy another promise.</h2></div><span>The Philippines market should eventually build its own review flywheel: Google, Klook/Ctrip where relevant, Facebook/TikTok UGC and direct WhatsApp referrals.</span></div>
-      <div className={styles.guestStrip}>{philippinesGuestPhotos.map((src,i)=><figure key={src}><img src={src} alt={`GoVietStay guest ${i+1}`} loading="lazy"/></figure>)}</div>
-    </section>
-
-    <section className={styles.intent}>
-      <div className={styles.head}><div><p>07 · 30 SEARCH INTENTS</p><h2>Not another generic “things to do in Vietnam” blog.</h2></div><span>Each page answers one reason a Filipino DIY traveler would search, compare or ask before buying.</span></div>
-      <div className={styles.intentGrid}>{philippinesSeoPages.map(p=><a href={`/ph/${p.slug}`} key={p.slug}><small>{p.destination}</small><h3>{p.h1}</h3><p>{p.hook}</p><b>Open →</b></a>)}</div>
-    </section>
-
-    <section className={styles.final}><img src="/tour/cham-island/guest-pickup.jpg" alt="GoVietStay local pickup" loading="lazy"/><div><p>YOUR LOCAL TEAM IN VIETNAM</p><h2>Already booked the flight and hotel? Send the date, people and hotel. We can start from there.</h2><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">WhatsApp GoVietStay</a></div></section>
-    <div className={styles.mobile}><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">💬 WhatsApp</a><a href="/ph/ba-na-hills-private-flex">🔥 Da Nang</a><a href="/ph/phu-quoc-free-travel">🏝 Phu Quoc</a></div>
-  </main>
+      <Services />
+      <section className="w sec" id="guides">
+        <p className="ey">Build your own itinerary</p>
+        <h2>Vietnam guides for Filipino travelers</h2>
+        {groups.map((group) => (
+          <div key={group.title} className={styles.group}>
+            <h3>{group.title}</h3>
+            <div className={s.guides}>
+              {group.slugs.map((slug) => {
+                const guide = philippinesSeoPages.find((p) => p.slug === slug)!;
+                return (
+                  <a key={slug} href={"/ph/" + slug}>
+                    {guide.h1} →
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <h2>Questions from your group</h2>
+        {faq.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <div className={s.jump}>
+          <a href="/">GoVietStay main</a>
+          <a href="/travel">Global English guides</a>
+          <a href="/ph/vietnam-visa-free-for-filipinos">
+            Passport and entry guide
+          </a>
+        </div>
+      </section>
+      <RequestDialog />
+    </main>
+  );
 }
