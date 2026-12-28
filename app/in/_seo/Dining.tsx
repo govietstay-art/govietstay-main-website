@@ -57,7 +57,7 @@ export default function Dining({
 }: {
   choose: (value: string) => void;
 }) {
-  const [city, setCity] = useState("Da Nang"),
+  const [city, setCity] = useState(""),
     [need, setNeed] = useState("");
   const matches = places.filter(
     (p) => (!city || city === p.city) && p.style.toLowerCase().includes(need),
@@ -67,11 +67,17 @@ export default function Dining({
       <small>LOCAL DINING GUIDE · 28 DEC 2026</small>
       <h2>Where could we eat?</h2>
       <p>
-        Start in Da Nang or choose another stop. These are leads from the
-        venues’ own listings. A halal menu or meat supplier does not establish
-        that an entire kitchen is certified. Confirm the exact outlet, current
-        certificate, opening hours and group price before you go.
+        Browse the linked restaurant, food court and directory listings. A halal
+        menu or meat supplier does not establish that an entire kitchen is
+        certified. Confirm the exact outlet, current certificate, opening hours
+        and group price before you go.
       </p>
+      {!city && (
+        <p>
+          <strong>Staying in Ho Tram?</strong> Ask your resort kitchen for a
+          written menu and a backup meal before leaving the city.
+        </p>
+      )}
       <div className={d.filters}>
         <label>
           Destination
@@ -122,7 +128,7 @@ export default function Dining({
             <p>{p.note}</p>
             <div className={d.links}>
               <a href={p.source} target="_blank" rel="noopener noreferrer">
-                Venue site ↗
+                View listing ↗
               </a>
               <a
                 href={
