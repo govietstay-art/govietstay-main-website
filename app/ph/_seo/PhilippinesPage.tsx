@@ -83,10 +83,26 @@ export default function PhilippinesPage({
     dateModified: page.updated,
     author: { "@type": "Organization", name: "GoVietStay" },
   };
+  const faqs: [string, string][] =
+    page.slug === "vietnam-visa-free-for-filipinos"
+      ? [
+          ...page.faqs.filter(
+            ([question]) => question !== "Does this also cover Phu Quoc?",
+          ),
+          [
+            "Can Filipinos stay in Phu Quoc visa-free for 30 days?",
+            "Eligible travelers can stay up to 30 days on Phu Quoc only. Fly directly to Phu Quoc International Airport from abroad or remain in the international transit area at a Vietnamese international airport while connecting to the island. A mainland visit falls outside this exemption. The separate 21-day rule for ordinary Philippine passports does not add extra days. Confirm your route and entry requirements with your airline and Vietnamese immigration before booking.",
+          ],
+          [
+            "How much is the Philippine travel tax for an economy flight?",
+            "The full TIEZA travel tax is PHP 1,620 per economy passenger. Check your fare breakdown and receipt before paying separately so you don’t pay twice. Ask TIEZA whether you qualify for a reduced rate or exemption and what documents you need.",
+          ],
+        ]
+      : page.faqs;
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: page.faqs.map(([q, a]) => ({
+    mainEntity: faqs.map(([q, a]) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },
@@ -269,7 +285,7 @@ export default function PhilippinesPage({
               <p className="eyebrow">FAQ</p>
               <h2>Questions before paying</h2>
               <div className={s.faqs}>
-                {page.faqs.map(([q, a]) => (
+                {faqs.map(([q, a]) => (
                   <details key={q}>
                     <summary>
                       {q}

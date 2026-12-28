@@ -195,15 +195,26 @@ export default function TripNotes({ slug }: { slug: string }) {
           <p>
             For Filipino passengers, eTravel registration is free. Check the
             72-hour window before departure from the Philippines and again
-            before your return. Save the QR code. Review your fare receipt for
-            Philippine travel tax before paying separately. Check reduced rates
-            or exemptions with TIEZA.
+            before your return. Save the QR code.
+          </p>
+          <p className="caption">
+            Travel requirements checked Dec 28, 2026. Phu Quoc and TIEZA details
+            rechecked Dec 29, 2026.
           </p>
           <a
             className={s.action}
             href="https://etravel.gov.ph/frequently-asked-questions"
           >
             Official eTravel FAQ ↗
+          </a>
+          <a
+            className={s.action}
+            href="https://vietnam.travel/plan-your-trip/visa-requirements/"
+          >
+            Vietnam Tourism · Phu Quoc entry rules ↗
+          </a>
+          <a className={s.action} href="https://tieza.gov.ph/full-travel-tax/">
+            TIEZA full travel tax rates ↗
           </a>
           <a className={s.action} href="https://tieza.gov.ph/travel-tax/">
             TIEZA travel tax guide ↗
