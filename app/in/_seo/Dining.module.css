@@ -1,0 +1,158 @@
+.directory {
+  margin: 0 0 44px;
+  color: #143e32;
+  scroll-margin-top: 24px;
+}
+.directory h2 {
+  font:
+    700 clamp(28px, 3vw, 40px)/1.12 Georgia,
+    serif;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+.directory p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 8px 0 16px;
+}
+.directory small {
+  color: #86501d;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.filters,
+.context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.filters label,
+.context label {
+  font-size: 14px;
+  color: #194533;
+  font-weight: 700;
+  min-width: 0;
+}
+.filters select,
+.context select,
+.context input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: #143e32;
+  border: 1px solid #82a397;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 8px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+.card {
+  padding: 20px;
+  border: 1px solid #e2dccb;
+  background: #fffaf0;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.card:nth-child(even) {
+  background: #eef7f0;
+  border-color: #d2e7d9;
+}
+.card h3 {
+  font:
+    700 24px/1.2 Georgia,
+    serif;
+  margin: 8px 0;
+}
+.card p {
+  font-size: 15px;
+}
+.card .links {
+  margin-top: auto;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.directory a,
+.context a {
+  color: #075c42;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+.card button,
+.directory .choose {
+  color: white;
+  background: #10543e;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.note {
+  padding: 20px;
+  background: #f0f6ef;
+  border-radius: 18px;
+  margin: 18px 0;
+}
+.note summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.note p[lang] {
+  font-size: 18px;
+  color: #104632;
+  font-weight: 600;
+}
+.routes {
+  display: grid;
+  gap: 15px;
+  margin: 25px 0;
+}
+.routes a {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  text-decoration: none;
+  padding: 0;
+}
+.routes img {
+  object-fit: cover;
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
+}
+.routes span {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.routes b {
+  display: block;
+  font-size: 17px;
+}
+@media (max-width: 530px) {
+  .filters,
+  .context {
+    grid-template-columns: 1fr;
+  }
+  .routes img {
+    width: 64px;
+    height: 74px;
+  }
+}

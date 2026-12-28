@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import Dining from "./Dining";
+import d from "./Dining.module.css";
 import s from "./IndiaSeoGuidePage.module.css";
 
 const requests = [
@@ -32,6 +34,14 @@ const requests = [
 ];
 export default function MealPlanner() {
   const [counts, setCounts] = useState<Record<string, string>>({});
+  const [venue, setVenue] = useState("");
+  const [day, setDay] = useState("");
+  const [meal, setMeal] = useState("Lunch");
+  const [total, setTotal] = useState("");
+  const mismatch =
+    Boolean(total) &&
+    (Number(total) < 1 ||
+      Object.values(counts).some((n) => Number(n) > Number(total)));
   const lines = requests.flatMap(([label, question]) =>
     Number(counts[label]) > 0
       ? [`${label} (${counts[label]}): ${question}`]
@@ -39,51 +49,112 @@ export default function MealPlanner() {
   );
   const message = [
     "Hello from /in/danang-indian-food. Please check our meal options before booking.",
-    "Date … Tour or restaurant … Total guests … Meal time …",
+    `Date ${day || "…"} · ${meal} · Total guests ${total || "…"}`,
+    "Tour or restaurant: " + (venue || "…"),
+    "Please confirm the branch and timing. If a private car is needed, quote waiting time and any extra stop separately.",
     "Requests may overlap. Please confirm each separately.",
     ...lines,
     "Please send the menu, alternatives and any extra cost for the group before we pay a deposit.",
   ].join("\n");
   return (
-    <section id="meal-request" className={s.section}>
-      <h2>What does your group need?</h2>
-      <p>
-        Enter the number of guests for each request. Count the same guest twice
-        if they have two needs. You can review the message and add individual
-        details in WhatsApp before sending.
-      </p>
-      <div className={s.mealGrid}>
-        {requests.map(([label]) => (
-          <label key={label}>
-            {label}
+    <>
+      <Dining
+        choose={(value) => {
+          setVenue(value);
+          document.getElementById("meal-request")?.focus();
+        }}
+      />
+      <section
+        tabIndex={-1}
+        style={{ scrollMarginTop: 20 }}
+        id="meal-request"
+        className={s.section}
+      >
+        <h2>What does your group need?</h2>
+        <p>
+          Enter the number of guests for each request. Include a guest in every
+          category that applies to them. You can review the message and add
+          individual details in WhatsApp before sending.
+        </p>
+        <div className={d.context}>
+          <label style={{ gridColumn: "1 / -1" }}>
+            Tour or restaurant
             <input
-              type="text"
-              inputMode="numeric"
-              placeholder="0"
-              maxLength={3}
-              value={counts[label] ?? ""}
-              onChange={(e) =>
-                setCounts({
-                  ...counts,
-                  [label]: e.target.value.replace(/\D/g, ""),
-                })
-              }
+              name="venue"
+              placeholder="Choose above or enter your plan"
+              maxLength={145}
+              value={venue}
+              onChange={(e) => setVenue(e.target.value)}
             />
           </label>
-        ))}
-      </div>
-      {lines.length > 0 ? (
-        <a
-          className={s.mealLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          href={"https://wa.me/84937762607?text=" + encodeURIComponent(message)}
-        >
-          Review meal request in WhatsApp →
-        </a>
-      ) : (
-        <p>Enter a guest count to prepare your message.</p>
-      )}
-    </section>
+          <label>
+            Meal date
+            <input
+              type="date"
+              value={day}
+              onChange={(e) => setDay(e.target.value)}
+            />
+          </label>
+          <label>
+            Meal
+            <select value={meal} onChange={(e) => setMeal(e.target.value)}>
+              {["Breakfast", "Lunch", "Dinner", "Packed meal"].map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Total guests
+            <input
+              placeholder="Optional"
+              inputMode="numeric"
+              maxLength={3}
+              value={total}
+              onChange={(e) => setTotal(e.target.value.replace(/\D/g, ""))}
+            />
+          </label>
+          <a href="#restaurants">Choose a venue ↑</a>
+        </div>
+        <div className={s.mealGrid}>
+          {requests.map(([label]) => (
+            <label key={label}>
+              {label}
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="0"
+                maxLength={3}
+                value={counts[label] ?? ""}
+                onChange={(e) =>
+                  setCounts({
+                    ...counts,
+                    [label]: e.target.value.replace(/\D/g, ""),
+                  })
+                }
+              />
+            </label>
+          ))}
+        </div>
+        {mismatch ? (
+          <p role="alert">
+            Enter at least one guest. No single request can exceed the group
+            size.
+          </p>
+        ) : lines.length > 0 || venue.trim() ? (
+          <a
+            className={s.mealLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={
+              "https://wa.me/84937762607?text=" + encodeURIComponent(message)
+            }
+          >
+            Review meal request in WhatsApp →
+          </a>
+        ) : (
+          <p>Enter a guest count to prepare your message.</p>
+        )}
+      </section>
+    </>
   );
 }
