@@ -263,6 +263,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/ja/tours/hoi-an-memories",
       "/ja/tours/phu-quoc",
       "/ja/airport-transfer-charter",
+      "/ja/da-nang-last-day",
+      "/ja/da-nang-family-itinerary",
     ].map((path) => ({
       url: `${BASE_URL}${path}`,
       lastModified: new Date("2026-12-19T00:00:00.000Z"),
