@@ -1,13 +1,6 @@
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import { indiaSeoGuides } from "../../lib/indiaSeoGuides";
-import styles from "./IndiaHub.module.css";
-
-const WA =
-  "https://wa.me/84937762607?text=" +
-  encodeURIComponent(
-    "Hi GoVietStay. I am travelling from India to Da Nang. My travel dates / number of guests / hotel are:"
-  );
 
 export const metadata: Metadata = {
   title: "Da Nang Vietnam for Indian Travellers 2026–2027 | GoVietStay",
@@ -47,11 +40,11 @@ export const metadata: Metadata = {
     ],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
     googleBot: {
-      index: true,
-      follow: true,
+      index: process.env.VERCEL_ENV !== "preview",
+      follow: process.env.VERCEL_ENV !== "preview",
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
@@ -59,174 +52,217 @@ export const metadata: Metadata = {
   },
 };
 
-const tours = [
-  {
-    icon: "🌉",
-    tag: "ICONIC DA NANG",
-    title: "Ba Na Hills & Golden Bridge",
-    desc: "Cable car, Golden Bridge and mountain attractions. Best treated as one full day.",
-    note: "Family · Couple · Group",
-    href: "/in/ba-na-hills-golden-bridge",
-  },
-  {
-    icon: "🏮",
-    tag: "AFTERNOON → EVENING",
-    title: "Hoi An & Basket Boat",
-    desc: "Coconut Forest in the afternoon, Ancient Town and lantern atmosphere in the evening.",
-    note: "Family · Couple",
-    href: "/in/hoi-an-basket-boat",
-  },
-  {
-    icon: "🤿",
-    tag: "SEA DAY",
-    title: "Cham Island Snorkeling",
-    desc: "Speedboat, snorkeling and island time. Marine conditions should be checked before departure.",
-    note: "From 950,000 VND/adult",
-    href: "/in/cham-island-tour",
-  },
-  {
-    icon: "🚐",
-    tag: "EASY ARRIVAL",
-    title: "Da Nang Airport Transfer",
-    desc: "Share flight number, guests, luggage and hotel. Available separately from tour packages.",
-    note: "Da Nang · Hoi An",
-    href: "/in/danang-airport-transfer",
-  },
+import "../../components/b/home/BHome.css";
+import s from "./Hub.module.css";
+import Postcard from "./Postcard";
+import Tours, { quote } from "./Tours";
+import RequestDialog from "./RequestDialog";
+import Services from "./Services";
+const faq = [
+  [
+    "How should we plan a Diwali break with grandparents and children?",
+    "Start with your flight times. Leave arrival day free, choose one longer outing the next day and keep a rest morning before Hoi An. Send your exact holiday dates and room locations together so we can check pickup time, availability and supplements.",
+  ],
+  [
+    "Can friends split a private day between sightseeing and the beach?",
+    "Agree on one pickup and a meeting time for the drive back. Ask for a vehicle quote with each stop listed, then divide the confirmed total by the number sharing the car. Add individual tickets only for those going inside.",
+  ],
+  [
+    "Can my parents skip a long walk?",
+    "On a private day, ask for a shorter walking route, a seated lunch and a meeting point near the car. Tell us about stairs or wheelchair access before booking. A shared tour follows its own timetable.",
+  ],
+  [
+    "Can we arrange Jain, vegan or vegetarian meals?",
+    "Tell us what each guest avoids, including onion, garlic, root vegetables, egg, dairy or fish sauce. Mention allergies, shared utensils and spice preferences separately. Ask us to check with the kitchen before paying. If the buffet cannot meet your needs, plan a separate meal.",
+  ],
+  [
+    "Should we book a private car or a tour?",
+    "A car works well if you want to set your own stops. Add tickets, meals and a guide to the vehicle quote before comparing it with a tour for the same group. Ask about luggage space on airport days.",
+  ],
+  [
+    "Can we request a Hindi-speaking guide?",
+    "Yes. Share your dates and preferred language. Wait for written confirmation of availability, any supplement and the final total before a deposit.",
+  ],
 ];
-
-export default function IndiaHub() {
+export default function India() {
   return (
-    <main className={styles.page}>
-      <div className={styles.topStrip}>
-        🇮🇳 INDIA TRAVEL HUB <span>•</span> ENGLISH SUPPORT <span>•</span> DA NANG LOCAL TEAM
-      </div>
-
-      <header className={styles.nav}>
-        <a href="/in" className={styles.brand}>
-          <img src="/logo.png" alt="GoVietStay" />
-          <span><b>GoVietStay</b><small>INDIA TRAVEL HUB</small></span>
+    <main className={`gvsb ${s.hub}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map(([name, text]) => ({
+              "@type": "Question",
+              name,
+              acceptedAnswer: { "@type": "Answer", text },
+            })),
+          }),
+        }}
+      />
+      <header className="w top">
+        <a href="/in" className="brand">
+          <img
+            fetchPriority="low"
+            src="/b/img/logo.webp"
+            width="44"
+            height="44"
+            alt=""
+          />
+          <span>
+            GoVietStay<small>India · English</small>
+          </span>
         </a>
         <nav>
-          <a href="#guides">Travel guides</a>
-          <a href="#tours">Da Nang</a>
+          <a href="#areas">Where to go</a>
+          <a href="#tours">Tours</a>
+          <a href="#services">Tickets & cars</a>
+          <a href="#guides">Guides</a>
+        </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={quote("Vietnam")}>
+            WhatsApp
+          </a>
+        </div>
+      </header>
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2">
+            <span className="dot" />
+            From India · Local team in Da Nang
+          </p>
+          <h1 className="serif">
+            Vietnam at <br />
+            <i>your own pace</i>
+          </h1>
+          <p className={s.note}>
+            A lantern-lit evening in Hoi An, a morning above the clouds at Ba Na
+            Hills or a quiet beach day in Phu Quoc. Build a trip around the
+            people coming with you.
+          </p>
+          <div className="hcta2">
+            <a className="go" href={quote("a family or small group trip")}>
+              Plan a private trip →
+            </a>
+            <a className="go" href="#tours">
+              Compare tours
+            </a>
+          </div>
+          <div className={s.jump}>
+            <a href="#cars">Private cars</a>
+            <a href="#tickets">Tickets</a>
+            <a href="#guides">India guides</a>
+          </div>
+        </div>
+        <Postcard />
+      </section>
+      <section className="w sec" id="areas">
+        <p className="ey">Choose a base</p>
+        <h2>One region, a little more time</h2>
+        <div className={s.grid}>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-central.webp"
+              alt="Japanese Bridge in Hoi An"
+            />
+            <h3>Da Nang, Hoi An & Hue</h3>
+            <p>
+              Keep Da Nang as your base. Give Ba Na Hills its own day and save
+              Hoi An for a cooler evening. Add Hue for the imperial city and
+              coastal train ride.
+            </p>
+            <a href="/in/danang-itinerary-4-days">Four days in Da Nang →</a>
+            <a href="#central">See Central Vietnam tours</a>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-pq.webp"
+              alt="Islands off Phu Quoc"
+            />
+            <h3>Phu Quoc</h3>
+            <p>
+              For a honeymoon, leave a free day between the boat trip and your
+              flight. With children, compare time on the water with a land tour
+              before choosing.
+            </p>
+            <a href="#phu-quoc">Compare island trips →</a>
+            <a href="/tours/phu-quoc">Phu Quoc guide</a>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-south.webp"
+              alt="Southern Vietnam"
+            />
+            <h3>Saigon & the coast</h3>
+            <p>
+              Pair Ho Chi Minh City with one beach stay. Pick Ho Tram for resort
+              time or Mui Ne for sand dunes. Check your airport code on your
+              ticket. Long Thanh is for planning only.
+            </p>
+            <div className={s.jump}>
+              {["Saigon", "Ho Tram", "Mui Ne", "Long Thanh"].map((n) => (
+                <a
+                  key={n}
+                  href={
+                    "https://" +
+                    n.toLowerCase().replace(" ", "") +
+                    ".govietstay.com/" +
+                    (n === "Long Thanh" ? "en" : "")
+                  }
+                >
+                  {n} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        </div>
+        <aside className="north">
+          <div>
+            <h3>Hanoi, Ha Long or a cruise call?</h3>
+            <p>
+              Ask about northern routes by date. For a shore excursion, share
+              the ship, exact terminal and all-aboard time. Phu My and Phuoc An
+              are different pickups.
+            </p>
+            <div className={s.jump}>
+              <a href="/en/cruise-port-shore-excursions">
+                Chan May, Tien Sa & other ports →
+              </a>
+              <a href={quote("Hanoi and Ha Long")}>Check northern options</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <Tours />
+      <Services />
+      <section className="w sec" id="guides">
+        <p className="ey">Before you fly</p>
+        <h2>Travel guides for visitors from India</h2>
+        <div className={s.guides}>
+          {indiaSeoGuides.map((g) => (
+            <a key={g.slug} href={"/in/" + g.slug}>
+              {g.h1} →
+            </a>
+          ))}
+        </div>
+        <h2>Questions from your group</h2>
+        {faq.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <div className={s.jump}>
+          <a href="/">GoVietStay main</a>
           <a href="/ko">한국어</a>
           <a href="/ru">Русский</a>
-          <a className={styles.navCta} href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        </nav>
-      </header>
-
-      <section className={styles.hero}>
-        <div className={styles.heroShade} />
-        <div className={styles.heroInner}>
-          <div>
-            <p className={styles.eyebrow}>VIETNAM · MADE EASIER FOR INDIAN TRAVELLERS</p>
-            <h1>
-              Plan <span>Da Nang</span> around your family,
-              <br />not around a rigid package.
-            </h1>
-            <p className={styles.lead}>
-              Visa basics, Ba Na Hills, Hoi An, Cham Island, airport transfers,
-              honeymoon planning and vegetarian/Jain travel checks — built for
-              travellers coming from India.
-            </p>
-            <div className={styles.heroButtons}>
-              <a className={styles.primaryBtn} href={WA} target="_blank" rel="noopener noreferrer">
-                Send dates · guests · hotel
-              </a>
-              <a className={styles.ghostBtn} href="#guides">Read India travel guides</a>
-            </div>
-            <div className={styles.trust}>
-              <span>✓ Local Da Nang team</span>
-              <span>✓ English WhatsApp support</span>
-              <span>✓ Family · Couple · Group</span>
-              <span>✓ Clear inclusions before booking</span>
-            </div>
-          </div>
-
-          <aside className={styles.answerCard}>
-            <small>START HERE</small>
-            <h2>Four details are enough.</h2>
-            <div><b>1</b><span>Travel dates</span></div>
-            <div><b>2</b><span>Adults + children</span></div>
-            <div><b>3</b><span>Da Nang / Hoi An hotel</span></div>
-            <div><b>4</b><span>Food preferences if important</span></div>
-            <p>We check pickup, realistic timing and current tour conditions before you confirm.</p>
-          </aside>
         </div>
       </section>
-
-      <section className={styles.marketBar}>
-        <div><small>INDIA SEARCH INTENT</small><b>Family · Honeymoon · Group</b></div>
-        <div><small>CENTRAL VIETNAM BASE</small><b>Da Nang · Hoi An · Hue</b></div>
-        <div><small>LOCAL CONTACT</small><b>WhatsApp before & during trip</b></div>
-        <div><small>COUNTRY SEO</small><b>English for India · en-IN</b></div>
-      </section>
-
-      <section className={styles.section} id="tours">
-        <div className={styles.sectionHead}>
-          <div><p className={styles.eyebrowDark}>DA NANG ESSENTIALS</p><h2>Build the trip from strong anchor days.</h2></div>
-          <p>One major experience per day gives families and couples more useful free time than a checklist with too many transfers.</p>
-        </div>
-        <div className={styles.tourGrid}>
-          {tours.map((tour) => (
-            <a key={tour.href} href={tour.href} className={styles.tourCard}>
-              <div className={styles.cardTop}><span>{tour.icon}</span><small>{tour.tag}</small></div>
-              <h3>{tour.title}</h3>
-              <p>{tour.desc}</p>
-              <b>{tour.note}</b>
-              <strong>View practical guide →</strong>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.darkSection}>
-        <div className={styles.darkInner}>
-          <div>
-            <p className={styles.eyebrow}>WHY THIS HUB IS DIFFERENT</p>
-            <h2>Indian travel needs are not just a language translation.</h2>
-          </div>
-          <div className={styles.reasonGrid}>
-            <article><b>01</b><h3>Dietary clarity</h3><p>Vegetarian and strict Jain are not treated as the same request.</p></article>
-            <article><b>02</b><h3>Family pacing</h3><p>Children, parents, luggage and meal timing change the itinerary.</p></article>
-            <article><b>03</b><h3>Visa source discipline</h3><p>We point travellers to official Vietnam immigration information.</p></article>
-            <article><b>04</b><h3>Local operation checks</h3><p>Sea conditions, pickup and current inclusions are confirmed locally.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section} id="guides">
-        <div className={styles.sectionHead}>
-          <div><p className={styles.eyebrowDark}>INDIA → VIETNAM SEARCH GUIDES</p><h2>10 pages built around real travel decisions.</h2></div>
-          <p>Start with the exact question you are searching for, then move to related guides and local support when you are ready.</p>
-        </div>
-        <div className={styles.guideGrid}>
-          {indiaSeoGuides.map((guide, i) => (
-            <a href={`/in/${guide.slug}`} key={guide.slug} className={styles.guideCard}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <small>{guide.eyebrow}</small>
-              <h3>{guide.h1}</h3>
-              <p>{guide.description}</p>
-              <b>Read guide →</b>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.finalCta}>
-        <p>GOVIETSTAY · TRUSTED LOCAL SUPPORT</p>
-        <h2>You do not need a perfect itinerary before you message us.</h2>
-        <span>Dates + guests + hotel are enough to start.</span>
-        <a href={WA} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-      </section>
-
-      <footer className={styles.footer}>
-        <a href="/">GoVietStay Main</a>
-        <a href="/in">India Travel Hub</a>
-        <a href="/ko">Korean</a>
-        <a href="/ru">Russian</a>
-        <span>Da Nang · Hoi An · Hue · Phu Quoc</span>
-      </footer>
+      <RequestDialog />
     </main>
   );
 }

@@ -1,12 +1,18 @@
 import type { IndiaSeoGuide } from "../../../lib/indiaSeoGuides";
 import styles from "./IndiaSeoGuidePage.module.css";
 
-const WA =
-  "https://wa.me/84937762607?text=" +
-  encodeURIComponent(
-    "Hi GoVietStay. I am travelling from India to Da Nang. My travel dates / guests / hotel are:"
-  );
-
+const nextSteps:Record<string,[string,string,string,string]>={
+"vietnam-trip-from-india":["day-hoian","Covered bridge in Hoi An","areas","Choose your base"],
+"danang-tour-from-india":["pc-5","Imperial City in Hue","central","Compare day trips from Da Nang"],
+"danang-itinerary-4-days":["hero","Hoi An at dusk","cars","Plan a day with a driver"],
+"vietnam-visa-for-indians":["s-airport","Travellers at the airport","services","Plan local services after visa approval"],
+"danang-indian-food":["s-food","Travellers sharing a meal in Vietnam","guides","Check meal requests before booking"],
+"danang-honeymoon":["hero","Lanterns along the river in Hoi An","central","Find an evening in Hoi An"],
+"ba-na-hills-golden-bridge":["pc-2","Visitors on the Golden Bridge","tickets","Check gate tickets separately"],
+"hoi-an-basket-boat":["pc-4","Guests in a basket boat","central","Compare basket boat timings"],
+"cham-island-tour":["x-cham","Rocky shoreline at Cham Island","central","Check the speedboat itinerary"],
+"danang-airport-transfer":["s-airport","Group meeting at the airport","cars","Compare vehicle sizes"]
+}
 export default function IndiaSeoGuidePage({
   guide,
   related,
@@ -14,6 +20,8 @@ export default function IndiaSeoGuidePage({
   guide: IndiaSeoGuide;
   related: IndiaSeoGuide[];
 }) {
+const [image,alt,section,label]=nextSteps[guide.slug]
+const WA="https://wa.me/84937762607?text="+encodeURIComponent(`Hello from /in/${guide.slug}. I am travelling from India. Dates … Adults … Children and ages … Hotel … Meal or mobility needs … Please confirm availability and quote the full group cost.`)
   const canonical = `https://www.govietstay.com/in/${guide.slug}`;
 
   const articleSchema = {
@@ -93,8 +101,9 @@ export default function IndiaSeoGuidePage({
             </div>
           </div>
           <aside className={styles.answer}>
-            <small>30-SECOND ANSWER</small>
-            <p>{guide.summary}</p>
+            <img className={styles.photo} src={"/b/img/"+image+".webp"} alt={alt} fetchPriority="high"/>
+<small>30-SECOND ANSWER</small>
+            <p>{guide.summary}</p><a className={styles.action} href={"/in#"+section}>{label} →</a>
           </aside>
         </div>
       </section>
@@ -195,7 +204,7 @@ export default function IndiaSeoGuidePage({
 
       <section className={styles.final}>
         <p>GOVIETSTAY · DA NANG LOCAL TEAM</p>
-        <h2>Stop comparing generic packages.<br />Check what fits your actual trip.</h2>
+        <h2>What would work for your group?</h2>
         <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp GoVietStay</a>
       </section>
 
