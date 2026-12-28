@@ -98,7 +98,6 @@ const faq = [
 export default function Page() {
   return (
     <main lang="ja" className={`gvsb ${s.hub}`}>
-      <link rel="preload" as="image" href="/b/img/hero.webp" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -138,7 +137,7 @@ export default function Page() {
       />
       <header className="w top">
         <a className="brand" href="/ja">
-          <img src="/b/img/logo.webp" width="44" height="44" alt="" />
+          <img fetchPriority="low" src="/b/img/logo.webp" width="44" height="44" alt="" />
           <span>
             GoVietStay<small>ベトナム旅行ガイド</small>
           </span>
