@@ -1,45 +1,345 @@
-import type {PhilippinesSeoPage} from "../../../lib/philippinesSeoPages";
-import {philippinesMarketConfig} from "../../../lib/philippinesMarketConfig";
-import {getPhilippinesVisual} from "../../../lib/philippinesVisuals";
+import TripNotes from "./TripNotes";
+import "../../../components/b/BShared.css";
+import type { PhilippinesSeoPage } from "../../../lib/philippinesSeoPages";
+import { philippinesMarketConfig as market } from "../../../lib/philippinesMarketConfig";
+import s from "../../in/_seo/IndiaSeoGuidePage.module.css";
 import styles from "./PhilippinesPage.module.css";
 
-function PriceBox({page}:{page:PhilippinesSeoPage}){
-  if(!page.priceKey)return <div className={styles.quote}><small>GET A REAL QUOTE</small><h3>Send the date, people and hotel.</h3><p>We quote the actual vehicle/guide/ticket setup instead of pretending every private trip has one price.</p><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div>;
-  const p=philippinesMarketConfig.prices[page.priceKey]; if(!p)return null;
-  return <div className={styles.priceBox}><small>{p.label}</small><h3>From ₱{new Intl.NumberFormat("en-PH").format(p.approxPhp)}</h3><strong>{new Intl.NumberFormat("vi-VN").format(p.fromVnd)} VND</strong><p>{p.note}</p><em>{philippinesMarketConfig.priceDisclaimer}</em><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Confirm this rate on WhatsApp</a></div>
+function cover(slug: string) {
+  if (slug.includes("airport") || slug === "manila-to-danang")
+    return ["transfer", "Travelers and luggage beside a private vehicle"];
+  if (slug.includes("visa"))
+    return ["s-airport", "Travelers meeting at the airport"];
+  if (slug.includes("cham"))
+    return ["x-cham", "The rocky coast of Cham Island"];
+  if (slug.includes("ba-na"))
+    return ["gr-bana", "Golden Bridge at Ba Na Hills"];
+  if (slug.includes("coconut"))
+    return ["gr-basket", "Basket boat ride near Hoi An"];
+  if (slug.includes("hoi-an"))
+    return ["x-hoian", "Lantern boats on the river in Hoi An"];
+  if (slug.includes("hue")) return ["x-hue", "The Imperial City in Hue"];
+  if (slug.includes("food"))
+    return ["s-food", "Friends sharing a meal in Vietnam"];
+  if (slug.includes("4-islands"))
+    return ["x-4islands", "The cable car over the islands of Phu Quoc"];
+  if (slug.includes("3-islands"))
+    return ["pc-6", "Guests on a speedboat excursion"];
+  if (slug.includes("phu-quoc")) return ["r-pq", "Coastline of Phu Quoc"];
+  if (slug.includes("family"))
+    return ["gr-family", "A family taking a photo on a day out"];
+  if (slug.includes("couple")) return ["hero", "Lanterns at dusk in Hoi An"];
+  if (slug.includes("private-car"))
+    return ["haivan", "Coastal road through Hai Van Pass"];
+  if (slug.includes("barkada"))
+    return ["gr-sontra", "Friends visiting Son Tra"];
+  if (slug.includes("4d3n"))
+    return ["day-dragon", "Da Nang’s Dragon Bridge in the evening"];
+  return ["danang", "Da Nang riverfront after dark"];
 }
+export default function PhilippinesPage({
+  page,
+  related,
+}: {
+  page: PhilippinesSeoPage;
+  related: PhilippinesSeoPage[];
+}) {
+  const canonical = "https://www.govietstay.com/ph/" + page.slug;
+  const [image, alt] = cover(page.slug);
+  const pq = page.slug.includes("phu-quoc");
+  const privateLike =
+    page.type === "private" || /family|barkada|couple/.test(page.slug);
+  const rate = page.priceKey ? market.prices[page.priceKey] : null;
+  const from = rate
+    ? "From " + rate.fromVnd.toLocaleString("en-PH") + " VND"
+    : "";
 
-export default function PhilippinesPage({page,related}:{page:PhilippinesSeoPage;related:PhilippinesSeoPage[]}){
-  const visual=getPhilippinesVisual(page.slug,page.destination);
-  const canonical=`https://www.govietstay.com/ph/${page.slug}`;
-  const schema={"@context":"https://schema.org","@type":page.type==="guide"||page.type==="arrival"?"Article":"WebPage",headline:page.h1,description:page.desc,url:canonical,inLanguage:"en-PH",dateModified:page.updated,author:{"@type":"Organization",name:"GoVietStay"}};
-  const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:page.faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
-  const privateLike=page.type==="private"||page.slug.includes("family")||page.slug.includes("barkada");
-  return <main className={styles.page} lang="en-PH">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
-
-    <header className={styles.nav}><a href="/ph" className={styles.brand}><img src="/govietstay-logo.jpg" alt="GoVietStay"/><span><b>GoVietStay</b><small>PHILIPPINES → VIETNAM</small></span></a><nav><a href="/ph">PH home</a><a href="/ph/da-nang-free-travel">Da Nang</a><a href="/ph/phu-quoc-free-travel">Phu Quoc</a><a href="/ph/vietnam-visa-free-for-filipinos">Visa</a><a className={styles.cta} href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></header>
-
-    <section className={styles.hero}><img src={visual.hero} alt={page.h1} fetchPriority="high"/><div className={styles.shade}/><div className={styles.heroInner}><div><p>{page.destination} · FOR FILIPINO DIY TRAVELERS</p><h1>{page.h1}</h1><h2>{page.desc}</h2><blockquote>{page.hook}</blockquote><div className={styles.actions}><a href="#price">Price / conditions</a><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></div></div><aside><small>QUICK DECISION</small><h3>Confirm first. Pay second.</h3><p>We confirm date, people, children, hotel and inclusions before locking the booking.</p><div><span>Language</span><b>English support</b></div><div><span>Pricing</span><b>VND + PHP estimate</b></div><div><span>Private</span><b>Your own confirmed group</b></div></aside></div></section>
-
-    <section className={styles.gallery}>{visual.gallery.map((src,i)=><figure key={src}><img src={src} alt={`${visual.label} ${i+1}`} loading="lazy"/>{i===0?<figcaption>Real GoVietStay trip/guest assets</figcaption>:null}</figure>)}</section>
-    <section className={styles.scan}>{page.bullets.map((x,i)=><div key={x}><small>0{i+1}</small><b>{x}</b></div>)}</section>
-
-    {privateLike?<section className={styles.private}><div><img src="/happy-travelers/02462467f09771c928865.jpg" alt="GoVietStay private travel" loading="lazy"/></div><div><p>PRIVATE / FAMILY / BARKADA</p><h2>Your people. Your pace.</h2><span>Date · people · kids/seniors · hotel · what you enjoy · what you do not want</span><p>Private means no strangers are added to the confirmed private vehicle/tour component. Public attractions themselves are still public.</p><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Build it on WhatsApp</a></div></section>:null}
-
-    <div className={styles.layout}><article>
-      <section className={styles.story}><p>01 · WHY THIS PAGE EXISTS</p><h2>{page.h1}</h2><p>{page.desc}</p><blockquote>“{page.hook}”</blockquote></section>
-      <section className={styles.check}><p>02 · BEFORE YOU BOOK</p><h2>Three things worth checking</h2>{page.bullets.map(x=><div key={x}>✓ {x}</div>)}</section>
-      <section id="price" className={styles.priceSection}><p>03 · PRICE</p><PriceBox page={page}/></section>
-      {page.officialUrl?<section className={styles.official}><p>OFFICIAL SOURCE</p><h2>This page includes a rule or transport fact that can change.</h2><span>We link the source so you can verify it yourself before travel.</span><a href={page.officialUrl} target="_blank" rel="noreferrer">Open official/source page ↗</a></section>:null}
-      <section className={styles.local}><div><p>04 · WHY LOCAL SUPPORT?</p><h2>Booking apps are great until the trip changes.</h2><span>Weather, sea conditions, flight delays, tired children and last-minute schedule changes are where a local team becomes useful.</span><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">Ask GoVietStay</a></div><img src={visual.gallery[0]} alt={visual.label} loading="lazy"/></section>
-      <section className={styles.faq}><p>05 · FAQ</p><h2>Questions people ask before paying</h2>{page.faqs.map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</section>
-    </article>
-    <aside><div className={styles.sticky}><img src={visual.gallery[1]} alt={visual.label} loading="lazy"/><small>FILIPINO DIY TRAVELER?</small><h3>Already have flights + hotel?</h3><p>Send date, people and hotel. That is enough to start.</p><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href="/ph/vietnam-visa-free-for-filipinos">Visa-free 21 days →</a><a href="/ph">PH travel hub →</a></div></aside>
+  const wa =
+    market.whatsapp +
+    "?text=" +
+    encodeURIComponent(
+      [
+        "Hello from /ph/" + page.slug + ". Please check " + page.h1 + ".",
+        rate
+          ? "Philippines offer: " +
+            from +
+            ". Please confirm whether this applies per person, vehicle or group for our dates."
+          : "Please quote our itinerary.",
+        "Date and local time … Hotel … Adults … Children (ages and heights) …",
+        page.type === "transfer"
+          ? "Flight number … Bags … Pickup and drop-off …"
+          : "Private or shared … Meal and mobility needs …",
+        "Please confirm the group total in VND, inclusions, extra fees and cancellation terms before payment.",
+      ].join("\n"),
+    );
+  const schema = {
+    "@context": "https://schema.org",
+    "@type":
+      page.type === "guide" || page.type === "arrival" ? "Article" : "WebPage",
+    headline: page.h1,
+    description: page.desc,
+    url: canonical,
+    inLanguage: "en-PH",
+    dateModified: page.updated,
+    author: { "@type": "Organization", name: "GoVietStay" },
+  };
+  const faqs: [string, string][] =
+    page.slug === "vietnam-visa-free-for-filipinos"
+      ? [
+          ...page.faqs.filter(
+            ([question]) => question !== "Does this also cover Phu Quoc?",
+          ),
+          [
+            "Can Filipinos stay in Phu Quoc visa-free for 30 days?",
+            "Eligible travelers can stay up to 30 days on Phu Quoc only. Fly directly to Phu Quoc International Airport from abroad or remain in the international transit area at a Vietnamese international airport while connecting to the island. A mainland visit falls outside this exemption. The separate 21-day rule for ordinary Philippine passports does not add extra days. Confirm your route and entry requirements with your airline and Vietnamese immigration before booking.",
+          ],
+          [
+            "How much is the Philippine travel tax for an economy flight?",
+            "The full TIEZA travel tax is PHP 1,620 per economy passenger. Check your fare breakdown and receipt before paying separately so you don’t pay twice. Ask TIEZA whether you qualify for a reduced rate or exemption and what documents you need.",
+          ],
+        ]
+      : page.faqs;
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+  const trail = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["Home", "/"],
+      ["Philippines", "/ph"],
+      [page.h1, "/ph/" + page.slug],
+    ].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: "https://www.govietstay.com" + path,
+    })),
+  };
+  return (
+    <div className={`gvsb ${s.page}`}>
+      {[schema, faq, trail].map((data) => (
+        <script
+          key={data["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+      ))}
+      <header className="w top">
+        <a className="brand" href="/ph">
+          <img
+            src="/b/img/logo.webp"
+            alt=""
+            width="44"
+            height="44"
+            fetchPriority="low"
+          />
+          <span>
+            GoVietStay<small>Philippines · English</small>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <a href="/ph">PH home</a>
+          <a href="/ph/da-nang-free-travel">Da Nang</a>
+          <a href="/ph/phu-quoc-free-travel">Phu Quoc</a>
+          <a href="/ph/vietnam-visa-free-for-filipinos">Visa</a>
+          <a href="/ph#guides">Guides</a>
+        </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={wa}>
+            WhatsApp
+          </a>
+        </div>
+      </header>
+      <nav className="crumbs wrap" aria-label="Breadcrumb">
+        <a href="/">Home</a> › <a href="/ph">Philippines</a> ›{" "}
+        <span aria-current="page">{page.title.split(" |")[0]}</span>
+      </nav>
+      <main>
+        <div className="wrap">
+          <header className="pagehead" style={{ paddingInline: 0 }}>
+            <p className="eyebrow">{page.destination} · DIY travel</p>
+            <h1>{page.h1}</h1>
+            <p className="answer">{page.desc}</p>
+            <div className={s.chips}>
+              <span>For Filipino travelers</span>
+              <span>{page.destination}</span>
+              <span>Local team in Da Nang</span>
+            </div>
+            <p className="caption" style={{ marginTop: 16 }}>
+              Updated {page.updated}
+            </p>
+            <div className={s.actions}>
+              <a className="go" href="#price">
+                {rate ? "Check the PH rate" : "Request a group quote"} →
+              </a>
+              <a className="go" href={pq ? "/ph#phu-quoc" : "/ph#central"}>
+                Compare standard tours →
+              </a>
+            </div>
+          </header>
+        </div>
+        <div className={`wrap ${s.photo}`}>
+          <img
+            src={"/b/img/" + image + ".webp"}
+            alt={alt}
+            fetchPriority="high"
+          />
+        </div>
+        <div className={`wrap withaside ${s.layout}`}>
+          <article>
+            <p className={s.intro}>{page.hook}</p>
+            <section className={s.check}>
+              <h2 className="title">Before you book</h2>
+              <ul className={styles.points}>
+                {page.bullets.map((x) => (
+                  <li key={x}>
+                    {x.startsWith("Trial ")
+                      ? "Confirm the dates and package covered by the starting rate before you compare quotes."
+                      : x}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <TripNotes slug={page.slug} />
+            {page.officialUrl && (
+              <section className={s.official}>
+                <h2 className="title">Check before you fly</h2>
+                <p>
+                  Confirm current requirements with the authorities and your
+                  airline for your exact passport and itinerary. A published
+                  route does not confirm a flight on your date.
+                </p>
+                <a
+                  href={
+                    page.slug === "vietnam-visa-free-for-filipinos"
+                      ? "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html"
+                      : page.officialUrl
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open the official source ↗
+                </a>
+              </section>
+            )}
+            <section className={s.part} id="price">
+              <p className="eyebrow">
+                {rate
+                  ? "Philippines offer · selected dates"
+                  : "Plan with the local team"}
+              </p>
+              <h2 className="title">
+                {rate ? from : "What will your group pay?"}
+              </h2>
+              {rate && (
+                <>
+                  <p>
+                    About ₱{rate.approxPhp.toLocaleString("en-PH")} at the{" "}
+                    {market.fx.label.match(/\d{4}-\d{2}-\d{2}/)?.[0]} exchange
+                    rate. This historical estimate is for comparison only.
+                    Payment is in VND.
+                  </p>
+                  <p>
+                    This starting rate depends on date, party size and package.
+                    Standard tours and private upgrades have separate prices.
+                    Confirm the pricing unit (per person, vehicle or group),
+                    inclusions and eligibility before using this rate in your
+                    budget.
+                  </p>
+                </>
+              )}
+              <p>
+                Send your dates, hotel and headcount, including children’s ages
+                and heights. Ask for the full cost in VND with pickup, tickets
+                and meals listed separately. Confirm any waiting time, holiday
+                charges and cancellation terms before paying.
+              </p>
+              <a className={s.action} href={wa}>
+                Check availability on WhatsApp →
+              </a>
+            </section>
+            <section className={s.part}>
+              <h2 className="title">
+                {privateLike ? "A private day at your pace" : "If plans change"}
+              </h2>
+              <p>
+                {privateLike
+                  ? "Only your party joins the confirmed private vehicle or tour component. Attractions are open to the public. Ask about walking distances, meal stops and a flexible return time before settling on the route."
+                  : "If weather, sea conditions or flight delays affect your plans, send the local team your booking details and ask what can be moved. Check any additional cost before agreeing to a change."}
+              </p>
+              <a
+                className={s.action}
+                href={pq ? "/ph/phu-quoc-private-car" : "/ph#cars"}
+              >
+                Plan your ride →
+              </a>
+            </section>
+            <section className={s.section}>
+              <p className="eyebrow">FAQ</p>
+              <h2>Questions before paying</h2>
+              <div className={s.faqs}>
+                {faqs.map(([q, a]) => (
+                  <details key={q}>
+                    <summary>
+                      {q}
+                      <span>＋</span>
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </article>
+          <aside className={`aside ${s.sticky}`}>
+            <p className="eyebrow">Local support</p>
+            <h3>Flights and hotel sorted?</h3>
+            <p>
+              Share what you’ve already booked so we can check just the missing
+              parts.
+            </p>
+            <a className={s.whatsapp} href={wa}>
+              Ask on WhatsApp
+            </a>
+            <a className={s.action} href="/ph#tickets">
+              Attraction tickets
+            </a>
+            <a className={s.action} href="/esim">
+              Vietnam eSIM
+            </a>
+            <a className={s.action} href="/social">
+              Official channels
+            </a>
+          </aside>
+        </div>
+        <section className={s.related}>
+          <div className={s.relatedHead}>
+            <p className="eyebrow">Next steps</p>
+            <h2>Plan the rest of your trip</h2>
+          </div>
+          <div className={s.relatedGrid}>
+            {related.map((r) => (
+              <a key={r.slug} href={"/ph/" + r.slug}>
+                <small>{r.destination}</small>
+                <strong>{r.h1}</strong>
+                <span>Read guide →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer className={s.footer}>
+        <a href="/ph">Philippines home</a>
+        <a href="/ph/ba-na-hills-private-flex">Ba Na Hills</a>
+        <a href="/ph/phu-quoc-free-travel">Phu Quoc</a>
+        <a href="/ph#guides">All guides</a>
+      </footer>
     </div>
-
-    <section className={styles.related}><p>YOU MAY ALSO NEED</p><h2>Related pages</h2><div>{related.map(x=>{const v=getPhilippinesVisual(x.slug,x.destination);return <a href={`/ph/${x.slug}`} key={x.slug}><img src={v.hero} alt={x.h1} loading="lazy"/><div><small>{x.destination}</small><b>{x.h1}</b><span>Open →</span></div></a>})}</div></section>
-    <div className={styles.mobile}><a href={philippinesMarketConfig.whatsapp} target="_blank" rel="noreferrer">💬 WhatsApp</a><a href="/ph/ba-na-hills-private-flex">🔥 Da Nang</a><a href="/ph/phu-quoc-free-travel">🏝 Phu Quoc</a></div>
-  </main>
+  );
 }
