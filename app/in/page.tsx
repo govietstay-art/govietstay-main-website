@@ -156,6 +156,7 @@ export default function India() {
           <div className={s.jump}>
             <a href="#cars">Private cars</a>
             <a href="#tickets">Tickets</a>
+            <a href="/in/danang-indian-food">Halal, Jain & vegetarian food</a>
             <a href="#guides">India guides</a>
           </div>
         </div>
@@ -240,6 +241,29 @@ export default function India() {
             </div>
           </div>
         </aside>
+      </section>
+      <section className={s.dining}>
+        <img
+          loading="lazy"
+          src="/b/img/s-food.webp"
+          alt="Travellers sharing a meal in Vietnam"
+        />
+        <div>
+          <p className="ey">Eating together in Da Nang</p>
+          <h2>One table, different needs</h2>
+          <p>
+            Does someone need a halal-certified kitchen, a Jain meal or a
+            pure-veg restaurant? Check the menu and preparation before
+            committing to a buffet or island lunch. A pork-free dish alone does
+            not confirm halal status.
+          </p>
+          <div className={s.jump}>
+            <a href="/in/danang-indian-food">Read the food guide →</a>
+            <a href="/in/danang-indian-food#meal-request">
+              Plan meals for your group →
+            </a>
+          </div>
+        </div>
       </section>
       <Tours />
       <Services />

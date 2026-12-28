@@ -60,3 +60,7 @@
 .photo {display:block; width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;margin-bottom:18px}
 .action {display:block;padding:14px 0;color:#086b50;font-weight:700}
 .page .footer {padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.mealGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px;margin:18px 0}
+.mealGrid label{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#edf6ef;padding:10px 14px;border-radius:14px;font-size:16px;font-weight:600}
+.mealGrid input{width:62px;min-height:44px;background:white;border:1px solid #79968a;border-radius:10px;text-align:center;font-size:16px}
+.page .mealLink{display:inline-block;background:#086b50;color:white;padding:14px 20px;border-radius:18px;font-weight:700}

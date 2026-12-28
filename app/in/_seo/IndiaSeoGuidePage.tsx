@@ -1,3 +1,4 @@
+import MealPlanner from "./MealPlanner";
 import type { IndiaSeoGuide } from "../../../lib/indiaSeoGuides";
 import styles from "./IndiaSeoGuidePage.module.css";
 
@@ -113,7 +114,7 @@ const WA="https://wa.me/84937762607?text="+encodeURIComponent(`Hello from /in/${
           <aside className={styles.answer}>
             <img className={styles.photo} src={"/b/img/"+image+".webp"} alt={alt} fetchPriority="high"/>
 <small>30-SECOND ANSWER</small>
-            <p>{guide.summary}</p><a className={styles.action} href={"/in#"+section}>{label} →</a>
+            <p>{guide.summary}</p><a className={styles.action} href={guide.slug==="danang-indian-food"?"#meal-request":"/in#"+section}>{label} →</a>
           </aside>
         </div>
       </section>
@@ -131,6 +132,7 @@ const WA="https://wa.me/84937762607?text="+encodeURIComponent(`Hello from /in/${
             Confirm the current condition before making a non-refundable booking.
           </div>
 
+          {guide.slug === "danang-indian-food" && <MealPlanner />}
           {guide.sections.map((section) => (
             <section key={section.title} className={styles.section}>
               <h2>{section.title}</h2>

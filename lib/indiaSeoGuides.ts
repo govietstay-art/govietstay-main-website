@@ -405,58 +405,74 @@ export const indiaSeoGuides: IndiaSeoGuide[] = [
   {
     "slug": "danang-indian-food",
     "title": "Indian and Vegetarian Food in Da Nang | GoVietStay",
-    "h1": "Indian food in Da Nang: plan strict dietary needs before the tour starts",
+    "h1": "Indian food in Da Nang: halal, Jain and vegetarian meals",
     "description": "A practical guide for Indian travellers looking for Indian food, vegetarian and Jain-friendly planning in Da Nang, including tour meals and what to confirm in advance.",
     "keywords": [
       "Indian food in Da Nang",
+      "halal food in Da Nang",
       "Da Nang Indian restaurant",
       "vegetarian food Da Nang",
       "Jain food Da Nang",
       "Indian vegetarian Da Nang",
       "Da Nang food Indian travellers"
     ],
-    "eyebrow": "INDIAN FOOD · VEGETARIAN · JAIN PLANNING",
-    "summary": "Indian and vegetarian dining can be found in Da Nang, but strict Jain requirements are different from general vegetarian food. For tours, communicate dietary rules before confirmation because buffet and island meal options vary by operator and day.",
+    "eyebrow": "DA NANG · FOOD & TOUR MEALS",
+    "summary": "For a halal meal in Da Nang, check the exact restaurant branch and kitchen before booking. For Jain, vegan or pure-veg meals, ask what goes into the stock, sauces and cooking oil. Send separate requests for each guest, especially on a fixed-menu tour.",
     "quick": [
-      "Vegetarian ≠ strict Jain",
-      "State no onion/garlic if required",
-      "Confirm tour meals in advance",
-      "Keep a backup snack for long days"
+      "Check the exact outlet",
+      "Ask about shared fryers",
+      "Confirm the buffet menu",
+      "Agree on a backup meal"
     ],
     "sections": [
       {
-        "title": "1. Explain the dietary rule, not only the label",
+        "title": "1. How to check halal food in Da Nang",
         "body": [
-          "The word vegetarian can mean different things in different kitchens. If you avoid eggs, fish sauce, onion, garlic or root vegetables, list those requirements clearly instead of only saying vegetarian.",
-          "For strict Jain food, ask the restaurant or operator to explicitly confirm what can be prepared. Availability can vary by kitchen capacity and time of day."
+          "A restaurant serving Indian food may have several kitchens or branches. If you need a certified restaurant, ask for a current certificate and check the address, expiry date and what it covers. A certificate for a meat supplier alone does not establish that the whole restaurant is certified.",
+          "Ask about lard, stock, marinades and alcohol used in cooking. If it matters to you, check whether alcohol is served on site and whether grills, oil or utensils are shared. A no-pork menu leaves these questions open.",
+          "A useful question in Vietnamese is “Chi nhánh này có chứng nhận Halal còn hiệu lực không? Cho tôi xem được không?” This means “Does this branch have a valid halal certificate? May I see it?”"
         ]
       },
       {
-        "title": "2. Tour meals need earlier planning than city meals",
+        "title": "2. A meal for six in Hoi An",
+        "body": [
+          "Imagine two guests need halal meals, one needs a Jain meal and a child prefers mild food. Ask for the menu before leaving Da Nang. Check the kitchen and ingredients for each guest and request chilli on the side for the child. Agree on a meal time before the lantern walk.",
+          "If one restaurant cannot meet every request, ask about nearby alternatives and arrange a meeting point. For a private car, check whether waiting time or an extra stop changes the group price."
+        ]
+      },
+      {
+        "title": "3. Pure-veg, vegan and Jain meals",
+        "body": [
+          "If you need a fully vegetarian kitchen, ask whether meat or fish is prepared on site. For vegan dishes, check dairy, ghee, eggs, honey, fish sauce and broth. For Jain meals, specify which root vegetables, onion and garlic to leave out, along with any timing requirements.",
+          "For a food allergy, name the allergen separately and ask the kitchen about cross-contact, including shared serving spoons. If staff cannot confirm safe preparation, choose another option."
+        ]
+      },
+      {
+        "title": "4. Tour meals need earlier planning than city meals",
         "body": [
           "Ba Na Hills buffets, Cham Island lunches and fixed group-tour meals may have limited customisation. Send dietary needs before booking so the operator can check what is realistic.",
           "If the meal cannot meet a strict requirement, it is better to know in advance and plan an alternative rather than discover it after reaching the attraction."
         ]
       },
       {
-        "title": "3. Families should keep one simple backup",
+        "title": "5. Families should keep one simple backup",
         "body": [
           "Children and older travellers may not want to experiment with local food every meal. Carrying familiar snacks on long activity days can make the trip much easier, especially when travel times are extended by traffic.",
           "Keep water and light snacks with you, while respecting attraction rules about outside food."
         ]
       },
       {
-        "title": "4. Indian food is useful, but local food can still be explored safely",
+        "title": "6. Ask about Vietnamese dishes",
         "body": [
           "Travellers who want to try Vietnamese food can start with dishes whose ingredients are easy to understand and ask about meat stock, fish sauce or egg if those ingredients matter to you.",
           "Translation apps can help, but for strict dietary restrictions written instructions are more reliable than verbal assumptions."
         ]
       },
       {
-        "title": "5. Send food preferences with your travel enquiry",
+        "title": "7. Send food preferences with your travel enquiry",
         "body": [
           "When contacting GoVietStay, add the dietary requirement to the same message as dates, guests and hotel. That allows the team to flag the requirement when checking tours.",
-          "GoVietStay will confirm what the specific tour or meal provider can support; it should not be assumed that every venue offers Jain or Indian meals."
+          "Wait for the provider to confirm the menu and charges in writing before paying a deposit. A meal request alone does not guarantee availability."
         ]
       }
     ],
@@ -469,6 +485,10 @@ export const indiaSeoGuides: IndiaSeoGuide[] = [
       "Children's food needs"
     ],
     "faqs": [
+      {
+        "q": "Does a pork-free buffet at Ba Na Hills mean the meal is halal?",
+        "a": "No. Ask which outlet serves your meal, what certification covers it and whether the food is prepared and served separately. Check whether an alternative is available and what it costs before booking."
+      },
       {
         "q": "Can I find Indian food in Da Nang?",
         "a": "Yes, Indian dining options exist, but restaurant availability and opening times change. Check current listings close to your visit."
@@ -491,8 +511,8 @@ export const indiaSeoGuides: IndiaSeoGuide[] = [
       "danang-itinerary-4-days",
       "cham-island-tour"
     ],
-    "primaryHref": "/in",
-    "primaryLabel": "Ask about your Da Nang itinerary"
+    "primaryHref": "/in#central",
+    "primaryLabel": "Compare Da Nang tour itineraries"
   },
   {
     "slug": "danang-honeymoon",
@@ -956,7 +976,7 @@ export const indiaSeoGuides: IndiaSeoGuide[] = [
   }
 ].map((guide) => ({
   ...guide,
-  updated: "2026-08-26",
+  updated: guide.slug === "danang-indian-food" ? "2026-12-28" : "2026-08-26",
 }));
 
 export function getIndiaSeoGuide(slug: string) {

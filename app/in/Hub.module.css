@@ -195,3 +195,29 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+.dining {
+  margin: 24px auto;
+  width: min(90%, 1120px);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  background: #f4ead7;
+  border-radius: 26px;
+  overflow: hidden;
+  align-items: stretch;
+}
+.dining img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dining > div {
+  padding: clamp(20px, 4vw, 44px);
+}
+@media (max-width: 740px) {
+  .dining {
+    grid-template-columns: 1fr;
+  }
+  .dining img {
+    height: 200px;
+  }
+}
