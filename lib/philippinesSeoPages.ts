@@ -1063,6 +1063,41 @@ export const philippinesSeoPages: PhilippinesSeoPage[] = [
     ],
     "officialUrl": null,
     "updated": "2026-08-27"
+  },
+  {
+    "slug": "vietnam-shopping-pasalubong-guide",
+    "type": "guide",
+    "destination": "Da Nang & Phu Quoc",
+    "priceKey": null,
+    "title": "Vietnam Pasalubong Guide | Da Nang & Phu Quoc Shopping",
+    "h1": "Where to buy pasalubong in Da Nang and Phu Quoc",
+    "desc": "For coffee and snacks to share, start at Lotte Mart in Da Nang or KingKong Mart in Phu Quoc. For a personal gift, try Han Market or the Phu Quoc Night Market.",
+    "hook": "Start with names, not a shopping cart. Count your officemates, set aside a little extra for family and weigh your bag before the last grocery run.",
+    "bullets": [
+      "For officemates, count individually wrapped servings. A box of 12 sachets makes six gifts if you give two per person.",
+      "For a coffee lover, pair a reusable Vietnamese phin filter with a handwritten brewing tip. Check which grind they use at home.",
+      "For your barkada, pick a print or a small fabric pouch in a different colour for each friend. A flat gift travels well in a carry-on."
+    ],
+    "faqs": [
+      [
+        "Lotte Mart or Han Market for pasalubong?",
+        "Choose Lotte Mart to compare shelf prices and pack sizes. At Han Market, compare two stalls for the same size and material. Ask for the total in VND before agreeing to a bundle."
+      ],
+      [
+        "Can I bring Vietnamese coffee back to the Philippines?",
+        "Check the exact product before buying. Instant mixes, roasted coffee and raw beans may have different requirements. Keep the ingredients and receipt, check Philippine quarantine rules and declare food as required. Sealed packaging alone does not guarantee clearance."
+      ],
+      [
+        "How much should I set aside for ten people?",
+        "If you choose a limit of ₱150 per person, ten gifts give you a ₱1,500 cap. Reserve money for transport and any extra baggage separately. This is a budgeting example, not a store price."
+      ],
+      [
+        "Can we stop to shop on the way to the airport?",
+        "Ask for a quote that includes the stop and waiting time. Share your flight, bags and pickup point. If time is tight, shop the evening before and keep the airport ride direct."
+      ]
+    ],
+    "officialUrl": null,
+    "updated": "2026-12-29"
   }
 ];
 
