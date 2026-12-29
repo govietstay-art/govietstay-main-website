@@ -1,3 +1,4 @@
+import { mn } from "./terms";
 import { NORTH_TOURS } from "../../lib/northTours";
 import s from "../in/Hub.module.css";
 import { quote } from "./Tours";
@@ -60,7 +61,7 @@ export default function North() {
                     <p>{desc}</p>
                     {t.prices.map((p) => (
                       <p key={p.label}>
-                        {p.label} · {p.vnd.toLocaleString("en-US")} VND /{" "}
+                        {mn(p.label)} · {p.vnd.toLocaleString("en-US")} VND /{" "}
                         {p.unit === "per adult" ? "том хүн" : "нэг талын машин"}
                       </p>
                     ))}

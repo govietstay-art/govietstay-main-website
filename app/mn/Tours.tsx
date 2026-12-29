@@ -1,3 +1,4 @@
+import { mn } from "./terms";
 import programs from "./programs.json";
 import { EN_TOURS } from "../../lib/enTourCatalog";
 import { tours } from "../../lib/homeTours";
@@ -23,7 +24,7 @@ export default function Tours() {
       <div className={s.lists}>
         {(["central", "phu-quoc"] as const).map((region) => (
           <div key={region} id={region}>
-            <h3>{region === "central" ? "Дананг, Хой Ан, Хюэ" : "Phu Quoc"}</h3>
+            <h3>{region === "central" ? "Дананг, Хой Ан, Хюэ" : "Фукуок"}</h3>
             {EN_TOURS.filter((t) => t.region === region).map((t) => {
               const local = tours.find((x) => x.title === t.name);
               const island =
@@ -48,7 +49,7 @@ export default function Tours() {
                     />
                     {title}
                     <small>
-                      {format} · {local?.duration ?? island.time}
+                      {format} · {mn(local?.duration ?? island.time)}
                     </small>
                     <strong>
                       {t.mode === "quote"
@@ -62,7 +63,8 @@ export default function Tours() {
                     {t.mode === "estimate" &&
                       t.options.map((o) => (
                         <p key={o.id}>
-                          <b>{o.label}</b> · Том хүн {money(o.adult)} · Хүүхэд{" "}
+                          <b>{mn(o.label)}</b> · Том хүн {money(o.adult)} ·
+                          Хүүхэд{" "}
                           {o.child && !o.childByQuote
                             ? money(o.child)
                             : "лавлана"}
@@ -85,23 +87,26 @@ export default function Tours() {
                       ))}
                     </ol>
                     <p>
-                      <b>Багтсан зүйлс (англи)</b> ·{" "}
-                      {(local?.included ?? island.includesEn).join(" · ")}
+                      <b>Багтсан зүйлс</b> ·{" "}
+                      {(local?.included ?? island.includesEn)
+                        .map(mn)
+                        .join(" · ")}
                     </p>
                     {local ? (
                       <>
                         <p>
-                          <b>Багтаагүй зүйлс (англи)</b> ·{" "}
-                          {local.notIncluded.join(" · ")}
+                          <b>Багтаагүй зүйлс</b> ·{" "}
+                          {local.notIncluded.map(mn).join(" · ")}
                         </p>
                         <p>
                           {local.childPolicy
                             .filter((x) => !x.includes("VND"))
+                            .map(mn)
                             .join(" ")}
                         </p>
                       </>
                     ) : (
-                      <p>{island.noteEn}</p>
+                      <p>{mn(island.noteEn)}</p>
                     )}
                   </div>
                 </details>

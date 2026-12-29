@@ -4,8 +4,14 @@ import s from "../in/Services.module.css";
 
 export type Choice = {
   title: string;
+  english: string;
   note?: string;
-  options: { label: string; amount: number | null; until?: string }[];
+  options: {
+    label: string;
+    english: string;
+    amount: number | null;
+    until?: string;
+  }[];
 };
 const vietnamDate = () =>
   new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
@@ -74,7 +80,7 @@ export default function ServicePicker({
         <p>Сонголт дээр дарж WhatsApp-аар лавлана уу.</p>
       )}
       <ul>
-        {choice.options.map(({ label, amount, until }) => {
+        {choice.options.map(({ label, english, amount, until }) => {
           const expired = until && (!today || today > until || date > until);
           const price =
             amount && !expired
@@ -82,8 +88,11 @@ export default function ServicePicker({
               : "Үнэ лавлах";
           const message = [
             "Hello from /mn. Please check availability.",
-            choice.title,
-            label + " · " + price + " " + unit,
+            choice.english,
+            english +
+              " · " +
+              (amount && !expired ? price : "Request quote") +
+              (car ? " per vehicle" : " per person"),
             date ? "Travel date " + date : "Travel date undecided",
             car
               ? "Passengers, luggage, pickup time and addresses …"
