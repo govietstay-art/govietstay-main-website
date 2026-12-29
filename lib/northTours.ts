@@ -350,7 +350,7 @@ export const NORTH_TOURS: NorthTour[] = [
     meta: "Hanoi · Noi Bai Airport · private car",
     title: "Noi Bai Airport Private Car to Hanoi | GoVietStay",
     description:
-      "Private car between Noi Bai Airport and Hanoi. Your driver waits with a name sign at international arrivals; about 40 minutes to central Hanoi.",
+      "Private car between Noi Bai Airport and Hanoi. Pick-up at Terminal 1 or Terminal 2: your driver contacts you and waits with a name sign. About 40 minutes to central Hanoi.",
     answer:
       "A private car between Noi Bai International Airport and your Hanoi hotel. For arrivals, your driver waits outside the arrivals hall at Terminal 1 (domestic) or Terminal 2 (international), holding a sign with your name. The drive to central Hanoi takes about 40 minutes, depending on traffic.",
     prices: [
@@ -376,7 +376,7 @@ export const NORTH_TOURS: NorthTour[] = [
     duration: "About 40 minutes to central Hanoi",
     steps: [
       { text: "Send your flight number and hotel." },
-      { text: "Your driver waits at arrivals, Terminal 1 or Terminal 2, with a name sign, free of charge until you are out, on the same day." },
+      { text: "Your driver contacts you and waits at arrivals, Terminal 1 or Terminal 2, with a name sign, free of charge until you are out, on the same day." },
       { text: "Private drive to your hotel, about 40 minutes." },
     ],
     includes: ["Private car and driver", "Name-sign meeting at Terminal 1 or Terminal 2 arrivals", "Free waiting until you are out, on the same day"],
