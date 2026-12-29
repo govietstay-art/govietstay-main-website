@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills dan Golden Bridge",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Dari hotel ke Sun World Ba Na Hills",
+      "09:00 – 09:30 / 12:30 – 13:00: Naik kereta gantung sambil menikmati panorama gunung",
+      "09:30 – 11:30 / 13:00 – 16:30: Singgah di Golden Bridge, taman Le Jardin d’Amour dan Pagoda Linh Ung",
+      "11:30 – 13:00: Makan siang prasmanan di Ba Na Hills untuk sesi pagi",
+      "13:00 – 15:30: Jelajahi French Village dan luangkan waktu bebas di Fantasy Park",
+      "15:30 – 16:00 / 17:30 – 18:00: Turun dengan kereta gantung",
+      "16:00 – 17:00 / 18:00 – 19:00: Pulang ke hotel"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hoi An senja dan lampion di Sungai Hoai",
+    "steps": [
+      "14:00 – 15:00: Berangkat ke kota tua Hoi An",
+      "15:00 – 17:30: Berjalan di gang di kawasan Warisan Dunia UNESCO menjelang senja",
+      "17:30 – 18:00: Naik perahu kayu di Sungai Hoai",
+      "18:00 – 18:30: Apungkan lampion bunga sebagai tanda harapan",
+      "18:30 – 19:30: Akhiri tur dengan makan malam hidangan lokal"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Hoi An Memories dan Marble Mountains",
+    "steps": [
+      "13:00 – 13:30: Berangkat dari Da Nang",
+      "13:30 – 15:30: Kunjungi Marble Mountains dan perkampungan pengukir batu Non Nuoc",
+      "15:30 – 17:30: Susuri jalan lama dan lihat arsitektur Hoi An",
+      "17:30 – 18:30: Naik perahu dan apungkan lampion di Sungai Hoai",
+      "18:30 – 19:30: Makan malam set atau prasmanan di restoran lokal",
+      "19:30 – 21:00: Tonton pertunjukan terbuka Hoi An Memories",
+      "21:00 – 22:00: Pulang ke Da Nang"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Warisan kekaisaran Hue",
+    "steps": [
+      "07:30 – 08:00: Berangkat dari Da Nang melalui terowongan atau rute gunung Hai Van",
+      "09:00 – 09:15: Beristirahat di Teluk Lang Co",
+      "10:30 – 12:00: Kunjungi Kota Kekaisaran, Pintu Ngo Mon, Istana Thai Hoa dan kawasan Kota Larangan Ungu",
+      "12:15 – 13:15: Nikmati hidangan tradisional Hue untuk makan siang",
+      "13:30 – 14:30: Lihat arsitektur kekaisaran di Makam Tu Duc",
+      "14:45 – 15:45: Jelajahi pengaruh Asia dan Eropa di Makam Khai Dinh",
+      "16:00 – 16:45: Singgah di Pagoda Thien Mu di tepi Sungai Huong",
+      "16:45 – 18:30: Pulang ke Da Nang"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Ke Hue dengan kereta api",
+    "steps": [
+      "07:30 – 08:00: Berangkat ke stasiun kereta api Da Nang",
+      "08:00 – 10:30: Nikmati pemandangan Teluk Lang Co dan Hai Van dari kereta api",
+      "10:30 – 12:30: Dijemput di stasiun Hue untuk mengunjungi Kota Kekaisaran",
+      "12:30 – 14:00: Makan siang dengan sajian khas Hue",
+      "14:00 – 16:00: Kunjungi Makam Khai Dinh dan Pagoda Thien Mu",
+      "16:00 – 18:30: Pulang ke Da Nang dengan mobil"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Marble Mountains dan Gunung Son Tra",
+    "steps": [
+      "08:00 – 09:00: Berangkat ke Marble Mountains",
+      "09:00 – 11:30: Jelajahi gua serta Pagoda Tam Thai dan Linh Ung",
+      "11:30 – 12:30: Singgah di kampung pengukir batu Non Nuoc",
+      "12:30 – 13:00: Makan siang bersama keluarga lokal dekat gunung untuk sesi pagi saja",
+      "13:00 – 13:30: Teruskan ke Semenanjung Son Tra",
+      "13:30 – 14:00: Lihat pemandangan laut dari Pagoda Linh Ung",
+      "Sesi sore lebih ringkas, 14:00–18:30 tanpa makan malam"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Perahu keranjang dan kelas memasak di Hoi An",
+    "steps": [
+      "08:00 / 14:00: Dijemput di hotel di pusat Hoi An",
+      "09:00 / 14:30: Pilih bahan segar di pasar lokal",
+      "10:00 / 15:30: Naik perahu keranjang bambu di hutan kelapa Cam Thanh dan lihat cara nelayan menangkap ikan",
+      "11:00 / 16:30: Belajar memasak sajian seperti salad pepaya, ikan dalam periuk tanah liat, lumpia goreng, kangkung dan panekuk renyah Vietnam",
+      "12:15 / 17:45: Nikmati hasil masakan sendiri untuk makan siang atau malam",
+      "13:00 / 19:00: Kelas selesai, lalu kembali"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Pulau Cham dengan kapal cepat",
+    "steps": [
+      "07:30 – 08:30: Dari hotel ke Dermaga Cua Dai",
+      "09:15: Naik kapal cepat ke Pulau Cham",
+      "09:40 – 10:30: Kunjungi kampung Bai Lang, museum kelautan, Pagoda Hai Tang dan kawasan perlindungan laut",
+      "10:30 – 12:00: Snorkeling di kawasan terumbu karang",
+      "12:00 – 14:00: Makan siang hidangan laut di Pantai Bai Ong dan beristirahat atau berenang",
+      "14:30 – 15:30: Kembali ke tanah besar dan pulang ke hotel"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Arung jeram di air terjun Hoa Phu Thanh",
+    "steps": [
+      "08:00: Dari hotel di Da Nang ke Hoa Phu Thanh",
+      "10:00: Mulai kegiatan arung jeram dengan peralatan keselamatan dan bantuan instruktur",
+      "12:00: Makan siang dan waktu bebas di kawasan rekreasi",
+      "Sore bebas untuk berfoto atau mencoba kegiatan berbayar seperti flying fox dan memancing",
+      "17:30: Pulang ke hotel"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Hai Van dengan sepeda motor dan makanan laut di Lang Co",
+    "steps": [
+      "08:30 – 09:30: Ambil sepeda motor untuk dikendarai sendiri jika memenuhi syarat atau pilih untuk dibonceng",
+      "09:30 – 12:00: Susuri jalan pesisir menuju jalur pegunungan Hai Van dan berhenti untuk berfoto",
+      "12:00 – 14:00: Makan siang hidangan laut di kampung nelayan Lang Co",
+      "14:00 – 16:30: Pulang melalui pusat kota ke hotel"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Jelajah makanan Da Nang dan pelayaran Sungai Han",
+    "steps": [
+      "15:30 – 16:00: Dijemput di hotel",
+      "16:00 – 19:00: Singgah di warung lokal untuk mencoba lebih dari enam sajian istimewa",
+      "19:00 – 20:00: Naik kapal di Sungai Han untuk melihat lampu kota",
+      "20:00 – 21:15: Pertunjukan api dan air Jembatan Naga pada Jumat hingga Minggu mengikuti jadwal. Pada malam lain, nikmati pemandangan kota",
+      "21:15 – 21:30: Pulang ke hotel"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Pelayaran senja di Da Nang bersama Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Dari hotel ke dermaga",
+      "18:00 – 19:00: Naik Aphrodite S16, nikmati minuman dan suasana senja",
+      "19:00 – 21:00: Makan malam istimewa dengan musik langsung di sela-sela hidangan",
+      "21:00 – 21:30: Kembali ke dermaga dan pulang ke hotel"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Da Nang Omakase sesuai minat Anda",
+    "steps": [
+      "Ceritakan minat Anda kepada GoVietStay",
+      "Diskusikan rute fleksibel sesuai cara Anda berlibur",
+      "Pilih makanan, kafe, budaya, pantai, spa atau lokasi panorama",
+      "Jelajahi kota secara privat dengan dukungan lokal",
+      "Sesuaikan rute bersama tim jika perlu"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Petualangan ATV dalam hutan dan BBQ",
+    "steps": [
+      "07:00 / 11:30: Dari Da Nang ke ladang di Duy Xuyen, kira-kira 75 menit",
+      "08:30 / 13:00: Ikuti pengarahan keselamatan dan latihan ATV serta tandatangani formulir pelepasan tanggung jawab",
+      "09:00 – 11:00 / 13:30 – 15:30: Kendarai ATV selama 1½–2 jam melalui kampung, sawah dan hutan",
+      "11:00 / 15:30: Nikmati BBQ dengan bahan lokal. Konfirmasi pilihan vegetarian atau vegan sebelumnya",
+      "11:30 / 16:00: Berangkat ke Da Nang",
+      "12:45 / 17:15: Tiba di hotel"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Kolam air panas Nui Than Tai",
+    "steps": [
+      "08:30 – 09:30: Berangkat ke taman air panas Nui Than Tai",
+      "09:30 – 12:00: Beristirahat di kolam air panas alami dan jakuzi",
+      "12:00 – 13:30: Makan siang prasmanan di restoran resor",
+      "13:30 – 15:30: Nikmati seluncuran dan kolam ombak di taman air",
+      "15:30 – 16:30: Berkumpul dan pulang ke titik penjemputan awal"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Memancing dan snorkeling di selatan Phu Quoc",
+    "steps": [
+      "Dari hotel dalam zona yang dikonfirmasi ke Pelabuhan An Thoi",
+      "Memancing secara tradisional kira-kira 30 menit bersama kru kapal",
+      "Snorkeling di terumbu Pulau Xuong atau Gam Ghi",
+      "Makan siang di atas kapal",
+      "Berenang, berjalan di pantai atau bersantai di laguna May Rut Trong",
+      "Tiba di hotel sekitar 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Tiga pulau dengan kapal",
+    "steps": [
+      "Berangkat ke Pelabuhan An Thoi",
+      "Snorkeling di Xuong atau Buom",
+      "Pemberhentian kedua di terumbu Gam Ghi",
+      "Makan siang di atas kapal",
+      "Berenang, berfoto dan bersantai di pantai May Rut Trong",
+      "Tiba di hotel sekitar 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Tiga pulau dan kereta gantung Hon Thom",
+    "steps": [
+      "Berangkat ke An Thoi",
+      "Snorkeling di Xuong atau terumbu lain sesuai kondisi laut",
+      "Beristirahat dan berenang di May Rut Trong",
+      "Ke taman air Aquatopia di Hon Thom",
+      "Naik kereta gantung Hon Thom melintasi kepulauan selatan",
+      "Tiba di hotel sekitar 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Pelayaran senja dan memancing cumi-cumi",
+    "steps": [
+      "Ke Pelabuhan Duong Dong atau dermaga sesuai musim yang dikonfirmasi",
+      "Nikmati suasana senja di laut jika cuaca dan musim mengizinkan",
+      "Belajar memancing cumi-cumi secara tradisional pada waktu malam",
+      "Kru bisa memasak hasil tangkapan jika kondisi mengizinkan",
+      "Makan malam ringan di atas kapal selama perjalanan pulang",
+      "Tiba di hotel sekitar 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Kapal cepat ke pulau selatan",
+    "steps": [
+      "Berangkat ke Pelabuhan An Thoi",
+      "Naik kapal cepat ke gugusan pulau selatan",
+      "Snorkeling di Xuong atau Buom",
+      "Snorkeling lagi di celah batu dan karang Gam Ghi",
+      "Makan siang, berenang dan berfoto di May Rut Trong",
+      "Seawalker dikenai biaya tambahan jika beroperasi",
+      "Tiba di hotel sekitar 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Empat pulau dan kereta gantung Hon Thom",
+    "steps": [
+      "Berangkat ke Pelabuhan An Thoi",
+      "Naik kapal cepat ke Xuong atau Buom untuk snorkeling",
+      "Snorkeling di terumbu Gam Ghi",
+      "Makan siang dan beristirahat di pantai May Rut Trong",
+      "Ke taman air Aquatopia di Hon Thom",
+      "Naik kereta gantung kira-kira 15 menit menikmati panorama pulau dan kampung nelayan. Sisihkan waktu untuk antre",
+      "Tiba di hotel sekitar 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Dua pulau, snorkeling dan BBQ senja",
+    "steps": [
+      "Berangkat sore hari ke kepulauan An Thoi",
+      "Snorkeling di Xuong atau kawasan karang yang sesuai",
+      "Berenang dan berfoto di pantai May Rut Trong",
+      "Beristirahat sambil menunggu matahari terbenam",
+      "Makan malam BBQ makanan laut di pulau",
+      "Pulang selepas matahari terbenam sekitar 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Tiga pulau dengan kapal cepat premium",
+    "steps": [
+      "Berangkat ke Pelabuhan An Thoi",
+      "Naik kapal cepat dalam rombongan sehingga 15 orang",
+      "Snorkeling di Xuong",
+      "Lihat terumbu karang di Buom",
+      "Snorkeling di perairan dangkal Gam Ghi",
+      "Minuman selamat datang dan makan siang di May Rut Trong. Berenang, berfoto atau coba kayak dan papan SUP jika tersedia",
+      "Tiba di hotel sekitar 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Sehari menikmati kehidupan pulau",
+    "steps": [
+      "08:45–09:00 · Dijemput dan berangkat sekitar 09:00",
+      "09:30 · Naik kapal cepat di Pelabuhan An Thoi",
+      "10:00 · Memancing dengan tali tangan bersama kru",
+      "11:00 · Snorkeling di terumbu karang",
+      "12:30 · Beristirahat di pulau sementara makanan disediakan",
+      "13:00 · BBQ privat dengan bir gratis sesuai program",
+      "15:30 · Berenang, snorkeling, berjalan di pantai dan berjemur",
+      "16:00 · Kembali ke pelabuhan dan tiba di hotel sekitar 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Berkemah di May Rut Trong, dua hari satu malam",
+    "steps": [
+      "Hari pertama · Berangkat ke Pelabuhan An Thoi",
+      "Snorkeling di Xuong atau Buom",
+      "Pemberhentian kedua untuk snorkeling di Gam Ghi",
+      "Makan siang di atas kapal",
+      "Check-in di area perkemahan May Rut Trong dan pilih kegiatan pulau",
+      "BBQ senja, api unggun dan bermalam di tenda privat",
+      "Hari kedua · Sarapan dan waktu bebas di pulau",
+      "Makan siang di restoran pulau sekitar 12:00–13:00",
+      "Naik kapal sekitar 15:00 dan tiba di hotel sekitar 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Delapan destinasi di selatan Phu Quoc",
+    "steps": [
+      "Lihat cara budidaya dan produksi mutiara",
+      "Kenali produk buah sim di pabrik anggur dan cek komposisi sebelum mencoba",
+      "Lihat tanaman lada di ladang",
+      "Pelajari cara membuat kecap ikan di pabrik tradisional",
+      "Nikmati panorama laut dan gunung dari Pagoda Ho Quoc",
+      "Makan siang, berenang dan bersantai di Pantai Sao",
+      "Kunjungi situs sejarah Penjara Kelapa",
+      "Susuri Sunset Town, Menara Jam dan tempat melihat Kiss Bridge",
+      "Tiba di hotel sekitar 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Kayak dan makan siang di utara Phu Quoc",
+    "steps": [
+      "Berkayak di Sungai Cua Can sambil melihat kehidupan setempat",
+      "Kunjungi peternakan lebah dan cicipi madu lokal",
+      "Berjalan santai di hutan",
+      "Makan siang di kampung nelayan Rach Vem",
+      "Kapal motor ke Tanjung Ham Rong dan Pantai Starfish pada musim kemarau, lazimnya November–April",
+      "Berenang di Pantai Starfish jika kondisi mengizinkan",
+      "Singgah di Silk House",
+      "Tiba di hotel sekitar 16:00 atau minta turun di Grand World"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Kereta gantung dan selatan Phu Quoc",
+    "steps": [
+      "Kunjungi ladang mutiara",
+      "Lihat panorama laut dari Pagoda Ho Quoc",
+      "Singgah di situs sejarah Penjara Kelapa",
+      "Beristirahat di Pantai Sao",
+      "Check-in di stasiun kereta gantung An Thoi",
+      "Naik kereta gantung Hon Thom kira-kira 15 menit. Sisihkan waktu untuk antre",
+      "Jelajahi zona dan wahana di taman air Aquatopia",
+      "Tiba di hotel sekitar 16:30"
+    ]
+  }
+}

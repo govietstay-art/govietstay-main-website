@@ -18,12 +18,27 @@ const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8")
 const future = (days = 60) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 const guest = { fullName: "QA Synthetic Guest", whatsapp: "+1 000 000 0000", tourDate: future(), adults: 2, children: 1 };
 
-test("28 English tours: 15 Central Vietnam + 13 Phu Quoc, unique codes, Omakase is quote only", () => {
-  assert.equal(EN_TOURS.length, 28);
-  assert.equal(EN_TOURS.filter((t) => t.region === "central").length, 15);
-  assert.equal(EN_TOURS.filter((t) => t.region === "phu-quoc").length, 13);
-  assert.equal(new Set(EN_TOURS.map((t) => t.code)).size, 28);
-  assert.deepEqual(EN_TOURS.filter((t) => t.mode === "quote").map((t) => t.code), ["DN-OMAKASE"]);
+test("34 English tours: exact regional codes, unique IDs, only Omakase and North by quote", () => {
+  const central = [
+    "DN-BANA", "HA-NIGHT", "HA-MEMORIES", "HUE-CITY", "HUE-TRAIN",
+    "DN-MARBLE", "HA-BASKET", "HA-CHAM", "DN-RAFTING", "DN-HAIVAN",
+    "DN-FOOD", "DN-SUNSET", "DN-OMAKASE", "DN-ATV", "DN-THANTAI",
+  ];
+  const phuQuoc = [
+    "PQ-TRIP-2", "PQ-TRIP-3", "PQ-TRIP-4", "PQ-OPTION-2", "PQ-CANO-TRIP",
+    "PQ-CABLE-CAR-TRIP", "PQ-BBQ-TRIP", "PQ-LUXURY-TRIP", "PQ-ISLAND-LIFE",
+    "PQ-CAMPING", "PQ-LAND-TOUR-1", "PQ-LAND-TOUR-2", "PQ-LAND-TOUR-4",
+  ];
+  const north = ["HN-CITY", "NB-HOALU", "NB-BAIDINH", "HL-DAY", "SAPA-2D", "HN-NOIBAI"];
+  assert.equal(EN_TOURS.length, 34);
+  assert.equal(new Set(EN_TOURS.map((t) => t.code)).size, 34);
+  for (const [region, codes] of Object.entries({ central, "phu-quoc": phuQuoc, north })) {
+    const actual = EN_TOURS.filter((t) => t.region === region).map((t) => t.code);
+    assert.deepEqual(actual.sort(), [...codes].sort());
+  }
+  assert.deepEqual(EN_TOURS.filter((t) => t.mode === "quote").map((t) => t.code).sort(),
+    ["DN-OMAKASE", ...north].sort());
+  for (const code of north) assert.deepEqual(EN_TOUR_BY_CODE[code].options, []);
 });
 
 test("Central prices equal the live homepage tour cards (Ba Na child = 1,400,000 approved 23/12)", () => {
