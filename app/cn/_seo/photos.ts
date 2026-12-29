@@ -1,0 +1,190 @@
+const photos = {
+  dragon: [
+    "/b/img/g/guest-da-nang-dragon-bridge-family-640w.webp",
+    "龙桥畔的家庭合影",
+  ],
+  bay: ["/b/img/g/guest-ha-long-boat-deck-sunset-640w.webp", "下龙湾的暮色"],
+  karst: [
+    "/b/img/g/guest-ha-long-kayak-cliffs-640w.webp",
+    "下龙湾的石灰岩海岛",
+  ],
+  sun: [
+    "/b/img/g/guest-hoi-an-hoai-river-sunset-couple-640w.webp",
+    "会安河畔的夕阳",
+  ],
+  boat: [
+    "/b/img/g/guest-hoi-an-lantern-boat-family-640w.webp",
+    "会安灯船上的一家人",
+  ],
+  beach: ["/b/img/g/guest-phu-quoc-beach-couple-640w.webp", "富国岛的沙滩"],
+  canal: [
+    "/b/img/g/guest-phu-quoc-grand-world-canal-front-640w.webp",
+    "富国大世界的运河",
+  ],
+  cabin: [
+    "/b/img/g/guest-phu-quoc-hon-thom-cable-car-640w.webp",
+    "跨海缆车上的风景",
+  ],
+  safari: [
+    "/b/img/g/guest-phu-quoc-safari-gate-family-640w.webp",
+    "富国岛野生动物园入口",
+  ],
+  pier: [
+    "/b/img/g/guest-phu-quoc-snorkel-pier-guests-640w.webp",
+    "浮潜码头合影",
+  ],
+  dusk: ["/b/img/g/guest-phu-quoc-sunset-beach-640w.webp", "富国岛海边的晚霞"],
+  arches: [
+    "/b/img/g/guest-phu-quoc-sunset-town-arches-couple-640w.webp",
+    "日落小镇的拱廊",
+  ],
+  town: [
+    "/b/img/g/guest-phu-quoc-sunset-town-fountain-640w.webp",
+    "日落小镇的喷泉广场",
+  ],
+  park: [
+    "/b/img/g/guest-phu-quoc-vinwonders-gate-family-640w.webp",
+    "富国岛珍珠奇幻乐园入口",
+  ],
+  falls: [
+    "/b/img/g/guest-phu-quoc-waterfall-family-640w.webp",
+    "富国岛瀑布前的家庭合影",
+  ],
+  clock: [
+    "/b/img/g/phu-quoc-grand-world-clock-tower-night-640w.webp",
+    "富国大世界的夜景",
+  ],
+  central: ["/b/img/central.webp", "山海之间的灵应寺"],
+  danang: ["/b/img/danang.webp", "夜色中的岘港龙桥"],
+  "day-dragon": ["/b/img/day-dragon.webp", "龙桥喷火表演"],
+  "gr-bana": ["/b/img/gr-bana.webp", "巴拿山金桥合影"],
+  "gr-basket": ["/b/img/gr-basket.webp", "椰林里的簸箕船"],
+  "gr-hoian": ["/b/img/gr-hoian.webp", "会安日本桥"],
+  haivan: ["/b/img/haivan.webp", "穿过海云岭的列车"],
+  hero: ["/b/img/hero.webp", "会安灯火初上"],
+  hue: ["/b/img/hue.webp", "顺化皇城"],
+  phuquoc: ["/b/img/phuquoc.webp", "俯瞰富国岛海岸"],
+  "s-airport": ["/b/img/s-airport.webp", "机场接机合影"],
+  "s-food": ["/b/img/s-food.webp", "夜市小吃摊"],
+  "s-help": ["/b/img/s-help.webp", "在当地咨询行程"],
+  transfer: ["/b/img/transfer.webp", "接机车辆旁的旅客"],
+  "x-4islands": ["/b/img/x-4islands.webp", "跨海缆车与群岛"],
+  "x-bana": ["/b/img/x-bana.webp", "巴拿山金桥"],
+  "x-cham": ["/b/img/x-cham.webp", "占婆岛的清澈海水"],
+  "x-hoian": ["/b/img/x-hoian.webp", "会安古城的夜色"],
+  saigon: ["/b/img/saigon.webp", "胡志明市的河畔夜景"],
+  "da-nang-tours-food-tour-dragon-bridge-fire-show": [
+    "/b/img/t/da-nang-tours-food-tour-dragon-bridge-fire-show-th.webp",
+    "岘港街头美食",
+  ],
+  "hoi-an-basket-boat-tour-cooking-class": [
+    "/b/img/t/hoi-an-basket-boat-tour-cooking-class-th.webp",
+    "水椰林里的簸箕船",
+  ],
+  "pq-cano-trip-speedboat-0": [
+    "/b/img/t/pq-cano-trip-speedboat-0.webp",
+    "富国岛出海快艇",
+  ],
+  "pq-trip-3-three-islands-0": [
+    "/b/img/t/pq-trip-3-three-islands-0.webp",
+    "富国岛近海的珊瑚礁",
+  ],
+  "pq-cable-car-four-islands-1": [
+    "/b/img/t/pq-cable-car-four-islands-1.webp",
+    "富国岛南部跨海缆车",
+  ],
+  "hue-imperial-heritage-by-train-0": [
+    "/b/img/t/hue-imperial-heritage-by-train-0.webp",
+    "海云岭山间铁路",
+  ],
+  "ba-na-hills-tour-golden-bridge-from-da-nang": [
+    "/b/img/t/ba-na-hills-tour-golden-bridge-from-da-nang-th.webp",
+    "云雾中的金桥",
+  ],
+  "pq-island-life-0": ["/b/img/t/pq-island-life-0.webp", "富国岛的海边时光"],
+  "da-nang-omakase-experience": [
+    "/b/img/t/da-nang-omakase-experience-th.webp",
+    "岘港海边餐厅",
+  ],
+  "pq-bbq-trip-sunset": ["/b/img/t/pq-bbq-trip-sunset-th.webp", "海上的落日"],
+  spa: [
+    "/partners/wink-spa-tuyet-massage-da-nang/wink-spa-interior.webp",
+    "岘港按摩店内景",
+  ],
+  market: [
+    "/partners/wink-spa-tuyet-massage-da-nang/wink-spa-night-market-front.webp",
+    "岘港夜市附近的店面",
+  ],
+} as const;
+const sets: Record<string, (keyof typeof photos)[]> = {
+  "alipay-vietnam": ["s-food", "market", "s-help", "saigon"],
+  "ba-na-hills-golden-bridge": [
+    "x-bana",
+    "gr-bana",
+    "ba-na-hills-tour-golden-bridge-from-da-nang",
+    "haivan",
+  ],
+  "cham-island-tour": ["x-cham", "gr-hoian", "gr-basket", "x-hoian"],
+  "chengdu-phu-quoc-direct-flight": ["phuquoc", "s-airport", "cabin", "dusk"],
+  "cruise-port-shore-excursions": ["karst", "bay", "central", "saigon"],
+  "danang-4d3n-itinerary": ["hero", "x-bana", "dragon", "gr-basket"],
+  "danang-airport-transfer": ["s-airport", "transfer", "danang", "gr-hoian"],
+  "danang-family-travel": ["dragon", "gr-bana", "boat", "central"],
+  "danang-first-trip": ["central", "day-dragon", "gr-hoian", "x-cham"],
+  "danang-food-guide": [
+    "da-nang-tours-food-tour-dragon-bridge-fire-show",
+    "s-food",
+    "da-nang-omakase-experience",
+    "market",
+  ],
+  "danang-free-travel": ["danang", "x-bana", "central", "hero"],
+  "danang-private-car": ["haivan", "transfer", "central", "hue"],
+  "danang-private-tour": ["gr-basket", "gr-bana", "dragon", "sun"],
+  "danang-spa-massage": ["spa", "market", "s-help", "danang"],
+  "danang-vs-phu-quoc": ["x-4islands", "central", "beach", "danang"],
+  "hoi-an-coconut-forest": [
+    "hoi-an-basket-boat-tour-cooking-class",
+    "gr-basket",
+    "gr-hoian",
+    "boat",
+  ],
+  "hue-day-trip": [
+    "hue",
+    "hue-imperial-heritage-by-train-0",
+    "haivan",
+    "central",
+  ],
+  "kiss-of-the-sea-phu-quoc": ["town", "arches", "dusk", "clock"],
+  "phu-quoc-airport-transfer": ["transfer", "s-airport", "town", "canal"],
+  "phu-quoc-family-travel": ["park", "safari", "falls", "beach"],
+  "phu-quoc-four-islands-hon-thom": [
+    "x-4islands",
+    "cabin",
+    "pier",
+    "pq-cano-trip-speedboat-0",
+  ],
+  "phu-quoc-free-travel": [
+    "dusk",
+    "pq-cable-car-four-islands-1",
+    "canal",
+    "beach",
+  ],
+  "phu-quoc-private-car": ["arches", "transfer", "town", "falls"],
+  "phu-quoc-three-islands": [
+    "pq-trip-3-three-islands-0",
+    "pier",
+    "pq-cano-trip-speedboat-0",
+    "pq-island-life-0",
+  ],
+  "phu-quoc-visa-free-30-days": ["beach", "s-airport", "arches", "phuquoc"],
+  "sunset-town-phu-quoc": ["town", "arches", "pq-bbq-trip-sunset", "dusk"],
+  "vietnam-evisa-chinese-passport": ["bay", "s-airport", "central", "phuquoc"],
+  "vietnam-travel-guide": ["x-hoian", "karst", "hue", "saigon"],
+  "vinpearl-safari-phu-quoc": ["safari", "canal", "clock", "falls"],
+  "vinwonders-phu-quoc": ["park", "clock", "canal", "safari"],
+  "wechat-pay-vietnam": ["s-help", "s-food", "market", "x-hoian"],
+  "agarwood-da-nang": ["gr-hoian", "s-help", "danang", "hero"],
+};
+export function pictures(slug: string) {
+  return (sets[slug] ?? sets["vietnam-travel-guide"]).map((k) => photos[k]);
+}
