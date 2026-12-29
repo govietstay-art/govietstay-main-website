@@ -51,3 +51,9 @@ body:has(.gvsb footer.foot) .gvsb:has(footer.foot){padding-bottom:0!important}
 @media(max-width:767px){.gvs-langfoot a{scroll-margin-bottom:96px}}
 /* A page with its own fixed contact bar (Russian home): leave room below the language links so the bar never covers the last row. */
 body:has(.gvs-fixedbar) .gvs-langfoot{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+
+/* 28/12 guest photos placed inside guide sections */
+.gvsb .gvs-gshot{margin:var(--s5,24px) 0 0;max-width:720px}
+.gvsb .gvs-gshot.tall{max-width:460px}
+.gvsb .gvs-gshot img{display:block;width:100%;height:auto;border-radius:18px;background:#efe6d6}
+.gvsb .gvs-gshot figcaption{font-size:13px;line-height:1.4;color:var(--c-muted,#5c6b61);margin-top:8px}

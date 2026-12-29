@@ -13,9 +13,15 @@ import { sendPublicInquiry } from "../lib/publicInquiryClient";
 import { browserToday, noServerDate, noSubscription } from "../lib/tourDate";
 
 const WA = "https://wa.me/84937762607";
-type Props = { tourCode: string; sourcePage: string };
+type Props = { tourCode: string; sourcePage: string; /** "transfer" only changes two visible labels; field names and data stay the same. */ kind?: "tour" | "transfer";
+  /** Shown above the fields when set (e.g. holiday pricing). Display only; nothing is sent differently. */
+  note?: string;
+  /** "MM-DD" or "YYYY-MM-DD" dates that get an extra holiday line when picked. Display only. */
+  holidayMonthDays?: string[];
+  /** "height": child count labels follow a height rule. Labels only; the same fields are sent. */
+  childRule?: "height" };
 
-export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
+export default function EnTourRequestForm({ tourCode, sourcePage, kind = "tour", note, holidayMonthDays, childRule }: Props) {
   const tour = EN_TOUR_BY_CODE[tourCode];
   const [f, setF] = useState({ optionId: tour?.options[0]?.id ?? "", fullName: "", whatsapp: "", email: "", tourDate: "", adults: "1", children: "0", infants: "0", childDetails: "", hotel: "", pickup: "", language: "English", request: "", website: "" });
   const [state, setState] = useState<{ kind: "idle" | "sending" | "done" | "error"; code?: string; msg?: string; test?: boolean }>({ kind: "idle" });
@@ -68,14 +74,16 @@ export default function EnTourRequestForm({ tourCode, sourcePage }: Props) {
 
   return (
     <form id="bk-form" className="bform" onSubmit={submit} noValidate data-tour-code={tour.code}>
+      {note && <p className="full pq-est">{note}</p>}
       {tour.options.length > 1 && <label className="full">Option<select name="opt" value={f.optionId} onChange={set("optionId")}>{tour.options.map((o) => <option key={o.id} value={o.id}>{o.label} · {vnd(o.adult)}</option>)}</select></label>}
       <label>Full name *<input name="fullName" autoComplete="name" value={f.fullName} onChange={set("fullName")} required /></label>
       <label>WhatsApp / phone *<input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={f.whatsapp} onChange={set("whatsapp")} required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" value={f.email} onChange={set("email")} /></label>
-      <label>Tour date *<input name="tourDate" type="date" min={minDate || undefined} value={f.tourDate} onChange={set("tourDate")} required /></label>
-      <label>Adults<input name="adults" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.adults} onChange={set("adults")} /></label>
-      <label>Children<input name="children" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.children} onChange={set("children")} /></label>
-      <label>Toddlers under 4<input name="infants" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.infants} onChange={set("infants")} /></label>
+      <label>{kind === "transfer" ? "Transfer date *" : "Tour date *"}<input name="tourDate" type="date" min={minDate || undefined} value={f.tourDate} onChange={set("tourDate")} required /></label>
+      {holidayMonthDays && f.tourDate && (holidayMonthDays.includes(f.tourDate) || holidayMonthDays.includes(f.tourDate.slice(5))) && <p className="full pq-est" role="status">This is a holiday date. The price is higher than on normal dates; we confirm it before any deposit.</p>}
+      <label>{childRule === "height" ? "Adults and children from 1.2 m" : "Adults"}<input name="adults" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.adults} onChange={set("adults")} /></label>
+      <label>{childRule === "height" ? "Children 1 m to under 1.2 m" : "Children"}<input name="children" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.children} onChange={set("children")} /></label>
+      <label>{childRule === "height" ? "Children under 1 m" : kind === "transfer" ? "Children under 4" : "Toddlers under 4"}<input name="infants" type="number" min={0} max={MAX_GUESTS} inputMode="numeric" value={f.infants} onChange={set("infants")} /></label>
       <label>Support language<select name="language" value={f.language} onChange={set("language")}><option>English</option><option>Русский</option><option>Vietnamese</option></select></label>
       <label className="full">Children ages &amp; heights<input name="childDetails" placeholder="Example: age 6 — 118 cm" value={f.childDetails} onChange={set("childDetails")} /></label>
       <label>Hotel<input name="hotel" value={f.hotel} onChange={set("hotel")} /></label>

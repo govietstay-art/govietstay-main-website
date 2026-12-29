@@ -172,6 +172,10 @@ const gallery = [
   { img: "/social/boat-trip.webp", alt: "Гости в спасательных жилетах на катере", cap: "Морская прогулка" },
   { img: "/social/private-transfer.webp", alt: "Гости у микроавтобуса перед поездкой", cap: "Частный трансфер" },
   { img: "/social/local-help.webp", alt: "Команда GoVietStay помогает гостю на улице вечером", cap: "Помощь на месте" },
+  { img: "/b/img/g/guest-phu-quoc-vinwonders-gate-family-640w.webp", alt: "Семья гостей GoVietStay у входа в VinWonders на Фукуоке", cap: "VinWonders, Фукуок" },
+  { img: "/b/img/g/guest-ha-long-kayak-cliffs-640w.webp", alt: "Гости на каяках между скалами в бухте Халонг", cap: "Каяки в бухте Халонг" },
+  { img: "/b/img/g/guest-phu-quoc-hon-thom-cable-car-640w.webp", alt: "Гостья GoVietStay в кабине канатной дороги над морем на Фукуоке", cap: "Канатная дорога, Фукуок" },
+  { img: "/b/img/g/guest-hoi-an-hoai-river-sunset-couple-640w.webp", alt: "Пара гостей GoVietStay на закате у реки Хоай в Хойане", cap: "Закат в Хойане" },
 ] as const;
 
 const faqs = [
@@ -361,19 +365,21 @@ export default function RussianHome() {
           </div>
           <div className={styles.moreDest}>
             <div>
-              <h3>Также в Центральном и Южном Вьетнаме</h3>
+              <h3>Также во Вьетнаме</h3>
               <ul>
                 <li><Link href="/ru/hoi-an">Хойан</Link> — старый город, фонари, Кокосовый лес</li>
                 <li><Link href="/ru/hue">Хюэ</Link> — императорская цитадель и дорога через перевал</li>
                 <li><a href="https://saigon.govietstay.com/ru" {...ext}>Хошимин (Сайгон)</a> — город, дельта Меконга, пересадки</li>
                 <li><a href="https://phumy.govietstay.com/ru/halong-international-cruise-port" {...ext}>Халонг</a> — для круизных гостей</li>
+                <li><a href="https://hotram.govietstay.com/ru" {...ext}>Хотрам</a> — частные экскурсии от леса до побережья, советы по зимовке</li>
+                <li><Link href="/tours/northern-vietnam">Ханой и север</Link> — экскурсии на день в Ниньбинь и на Халонг, 2 дня в Сапе, трансфер из аэропорта Нойбай (страница на английском)</li>
               </ul>
             </div>
             <div>
               <h3>Справочно, пока без собственных туров</h3>
               <ul>
                 <li><a href="https://longthanh.govietstay.com/ru" {...ext}>Аэропорт Лонгтхань</a> — новый аэропорт Хошимина и трансферы</li>
-                <li>Ханой, Далат, Хотрам — ответим на вопросы и подскажем маршрут в <a href={TG_HELP} {...ext}>Telegram</a>, но своих экскурсий там пока не предлагаем</li>
+                <li>Далат — ответим на вопросы и подскажем маршрут в <a href={TG_HELP} {...ext}>Telegram</a>, но своих экскурсий там пока не предлагаем</li>
               </ul>
             </div>
           </div>
