@@ -1,117 +1,365 @@
-import Link from "next/link";
-import Image from "next/image";
-import type { MnPage } from "../content";
-import { mnPageBySlug, mnUrl } from "../content";
-import MnPhoto from "./MnPhoto";
+import "../../../components/b/home/BHome.css";
+import s from "../../in/Hub.module.css";
+import m from "../Market.module.css";
+import Postcard from "../Postcard";
+import Budget from "../Budget";
+import Tours, { quote } from "../Tours";
+import North from "../North";
+import RequestDialog from "../RequestDialog";
+import Services from "../Services";
+import { mnPages, mnUrl, type MnPage } from "../content";
+import { publicEntries } from "../../../lib/ecosystemRegistry";
+import {
+  NORTH_TOURS,
+  holidayDates,
+  holidayNote,
+} from "../../../lib/northTours";
 
-const contact = (page: MnPage) =>
-  "https://wa.me/84937762607?text=" + encodeURIComponent(
-    `Hello GoVietStay! I read your Mongolia travel guide: ${page.heading}. My travel dates: __. Hotel: __. Adults: __. Children and ages: __. Please help me plan a suitable private itinerary and confirm the included services. English/Russian communication is OK.`
+const island = "/ru/phu-quoc-island-bay.webp",
+  bridge = "/kz/hero-ba-na-golden-bridge.webp",
+  coast = "/ru/nha-trang-aerial-coast.webp";
+const town = "g/guest-phu-quoc-sunset-town-fountain-640w",
+  canal = "g/guest-phu-quoc-grand-world-canal-front-640w",
+  beach = "g/guest-phu-quoc-beach-couple-640w",
+  reef = "t/pq-trip-3-three-islands-0",
+  safari = "g/guest-phu-quoc-safari-gate-family-640w";
+const covers: Record<string, string> = {
+  "": island,
+  "da-nang": "danang",
+  "central-vietnam/5-days": "haivan",
+  "da-nang/ba-na-hills": bridge,
+  "hoi-an": "hero",
+  hue: "hue",
+  "da-nang/private-tours": "gr-basket",
+  "phu-quoc": beach,
+  "phu-quoc/private-tours": "x-4islands",
+  "phu-quoc/7-days": safari,
+  "phu-quoc/3-islands": reef,
+  "phu-quoc/grand-world": canal,
+  "phu-quoc/sunset-town": town,
+  "phu-quoc/weather": island,
+};
+const link = (key: string) =>
+  key.startsWith("/") ? key : "/b/img/" + key + ".webp";
+const embassy =
+  "https://vnembassy-manila.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html";
+const prep = [
+  {
+    question: "Монголын энгийн паспорттой бол виз хэрэгтэй юу?",
+    answer:
+      "Зургаан сараас доошгүй хүчинтэй энгийн паспорттой Монгол Улсын иргэн цалин хөлстэй ажил хийхгүй бол Вьетнамд 30 хүртэл хоног визгүй зорчиж болно. Энэ нь зөвхөн Фукуок аралд хамаарахгүй. Удаан хугацаагаар үлдэх бол визээ, өөр улсаар дамжих бол тухайн улсын шаардлагыг урьдчилж шалгаарай.",
+  },
+  {
+    question: "Өвөл Фукуок руу шууд нисэх үү?",
+    answer:
+      "2026 оны 12 дугаар сарын 18-нд МИАТ-ын захиалгат нислэг Фукуокт очсон. Энэ нь тогтмол хуваарь биш. Буцах нислэг, тээшний хэмжээ, тосох унаа багтсан эсэхийг тасалбар олгосон газраас лавлаарай.",
+  },
+  {
+    question: "Фукуок уу, Нячанг уу?",
+    answer:
+      "Буудалдаа амарч, нэг өдөр арлуудаар аялах бол Фукуокийг сонгож болно. Хотын эрэг, кафе, явган зугаалгыг илүүд үзвэл Нячангийг харьцуулаарай. Кам Рань нисэх буудлаас буудал хүрэх унааг багцдаа шалгаарай. Энд Нячангийн аялал худалдахгүй.",
+  },
+  {
+    question: "QPay эсвэл төгрөгөөр төлж болох уу?",
+    answer:
+      "GoVietStay-д QPay болон төгрөгөөр төлөх боломж баталгаажаагүй. Үнийг Вьетнам донгоор (VND) лавлаж, төлбөрийн аргыг тохироорой. Гадаадад ажилладаг карт, бага хэмжээний бэлэн донг бэлдэж, банк эсвэл зөвшөөрөлтэй цэгт валют солиулаарай.",
+  },
+  {
+    question: "Хүүхдийн хоол, хөтчийн хэлийг яаж тохирох вэ?",
+    answer:
+      "Хүүхдийн нас, өндөр, харшил, халуун ногоогүй хоол хэрэгтэй эсэхээ хэлээрэй. Англи эсвэл орос хэлээр бичиж болно. Монгол хэлтэй хөтөчтэй эсэх, нэмэлт зардлыг урьдчилгаа өгөхөөс өмнө лавлаарай.",
+  },
+];
+export default function MnLanding({ page: p }: { page: MnPage }) {
+  const hub = !p.slug,
+    pq = p.slug.startsWith("phu-quoc"),
+    base = hub ? "" : "/mn",
+    url = mnUrl(p.slug);
+  const slides = [
+    ...new Set([
+      covers[p.slug],
+      ...(hub
+        ? [island, bridge, "hero", "r-north", coast, "x-4islands"]
+        : pq
+          ? [island, canal, reef, town, "x-4islands", safari]
+          : [bridge, "hero", "hue", "danang", "gr-basket", "central"]),
+    ]),
+  ].slice(0, 6);
+  const wa = quote(url + " · " + p.heading),
+    tg = publicEntries("contact").find((x) => x.id === "telegram-bot")?.url;
+  const faq = hub ? [...prep, ...p.faqs] : p.faqs;
+  const guides = mnPages.filter(
+    (x) => x.slug && x.slug !== p.slug && (hub || p.related.includes(x.slug)),
   );
-
-export default function MnLanding({ page }: { page: MnPage }) {
-  const pageUrl = `https://www.govietstay.com${mnUrl(page.slug)}`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: page.title,
-    description: page.description,
-    inLanguage: "mn-MN",
-    isPartOf: { "@id": "https://www.govietstay.com/#website" },
-    publisher: { "@id": "https://www.govietstay.com/#organization" },
-  };
-  const hubLinks = [
-    { href: "/mn", label: "Вьетнам" },
-    { href: "/mn/da-nang", label: "Дананг · Төв Вьетнам" },
-    { href: "/mn/phu-quoc", label: "Фукуок" },
-    { href: "/mn/phu-quoc/grand-world", label: "Grand World" },
-    { href: "/mn/phu-quoc/sunset-town", label: "Sunset Town" },
-  ];
-
   return (
-    <main lang="mn" className="min-h-screen bg-[#f6f8f6] text-slate-900">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <header className="border-b border-emerald-950/10 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link href="/mn" aria-label="GoVietStay Монгол нүүр" className="flex items-center gap-3">
-            <Image src="/brand/govietstay-official-logo.jpg" alt="GoVietStay" width={68} height={58} className="h-12 w-14 rounded-md object-contain" />
-            <span className="text-sm font-black tracking-tight text-emerald-950 sm:text-lg">GoVietStay <span className="text-emerald-700">Монгол</span><span className="block text-[10px] font-medium tracking-wide text-slate-500">Trusted Local Support · Vietnam</span></span>
-          </Link>
-          <nav aria-label="Хэл сонгох" className="flex items-center gap-3 text-xs font-semibold sm:text-sm">
-            <Link href="/mn" hrefLang="mn-MN" className="rounded-full bg-emerald-50 px-3 py-2 text-emerald-900">Монгол</Link>
-            <Link href="/travel" hrefLang="en" className="px-1 py-2 text-slate-600 hover:text-emerald-800">English guide</Link>
-            <Link href="/ru" hrefLang="ru" className="px-1 py-2 text-slate-600 hover:text-emerald-800">Русский</Link>
-          </nav>
-        </div>
-        <nav aria-label="Аяллын чиглэл" className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3 text-xs font-semibold sm:px-6 sm:text-sm">
-          {hubLinks.map((link) => <Link key={link.href} href={link.href} aria-current={mnUrl(page.slug) === link.href ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 ${mnUrl(page.slug) === link.href ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-emerald-100"}`}>{link.label}</Link>)}
+    <main lang="mn" className={`gvsb ${s.hub} ${m.market}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              url: "https://www.govietstay.com" + url,
+              name: p.title,
+              description: p.description,
+              inLanguage: "mn-MN",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faq.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ]).replace(/</g, "\\u003c"),
+        }}
+      />
+      <header className="w top">
+        <a className="brand" href="/mn">
+          <img
+            src="/b/img/logo.webp"
+            alt=""
+            loading="lazy"
+            width="44"
+            height="44"
+          />
+          <span>
+            GoVietStay<small>Монгол · Вьетнам</small>
+          </span>
+        </a>
+        <nav>
+          <a href="/mn/phu-quoc">Фукуок</a>
+          <a href="/mn/da-nang">Дананг</a>
+          <a href={base + "#tours"}>Аялал</a>
+          <a href={base + "#services"}>Унаа, тасалбар</a>
         </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={wa}>
+            WhatsApp
+          </a>
+        </div>
       </header>
-
-      <div className="bg-gradient-to-br from-emerald-950 via-teal-900 to-sky-900 text-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.17em] text-teal-200">{page.eyebrow}</p>
-          <h1 className="max-w-4xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{page.heading}</h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-teal-50 sm:text-lg">{page.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#guide" className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-950 hover:bg-emerald-50">Аяллын мэдээлэл ↓</a>
-            <a href={contact(page)} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/60 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">WhatsApp · Маршрут асуух ↗</a>
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2">
+            <span className="dot" />
+            {p.eyebrow}
+          </p>
+          <h1>{p.heading}</h1>
+          <p className={s.note}>{p.intro}</p>
+          <div className="hcta2">
+            <a className="go" href={hub || pq ? "#free" : "#guide"}>
+              {hub || pq ? "Чөлөөт өдрөө сонгох" : "Хөтөч унших"}
+            </a>
+            <a className="go" href={wa}>
+              Үнэ лавлах →
+            </a>
           </div>
-          <p className="mt-4 text-xs text-teal-100">Мэдээлэл үнэгүй. Захиалга, үнэ болон үйлчилгээний олдоцыг тусад нь баталгаажуулна.</p>
+          <div className={s.jump}>
+            <a href={base + "#tours"}>Аялал</a>
+            <a href={base + "#cars"}>Машин</a>
+            <a href={base + "#tickets"}>Тасалбар</a>
+            <a href={base + "#budget"}>₮ Тооцоо</a>
+          </div>
         </div>
-      </div>
-
-      <div className="px-4 sm:px-6"><MnPhoto slug={page.slug} /></div>
-
-      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-12">
-        <nav aria-label="Зам" className="mb-7 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <Link href="/mn" className="hover:text-emerald-800">Вьетнам</Link><span aria-hidden="true">/</span><span className="text-slate-800">{page.slug ? page.eyebrow : "Нүүр"}</span>
-        </nav>
-        <section aria-label="Гол мэдээлэл" className="grid gap-3 sm:grid-cols-3">
-          {page.facts.map((fact, i) => <div key={fact} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm"><span aria-hidden="true" className="mb-3 block text-xl font-black text-emerald-600">0{i + 1}</span><p className="font-semibold leading-7 text-slate-800">{fact}</p></div>)}
-        </section>
-
-        <div id="guide" className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
-          <article className="space-y-6">
-            {page.sections.map((section, i) => (
-              <section key={section.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-emerald-700">АЯЛЛЫН ХӨТӨЧ · {String(i + 1).padStart(2, "0")}</p>
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900">{section.title}</h2>
-                <p className="mt-4 leading-8 text-slate-700">{section.body}</p>
-                <ul className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm leading-7 text-slate-700">{section.tips.map((tip) => <li key={tip} className="flex gap-3"><span aria-hidden="true" className="font-bold text-emerald-600">✓</span><span>{tip}</span></li>)}</ul>
-              </section>
+        <Postcard slides={slides} />
+      </section>
+      {(hub || pq) && (
+        <section id="free" className="w sec">
+          <p className="ey">Фукуок · Нэг өдөр</p>
+          <h2>Нислэг, буудал эсвэл багц аяллаа захиалчихсан уу?</h2>
+          <p>
+            Чөлөөт өдрөө л төлөвлөе. Багцад тань нисэх буудлын унаа багтсан бол
+            дахин захиалах шаардлагагүй. Буудлын нэр, чөлөөтэй цаг, хэдэн хүн
+            явахаа бичээрэй.
+          </p>
+          <div className={m.days}>
+            {[
+              [
+                safari,
+                "Хойд арал · Гэр бүлээрээ",
+                "Өглөө Safari, үдэд амралт. Хүүхдүүд ядраагүй бол орой Grand World-оор алхаарай.",
+                "grand-world",
+              ],
+              [
+                "x-4islands",
+                "Өмнөд арал · Далай",
+                "Завь эсвэл дүүжин замаас сонгоорой. Салхитай өдөр завь явах эсэхийг лавлаж, нөөц өдөр үлдээгээрэй.",
+                "3-islands",
+              ],
+              [
+                beach,
+                "Амарч, ойрхон зугаалах",
+                "Эрэг дээр амраад ойрхон хооллоорой. Орой Sunset Town орох бол буцах цагаа жолоочтой тохироорой.",
+                "sunset-town",
+              ],
+            ].map(([img, title, desc, slug]) => (
+              <article key={slug}>
+                <img loading="lazy" src={link(img)} alt={title} />
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <a href={"/mn/phu-quoc/" + slug}>Хөтөч →</a>
+                <a
+                  href={quote(
+                    url +
+                      " · Phu Quoc free day " +
+                      slug +
+                      " · no airport ride unless requested",
+                  )}
+                >
+                  Өдрийн үнэ лавлах →
+                </a>
+              </article>
             ))}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <h2 className="text-2xl font-bold">Түгээмэл асуулт</h2>
-              <div className="mt-4 divide-y divide-slate-200">{page.faqs.map((faq) => <details key={faq.question} className="group py-4"><summary className="cursor-pointer font-semibold leading-7 text-slate-900">{faq.question}</summary><p className="mt-3 leading-7 text-slate-700">{faq.answer}</p></details>)}</div>
-            </section>
-            {page.source && <p className="px-2 text-sm leading-7 text-slate-600">Албан ёсны мэдээлэл: <a className="font-semibold text-emerald-800 underline underline-offset-4" href={page.source.url} target="_blank" rel="noopener noreferrer">{page.source.label} ↗</a>. Үнэ, цагийн хуваарь өөрчлөгдөх боломжтой.</p>}
-          </article>
-          <aside className="space-y-5 lg:sticky lg:top-5">
-            <div className="rounded-2xl bg-emerald-950 p-6 text-white shadow-lg">
-              <p className="text-xs font-bold uppercase tracking-wider text-teal-200">GO VIET STAY · LOCAL HELP</p>
-              <h2 className="mt-3 text-xl font-bold">Танд тохирсон хувийн маршрут хэрэгтэй юу?</h2>
-              <p className="mt-3 text-sm leading-7 text-emerald-50">Огноо, буудал, насанд хүрэгчид болон хүүхдийн тоо, хүссэн газраа илгээгээрэй. Бид боломжтой маршрутыг шалгана.</p>
-              <a href={contact(page)} target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-xl bg-white px-4 py-3 text-center text-sm font-bold text-emerald-950 hover:bg-emerald-50">WhatsApp-аар холбогдох ↗</a>
-              <p className="mt-3 text-xs leading-5 text-emerald-100">Одоогоор харилцаа англи, орос хэлээр. Монгол хэлтэй хөтөч баталгаатай биш.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="font-bold text-slate-900">Холбоотой хөтөч</h2>
-              <ul className="mt-4 space-y-3">{page.related.map((slug) => {
-                const other = mnPageBySlug[slug];
-                return other ? <li key={slug}><Link href={mnUrl(slug)} className="block border-b border-slate-100 pb-3 text-sm font-semibold leading-6 text-emerald-800 hover:underline">{other.title} →</Link></li> : null;
-              })}</ul>
-            </div>
-          </aside>
+          </div>
+        </section>
+      )}
+      {hub && (
+        <section className="w sec" id="destinations">
+          <p className="ey">Вьетнамын бүсүүд</p>
+          <h2>Өвлийн амралтаар далай юу, хот уу?</h2>
+          <div className={m.days}>
+            {[
+              [
+                bridge,
+                "Дананг · Хой Ан · Хюэ",
+                "Алтан гүүрт нэг өдөр, Хой Аны дэнлүүнд нэг орой үлдээгээрэй. Хюэ рүү эрт гарна.",
+                "/mn/central-vietnam/5-days",
+                "5 өдрийн маршрут",
+              ],
+              [
+                "r-north",
+                "Ханой · Халонг",
+                "Ханойд байрлаад булангаар завиар аялах эсвэл Нинь Бинь рүү явж болно. Ахмад настай бол алхах зай, шатыг лавлаарай.",
+                "#north",
+                "Хойд зүгийн аялал",
+              ],
+              [
+                "saigon",
+                "Хошимин · Хо Чам · Муй Не",
+                "Хотын дараа Хо Чамын эрэг эсвэл Муй Негийн манхан руу явах унааг тусад нь лавлаарай. Лонг Тхань руу явах эсэхийг тасалбар дээрх нисэх буудлын кодоор нягтална.",
+                quote("South Vietnam private car /mn"),
+                "Унаа лавлах",
+              ],
+              [
+                "r-cruise",
+                "Фу Ми · Фыок Ан · Чан Май",
+                "Хөлгийн нэр, боомт, эрэгт буух болон буцаж суух цагаа хэлээрэй. Фу Ми, Фыок Ан хоёр өөр боомт.",
+                "/en/cruise-port-shore-excursions",
+                "Боомтын хөтөч (англи)",
+              ],
+            ].map(([img, title, desc, href, label]) => (
+              <article key={title}>
+                <img alt="" loading="lazy" src={link(img)} />
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <a href={href}>{label} →</a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="w sec" id="guide">
+        <p className="ey">Аяллын тэмдэглэл</p>
+        <h2>Маршрутаа төлөвлөхөд</h2>
+        <div className={m.days}>
+          {p.facts.map((f, i) => (
+            <article key={f}>
+              <img alt="" loading="lazy" src={link(slides[1 + (i % 5)])} />
+              <p>{f}</p>
+            </article>
+          ))}
         </div>
-      </div>
-      <footer className="border-t border-slate-200 bg-white px-4 py-9 text-center text-sm leading-7 text-slate-600">
-        <p className="font-bold text-emerald-950">GoVietStay · Trusted Local Support</p>
-        <p>Дананг · Хой Ан · Хюэ · Фукуок</p>
-        <p>© 2026 GoVietStay · <Link className="underline" href="/mn">Монгол хөтөч</Link> · <Link className="underline" href="/travel">English guide</Link></p>
-      </footer>
+        <div className={m.copy}>
+          {p.sections.map((x) => (
+            <article key={x.title}>
+              <h3>{x.title}</h3>
+              <p>{x.body}</p>
+              <ul>
+                {x.tips.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+          {p.source && <a href={p.source.url}>{p.source.label} ↗</a>}
+        </div>
+      </section>
+      {hub && (
+        <>
+          <Tours />
+          <North />
+          <Services />
+          <div className="w">
+            <Budget />
+          </div>
+          <RequestDialog
+            north={Object.fromEntries(
+              NORTH_TOURS.map((t) => [
+                t.code,
+                {
+                  kind: t.kind,
+                  note: holidayNote(t),
+                  holidayMonthDays: holidayDates(t),
+                  childRule: t.noChildRule ? undefined : ("height" as const),
+                },
+              ]),
+            )}
+          />
+        </>
+      )}
+      <section className="w sec" id="faq">
+        <p className="ey">Аяллын өмнө</p>
+        <h2>Түгээмэл асуулт</h2>
+        <div className={m.copy}>
+          {faq.map((f) => (
+            <details key={f.question}>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+          {hub && (
+            <p>
+              <a href={embassy}>Визийн нөхцөл · ГХЯ</a> ·{" "}
+              <a href="https://evisa.gov.vn/">Цахим виз</a> ·{" "}
+              <a href="https://victoriatour.com/news-insights/victoria-in-action/victoria-tour-stands-out-with-charter-flight-carrying-246-mongolian-travelers-to-phu-quoc">
+                Захиалгат нислэгийн мэдээ
+              </a>
+            </p>
+          )}
+        </div>
+      </section>
+      <section className="w sec" id="guides">
+        <h2>Аяллын хөтөч</h2>
+        <div className={m.days}>
+          {guides.map((x) => (
+            <article key={x.slug}>
+              <a href={mnUrl(x.slug)}>
+                <img alt="" loading="lazy" src={link(covers[x.slug])} />
+                {x.heading} →
+              </a>
+            </article>
+          ))}
+        </div>
+        <p>
+          WhatsApp-аар англи эсвэл орос хэлээр бичээрэй. Монгол хэлтэй хөтчийг
+          урьдчилан лавлана уу.
+        </p>
+        <div className={s.jump}>
+          <a href="/mn">Нүүр</a>
+          <a href="/travel">English</a>
+          <a href="/ru">Русский</a>
+          <a href="/esim">eSIM</a>
+          <a href="/social">Албан ёсны сувгууд</a>
+        </div>
+      </section>
+      <nav className={m.bar} aria-label="Холбоо барих">
+        <a href={wa}>WhatsApp</a>
+        {tg && <a href={tg}>Telegram</a>}
+      </nav>
     </main>
   );
 }
