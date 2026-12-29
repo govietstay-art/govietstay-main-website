@@ -261,7 +261,7 @@ export const NORTH_TOURS: NorthTour[] = [
     ],
     includes: ["Return transport from Hanoi", "About 6 hours on the boat", "Lunch on board: set menu on Otis Cruise, buffet on Otis Premium Cruise", "Kayaking at Luon Cave", "Sunset party on board", "On the 5-star Otis Premium Cruise: English-speaking guide, entrance fees and tickets, a small bottle of water on the bus", "On the 4-star Otis Cruise: English-speaking guide on board, entrance fees and tickets"],
     excludes: ["Drinks with your meal", "Tips for the guide and driver", "Travel insurance", "Personal expenses"],
-    guide: { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: bus, car or day cruise" },
+    guide: { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: van, car or day cruise" },
     bring: ["Your passport: since December 2025, foreign visitors give passport details for the bay ticket", "Shoes with grip for the cave and the viewpoint steps", "Sunscreen and a hat", "A light jacket for the drive back"],
     confirm: [
     ],
@@ -316,7 +316,12 @@ export const NORTH_TOURS: NorthTour[] = [
       "Fansipan cable car ticket",
       "Entrance fees in the programme",
     ],
-    guide: { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: train, bus or 2-day tour" },
+    guestPhotos: [
+      { src: "/b/img/g/guest-sapa-sun-plaza-station", alt: "A guest walking towards Sun Plaza, Sapa Station, in Sapa town" },
+      { src: "/b/img/g/guest-sapa-mountain-view", alt: "Two guests looking out over the mountains near Sapa" },
+      { src: "/b/img/g/guest-sapa-balcony-morning-mist", alt: "Morning mist over the mountains, seen from a balcony in Sapa" },
+    ],
+    guide: { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: bus, night train or van" },
     excludes: ["Drinks", "Single room supplement"],
     bring: ["Warm layers: Sapa and the Fansipan summit are much colder than Hanoi", "Walking shoes with grip", "Rain jacket"],
     confirm: [
@@ -470,6 +475,6 @@ export const NORTH_HUB_FAQ: NorthFaq[] = [
 ];
 export const NORTH_GUIDES = [
   { href: "/travel/hanoi-to-ninh-binh", label: "Hanoi to Ninh Binh: train, van or day tour" },
-  { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: bus, car or day cruise" },
-  { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: train, bus or 2-day tour" },
+  { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: van, car or day cruise" },
+  { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: bus, night train or van" },
 ];

@@ -75,7 +75,7 @@ function parse(body: string) {
     const photo = l.match(/^\*Photo: `([^`]+)`(?:\. Alt: "(.+?)")?\*$/);
     if (photo) {
       const alt = photo[2] ?? ALTS[photo[1]] ?? "";
-      nodes.push(<figure className="gvs-gshot ng-fig" key={k++}><Pic src={photo[1]} alt={alt} /></figure>);
+      nodes.push(<figure className={"gvs-gshot ng-fig" + (photo[1].includes("/guest-sapa-") ? " tall" : "")} key={k++}><Pic src={photo[1]} alt={alt} /></figure>);
       i++;
       continue;
     }

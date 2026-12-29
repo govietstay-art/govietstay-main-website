@@ -63,3 +63,4 @@
 .gvsb .nv-prices.nv-cars td{white-space:normal;text-align:left}@media(max-width:600px){.gvsb .nv-prices.nv-cars tr{display:table-row;padding:0}.gvsb .nv-prices.nv-cars th,.gvsb .nv-prices.nv-cars td{display:table-cell;padding:10px 8px;border-bottom:1px solid var(--c-line,#e6dccb)}}
 .gvsb .ng{max-width:860px}.gvsb .ng .nv-head h1{margin-top:8px}.gvsb .ng-body{margin-top:var(--s5,24px)}.gvsb .ng-body>h2{margin-top:40px}.gvsb .ng-body>h2:first-child{margin-top:0}.gvsb .ng-body>p{margin-top:12px}.gvsb .ng-body>.nv-tw{margin-top:8px}.gvsb .ng-body .ng-fig{margin:26px 0 0}.gvsb .ng-body .ng-fig img{display:block;width:100%;height:auto;border-radius:18px}.gvsb .ng-body details{margin-top:10px}
 @media(max-width:900px){.gvsb>nav.crumbs{padding-left:16px;padding-right:16px}}
+.gvsb .nv-compare{min-width:640px;word-break:normal;overflow-wrap:normal;hyphens:none}
