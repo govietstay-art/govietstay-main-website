@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   // David chose on 23/12/2026 22:55 VN to send the old main-site copies there instead of keeping two versions.
   async redirects() {
     return [
+      // /travel-kit has no language in the address and returned 404. Send it to the English kit.
+      { source: "/travel-kit", destination: "/en/travel-kit", permanent: false },
+      { source: "/travel-kit/:page(family-planner|food|packing)", destination: "/en/travel-kit/:page", permanent: false },
       { source: "/long-thanh-guides", destination: "https://longthanh.govietstay.com/en", permanent: true },
       { source: "/long-thanh-guides/:lang(en|ru|it)", destination: "https://longthanh.govietstay.com/:lang", permanent: true },
       {
