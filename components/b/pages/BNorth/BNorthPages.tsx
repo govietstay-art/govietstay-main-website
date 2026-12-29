@@ -79,7 +79,7 @@ export function BNorthHub() {
         <ol className="nv-list" aria-label="Northern Vietnam tours">
           {NORTH_TOURS.map((t, i) => (
             <li className="nv-card" key={t.code}>
-              <Img p={t.photo} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 380px" />
+              <Img p={t.cardPhoto ?? t.photo} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 380px" />
               <div className="in">
                 <span className="num" aria-hidden="true">{i + 1}</span>
                 <p className="meta">{t.meta}</p>
@@ -170,7 +170,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
             </div>
             <a className="nv-cta" href="#book">Request a quote</a>
           </div>
-          <Img p={t.photo} eager sizes="(max-width: 900px) 92vw, 560px" />
+          <Img p={t.heroPhoto ?? t.photo} eager sizes="(max-width: 900px) 92vw, 560px" />
         </div>
 
         <section className="nv-sec" aria-labelledby="nv-price">
@@ -200,6 +200,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
         {t.guestPhotos?.length ? (
           <section className="nv-sec" aria-label="Guest photos">
             <h2>From our guests</h2>
+            {t.guestPhotosWide?.length ? <div className="nv-gallery wide">{t.guestPhotosWide.map((p) => <figure key={p.src}><Img p={p} sizes="(max-width: 760px) 92vw, 480px" /></figure>)}</div> : null}
             <div className="nv-gallery">
               {t.guestPhotos.map((p) => <figure key={p.src}><Img p={p} sizes="(max-width: 760px) 80vw, 300px" /></figure>)}
             </div>

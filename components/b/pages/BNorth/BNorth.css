@@ -58,3 +58,4 @@
 .gvsb .nv-holbox{margin-top:12px;background:#fff7e6;border:1.5px solid #e8c77a;border-radius:14px;padding:12px 14px;font-size:15px;color:var(--c-ink,#0b1f18)}
 
 .gvsb .nv-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.gvsb .nv-gallery figure{margin:0}.gvsb .nv-gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#efe6d6}@media(max-width:640px){.gvsb .nv-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gvsb .nv-gallery figure{flex:none;width:72%;scroll-snap-align:start}}
+.gvsb .nv-gallery.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.gvsb .nv-gallery.wide img{aspect-ratio:4/3}@media(max-width:640px){.gvsb .nv-gallery.wide{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}.gvsb .nv-gallery.wide figure{width:auto}}

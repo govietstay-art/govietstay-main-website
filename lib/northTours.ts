@@ -37,6 +37,11 @@ export type NorthTour = {
   photo2?: NorthPhoto;
   /** Guest photos shown as a small strip after the day plan (GoVietStay guests, sent by David). */
   guestPhotos?: NorthPhoto[];
+  /** Visible hero and hub card photos; metadata, share image and structured data keep `photo`. */
+  heroPhoto?: NorthPhoto;
+  cardPhoto?: NorthPhoto;
+  /** Landscape guest photos shown above the portrait strip. */
+  guestPhotosWide?: NorthPhoto[];
   /** Second child (beyond one per two adults) pays the full adult price instead of 50%. */
   secondChildFull?: boolean;
   prices: NorthPrice[];
@@ -207,7 +212,14 @@ export const NORTH_TOURS: NorthTour[] = [
     tet: "coach-limo",
     photo: P("ha-long-bay-viewpoint-guest", "Ha Long Bay islands and boats seen from a viewpoint", true),
     photo2: P("ha-long-bay-sunset-guest", "Sunset over Ha Long Bay with cruise boats among the islands", true),
+    heroPhoto: { src: "/b/img/g/guest-ha-long-deck-group", alt: "Four smiling GoVietStay guests on a boat deck in Ha Long Bay, with a rock islet and other boats behind" },
+    cardPhoto: { src: "/b/img/g/guest-ha-long-rowing-boat-guests", alt: "Three guests in life jackets in a small rowing boat in Ha Long Bay, by a floating pier" },
+    guestPhotosWide: [
+      { src: "/b/img/g/guest-ha-long-rowing-boat-guests", alt: "Three guests in life jackets in a small rowing boat by a floating pier in Ha Long Bay" },
+      { src: "/b/img/g/guest-ha-long-rowing-boat-cave", alt: "Three guests in life jackets in a rowing boat under a cave arch in Ha Long Bay" },
+    ],
     guestPhotos: [
+      { src: "/b/img/g/guest-ha-long-deck-guest", alt: "A guest on the deck of a Ha Long Bay cruise boat, with a rock islet and a boat behind her" },
       { src: "/b/img/g/guest-ha-long-boat-friends", alt: "Four friends on the deck of a day cruise boat with Ha Long Bay islands behind them" },
       { src: "/b/img/g/guest-ha-long-kayak-cliffs", alt: "Guests kayaking between limestone cliffs in Ha Long Bay" },
       { src: "/b/img/g/guest-ha-long-boat-deck-sunset", alt: "Lanterns and deck chairs on a cruise boat at sunset in Ha Long Bay" },
