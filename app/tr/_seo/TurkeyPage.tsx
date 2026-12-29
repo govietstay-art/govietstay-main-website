@@ -39,6 +39,32 @@ const policy: [string, string] = [
   "Ödeme ve iptal koşulları nasıl belirleniyor?",
   "Fiyatlar Vietnam dongu (VND) cinsindendir. Ödeme yapmadan önce toplam tutarı, varsa ön ödeme miktarını, kalan bakiyenin ne zaman ödeneceğini ve iptal ya da tarih değişikliği halinde iade koşullarını yazılı olarak teyit edin.",
 ];
+const planning: Record<string, [string, string]> = {
+  home: [
+    "Uçak biletimi aldım, otelimi ayırttım. Sadece tur veya transfer alabilir miyim?",
+    "Evet. Örneğin Hanoi’de kalıyorsanız Ninh Binh gezisi ile Ha Long Körfezi tekne turunu ayrı günlere planlayabilirsiniz. Otelinizin adını ve boş günlerinizi yazın. Oteliniz transfer sağlıyorsa yalnızca günübirlik tur için fiyat isteyin. Bayram veya ara tatilde seyahat edecekseniz tarihlerinize göre fiyatı ve müsaitliği teyit edin.",
+  ],
+  "vietnam-e-vize-turk-vatandaslari": [
+    "Aynı ailede yeşil ve bordo pasaport varsa tek başvuru yeterli mi?",
+    "Her yolcunun durumunu ayrı kontrol edin. Anne veya babanın yeşil pasaport muafiyeti bordo pasaportlu çocuğa geçmez. Hanoi ya da Da Nang’a gidecek bordo pasaportlu yolcu için vize gerekir. Phu Quoc’a özgü muafiyet bu şehirleri kapsamaz. Çocuklar dahil herkesin pasaport türünü ve güzergâhını resmî kaynaklardan doğrulayın.",
+  ],
+  "da-nang-gezi-rehberi": [
+    "Da Nang’da üç gecem var. Yağmur yağarsa ne yapabilirim?",
+    "İki tam gününüz varsa birini Ba Na Hills’e, diğerini Da Nang ve Hoi An’a ayırabilirsiniz. Sisli havada Altın Köprü’de görüş azalabilir. Tarihi sabitlemeden önce bilet değişiklik koşullarını sorun. Yağmurlu bir sabah için Cham Heykel Müzesi’nin açık olduğu saatleri kontrol edin.",
+  ],
+  "ba-na-hills-altin-kopru": [
+    "Altın Köprü için bilet mi, günlük tur mu almalıyım?",
+    "Ulaşımınızı ayarladıysanız önce bilet seçeneklerine bakın. Otelden alınmak istiyorsanız gidiş dönüş transferli bir turla karşılaştırın. Teleferik, öğle yemeği ve rehberlik için seçtiğiniz paketin kapsamını kontrol edin. Çocukların boyunu santimetre olarak bildirin.",
+  ],
+  "hoi-an-hindistan-cevizi-ormani": [
+    "Sepet tekne gezisinden sonra Hoi An’da akşamı geçirebilir miyim?",
+    "Öğleden sonra sepet tekneye binip akşamı eski şehirde geçirmek istiyorsanız dönüş saatini önceden kararlaştırın. Tekne ücreti, eski şehir giriş bileti ve Da Nang’a dönüş aracının hangilerinin fiyata dahil olduğunu sorun.",
+  ],
+  "vietnam-ozel-tur": [
+    "Ailemle şoförlü araç mı tutmalıyım, özel tur mu seçmeliyim?",
+    "Rotanız belliyse araç başına fiyat isteyin. Rehberlik ve biletler de gerekiyorsa aynı grup için özel tur toplamıyla karşılaştırın. Merdiven çıkmakta zorlanan biri varsa yürüyüş mesafesini, mola yerlerini ve aracın girişe ne kadar yaklaşabildiğini önceden sorun.",
+  ],
+};
 const questions: [string, string][] = [
   [
     "Türkiye’den Vietnam’a giderken vize gerekiyor mu?",
@@ -54,7 +80,7 @@ const questions: [string, string][] = [
   ],
   [
     "Helal yemek veya vejetaryen menü isteyebilir miyim?",
-    "İhtiyacınızı rezervasyondan önce belirtin. Domuz eti içermeyen bir yemek, helal sertifikalı olduğu anlamına gelmez. Sertifika gerekiyorsa ayrıca sorun. Alerjiniz varsa sosları, balık sosunu ve ortak pişirme ekipmanını da teyit edin.",
+    "İhtiyacınızı rezervasyondan önce belirtin. Domuz eti içermeyen bir yemek, helal sertifikalı olduğu anlamına gelmez. Sertifika gerekiyorsa ayrıca sorun. Alkol kullanılmamasını istiyorsanız soslar ve marineler için de bunu belirtin. Alerjiniz varsa sosları, balık sosunu ve ortak pişirme ekipmanını da teyit edin.",
   ],
   [
     "Çocuklu aileler için fiyat nasıl hesaplanır?",
@@ -121,7 +147,8 @@ export default function TurkeyPage({
   ].slice(0, 6);
   const wa = quote(page ? "/tr/" + page.slug : "Vietnam from Türkiye"),
     tg = publicEntries("contact").find((x) => x.id === "telegram-bot")?.url;
-  const faq = [...(page?.faqs ?? questions), policy];
+  const extra = planning[page?.slug ?? "home"];
+  const faq = [...(page?.faqs ?? questions), ...(extra ? [extra] : []), policy];
   const guides = page
     ? [...(related ?? []), ...turkeySeoPages].filter(
         (x, i, a) =>
