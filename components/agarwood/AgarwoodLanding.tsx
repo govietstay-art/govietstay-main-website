@@ -260,7 +260,7 @@ const zh: Copy = {
   footer: "中文购买指南 · 更新日期 2026-09-07",
 };
 
-export default function AgarwoodLanding({ language }: { language: AgarwoodLanguage }) {
+export default function AgarwoodLanding({ language, gallery }: { language: AgarwoodLanguage; gallery?: ReactNode }) {
   // marker: agarwood-danang-v1
   const c = language === "zh-CN" ? zh : en;
   const goVietStayWhatsApp =
@@ -270,7 +270,7 @@ export default function AgarwoodLanding({ language }: { language: AgarwoodLangua
 
   return (
     <div className={styles.page} lang={c.lang}>
-      <div className={styles.topbar}>
+      {!gallery && <><div className={styles.topbar}>
         <div className={styles.wrap}>
           <strong>{c.topLabel}</strong>
           <nav>
@@ -301,7 +301,7 @@ export default function AgarwoodLanding({ language }: { language: AgarwoodLangua
             <a className={`${styles.button} ${styles.buttonPrimary}`} href={goVietStayWhatsApp}>{c.primaryCta}</a>
           </div>
         </div>
-      </header>
+      </header></>}
 
       <main>
         <section className={styles.hero}>
@@ -334,6 +334,7 @@ export default function AgarwoodLanding({ language }: { language: AgarwoodLangua
             </aside>
           </div>
         </section>
+        {gallery}
 
         <section className={styles.section}>
           <div className={styles.wrap}>
