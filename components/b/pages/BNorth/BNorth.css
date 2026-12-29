@@ -56,3 +56,5 @@
 @media(max-width:600px){.gvsb .nv-prices tr{display:block;padding:10px 14px;border-bottom:1px solid var(--c-line,#e6dccb)}.gvsb .nv-prices tr:last-child{border-bottom:0}.gvsb .nv-prices th,.gvsb .nv-prices td{display:block;padding:0;border:0;text-align:left;white-space:normal}.gvsb .nv-prices td{margin-top:4px}}
 .gvsb .nv-card .pr .nv-hol,.gvsb .nv-facts .nv-hol{color:var(--chili,#b4442b);font-weight:600}
 .gvsb .nv-holbox{margin-top:12px;background:#fff7e6;border:1.5px solid #e8c77a;border-radius:14px;padding:12px 14px;font-size:15px;color:var(--c-ink,#0b1f18)}
+
+.gvsb .nv-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.gvsb .nv-gallery figure{margin:0}.gvsb .nv-gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#efe6d6}@media(max-width:640px){.gvsb .nv-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gvsb .nv-gallery figure{flex:none;width:72%;scroll-snap-align:start}}

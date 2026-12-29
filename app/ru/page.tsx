@@ -172,6 +172,10 @@ const gallery = [
   { img: "/social/boat-trip.webp", alt: "Гости в спасательных жилетах на катере", cap: "Морская прогулка" },
   { img: "/social/private-transfer.webp", alt: "Гости у микроавтобуса перед поездкой", cap: "Частный трансфер" },
   { img: "/social/local-help.webp", alt: "Команда GoVietStay помогает гостю на улице вечером", cap: "Помощь на месте" },
+  { img: "/b/img/g/guest-phu-quoc-vinwonders-gate-family-640w.webp", alt: "Семья гостей GoVietStay у входа в VinWonders на Фукуоке", cap: "VinWonders, Фукуок" },
+  { img: "/b/img/g/guest-ha-long-kayak-cliffs-640w.webp", alt: "Гости на каяках между скалами в бухте Халонг", cap: "Каяки в бухте Халонг" },
+  { img: "/b/img/g/guest-phu-quoc-hon-thom-cable-car-640w.webp", alt: "Гостья GoVietStay в кабине канатной дороги над морем на Фукуоке", cap: "Канатная дорога, Фукуок" },
+  { img: "/b/img/g/guest-hoi-an-hoai-river-sunset-couple-640w.webp", alt: "Пара гостей GoVietStay на закате у реки Хоай в Хойане", cap: "Закат в Хойане" },
 ] as const;
 
 const faqs = [

@@ -197,6 +197,15 @@ export function BNorthTour({ t }: { t: NorthTour }) {
 
         {t.photo2 ? <figure className="gvs-gshot" style={{ maxWidth: 720 }}><Img p={t.photo2} sizes="(max-width: 760px) 92vw, 720px" /></figure> : null}
 
+        {t.guestPhotos?.length ? (
+          <section className="nv-sec" aria-label="Guest photos">
+            <h2>From our guests</h2>
+            <div className="nv-gallery">
+              {t.guestPhotos.map((p) => <figure key={p.src}><Img p={p} sizes="(max-width: 760px) 80vw, 300px" /></figure>)}
+            </div>
+          </section>
+        ) : null}
+
         <section className="nv-sec nv-cols">
           <div className="nv-box"><h3>Included</h3><ul>{t.includes.map((x) => <li key={x}>{x}</li>)}</ul>{t.excludes ? <><h3 style={{ marginTop: 14 }}>Not included</h3><ul>{t.excludes.map((x) => <li key={x}>{x}</li>)}</ul></> : null}</div>
           <div className="nv-box"><h3>What to bring</h3><ul>{t.bring.map((x) => <li key={x}>{x}</li>)}</ul></div>
