@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Bà Nà Hills ve Altın Köprü",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Otelden Bà Nà’ya hareket",
+      "09:00 – 09:30 / 12:30 – 13:00: Teleferikle dağa çıkış",
+      "09:30 – 11:30 / 13:00 – 16:30: Altın Köprü, Fransız bahçeleri ve Linh Ung Tapınağı",
+      "11:30 – 13:00: Sabah grubu için dağda açık büfe öğle yemeği",
+      "13:00 – 15:30: Fransız Köyü ve Fantasy Park’ta serbest zaman",
+      "15:30 – 16:00 / 17:30 – 18:00: Teleferikle iniş",
+      "16:00 – 17:00 / 18:00 – 19:00: Otele dönüş"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Akşam ışıklarında Hoi An",
+    "steps": [
+      "14:00 – 15:00: Tarihî merkeze hareket",
+      "15:00 – 17:30: Gün batımında Dünya Mirası listesindeki sokaklarda yürüyüş",
+      "17:30 – 18:00: Hoai Nehri’nde ahşap tekne gezisi",
+      "18:00 – 18:30: Suya dilek feneri bırakma",
+      "18:30 – 19:30: Yerel restoranda akşam yemeği"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Mermer Dağları ve Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Da Nang’dan hareket",
+      "13:30 – 15:30: Mermer Dağları ve taş oymacılığı köyü",
+      "15:30 – 17:30: Hoi An’ın tarihî sokaklarında yürüyüş",
+      "17:30 – 18:30: Hoai Nehri’nde tekne ve dilek feneri",
+      "18:30 – 19:30: Set menü veya açık büfe akşam yemeği",
+      "19:30 – 21:00: Hoi An Memories açık hava gösterisi",
+      "21:00 – 22:00: Da Nang’a dönüş"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Hue İmparatorluk Şehri",
+    "steps": [
+      "07:30 – 08:00: Da Nang’dan Hai Van Tüneli veya dağ yoluyla hareket",
+      "09:00 – 09:15: Lang Co Koyu’nda mola",
+      "10:30 – 12:00: Ngo Mon Kapısı, Thai Hoa Sarayı ve Yasak Şehir kalıntıları",
+      "12:15 – 13:15: Hue mutfağından öğle yemeği",
+      "13:30 – 14:30: Tu Duc Anıt Mezarı",
+      "14:45 – 15:45: Khai Dinh Anıt Mezarı’nın doğu ve batı mimarisi",
+      "16:00 – 16:45: Parfüm Nehri kıyısındaki Thien Mu Tapınağı",
+      "16:45 – 18:30: Da Nang’a dönüş"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Trenle Hue’ye yolculuk",
+    "steps": [
+      "07:30 – 08:00: Da Nang Garı’na transfer",
+      "08:00 – 10:30: Lang Co Koyu ve Hai Van Geçidi manzaraları",
+      "10:30 – 12:30: Hue Garı’nda karşılama ve İmparatorluk Şehri’ne geçiş",
+      "12:30 – 14:00: Hue mutfağından öğle yemeği",
+      "14:00 – 16:00: Khai Dinh Anıt Mezarı ve Thien Mu Tapınağı",
+      "16:00 – 18:30: Karayoluyla Da Nang’a dönüş"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Mermer Dağları ve Son Tra",
+    "steps": [
+      "08:00 – 09:00: Mermer Dağları’na hareket",
+      "09:00 – 11:30: Mağaralar, Tam Thai ve Linh Ung tapınakları",
+      "11:30 – 12:30: Taş oymacılığı köyü",
+      "12:30 – 13:00: Sabah grubu için dağ eteğinde yerel bir ailenin evinde öğle yemeği",
+      "13:00 – 13:30: Son Tra Yarımadası’na geçiş",
+      "13:30 – 14:00: Linh Ung Tapınağı’ndan deniz manzarası",
+      "Kısa öğleden sonra turu 14.00–18.30 arasındadır. Akşam yemeği dahil değildir."
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Sepet tekne ve Vietnam yemek atölyesi",
+    "steps": [
+      "08:00 / 14:00: Hoi An merkezindeki otelden alınış",
+      "09:00 / 14:30: Pazarda malzeme seçimi",
+      "10:00 / 15:30: Cam Thanh’ta sepet tekneyle gezinti ve balıkçıları izleme",
+      "11:00 / 16:30: Yeşil papaya salatası, güveçte balık, kızarmış börek, su ıspanağı ve Vietnam krebi gibi yemeklerin yapımı",
+      "12:15 / 17:45: Hazırladığınız yemeklerle öğle veya akşam yemeği",
+      "13:00 / 19:00: Atölyenin sonu ve dönüş"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Cham Adaları’nda şnorkel",
+    "steps": [
+      "07:30 – 08:30: Otelden Cua Dai İskelesi’ne transfer",
+      "09:15: Sürat teknesiyle Cham Adaları’na geçiş",
+      "09:40 – 10:30: Balıkçı köyü, deniz müzesi, Hai Tang Tapınağı ve deniz koruma alanı",
+      "10:30 – 12:00: Mercan resifinde şnorkelle yüzme",
+      "12:00 – 14:00: Bai Ong Plajı’nda deniz ürünlü öğle yemeği, dinlenme veya yüzme",
+      "14:30 – 15:30: Tekneyle karaya çıkış ve otele dönüş"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Hoa Phu Thanh’da rafting",
+    "steps": [
+      "08:00: Da Nang’daki otelden rafting alanına hareket",
+      "10:00: Koruyucu ekipmanla eğitmen eşliğinde rafting",
+      "12:00: Öğle yemeği ve serbest zaman",
+      "Öğleden sonra fotoğraf molası, ek ücretle zipline veya balık tutma",
+      "17:30: Otele dönüş"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Motosikletle Hai Van Geçidi",
+    "steps": [
+      "08:30 – 09:30: Sürücüyle yolculuk veya yerel şartları karşılayanlar için kendi kullanma seçeneğini görüşme",
+      "09:30 – 12:00: Sahil yolundan Hai Van Geçidi’ne çıkış, fotoğraf molaları",
+      "12:00 – 14:00: Lang Co balıkçı köyünde deniz ürünlü öğle yemeği",
+      "14:00 – 16:30: Şehir merkezinden geçerek otele dönüş"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Da Nang sokak lezzetleri ve Han Nehri",
+    "steps": [
+      "15:30 – 16:00: Otelden alınış",
+      "16:00 – 19:00: Küçük lokantalarda en az altı yerel lezzeti tatma",
+      "19:00 – 20:00: Tekneyle Han Nehri kıyılarındaki ışıkları izleme",
+      "20:00 – 21:15: Cuma–pazar günleri programa bağlı olarak Ejderha Köprüsü gösterisi, diğer akşamlar şehir manzarası",
+      "21:15 – 21:30: Otele dönüş"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Aphrodite ile gün batımında akşam yemeği",
+    "steps": [
+      "17:30 – 18:00: Otelden iskeleye transfer",
+      "18:00 – 19:00: Aphrodite S16’ya biniş, içecek eşliğinde gün batımı",
+      "19:00 – 21:00: Canlı müzik eşliğinde akşam yemeği",
+      "21:00 – 21:30: Kıyıya yanaşma ve otele dönüş"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Da Nang’da size özel bir gün",
+    "steps": [
+      "İlgi alanlarınızı paylaşın",
+      "Rotayı ve tempoyu birlikte belirleyin",
+      "Yemek, kafe, kültür, plaj, spa veya manzara duraklarını seçin",
+      "Yerel ekibin desteğiyle özel gezinizin tadını çıkarın",
+      "Gerektiğinde değişiklikleri ekiple görüşün"
+    ]
+  },
+  "DN-ATV": {
+    "title": "ATV ile doğa gezisi ve barbekü",
+    "steps": [
+      "07:00 / 11:30: Da Nang’dan Duy Xuyen’deki çiftliğe yaklaşık 75 dakikalık yolculuk",
+      "08:30 / 13:00: Güvenlik eğitimi, deneme sürüşü ve sorumluluk formunun imzalanması",
+      "09:00 – 11:00 / 13:30 – 15:30: Köyler, pirinç tarlaları ve ormanda yaklaşık 1,5–2 saat sürüş",
+      "11:00 / 15:30: Yerel ürünlerle barbekü, vejetaryen seçeneği önceden teyit edin",
+      "11:30 / 16:00: Da Nang’a hareket",
+      "12:45 / 17:15: Otele varış"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Nui Than Tai kaplıcaları",
+    "steps": [
+      "08:30 – 09:30: Nui Than Tai’ye hareket",
+      "09:30 – 12:00: Doğal kaplıcalar ve masaj havuzları",
+      "12:00 – 13:30: Tesiste açık büfe öğle yemeği",
+      "13:30 – 15:30: Su kaydırakları ve dalga havuzu",
+      "15:30 – 16:30: Buluşma ve ilk alınış noktasına dönüş"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Balık tutma ve şnorkel turu",
+    "steps": [
+      "Teyit edilen bölgedeki otelden An Thoi Limanı’na transfer",
+      "Mürettebatla yaklaşık 30 dakika geleneksel balık avı",
+      "Xuong veya Gam Ghi’de şnorkelle yüzme",
+      "Teknede öğle yemeği",
+      "May Rut Trong’da yüzme, yürüyüş veya dinlenme",
+      "16.30 civarı otele dönüş"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Tekneyle üç ada",
+    "steps": [
+      "An Thoi Limanı’na hareket",
+      "Xuong veya Buom’da şnorkelle yüzme",
+      "Gam Ghi mercan resifi",
+      "Teknede öğle yemeği",
+      "May Rut Trong’da yüzme, fotoğraf ve dinlenme",
+      "17.00 civarı otele dönüş"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Üç ada ve Hon Thom teleferiği",
+    "steps": [
+      "An Thoi’ye hareket",
+      "Deniz koşullarına göre Xuong veya başka bir resifte şnorkelle yüzme",
+      "May Rut Trong’da yüzme ve dinlenme",
+      "Hon Thom su parkı",
+      "Teleferikten güney adalarını izleme",
+      "17.30 civarı otele dönüş"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Gün batımı ve gece kalamar avı",
+    "steps": [
+      "Duong Dong Limanı veya mevsime göre belirlenen iskeleye hareket",
+      "Hava elverirse denizde gün batımı",
+      "Gece kalamar avı",
+      "Koşullar uygunsa mürettebat yakaladıklarınızı pişirmeye yardımcı olabilir",
+      "Dönüşte teknede hafif akşam yemeği",
+      "21.00 civarı otele dönüş"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Sürat teknesiyle güney adaları",
+    "steps": [
+      "An Thoi Limanı’na hareket",
+      "Sürat teknesiyle güney adalarına geçiş",
+      "Xuong veya Buom’da şnorkelle yüzme",
+      "Gam Ghi’de mercanları izleme",
+      "May Rut Trong’da öğle yemeği, yüzme ve fotoğraf",
+      "Hizmet veriliyorsa ek ücretle deniz altında yürüyüş",
+      "16.00 civarı otele dönüş"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Dört ada ve teleferik",
+    "steps": [
+      "An Thoi Limanı’na hareket",
+      "Sürat teknesiyle Xuong veya Buom’a geçiş ve şnorkel",
+      "Gam Ghi’de şnorkelle yüzme",
+      "May Rut Trong’da öğle yemeği ve dinlenme",
+      "Hon Thom su parkı",
+      "Adaları ve balıkçı köyünü gören yaklaşık 15 dakikalık teleferik yolculuğu, sıra süresi hariç",
+      "17.30 civarı otele dönüş"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Adada gün batımı ve barbekü",
+    "steps": [
+      "Öğleden sonra An Thoi adalarına hareket",
+      "Xuong veya uygun bir resifte şnorkelle yüzme",
+      "May Rut Trong’da yüzme ve fotoğraf",
+      "Gün batımına kadar sahilde dinlenme",
+      "Adada deniz ürünleriyle barbekü",
+      "Gün batımından sonra 19.00 civarı dönüş"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "En fazla 15 kişiyle sürat teknesi turu",
+    "steps": [
+      "An Thoi Limanı’na hareket",
+      "En fazla 15 kişilik grupla sürat teknesine biniş",
+      "Xuong’da şnorkel",
+      "Buom’da mercanları izleme",
+      "Gam Ghi’nin sığ sularında şnorkel",
+      "May Rut Trong’da karşılama içeceği, öğle yemeği, yüzme ve fotoğraf, imkân varsa kano veya kürek sörfü",
+      "16.00 civarı otele dönüş"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Adada yaşam ve balık tutma",
+    "steps": [
+      "08:45–09:00 · Karşılama, 09.00 civarı hareket",
+      "09:30 · An Thoi’den sürat teknesiyle çıkış",
+      "10:00 · Mürettebatla el oltasıyla balık tutmayı öğrenme",
+      "11:00 · Resifte şnorkel",
+      "12:30 · Adada öğle yemeğine kadar dinlenme",
+      "13:00 · Teyit edilen özel barbekü ve ikram bira",
+      "15:30 · Yüzme, şnorkel, yürüyüş veya güneşlenme",
+      "16:00 · Limana dönüş, 16.30 civarı otele varış"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Adada bir gece çadır kampı",
+    "steps": [
+      "İlk gün An Thoi Limanı’na hareket",
+      "Xuong veya Buom’da şnorkel",
+      "Gam Ghi’de şnorkel",
+      "Teknede öğle yemeği",
+      "May Rut Trong’da kampa yerleşme ve isteğe bağlı etkinlikler",
+      "Gün batımında barbekü, kamp ateşi ve ayrı çadırda konaklama",
+      "İkinci gün kahvaltı sonrası serbest zaman",
+      "12.00–13.00 civarı ada restoranında öğle yemeği",
+      "15.00 civarı tekneye biniş, 17.00 civarı otele dönüş"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Güney Phu Quoc ve Sunset Town",
+    "steps": [
+      "İnci yetiştirme ve işleme",
+      "Sim şarabı üretim tesisi, tatmadan önce içeriği sorun",
+      "Karabiber bahçesi",
+      "Geleneksel balık sosu yapımı",
+      "Ho Quoc Tapınağı’ndan dağ ve deniz manzarası",
+      "Sao Plajı’nda öğle yemeği ve yüzme",
+      "Tarihî Phu Quoc Hapishanesi",
+      "Sunset Town’da yürüyüş, saat kulesi ve uzaktan Kiss Bridge manzarası",
+      "16.30 civarı otele dönüş"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Kuzey Phu Quoc ve balıkçı köyleri",
+    "steps": [
+      "Cua Can Nehri’nde kano",
+      "Arı çiftliğinde bal tadımı",
+      "Orman yürüyüşü",
+      "Rach Vem köyünde öğle yemeği",
+      "Genellikle kasım–nisan arasındaki kurak dönemde tekneyle Ham Rong Burnu ve Deniz Yıldızı Plajı",
+      "Koşullar uygunsa yüzme",
+      "İpek sergisi",
+      "16.00 civarı otele dönüş veya önceden anlaşarak Grand World’de iniş"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Güney kıyısı ve su parkı",
+    "steps": [
+      "İnci çiftliği",
+      "Ho Quoc Tapınağı’ndan deniz manzarası",
+      "Tarihî hapishane",
+      "Sao Plajı’nda dinlenme",
+      "An Thoi teleferik istasyonunda giriş işlemleri",
+      "Yaklaşık 15 dakika teleferik yolculuğu, sıra süresi hariç",
+      "Su parkı etkinlikleri",
+      "16.30 civarı otele dönüş"
+    ]
+  }
+}

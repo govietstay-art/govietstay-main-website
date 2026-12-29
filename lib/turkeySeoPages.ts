@@ -40,7 +40,7 @@ export const turkeySeoPages: TurkeySeoPage[] = [
       {
         eyebrow: "DOĞRU BİLGİ",
         title: "45 gün vizesiz bilgisi Türk pasaportu için geçerli değildir.",
-        body: "Türkiye Cumhuriyeti Dışişleri Bakanlığı’nın yayımladığı güncel bilgiye göre umuma mahsus pasaport sahipleri Vietnam için vizeye tabidir. GoVietStay bu sayfada yanlış kolaylık vaat etmek yerine resmi kaynağı esas alır.",
+        body: "Vietnam ana karasını ziyaret edecek bordo pasaportlu Türk vatandaşlarının vize alması gerekir.",
       },
       {
         eyebrow: "RESMİ YOL",
@@ -51,11 +51,11 @@ export const turkeySeoPages: TurkeySeoPage[] = [
       {
         eyebrow: "PHU QUOC NOTU",
         title: "Phu Quoc muafiyetini tüm Vietnam için geçerli sanmayın.",
-        body: "Ada için ayrı muafiyet mekanizmaları zaman zaman geçerli olabilir; ancak Vietnam ana karasına geçişte normal giriş kuralları esas alınmalıdır.",
+        body: "Yalnızca Phu Quoc’ta kalacak yolcular için en fazla 30 günlük vize muafiyeti, Vietnam’daki uluslararası bir giriş noktasında transit bölgesinden çıkmadan adaya devam eden yolcuları da kapsayabilir. Bu muafiyet ana karadaki ziyaretler için geçerli değildir. Seyahatten önce güzergâhınızın koşullara uygunluğunu hava yolu şirketinizden ve Vietnam’ın yetkili makamlarından teyit edin.",
       },
     ],
     faqs: [
-      ["Türk vatandaşları Vietnam’a vizesiz girebilir mi?", "Umuma mahsus pasaport sahipleri için hayır; güncel resmi bilgiye göre vize gerekir."],
+      ["Türk vatandaşları Vietnam’a vizesiz girebilir mi?", "Vietnam ana karasını ziyaret etmek için umuma mahsus (bordo) pasaport sahiplerine vize gerekir. Geçerli diplomatik, hizmet (gri) veya hususi (yeşil) pasaport sahipleri ise 90 güne kadar vizeden muaftır."],
       ["E-vizeyi nereden almalıyım?", "Öncelikle resmi Vietnam e-vize portalı olan evisa.gov.vn üzerinden başvurun."],
       ["E-vize kaç gün olabilir?", "Resmi portala göre e-vize en fazla 90 gün ve tek/çok girişli olabilir."],
     ],
