@@ -212,7 +212,7 @@ export const NORTH_TOURS: NorthTour[] = [
     tet: "coach-limo",
     photo: P("ha-long-bay-viewpoint-guest", "Ha Long Bay islands and boats seen from a viewpoint", true),
     photo2: P("ha-long-bay-sunset-guest", "Sunset over Ha Long Bay with cruise boats among the islands", true),
-    heroPhoto: { src: "/b/img/g/guest-ha-long-deck-group", alt: "Four smiling GoVietStay guests on a boat deck in Ha Long Bay, with a rock islet and other boats behind" },
+    heroPhoto: { src: "/b/img/g/guest-ha-long-deck-group", alt: "A smiling group on a boat deck in Ha Long Bay, with a rock islet and other boats behind" },
     cardPhoto: { src: "/b/img/g/guest-ha-long-rowing-boat-guests", alt: "Three guests in life jackets in a small rowing boat in Ha Long Bay, by a floating pier" },
     guestPhotosWide: [
       { src: "/b/img/g/guest-ha-long-rowing-boat-guests", alt: "Three guests in life jackets in a small rowing boat by a floating pier in Ha Long Bay" },
