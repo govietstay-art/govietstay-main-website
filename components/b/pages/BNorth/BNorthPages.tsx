@@ -3,7 +3,7 @@
 import BNorthShell from "./BNorthShell";
 import EnTourRequestForm from "../../../EnTourRequestForm";
 import "../../BTourDialog.css";
-import { HOLIDAYS_GENERAL, NORTH_HUB, NORTH_SOURCES, NORTH_TOURS, childNote, CHILD_RULE, holidayDates, holidayNote, type NorthPhoto, type NorthTour } from "../../../../lib/northTours";
+import { HOLIDAYS_GENERAL, NORTH_COMPARE, NORTH_GUIDES, NORTH_HUB_FAQ, NORTH_HUB, NORTH_SOURCES, NORTH_TOURS, childNote, CHILD_RULE, holidayDates, holidayNote, type NorthPhoto, type NorthTour } from "../../../../lib/northTours";
 
 const BASE = "https://www.govietstay.com";
 // Same reference rate and rounding as the home page tour list (VND main, USD for reference).
@@ -18,7 +18,7 @@ const faqOf = (t: NorthTour) => [
 const fromPrice = (t: NorthTour) => t.prices.reduce((m, p) => Math.min(m, p.vnd), Infinity);
 const tourUrl = (t: NorthTour) => `${NORTH_HUB.path}/${t.slug}`;
 
-function Img({ p, eager = false, sizes }: { p: NorthPhoto; eager?: boolean; sizes: string }) {
+function Img({ p, eager = false, sizes, dims = false }: { p: NorthPhoto; eager?: boolean; sizes: string; dims?: boolean }) {
   // GoVietStay's own images keep their existing file names under /b/img.
   if (p.own) {
     const src = p.src.replace("/b/img/north/", p.src.includes("transfer") ? "/b/img/" : "/b/img/guests/") + ".webp";
@@ -29,6 +29,7 @@ function Img({ p, eager = false, sizes }: { p: NorthPhoto; eager?: boolean; size
       src={`${p.src}-1200w.webp`}
       srcSet={`${p.src}-640w.webp 640w, ${p.src}-1200w.webp 1200w`}
       sizes={sizes}
+      {...(dims ? { width: 1200, height: 900 } : {})}
       alt={p.alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
@@ -41,6 +42,14 @@ function Credits({ photos }: { photos: (NorthPhoto | undefined)[] }) {
   const cs = photos.filter((p): p is NorthPhoto => !!p?.credit);
   if (!cs.length) return null;
   return <p className="nv-credit">{cs.map((p) => <span key={p.src}>{p.credit!.text}, <a href={p.credit!.href} rel="nofollow noopener">source</a>, <a href={p.credit!.licenceHref} rel="nofollow noopener license">{p.credit!.licence}</a>. </span>)}</p>;
+}
+
+/** Renders "See our cancellation policy." as a link inside FAQ answers. */
+function Answer({ a }: { a: string }) {
+  const k = "See our cancellation policy.";
+  if (!a.includes(k)) return <>{a}</>;
+  const [x, y] = a.split(k);
+  return <>{x}See our <a href="/cancellation-policy">cancellation policy</a>.{y}</>;
 }
 
 function Ld({ data }: { data: unknown }) {
@@ -65,11 +74,18 @@ export function BNorthHub() {
         { "@type": "ListItem", position: 2, name: "Northern Vietnam tours", item: BASE + NORTH_HUB.path },
       ],
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: NORTH_HUB_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
   ];
+  const lead = NORTH_TOURS.find((x) => x.code === "HL-DAY");
   return (
     <BNorthShell crumbs={[{ href: "/", label: "Home" }, { label: "Northern Vietnam tours" }]}>
       <Ld data={ld} />
       <div className="w">
+        {lead?.heroPhoto ? <figure className="nv-herofig"><Img p={lead.heroPhoto} eager sizes="(max-width: 1240px) 92vw, 1160px" /></figure> : null}
         <header className="nv-head">
           <p className="ey">Hanoi · Ha Long · Ninh Binh · Sapa</p>
           <h1>Northern Vietnam tours from Hanoi</h1>
@@ -100,6 +116,22 @@ export function BNorthHub() {
           </ul>
           <p style={{ marginTop: 12 }}>Planning Central Vietnam too? See our <a href="/#experiences">Da Nang, Hoi An and Hue day tours</a> and the <a href="/travel/vietnam-honeymoon-private-trip">two-region honeymoon route</a>.</p>
           <p className="nv-holbox" style={{ marginTop: 12 }}><b>Holiday dates:</b> Prices shown are for normal dates. On {HOLIDAYS_GENERAL} the price is higher; we confirm the price for your date before any deposit. Prices are in VND with USD for reference.</p>
+        </section>
+        <section className="nv-sec" id="compare" aria-labelledby="nv-compare">
+          <h2 id="nv-compare">Compare the northern tours</h2>
+          <div className="nv-tw"><table className="nv-compare">
+            <thead><tr><th scope="col">Tour</th><th scope="col">Time</th><th scope="col">On your feet</th><th scope="col">Best for</th><th scope="col">From (normal dates; holidays cost more)</th></tr></thead>
+            <tbody>{NORTH_COMPARE.map((c) => <tr key={c.slug}><th scope="row"><a href={`${NORTH_HUB.path}/${c.slug}`}>{c.tour}</a></th><td>{c.time}</td><td>{c.feet}</td><td>{c.best}</td><td>{c.from}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+        <section className="nv-sec nv-faq" aria-labelledby="nv-hubfaq">
+          <h2 id="nv-hubfaq">Questions guests ask before they choose</h2>
+          {NORTH_HUB_FAQ.map((f) => <details key={f.q}><summary>{f.q}</summary><p><Answer a={f.a} /></p></details>)}
+        </section>
+        <section className="nv-sec">
+          <h2>Planning it yourself?</h2>
+          <ul>{NORTH_GUIDES.map((g) => <li key={g.href}><a href={g.href}>{g.label}</a></li>)}</ul>
+          <p className="nv-flow" style={{ marginTop: 14 }}>Prices and programme checked by GoVietStay on 29 December 2026.</p>
           <Credits photos={NORTH_TOURS.map((t) => t.photo)} />
         </section>
       </div>
@@ -109,7 +141,7 @@ export function BNorthHub() {
 
 export function BNorthTour({ t }: { t: NorthTour }) {
   const url = BASE + tourUrl(t);
-  const img = t.photo.own ? undefined : `${BASE}${t.photo.src}-1200w.webp`;
+  const img = t.photo.own ? `${BASE}${t.photo.src.replace("/b/img/north/", "/b/img/guests/")}.webp` : `${BASE}${t.photo.src}-1200w.webp`;
   const ld = [
     {
       "@context": "https://schema.org",
@@ -187,6 +219,17 @@ export function BNorthTour({ t }: { t: NorthTour }) {
           <p className="nv-flow">Prices in VND; USD is for reference. You pay the 30% deposit only after we confirm.</p>
         </section>
 
+        {t.cars?.length ? (
+          <section className="nv-sec" aria-labelledby="nv-cars">
+            <h2 id="nv-cars">Which car fits your group?</h2>
+            <table className="nv-prices nv-cars">
+              <thead><tr><th scope="col">Car</th><th scope="col">Guests, at most</th><th scope="col">Luggage</th></tr></thead>
+              <tbody>{t.cars.map((c) => <tr key={c.car}><th scope="row">{c.car}</th><td><b>{c.guests}</b></td><td>{c.luggage}</td></tr>)}</tbody>
+            </table>
+            <p className="nv-flow">Tell us how many bags you have and how big they are, and we suggest the right car.</p>
+          </section>
+        ) : null}
+
         <section className="nv-sec" aria-labelledby="nv-plan">
           <h2 id="nv-plan">{t.stepsHeading || "The day, step by step"}</h2>
           <ol className="nv-steps">
@@ -195,7 +238,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
           <p className="nv-flow">Times are the operator&apos;s usual plan and can shift with traffic and the season.</p>
         </section>
 
-        {t.photo2 ? <figure className="gvs-gshot" style={{ maxWidth: 720 }}><Img p={t.photo2} sizes="(max-width: 760px) 92vw, 720px" /></figure> : null}
+        {t.photo2 ? <figure className="gvs-gshot" style={{ maxWidth: 720 }}><Img p={t.photo2} dims sizes="(max-width: 760px) 92vw, 720px" /></figure> : null}
 
         {t.guestPhotos?.length ? (
           <section className="nv-sec" aria-label="Guest photos">
@@ -212,6 +255,8 @@ export function BNorthTour({ t }: { t: NorthTour }) {
           <div className="nv-box"><h3>What to bring</h3><ul>{t.bring.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </section>
 
+        {t.morePhotos?.map((p) => <figure className="gvs-gshot" style={{ maxWidth: 720 }} key={p.src}><Img p={p} dims sizes="(max-width: 760px) 92vw, 720px" /></figure>)}
+
         {t.confirm.length ? (
           <section className="nv-sec">
             <div className="nv-box nv-confirm">
@@ -223,7 +268,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
 
         <section className="nv-sec nv-faq" aria-labelledby="nv-faq">
           <h2 id="nv-faq">Questions guests ask</h2>
-          {faqOf(t).map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          {faqOf(t).map((f) => <details key={f.q}><summary>{f.q}</summary><p><Answer a={f.a} /></p></details>)}
         </section>
 
         <section className="nv-sec" id="book" aria-labelledby="nv-book">
@@ -236,6 +281,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
 
         <section className="nv-sec">
           <h2>More from Hanoi</h2>
+          {t.guide ? <p>Planning it yourself? Read <a href={t.guide.href}>{t.guide.label}</a>.</p> : null}
           <ul>{others.map((x) => <li key={x.slug}><a href={tourUrl(x)}>{x.name}</a></li>)}</ul>
           <p style={{ marginTop: 10 }}><a href={NORTH_HUB.path}>All Northern Vietnam tours</a></p>
         </section>

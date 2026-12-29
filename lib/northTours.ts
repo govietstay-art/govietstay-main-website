@@ -44,6 +44,12 @@ export type NorthTour = {
   guestPhotosWide?: NorthPhoto[];
   /** Second child (beyond one per two adults) pays the full adult price instead of 50%. */
   secondChildFull?: boolean;
+  /** Car capacity table (transfers). */
+  cars?: { car: string; guests: string; luggage: string }[];
+  /** Related /travel guide. */
+  guide?: { href: string; label: string };
+  /** Extra photos placed further down the page. */
+  morePhotos?: NorthPhoto[];
   prices: NorthPrice[];
   /** Price lines still quoted on request. */
   onRequest: string[];
@@ -98,7 +104,7 @@ export const NORTH_TOURS: NorthTour[] = [
       { text: "Lunch." },
       { text: "Temple of Literature, Vietnam's first university." },
       { text: "Hoa Lo Prison." },
-      { time: "16:15–16:30", text: "Drop-off at your hotel or near Train Street." },
+      { time: "16:15–16:30", text: "Drop-off at your hotel in the Old Quarter." },
     ],
     includes: ["English-speaking guide", "Entrance tickets for the stops listed", "Lunch", "Drinking water", "Transport for the day"],
     bring: ["Clothes that cover shoulders and knees for the Mausoleum area and pagodas", "Comfortable walking shoes", "Passport or a copy, if you plan to enter the Mausoleum"],
@@ -107,7 +113,10 @@ export const NORTH_TOURS: NorthTour[] = [
     faq: [
       { q: "Is the Ho Chi Minh Mausoleum open every day?", a: "No. Visits are on Tuesday, Wednesday, Thursday, Saturday and Sunday mornings. On Mondays and Fridays it is closed, and the tour visits the Mausoleum complex from outside. It can also close for yearly maintenance." },
       { q: "What is the dress code?", a: "Cover shoulders and knees for the Mausoleum area and the pagodas. Light, long trousers or a long skirt work well." },
-      { q: "Where does the tour end?", a: "At your hotel, or near Train Street if you prefer to stay out in the Old Quarter." },
+      { q: "Where does the tour end?", a: "At your hotel in the Old Quarter." },
+      { q: "Does the tour include Train Street?", a: "No. In March 2025 Hanoi's tourism department asked travel companies not to run tours there because of the safety risk, so it is not a stop on this tour." },
+      { q: "What are the Mausoleum's opening hours?", a: "From November to March, 08:00 to 11:00 (weekends and holidays to 11:30). From April to October, 07:30 to 10:30 (weekends and holidays to 11:00). It is closed to visitors on Mondays and Fridays. It also closes once a year for maintenance; in 2026 that was from 4 September to 2 November. The dates change, so we tell you when you book. On closed days the tour sees the complex from outside." },
+      { q: "Can I cancel for free?", a: "Yes, up to 24 hours before departure. From 12 to 24 hours before, the fee is 50% of the booking total; under 12 hours, or if you do not show up, it is 100%. If your confirmation states different terms, those apply. See our cancellation policy." },
     ],
   },
   {
@@ -129,6 +138,7 @@ export const NORTH_TOURS: NorthTour[] = [
     tet: "coach-limo",
     photo: P("nb-hang-mua-view", "Limestone peaks and rice fields seen from the top of Mua Cave in Ninh Binh"),
     photo2: P("nb-hoa-lu-gate-guests", "A tour group at the east gate of Hoa Lu ancient capital"),
+    morePhotos: [P("nb-rowing-boats-guests", "Guests in small rowing boats on a river between green hills in Ninh Binh")],
     options: ["Standard coach", "Small-group limousine"],
     duration: "About 11–12 hours, door to door",
     steps: [
@@ -140,15 +150,20 @@ export const NORTH_TOURS: NorthTour[] = [
       { text: "Mua Cave viewpoint: almost 500 steps to the top." },
       { time: "19:00", text: "Back in Hanoi." },
     ],
-    includes: ["Return transport from Hanoi", "Tam Coc boat ride", "Cycling", "Buffet lunch"],
+    includes: ["Return transport from Hanoi", "English-speaking guide", "Entrance fees for the stops listed", "Tam Coc boat ride, about 1.5 hours", "Cycling", "Buffet lunch, with vegetarian dishes", "One bottle of water per person", "Conical hat or raincoat to borrow, depending on the weather"],
+    excludes: ["Drinks at lunch", "Tips for the guide", "Travel insurance", "Personal expenses"],
+    guide: { href: "/travel/hanoi-to-ninh-binh", label: "Hanoi to Ninh Binh: train, van or day tour" },
     bring: ["Hat, sunscreen and water for the Mua Cave climb", "Shoes with grip for the stone steps", "Light rain jacket in the wet season"],
     confirm: [
       "Whether the coach or the limousine suits your group.",
-      "Guide language and which entrance tickets are in the price.",
     ],
     faq: [
       { q: "How hard is the Mua Cave climb?", a: "There are almost 500 stone steps. It is steady rather than technical, but it is steep and can be hot. You can skip it and wait at the bottom." },
-      { q: "Tam Coc or Trang An?", a: "This tour goes to Tam Coc with Hoa Lu. Our other Ninh Binh day trip goes to Trang An with Bai Dinh Pagoda. Both end at Mua Cave." },
+      { q: "Tam Coc or Trang An?", a: "This tour takes you to Tam Coc: about 1.5 hours by rowing boat on an open river, plus Hoa Lu and cycling. Our other Ninh Binh trip goes to Trang An: about 2 hours by boat through caves, plus Bai Dinh Pagoda. Both end at Mua Cave. On normal dates they start from 1,040,000 VND and 1,310,000 VND per adult; holidays cost more." },
+      { q: "How far is Ninh Binh from Hanoi?", a: "About 95 km, 2 to 2.5 hours each way." },
+      { q: "Are the entrance tickets included?", a: "Yes, for Hoa Lu, the Tam Coc boat and Mua Cave." },
+      { q: "Do I tip the rower?", a: "Tips are not in the price and are your choice. Travel guides suggest about 30,000 to 50,000 VND." },
+      { q: "Can I cancel for free?", a: "Yes, up to 24 hours before departure. From 12 to 24 hours before, the fee is 50% of the booking total; under 12 hours, or if you do not show up, it is 100%. If your confirmation states different terms, those apply. See our cancellation policy." },
       { q: "What is the difference between the coach and the limousine?", a: "The route and stops are the same. The limousine is a more comfortable van for a group of 17–22 guests." },
     ],
   },
@@ -171,6 +186,7 @@ export const NORTH_TOURS: NorthTour[] = [
     tet: "coach-limo",
     photo: P("nb-bai-dinh-arhat-corridor", "Stone arhat statues along the covered corridor at Bai Dinh Pagoda"),
     photo2: P("nb-bai-dinh-tower-guests", "A tour group in front of the bell tower at Bai Dinh Pagoda"),
+    morePhotos: [P("nb-hang-mua-view", "Limestone peaks and rice fields seen from the top of Mua Cave in Ninh Binh")],
     duration: "About 12 hours, door to door",
     steps: [
       { time: "07:25–08:00", text: "Pick-up at your hotel in the Old Quarter. Staying outside the Old Quarter? Meet us at the Opera House." },
@@ -180,7 +196,9 @@ export const NORTH_TOURS: NorthTour[] = [
       { text: "Mua Cave viewpoint: almost 500 steps to the top." },
       { time: "19:30", text: "Back in Hanoi." },
     ],
-    includes: ["Return transport from Hanoi", "Guide", "Entrance tickets", "Electric cart at Bai Dinh, both ways", "Buffet lunch"],
+    includes: ["Return transport from Hanoi", "English-speaking guide", "Entrance tickets", "Electric cart at Bai Dinh, both ways", "Buffet lunch, with vegetarian dishes", "One bottle of water per person"],
+    excludes: ["Drinks at lunch", "Tips for the guide", "Travel insurance", "Personal expenses"],
+    guide: { href: "/travel/hanoi-to-ninh-binh", label: "Hanoi to Ninh Binh: train, van or day tour" },
     bring: ["Clothes that cover shoulders and knees for the pagoda", "Hat, sunscreen and water", "Shoes with grip for the stone steps"],
     confirm: [
     ],
@@ -188,6 +206,10 @@ export const NORTH_TOURS: NorthTour[] = [
       { q: "How long is the Trang An boat ride?", a: "About 2 hours, rowed by a local boat driver through caves and between limestone peaks." },
       { q: "Is Bai Dinh a lot of walking?", a: "The site is large. The electric cart takes you in and out, and you walk between the main halls." },
       { q: "Can I skip Mua Cave?", a: "Yes. The climb has almost 500 steps. You can wait at the bottom while others climb." },
+      { q: "Are the entrance tickets included?", a: "Yes, for the Trang An boat and Mua Cave, and the electric cart at Bai Dinh is included both ways." },
+      { q: "Trang An or Tam Coc?", a: "This tour takes you to Trang An: about 2 hours by boat through caves, plus Bai Dinh Pagoda. Our other Ninh Binh trip goes to Tam Coc: about 1.5 hours by rowing boat on an open river, plus Hoa Lu and cycling. Both end at Mua Cave. On normal dates they start from 1,310,000 VND and 1,040,000 VND per adult; holidays cost more." },
+      { q: "Is Trang An ever closed?", a: "After very heavy rain a boat route can close until the water in the caves drops, as happened for two days in summer 2026. If that happens, the plan for the day may change." },
+      { q: "Can I cancel for free?", a: "Yes, up to 24 hours before departure. From 12 to 24 hours before, the fee is 50% of the booking total; under 12 hours, or if you do not show up, it is 100%. If your confirmation states different terms, those apply. See our cancellation policy." },
     ],
   },
   {
@@ -228,21 +250,30 @@ export const NORTH_TOURS: NorthTour[] = [
     duration: "About 13 hours, door to door; about 6 hours on the bay",
     steps: [
       { time: "07:45–08:45", text: "Pick-up at your hotel in the Old Quarter. Staying outside the Old Quarter? Meet us at the Opera House." },
+      { text: "About 30 minutes' rest stop on the way, with food and shops (at your own expense)." },
       { time: "12:00", text: "Board at Tuan Chau port. Lunch on board." },
-      { text: "Sung Sot Cave." },
+      { text: "Sung Sot Cave, about 200 steps up and 40 to 45 minutes inside." },
       { text: "Luon Cave by kayak (included) or bamboo boat." },
-      { text: "Ti Top Island and its viewpoint." },
+      { text: "Ti Top Island: swim at the beach or climb to the viewpoint." },
       { text: "Sunset party on board." },
       { time: "18:00", text: "Back at the port." },
       { time: "20:30–21:00", text: "Back in Hanoi." },
     ],
-    includes: ["Return transport from Hanoi", "About 6 hours on the boat", "Lunch on board: set menu on Otis Cruise, buffet on Otis Premium Cruise", "Kayaking at Luon Cave", "Sunset party on board"],
-    bring: ["Shoes with grip for the cave and the viewpoint steps", "Sunscreen and a hat", "A light jacket for the drive back"],
+    includes: ["Return transport from Hanoi", "About 6 hours on the boat", "Lunch on board: set menu on Otis Cruise, buffet on Otis Premium Cruise", "Kayaking at Luon Cave", "Sunset party on board", "On the 5-star Otis Premium Cruise: English-speaking guide, entrance fees and tickets, a small bottle of water on the bus", "On the 4-star Otis Cruise: English-speaking guide on board, entrance fees and tickets"],
+    excludes: ["Drinks with your meal", "Tips for the guide and driver", "Travel insurance", "Personal expenses"],
+    guide: { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: bus, car or day cruise" },
+    bring: ["Your passport: since December 2025, foreign visitors give passport details for the bay ticket", "Shoes with grip for the cave and the viewpoint steps", "Sunscreen and a hat", "A light jacket for the drive back"],
     confirm: [
-      "Guide language and which entrance tickets are in the price.",
     ],
     faq: [
       { q: "How long are you on the bay?", a: "About 6 hours, from boarding around midday to the port around 18:00." },
+      { q: "Is the bay entrance fee included?", a: "Yes, on both the 4-star and the 5-star cruise. The bay's Route 2 ticket, which covers Sung Sot, Luon Cave and Ti Top, is 250,000 VND on the official list." },
+      { q: "Is there a guide on the 4-star boat?", a: "Yes, an English-speaking guide on board, as on the 5-star boat." },
+      { q: "How many steps are there?", a: "About 200 at Sung Sot Cave and about 400 to the Ti Top viewpoint. The Ti Top climb is optional." },
+      { q: "Can I swim?", a: "At Ti Top beach, in the marked swimming area. The water is cool from December to March." },
+      { q: "What if the boat cannot sail?", a: "The port authority, not the cruise company, decides whether Ha Long boats sail. If your boat cannot leave, we offer another date, a changed itinerary, a replacement activity, or a full or partial refund when you are eligible under your booking terms." },
+      { q: "Do you stop at shops?", a: "There is one rest stop of about 30 minutes with food and shops. Buying is up to you." },
+      { q: "Can I cancel for free?", a: "Yes, up to 24 hours before departure. Later than that, the terms in your confirmation apply. See our cancellation policy." },
       { q: "4-star or 5-star: which should I choose?", a: "Both follow the same route and include kayaking. The 4-star Otis Cruise serves a set-menu lunch; the 5-star Otis Premium Cruise serves a buffet lunch." },
       { q: "Is the day cruise worth it compared with an overnight cruise?", a: "If you have one day, yes: you see the caves, Ti Top and the sunset. If you want a quieter bay and a sunrise, ask us about overnight cruises." },
     ],
@@ -285,6 +316,7 @@ export const NORTH_TOURS: NorthTour[] = [
       "Fansipan cable car ticket",
       "Entrance fees in the programme",
     ],
+    guide: { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: train, bus or 2-day tour" },
     excludes: ["Drinks", "Single room supplement"],
     bring: ["Warm layers: Sapa and the Fansipan summit are much colder than Hanoi", "Walking shoes with grip", "Rain jacket"],
     confirm: [
@@ -296,6 +328,13 @@ export const NORTH_TOURS: NorthTour[] = [
       { q: "How cold is Fansipan?", a: "The summit is about 3,147 m high (Vietnam's 2019 survey; older sources say 3,143 m) and much colder than Hanoi, close to freezing on winter days. Bring a warm jacket." },
       { q: "How much walking is there?", a: "About 6 km in Cat Cat on day 1, and about 600 steps from the cable car to the summit area on day 2." },
       { q: "Is 2 days enough for Sapa?", a: "It is enough for Cat Cat and Fansipan. For longer treks and homestays, ask us for a 3-day plan." },
+      { q: "Will I see anything from Fansipan in winter?", a: "Not always. Fog is common from December to March. Clear mornings give the best chance, and this tour goes up at about 08:00." },
+      { q: "Is the Fansipan cable car ticket included?", a: "Yes. The cable car ticket and the entrance fees in the programme are in the price. Drinks and the single room supplement are not." },
+      { q: "Does the Fansipan cable car ever close?", a: "Yes, for yearly maintenance. In 2026 it closed from 21 to 27 September. We check your date before you pay." },
+      { q: "How long is the bus from Hanoi to Sapa?", a: "Plan on about 6 hours. On day 2 the bus leaves Sapa around 15:30 and reaches central Hanoi around 21:15." },
+      { q: "What is there to see in Cat Cat?", a: "Cat Cat is a H'mong village below Sapa town. The walk is about 3 km down and 3 km back, and the village has a small hydroelectric station that the French built in 1925." },
+      { q: "What is special about the Fansipan cable car?", a: "It climbs 1,410 m between its two stations, a Guinness World Record according to its operator, and takes about 15 minutes." },
+      { q: "Is the trip suitable for older guests or small children?", a: "The Cat Cat walk is about 6 km with a climb back. It is not suitable for guests who have difficulty walking or for children under 6." },
     ],
   },
   {
@@ -308,7 +347,7 @@ export const NORTH_TOURS: NorthTour[] = [
     description:
       "Private car between Noi Bai Airport and Hanoi. Your driver waits with a name sign at international arrivals; about 40 minutes to central Hanoi.",
     answer:
-      "A private car between Noi Bai International Airport and your Hanoi hotel. For arrivals, your driver waits in the international arrivals area holding a sign with your name. The drive to central Hanoi takes about 40 minutes, depending on traffic.",
+      "A private car between Noi Bai International Airport and your Hanoi hotel. For arrivals, your driver waits outside the arrivals hall at Terminal 1 (domestic) or Terminal 2 (international), holding a sign with your name. The drive to central Hanoi takes about 40 minutes, depending on traffic.",
     prices: [
       { label: "4-seat car", vnd: 470000, unit: "per car, one way" },
       { label: "7-seat car", vnd: 540000, unit: "per car, one way" },
@@ -323,21 +362,31 @@ export const NORTH_TOURS: NorthTour[] = [
       credit: { text: "Noi Bai Terminal 2: photo by Tycho (shansov.net), Wikimedia Commons, cropped", href: "https://commons.wikimedia.org/wiki/File:Noibai_New_Terminal.jpg", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
     },
     stepsHeading: "How the transfer works",
+    cars: [
+      { car: "4-seat car", guests: "3", luggage: "At least 2 suitcases; more depends on their size" },
+      { car: "7-seat car", guests: "6", luggage: "At least 2 suitcases; more depends on their size" },
+      { car: "16-seat van", guests: "15", luggage: "At least 2 suitcases; more depends on their size" },
+    ],
     kind: "transfer",
     duration: "About 40 minutes to central Hanoi",
     steps: [
       { text: "Send your flight number and hotel." },
-      { text: "Your driver waits at international arrivals with a name sign, free of charge until you are out, on the same day." },
+      { text: "Your driver waits at arrivals, Terminal 1 or Terminal 2, with a name sign, free of charge until you are out, on the same day." },
       { text: "Private drive to your hotel, about 40 minutes." },
     ],
-    includes: ["Private car and driver", "Name-sign meeting at international arrivals", "Free waiting until you are out, on the same day"],
+    includes: ["Private car and driver", "Name-sign meeting at Terminal 1 or Terminal 2 arrivals", "Free waiting until you are out, on the same day"],
     bring: ["Your flight number", "Your hotel name and address"],
     confirm: [
       "Any fee for night arrivals.",
-      "The car size for your group and luggage.",
+      "Whether your bags fit the car you choose.",
     ],
     faq: [
-      { q: "Where do I meet the driver?", a: "In the international arrivals area. The driver holds a sign with your name. We send the exact meeting point with your confirmation." },
+      { q: "Where do I meet the driver?", a: "Outside the arrivals hall at Terminal 1 or Terminal 2. The driver holds a sign with your name. We send the exact meeting point with your confirmation." },
+      { q: "Which car do I need?", a: "A 4-seat car takes up to 3 guests, a 7-seat car up to 6 and a 16-seat van up to 15. Each takes at least 2 suitcases; more depends on their size. Tell us your bags and we suggest the right car." },
+      { q: "Do you pick up from domestic flights?", a: "Yes. We meet you at Terminal 1 for domestic flights and Terminal 2 for international flights." },
+      { q: "Is a private car worth it?", a: "For one or two people with light bags, a ride app or the airport bus costs less. A booked car suits families, late arrivals and anyone who wants a driver waiting with a name sign and one fixed price." },
+      { q: "What if my flight is late?", a: "Send us the flight number. Your driver waits free of charge until you are out, on the same day." },
+      { q: "How do I avoid airport taxi scams?", a: "Do not follow anyone who offers a taxi inside the arrivals hall. Use a driver holding your name, or order the ride yourself in the app." },
       { q: "How long is the drive?", a: "About 40 minutes to central Hanoi, longer at rush hour." },
       { q: "Can you book the return to the airport?", a: "Yes. Tell us your flight time and we suggest a pick-up time." },
     ],
@@ -398,3 +447,29 @@ export const CHILD_NOTE = "These child prices apply to one child per two adults;
 /** Ha Long day cruise follows the operator's programme: a second child pays the full adult price (David 29/12/2026 16:57). */
 export const CHILD_NOTE_SECOND_FULL = "These child prices apply to one child per two adults; a second child pays the full adult price. Tell us each child's height when you book.";
 export const childNote = (t: { secondChildFull?: boolean }) => (t.secondChildFull ? CHILD_NOTE_SECOND_FULL : CHILD_NOTE);
+
+/** Hub page: comparison and questions before choosing (text checked 29/12/2026). */
+export const NORTH_COMPARE = [
+  { tour: "Hanoi city day", slug: "hanoi-city-day-tour", time: "About 8 hours", feet: "Easy walking", best: "First day in Hanoi, history", from: "840,000 VND per adult" },
+  { tour: "Ninh Binh: Hoa Lu, Tam Coc", slug: "ninh-binh-hoa-lu-tam-coc-mua-cave", time: "11 to 12 hours, door to door", feet: "Cycling; Mua Cave, almost 500 steps, optional", best: "Rice fields and an easy 1.5-hour boat ride", from: "1,040,000 VND per adult" },
+  { tour: "Ninh Binh: Bai Dinh, Trang An", slug: "ninh-binh-bai-dinh-trang-an-mua-cave", time: "About 12 hours, door to door", feet: "Temple walking; Mua Cave optional", best: "Caves, temples, a 2-hour boat ride", from: "1,310,000 VND per adult" },
+  { tour: "Ha Long Bay day cruise", slug: "ha-long-bay-day-cruise", time: "About 13 hours, about 6 on the bay", feet: "About 200 steps at Sung Sot; about 400 at Ti Top, optional", best: "Seeing the bay with only one day", from: "1,140,000 VND per adult" },
+  { tour: "Sapa 2 days 1 night", slug: "sapa-2-days-cat-cat-fansipan", time: "2 days", feet: "About 6 km in Cat Cat, about 600 steps on Fansipan", best: "Mountains and villages", from: "3,600,000 VND per adult" },
+];
+export const NORTH_HUB_FAQ: NorthFaq[] = [
+  { q: "Ha Long Bay or Ninh Binh for one day?", a: "Choose Ha Long Bay (also spelled Halong Bay) if the sea and the caves are your reason for coming north. It is the longer day, about 13 hours door to door with about 6 on the water. Choose Ninh Binh for a shorter drive, about 2 hours each way, a rowing boat between limestone peaks and more time on land." },
+  { q: "Trang An or Tam Coc?", a: "Trang An is the longer boat ride, about 2 hours on our tour, through caves and past temples. Tam Coc is about 1.5 hours on an open river with rice fields, golden from late May to early June. If you want caves, take Trang An. If you want countryside and cycling, take Tam Coc." },
+  { q: "Can I see Ha Long Bay and Ninh Binh on the same day?", a: "No. Each takes 11 to 13 hours from Hanoi. Give them a day each." },
+  { q: "Which tour is easiest for older parents or children?", a: "The Hanoi city day has the least climbing. On both Ninh Binh tours you can skip Mua Cave and wait at the bottom. On the Ha Long cruise the Ti Top climb is optional, and you can stay on the beach." },
+  { q: "Is two days enough for Sapa?", a: "It is enough for Cat Cat village and the Fansipan cable car. Most of day 1 morning and day 2 evening is on the road." },
+  { q: "What happens in bad weather?", a: "The port authority, not the cruise company, decides whether Ha Long boats sail. If your boat cannot leave, we offer another date, a changed itinerary, a replacement activity, or a full or partial refund when you are eligible under your booking terms. In Sapa, fog is common from December to March and can hide the view from Fansipan." },
+  { q: "When is the best time to visit the north?", a: "October to early December brings mild, drier weather. February to April can be misty on Ha Long Bay, and storms are most likely from June to October." },
+  { q: "How many days do you need for northern Vietnam?", a: "Our tours fill five days: one in Hanoi, one in Ninh Binh, one on Ha Long Bay and two in Sapa. The Ha Long and Ninh Binh trips are long days of 11 to 13 hours, so add a rest day if you can. With one free day, choose one of the day trips." },
+  { q: "Are Ha Long Bay and Trang An UNESCO World Heritage sites?", a: "Yes. Ha Long Bay was listed in 1994, and since 2023 the site also includes the Cat Ba Archipelago. Trang An in Ninh Binh was listed in 2014 for both its landscape and its history, and the site includes the old capital, Hoa Lu." },
+  { q: "Can I cancel for free?", a: "For our day trips from Hanoi, yes, up to 24 hours before departure. For Sapa and the airport car, the terms in your confirmation apply. See our cancellation policy." },
+];
+export const NORTH_GUIDES = [
+  { href: "/travel/hanoi-to-ninh-binh", label: "Hanoi to Ninh Binh: train, van or day tour" },
+  { href: "/travel/hanoi-to-ha-long-bay", label: "Hanoi to Ha Long Bay: bus, car or day cruise" },
+  { href: "/travel/hanoi-to-sapa", label: "Hanoi to Sapa: train, bus or 2-day tour" },
+];

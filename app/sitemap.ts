@@ -602,6 +602,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
+  const northGuidePages: MetadataRoute.Sitemap = ["hanoi-to-ninh-binh", "hanoi-to-ha-long-bay", "hanoi-to-sapa"].map((slug) => ({
+    url: `${BASE_URL}/travel/${slug}`,
+    lastModified: new Date("2026-12-29T00:00:00.000Z"),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+    alternates: { languages: { en: `${BASE_URL}/travel/${slug}` } },
+  }));
+
   const aktualnoPages: MetadataRoute.Sitemap = aktualnoArticles.map(
     (article) => ({
       url: `${BASE_URL}/ru/aktualno/${article.slug}`,
@@ -692,6 +700,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...kazakhstanPages,
     ...englishGuidePages,
     ...phuQuocPriorityPages,
+    ...northGuidePages,
     ...taiwanGuidePages,
     ...indiaGuidePages,
     ...koreanGuidePages,
