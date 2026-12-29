@@ -279,7 +279,7 @@ export const NORTH_TOURS: NorthTour[] = [
   {
     code: "HN-NOIBAI",
     slug: "noi-bai-airport-private-car",
-    area: "Hanoi",
+    area: "Noi Bai Airport car",
     name: "Noi Bai Airport private car to and from Hanoi",
     meta: "Hanoi · Noi Bai Airport · private car",
     title: "Noi Bai Airport Private Car to Hanoi | GoVietStay",
