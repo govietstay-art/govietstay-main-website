@@ -205,7 +205,7 @@ export const NORTH_TOURS: NorthTour[] = [
     photo: P("ha-long-bay-viewpoint-guest", "Ha Long Bay islands and boats seen from a viewpoint", true),
     photo2: P("ha-long-bay-sunset-guest", "Sunset over Ha Long Bay with cruise boats among the islands", true),
     guestPhotos: [
-      { src: "/b/img/g/guest-ha-long-boat-friends", alt: "Five friends on the deck of a day cruise boat with Ha Long Bay islands behind them" },
+      { src: "/b/img/g/guest-ha-long-boat-friends", alt: "Four friends on the deck of a day cruise boat with Ha Long Bay islands behind them" },
       { src: "/b/img/g/guest-ha-long-kayak-cliffs", alt: "Guests kayaking between limestone cliffs in Ha Long Bay" },
       { src: "/b/img/g/guest-ha-long-boat-deck-sunset", alt: "Lanterns and deck chairs on a cruise boat at sunset in Ha Long Bay" },
     ],
