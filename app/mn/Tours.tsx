@@ -106,7 +106,7 @@ export default function Tours() {
                         </p>
                       </>
                     ) : (
-                      <p>{mn(island.noteEn)}</p>
+                      <p>{island.noteEn && mn(island.noteEn)}</p>
                     )}
                   </div>
                 </details>
