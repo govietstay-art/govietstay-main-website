@@ -186,3 +186,21 @@
     padding-top: 32px;
   }
 }
+.market :global(.hcta2) a:first-child {
+  background: #155640;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 17px;
+  text-decoration: none;
+}
+.market :global(.hcta2) {
+  align-items: center;
+}
+.market :global(.postcard) figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.market :global(.postcard) figcaption button {
+  flex-shrink: 0;
+}

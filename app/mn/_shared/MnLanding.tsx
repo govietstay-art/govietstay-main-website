@@ -159,6 +159,7 @@ export default function MnLanding({ page: p }: { page: MnPage }) {
             </a>
           </div>
           <div className={s.jump}>
+            <a href="/mn#guides">Хөтөч</a>
             <a href={base + "#tours"}>Аялал</a>
             <a href={base + "#cars"}>Машин</a>
             <a href={base + "#tickets"}>Тасалбар</a>

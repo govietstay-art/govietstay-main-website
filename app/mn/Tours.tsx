@@ -76,7 +76,7 @@ export default function Tours() {
                         : "Огноо, үнэ шалгах (англи)"}{" "}
                       →
                     </a>
-                    <a href={quote(t.name)}>
+                    <a href={quote(t.code + " " + t.name)}>
                       Хувийн аяллын үнэ WhatsApp-аар авах →
                     </a>
                     <ol>

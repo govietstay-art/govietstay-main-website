@@ -1,5 +1,6 @@
 "use client";
 
+import { preload } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import s from "../in/Hub.module.css";
 
@@ -24,6 +25,10 @@ const photos: Record<string, string> = {
   "r-north": "Халонг булан",
 };
 export default function Postcard({ slides }: { slides: string[] }) {
+  preload(slides[0].startsWith("/") ? slides[0] : `/b/img/${slides[0]}.webp`, {
+    as: "image",
+    fetchPriority: "high",
+  });
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const container = useRef<HTMLDivElement>(null);
