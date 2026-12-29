@@ -183,7 +183,7 @@ const sets: Record<string, (keyof typeof photos)[]> = {
   "vinpearl-safari-phu-quoc": ["safari", "canal", "clock", "falls"],
   "vinwonders-phu-quoc": ["park", "clock", "canal", "safari"],
   "wechat-pay-vietnam": ["s-help", "s-food", "market", "x-hoian"],
-  "agarwood-da-nang": ["gr-hoian", "s-help", "danang", "hero"],
+  "agarwood-da-nang": ["danang", "s-help", "gr-hoian", "hero"],
 };
 export function pictures(slug: string) {
   return (sets[slug] ?? sets["vietnam-travel-guide"]).map((k) => photos[k]);

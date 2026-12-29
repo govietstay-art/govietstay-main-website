@@ -57,6 +57,13 @@ export default function ChinaPage({
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   };
+  const used = new Set<string>(pictures(page.slug).map(([src]) => src));
+  const cards = related.map((item) => {
+    const choices = pictures(item.slug);
+    const [src, alt] = choices.find(([src]) => !used.has(src)) ?? choices[0];
+    used.add(src);
+    return { item, src, alt };
+  });
   const privateLike = page.type === "private" || page.slug.includes("family");
   return (
     <main className={styles.page} lang="zh-CN">
@@ -152,8 +159,7 @@ export default function ChinaPage({
         <p>继续探索</p>
         <h2>相关旅行指南</h2>
         <div>
-          {related.map((x) => {
-            const [[src, alt]] = pictures(x.slug);
+          {cards.map(({ item: x, src, alt }) => {
             return (
               <a href={`/cn/${x.slug}`} key={x.slug}>
                 <img src={src} alt={alt} loading="lazy" />
