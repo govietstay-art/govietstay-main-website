@@ -1,8 +1,12 @@
 import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
-import {topicPreviewImageUrl} from "../../../lib/seo/previewImage";
+import { topicPreviewImageUrl } from "../../../lib/seo/previewImage";
 import { notFound } from "next/navigation";
-import { turkeySeoPages, getTurkeyPage, getTurkeyRelated } from "../../../lib/turkeySeoPages";
+import {
+  turkeySeoPages,
+  getTurkeyPage,
+  getTurkeyRelated,
+} from "../../../lib/turkeySeoPages";
 import TurkeyPage from "../_seo/TurkeyPage";
 
 export function generateStaticParams() {
@@ -22,8 +26,14 @@ export async function generateMetadata({
   return {
     title: { absolute: page.title },
     description: page.desc,
-    alternates: { canonical, languages: hreflangFor(canonical, { "tr-TR": canonical }) },
-    robots: { index: true, follow: true },
+    alternates: {
+      canonical,
+      languages: hreflangFor(canonical, { "tr-TR": canonical }),
+    },
+    robots: {
+      index: process.env.VERCEL_ENV !== "preview",
+      follow: process.env.VERCEL_ENV !== "preview",
+    },
     openGraph: {
       type: "article",
       url: canonical,
@@ -31,9 +41,19 @@ export async function generateMetadata({
       description: page.desc,
       locale: "tr_TR",
       siteName: "GoVietStay",
-      images:[{url:topicPreviewImageUrl(page.slug,page.title),alt:"GoVietStay Vietnam travel"}],
+      images: [
+        {
+          url: topicPreviewImageUrl(page.slug, page.title),
+          alt: "GoVietStay Vietnam travel",
+        },
+      ],
     },
-    twitter:{card:"summary_large_image",title:page.title,description:page.desc,images:[topicPreviewImageUrl(page.slug,page.title)]},
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.desc,
+      images: [topicPreviewImageUrl(page.slug, page.title)],
+    },
     other: { "content-language": "tr-TR", "applicable-device": "pc,mobile" },
   };
 }
