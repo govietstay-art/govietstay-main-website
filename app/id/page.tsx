@@ -340,6 +340,37 @@ export default function IndonesiaHub() {
           <a href="#tickets">Tiket Ba Na Hills & Golden Bridge</a>
           <a href="#cars">Harga antar-jemput</a>
         </div>
+        <aside className="north">
+          <div>
+            <h3>Liburan ke Vietnam saat Lebaran 2027?</h3>
+            <p>
+              Cocokkan jadwal cuti bersama bulan Maret dengan izin cuti
+              keluarga. Tanggal Idulfitri masih menunggu hasil sidang isbat.
+              Siapkan dua pilihan tanggal dan sisakan satu pagi tanpa agenda
+              untuk anak atau orang tua.
+            </p>
+            <p>
+              Sudah punya tiket pesawat dan hotel? Bandingkan biaya sewa mobil
+              per kendaraan ditambah tiket masuk tiap peserta dengan harga tur
+              yang sudah mencakup keduanya. Saat musim liburan, cek ketersediaan
+              dan kemungkinan biaya tambahan untuk kedua tanggal sebelum
+              memesan.
+            </p>
+            <div className={s.jump}>
+              <a href="https://kemenag.go.id/nasional/terbit-skb-3-menteri-berikut-daftar-libur-nasional-dan-cuti-bersama-2027-xjNBM">
+                Kalender cuti bersama 2027 (Kemenag RI)
+              </a>
+              <a href="#anggaran">Hitung biaya dalam rupiah</a>
+              <a
+                href={whatsapp(
+                  "liburan Lebaran 2027. Pilihan tanggal A: … dan B: … Mohon bandingkan biaya mobil dan tiket dengan paket tur untuk rombongan kami",
+                )}
+              >
+                Bandingkan dua tanggal via WhatsApp
+              </a>
+            </div>
+          </div>
+        </aside>
       </section>
       <section className="w sec" id="kebutuhan">
         <p className="ey">Sebelum memesan</p>
