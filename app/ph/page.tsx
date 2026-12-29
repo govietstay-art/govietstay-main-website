@@ -91,6 +91,7 @@ const groups = [
     slugs: [
       "vietnam-visa-free-for-filipinos",
       "manila-to-danang",
+      "vietnam-shopping-pasalubong-guide",
       "da-nang-vs-phu-quoc",
     ],
   },
@@ -100,7 +101,7 @@ const groups = [
       .filter(
         (p) =>
           !p.slug.includes("phu-quoc") &&
-          !["vietnam-visa-free-for-filipinos", "manila-to-danang"].includes(
+          !["vietnam-shopping-pasalubong-guide", "vietnam-visa-free-for-filipinos", "manila-to-danang"].includes(
             p.slug,
           ),
       )

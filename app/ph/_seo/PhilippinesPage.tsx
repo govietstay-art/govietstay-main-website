@@ -1,3 +1,4 @@
+import Shopping from "./Shopping";
 import TripNotes from "./TripNotes";
 import "../../../components/b/BShared.css";
 import type { PhilippinesSeoPage } from "../../../lib/philippinesSeoPages";
@@ -44,6 +45,7 @@ export default function PhilippinesPage({
   page: PhilippinesSeoPage;
   related: PhilippinesSeoPage[];
 }) {
+  const shopping = page.slug === "vietnam-shopping-pasalubong-guide";
   const canonical = "https://www.govietstay.com/ph/" + page.slug;
   const [image, alt] = cover(page.slug);
   const pq = page.slug.includes("phu-quoc");
@@ -58,7 +60,7 @@ export default function PhilippinesPage({
     market.whatsapp +
     "?text=" +
     encodeURIComponent(
-      [
+      shopping ? "Hello from /ph/vietnam-shopping-pasalubong-guide. Please quote a private ride with a shopping stop. City and store … Date and time … Pickup and destination … Flight … Passengers and bags … Please confirm space, waiting time, fees and group total in VND." : [
         "Hello from /ph/" + page.slug + ". Please check " + page.h1 + ".",
         rate
           ? "Philippines offer: " +
@@ -176,19 +178,19 @@ export default function PhilippinesPage({
               Updated {page.updated}
             </p>
             <div className={s.actions}>
-              <a className="go" href="#price">
-                {rate ? "Check the PH rate" : "Request a group quote"} →
+              <a className="go" href={shopping ? "#budget" : "#price"}>
+                {shopping ? "Plan my budget" : rate ? "Check the PH rate" : "Request a group quote"} →
               </a>
-              <a className="go" href={pq ? "/ph#phu-quoc" : "/ph#central"}>
-                Compare standard tours →
+              <a className="go" href={shopping ? "#shops" : pq ? "/ph#phu-quoc" : "/ph#central"}>
+                {shopping ? "Find a shop" : "Compare standard tours"} →
               </a>
             </div>
           </header>
         </div>
         <div className={`wrap ${s.photo}`}>
           <img
-            src={"/b/img/" + image + ".webp"}
-            alt={alt}
+            src={shopping ? "/local-food/han-market.jpg" : "/b/img/" + image + ".webp"}
+            alt={shopping ? "Food stalls inside a busy market in Da Nang" : alt}
             fetchPriority="high"
           />
         </div>
@@ -196,7 +198,7 @@ export default function PhilippinesPage({
           <article>
             <p className={s.intro}>{page.hook}</p>
             <section className={s.check}>
-              <h2 className="title">Before you book</h2>
+              <h2 className="title">{shopping ? "Who’s on your list?" : "Before you book"}</h2>
               <ul className={styles.points}>
                 {page.bullets.map((x) => (
                   <li key={x}>
@@ -207,7 +209,9 @@ export default function PhilippinesPage({
                 ))}
               </ul>
             </section>
+            {shopping ? <Shopping wa={wa}/> : <>
             <TripNotes slug={page.slug} />
+            {["da-nang-4d3n-itinerary","da-nang-food-guide","da-nang-barkada-trip","last-day-hoi-an-airport","phu-quoc-free-travel"].includes(page.slug) && <a className={s.action} href="/ph/vietnam-shopping-pasalubong-guide">Compare shops and budget for pasalubong →</a>}
             {page.officialUrl && (
               <section className={s.official}>
                 <h2 className="title">Check before you fly</h2>
@@ -281,9 +285,10 @@ export default function PhilippinesPage({
                 Plan your ride →
               </a>
             </section>
+            </>}
             <section className={s.section}>
               <p className="eyebrow">FAQ</p>
-              <h2>Questions before paying</h2>
+              <h2>{shopping ? "Pasalubong questions" : "Questions before paying"}</h2>
               <div className={s.faqs}>
                 {faqs.map(([q, a]) => (
                   <details key={q}>
