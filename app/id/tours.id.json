@@ -15,7 +15,7 @@
     "title": "Hoi An senja dan lampion di Sungai Hoai",
     "steps": [
       "14:00 – 15:00: Berangkat ke kota tua Hoi An",
-      "15:00 – 17:30: Berjalan di lorong tapak Warisan Dunia UNESCO menjelang senja",
+      "15:00 – 17:30: Berjalan di gang di kawasan Warisan Dunia UNESCO menjelang senja",
       "17:30 – 18:00: Naik perahu kayu di Sungai Hoai",
       "18:00 – 18:30: Apungkan lampion bunga sebagai tanda harapan",
       "18:30 – 19:30: Akhiri tur dengan makan malam hidangan lokal"
@@ -36,7 +36,7 @@
   "HUE-CITY": {
     "title": "Warisan kekaisaran Hue",
     "steps": [
-      "07:30 – 08:00: Berangkat dari Da Nang melalui terowong atau rute gunung Hai Van",
+      "07:30 – 08:00: Berangkat dari Da Nang melalui terowongan atau rute gunung Hai Van",
       "09:00 – 09:15: Beristirahat di Teluk Lang Co",
       "10:30 – 12:00: Kunjungi Kota Kekaisaran, Pintu Ngo Mon, Istana Thai Hoa dan kawasan Kota Larangan Ungu",
       "12:15 – 13:15: Nikmati hidangan tradisional Hue untuk makan siang",
@@ -51,7 +51,7 @@
     "steps": [
       "07:30 – 08:00: Berangkat ke stasiun kereta api Da Nang",
       "08:00 – 10:30: Nikmati pemandangan Teluk Lang Co dan Hai Van dari kereta api",
-      "10:30 – 12:30: Dijemput di stasiun Hue untuk melawat Kota Kekaisaran",
+      "10:30 – 12:30: Dijemput di stasiun Hue untuk mengunjungi Kota Kekaisaran",
       "12:30 – 14:00: Makan siang dengan sajian khas Hue",
       "14:00 – 16:00: Kunjungi Makam Khai Dinh dan Pagoda Thien Mu",
       "16:00 – 18:30: Pulang ke Da Nang dengan mobil"
@@ -95,7 +95,7 @@
     "title": "Arung jeram di air terjun Hoa Phu Thanh",
     "steps": [
       "08:00: Dari hotel di Da Nang ke Hoa Phu Thanh",
-      "10:00: Mulakan kegiatan arung jeram dengan peralatan keselamatan dan bantuan instruktur",
+      "10:00: Mulai kegiatan arung jeram dengan peralatan keselamatan dan bantuan instruktur",
       "12:00: Makan siang dan waktu bebas di kawasan rekreasi",
       "Sore bebas untuk berfoto atau mencoba kegiatan berbayar seperti flying fox dan memancing",
       "17:30: Pulang ke hotel"
@@ -104,8 +104,8 @@
   "DN-HAIVAN": {
     "title": "Hai Van dengan sepeda motor dan makanan laut di Lang Co",
     "steps": [
-      "08:30 – 09:30: Ambil sepeda motor untuk dikendarai sendiri jika layak atau bonceng bersama pengendara",
-      "09:30 – 12:00: Ikut jalan pantai ke rute gunung Hai Van dan berhenti untuk berfoto",
+      "08:30 – 09:30: Ambil sepeda motor untuk dikendarai sendiri jika memenuhi syarat atau pilih untuk dibonceng",
+      "09:30 – 12:00: Susuri jalan pesisir menuju jalur pegunungan Hai Van dan berhenti untuk berfoto",
       "12:00 – 14:00: Makan siang hidangan laut di kampung nelayan Lang Co",
       "14:00 – 16:30: Pulang melalui pusat kota ke hotel"
     ]
@@ -114,7 +114,7 @@
     "title": "Jelajah makanan Da Nang dan pelayaran Sungai Han",
     "steps": [
       "15:30 – 16:00: Dijemput di hotel",
-      "16:00 – 19:00: Singgah di warung lokal untuk mencoba lebih enam sajian istimewa",
+      "16:00 – 19:00: Singgah di warung lokal untuk mencoba lebih dari enam sajian istimewa",
       "19:00 – 20:00: Naik kapal di Sungai Han untuk melihat lampu kota",
       "20:00 – 21:15: Pertunjukan api dan air Jembatan Naga pada Jumat hingga Minggu mengikuti jadwal. Pada malam lain, nikmati pemandangan kota",
       "21:15 – 21:30: Pulang ke hotel"
@@ -125,14 +125,14 @@
     "steps": [
       "17:30 – 18:00: Dari hotel ke dermaga",
       "18:00 – 19:00: Naik Aphrodite S16, nikmati minuman dan suasana senja",
-      "19:00 – 21:00: Makan malam istimewa dengan musik live antara sajian",
+      "19:00 – 21:00: Makan malam istimewa dengan musik langsung di sela-sela hidangan",
       "21:00 – 21:30: Kembali ke dermaga dan pulang ke hotel"
     ]
   },
   "DN-OMAKASE": {
     "title": "Da Nang Omakase sesuai minat Anda",
     "steps": [
-      "Ceritakan minat dengan GoVietStay",
+      "Ceritakan minat Anda kepada GoVietStay",
       "Diskusikan rute fleksibel sesuai cara Anda berlibur",
       "Pilih makanan, kafe, budaya, pantai, spa atau lokasi panorama",
       "Jelajahi kota secara privat dengan dukungan lokal",
@@ -145,7 +145,7 @@
       "07:00 / 11:30: Dari Da Nang ke ladang di Duy Xuyen, kira-kira 75 menit",
       "08:30 / 13:00: Ikuti pengarahan keselamatan dan latihan ATV serta tandatangani formulir pelepasan tanggung jawab",
       "09:00 – 11:00 / 13:30 – 15:30: Kendarai ATV selama 1½–2 jam melalui kampung, sawah dan hutan",
-      "11:00 / 15:30: Nikmati BBQ bahan lokal. Konfirmasi pilihan vegetarian atau vegan sebelumnya",
+      "11:00 / 15:30: Nikmati BBQ dengan bahan lokal. Konfirmasi pilihan vegetarian atau vegan sebelumnya",
       "11:30 / 16:00: Berangkat ke Da Nang",
       "12:45 / 17:15: Tiba di hotel"
     ]
@@ -155,7 +155,7 @@
     "steps": [
       "08:30 – 09:30: Berangkat ke taman air panas Nui Than Tai",
       "09:30 – 12:00: Beristirahat di kolam air panas alami dan jakuzi",
-      "12:00 – 13:30: Makan siang prasmanan di restoran resort",
+      "12:00 – 13:30: Makan siang prasmanan di restoran resor",
       "13:30 – 15:30: Nikmati seluncuran dan kolam ombak di taman air",
       "15:30 – 16:30: Berkumpul dan pulang ke titik penjemputan awal"
     ]
@@ -231,7 +231,7 @@
   "PQ-BBQ-TRIP": {
     "title": "Dua pulau, snorkeling dan BBQ senja",
     "steps": [
-      "Berangkat pada sebelah sore ke kepulauan An Thoi",
+      "Berangkat sore hari ke kepulauan An Thoi",
       "Snorkeling di Xuong atau kawasan karang yang sesuai",
       "Berenang dan berfoto di pantai May Rut Trong",
       "Beristirahat sambil menunggu matahari terbenam",
@@ -265,13 +265,13 @@
     ]
   },
   "PQ-CAMPING": {
-    "title": "Bertenda di May Rut Trong, dua hari satu malam",
+    "title": "Berkemah di May Rut Trong, dua hari satu malam",
     "steps": [
       "Hari pertama · Berangkat ke Pelabuhan An Thoi",
       "Snorkeling di Xuong atau Buom",
       "Pemberhentian kedua untuk snorkeling di Gam Ghi",
       "Makan siang di atas kapal",
-      "Check-in tapak pertendaan May Rut Trong dan pilih kegiatan pulau",
+      "Check-in di area perkemahan May Rut Trong dan pilih kegiatan pulau",
       "BBQ senja, api unggun dan bermalam di tenda privat",
       "Hari kedua · Sarapan dan waktu bebas di pulau",
       "Makan siang di restoran pulau sekitar 12:00–13:00",
@@ -296,7 +296,7 @@
     "title": "Kayak dan makan siang di utara Phu Quoc",
     "steps": [
       "Berkayak di Sungai Cua Can sambil melihat kehidupan setempat",
-      "Kunjungi ladang lebah dan cicipi madu lokal",
+      "Kunjungi peternakan lebah dan cicipi madu lokal",
       "Berjalan santai di hutan",
       "Makan siang di kampung nelayan Rach Vem",
       "Kapal motor ke Tanjung Ham Rong dan Pantai Starfish pada musim kemarau, lazimnya November–April",

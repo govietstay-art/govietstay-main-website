@@ -299,7 +299,7 @@ export default function IndonesiaHub() {
           alt="Keluarga di Golden Bridge, Ba Na Hills"
         />
         <div>
-          <p className="ey">Wisata Vietnam bersama keluarga</p>
+          <p className="ey">Liburan ke Vietnam bersama anak</p>
           <h2>Tiga generasi, satu mobil</h2>
           <p>
             Kalau orang tua ingin beristirahat setelah makan siang, jadwalkan
@@ -318,7 +318,7 @@ export default function IndonesiaHub() {
       </section>
       <section className="w sec" id="itinerary">
         <p className="ey">Contoh perjalanan mandiri</p>
-        <h2>Itinerary Da Nang dan Hoi An 4 hari 3 malam</h2>
+        <h2>Itinerary Da Nang dan Hoi An 4 hari 3 malam (4D3N)</h2>
         <div className={styles.days}>
           {itinerary.map(([day, plan]) => (
             <article key={day}>

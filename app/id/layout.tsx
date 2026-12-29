@@ -26,7 +26,7 @@ function ContactBar() {
             >
               <path d={SOCIAL_ICON_PATHS[channel.icon]} />
             </svg>
-            {id === "telegram-bot" ? "Kapal Telegram" : "WhatsApp"}
+            {id === "telegram-bot" ? "Bot Telegram" : "WhatsApp"}
           </a>
         );
       })}

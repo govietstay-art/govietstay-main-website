@@ -21,7 +21,7 @@ export default function Budget() {
     });
   return (
     <section id="anggaran" className={styles.budget}>
-      <h2>Berapa biaya perjalanan dalam rupiah?</h2>
+      <h2>Berapa biaya liburan ke Vietnam dalam rupiah?</h2>
       <p>
         Hitung biaya mobil satu kali per kendaraan. Tambahkan tiket per orang
         jika belum termasuk.
