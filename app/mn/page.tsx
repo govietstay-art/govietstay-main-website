@@ -10,9 +10,30 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   alternates: { canonical: url, languages: hreflangFor(url, { mn: url }) },
-  robots: { index: true, follow: true },
-  openGraph: { title: page.title, description: page.description, url, locale: "mn_MN", siteName: "GoVietStay", type: "website", images: [{ url: "https://www.govietstay.com/og/hoi-an-lanterns.jpg", alt: "Вьетнам, Хой Ан — GoVietStay" }] },
-  twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["https://www.govietstay.com/og/hoi-an-lanterns.jpg"] },
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
+  openGraph: {
+    title: page.title,
+    description: page.description,
+    url,
+    locale: "mn_MN",
+    siteName: "GoVietStay",
+    type: "website",
+    images: [
+      {
+        url: "https://www.govietstay.com/og/hoi-an-lanterns.jpg",
+        alt: "Вьетнам, Хой Ан — GoVietStay",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: page.title,
+    description: page.description,
+    images: ["https://www.govietstay.com/og/hoi-an-lanterns.jpg"],
+  },
 };
 
 export default function MongoliaHome() {
