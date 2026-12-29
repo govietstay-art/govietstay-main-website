@@ -209,6 +209,9 @@ export async function POST(request:NextRequest){
     const start=new Date(end.getTime()-(requestedDays-1)*86400000);
     const startDate=isoDate(start),endDate=isoDate(end);
 
+    const busy=await fetch(`${SUPABASE_URL}/rest/v1/search_console_sync_runs?select=id&status=eq.running&started_at=gte.${encodeURIComponent(new Date(Date.now()-30*60000).toISOString())}&limit=1`,
+      {headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${token}`},cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    if(Array.isArray(busy)&&busy.length) return NextResponse.json({error:"Một lần đồng bộ Search Console đang chạy. Thử lại sau vài phút."},{status:409});
     runId=await insertRun(token,admin.userId,startDate,endDate);
     const googleToken=await googleAccessToken();
     const rows=await gscRows(googleToken,startDate,endDate);

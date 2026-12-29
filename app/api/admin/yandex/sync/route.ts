@@ -349,23 +349,41 @@ async function upsert(userToken: string, table: string, conflict: string, record
   return total;
 }
 
+// Safe replace: upsert the new snapshot FIRST, then prune only rows of the same range that are no
+// longer reported. An empty/failed Yandex answer never deletes stored data, and a failure in the
+// middle leaves old + new rows (never a gap).
 async function replaceQueryRange(
   userToken: string,
   startDate: string,
   endDate: string,
   rows: any[]
 ) {
-  await sbRequest(
-    `${SUPABASE_URL}/rest/v1/yandex_query_snapshots?date_from=eq.${encodeURIComponent(startDate)}&date_to=eq.${encodeURIComponent(endDate)}`,
-    { method: "DELETE", headers: sbHeaders(userToken) }
+  if (!rows.length) return 0;
+  const written = await upsert(userToken, "yandex_query_snapshots", "date_from,date_to,query_id", rows);
+  const keep = new Set(rows.map((r: any) => String(r.query_id)));
+  const existing = await sbRequest(
+    `${SUPABASE_URL}/rest/v1/yandex_query_snapshots?select=query_id&date_from=eq.${encodeURIComponent(startDate)}&date_to=eq.${encodeURIComponent(endDate)}&limit=10000`,
+    { method: "GET", headers: sbHeaders(userToken) }
   );
+  const stale = (Array.isArray(existing) ? existing : []).map((r: any) => String(r.query_id)).filter((id: string) => !keep.has(id));
+  for (let i = 0; i < stale.length; i += 100) {
+    const ids = stale.slice(i, i + 100).map((id: string) => `"${id.replace(/"/g, "")}"`).join(",");
+    await sbRequest(
+      `${SUPABASE_URL}/rest/v1/yandex_query_snapshots?date_from=eq.${encodeURIComponent(startDate)}&date_to=eq.${encodeURIComponent(endDate)}&query_id=in.(${encodeURIComponent(ids)})`,
+      { method: "DELETE", headers: sbHeaders(userToken) }
+    );
+  }
+  return written;
+}
 
-  return upsert(
-    userToken,
-    "yandex_query_snapshots",
-    "date_from,date_to,query_id",
-    rows
+// Overlap guard shared by manual button and scheduled job: refuse if a run started < 30 min ago is still 'running'.
+async function runInProgress(userToken: string) {
+  const since = new Date(Date.now() - 30 * 60000).toISOString();
+  const rows = await sbRequest(
+    `${SUPABASE_URL}/rest/v1/yandex_sync_runs?select=id&status=eq.running&started_at=gte.${encodeURIComponent(since)}&limit=1`,
+    { method: "GET", headers: sbHeaders(userToken) }
   );
+  return Array.isArray(rows) && rows.length > 0;
 }
 
 export async function POST(request: NextRequest) {
@@ -439,6 +457,9 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    if (await runInProgress(userToken)) {
+      return NextResponse.json({ error: "Một lần đồng bộ Yandex đang chạy. Thử lại sau vài phút." }, { status: 409 });
+    }
     runId = await insertRun(userToken, admin.userId, startDate, endDate);
 
     const [daily, queries] = await Promise.all([
