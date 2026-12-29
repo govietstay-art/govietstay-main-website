@@ -37,6 +37,8 @@ export type NorthTour = {
   photo2?: NorthPhoto;
   /** Guest photos shown as a small strip after the day plan (GoVietStay guests, sent by David). */
   guestPhotos?: NorthPhoto[];
+  /** Second child (beyond one per two adults) pays the full adult price instead of 50%. */
+  secondChildFull?: boolean;
   prices: NorthPrice[];
   /** Price lines still quoted on request. */
   onRequest: string[];
@@ -186,6 +188,7 @@ export const NORTH_TOURS: NorthTour[] = [
   {
     code: "HL-DAY",
     slug: "ha-long-bay-day-cruise",
+    secondChildFull: true,
     area: "Ha Long Bay",
     name: "Ha Long Bay day cruise from Hanoi: Sung Sot Cave, Luon Cave and Ti Top",
     meta: "Ha Long · full day from Hanoi · Otis Cruise or Otis Premium",
@@ -380,3 +383,6 @@ export const CHILD_RULE = [
   { label: "Children from 1.2 m", text: "Adult price" },
 ];
 export const CHILD_NOTE = "These child prices apply to one child per two adults; a second child pays 50%. Tell us each child's height when you book.";
+/** Ha Long day cruise follows the operator's programme: a second child pays the full adult price (David 29/12/2026 16:57). */
+export const CHILD_NOTE_SECOND_FULL = "These child prices apply to one child per two adults; a second child pays the full adult price. Tell us each child's height when you book.";
+export const childNote = (t: { secondChildFull?: boolean }) => (t.secondChildFull ? CHILD_NOTE_SECOND_FULL : CHILD_NOTE);

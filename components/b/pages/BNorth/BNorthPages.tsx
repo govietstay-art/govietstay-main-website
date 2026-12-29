@@ -3,7 +3,7 @@
 import BNorthShell from "./BNorthShell";
 import EnTourRequestForm from "../../../EnTourRequestForm";
 import "../../BTourDialog.css";
-import { HOLIDAYS_GENERAL, NORTH_HUB, NORTH_SOURCES, NORTH_TOURS, CHILD_NOTE, CHILD_RULE, holidayDates, holidayNote, type NorthPhoto, type NorthTour } from "../../../../lib/northTours";
+import { HOLIDAYS_GENERAL, NORTH_HUB, NORTH_SOURCES, NORTH_TOURS, childNote, CHILD_RULE, holidayDates, holidayNote, type NorthPhoto, type NorthTour } from "../../../../lib/northTours";
 
 const BASE = "https://www.govietstay.com";
 // Same reference rate and rounding as the home page tour list (VND main, USD for reference).
@@ -12,7 +12,7 @@ const vnd = (n: number) => n.toLocaleString("en-US") + " VND";
 const usd = (n: number) => "≈ " + Math.round(n / RATE) + " USD";
 const faqOf = (t: NorthTour) => [
   ...t.faq,
-  ...(t.noChildRule ? [] : [{ q: "How are children priced?", a: "By height: " + CHILD_RULE.map((c) => `${c.label.toLowerCase()}: ${c.text.toLowerCase()}`).join("; ") + ". " + CHILD_NOTE }]),
+  ...(t.noChildRule ? [] : [{ q: "How are children priced?", a: "By height: " + CHILD_RULE.map((c) => `${c.label.toLowerCase()}: ${c.text.toLowerCase()}`).join("; ") + ". " + childNote(t) }]),
   { q: "Is the price the same on public holidays?", a: holidayNote(t) },
 ];
 const fromPrice = (t: NorthTour) => t.prices.reduce((m, p) => Math.min(m, p.vnd), Infinity);
@@ -182,7 +182,7 @@ export function BNorthTour({ t }: { t: NorthTour }) {
               {t.noChildRule ? null : CHILD_RULE.map((c) => <tr key={c.label}><th scope="row">{c.label}</th><td><b>{c.text}</b></td></tr>)}
             </tbody>
           </table>
-          {t.noChildRule ? null : <p className="nv-flow">{CHILD_NOTE}</p>}
+          {t.noChildRule ? null : <p className="nv-flow">{childNote(t)}</p>}
           <p className="nv-holbox"><b>Holiday dates:</b> {holidayNote(t)}</p>
           <p className="nv-flow">Prices in VND; USD is for reference. You pay the 30% deposit only after we confirm.</p>
         </section>
