@@ -1,3 +1,5 @@
+import { italyMarketConfig } from "../../lib/italyMarketConfig";
+import { places } from "../in/_seo/venues";
 import Budget from "./Budget";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
@@ -70,6 +72,19 @@ const itinerary = [
   ],
 ];
 const faqs = [
+  [
+    "Perlukah saya memohon visa Vietnam dengan pasport Malaysia?",
+    "Menurut Kedutaan Malaysia di Hanoi, pemegang pasport Malaysia boleh melawat Vietnam tanpa visa sehingga 30 hari. Untuk tempoh lebih lama atau tujuan selain melancong, semak syarat dengan pihak imigresen sebelum membeli tiket.",
+  ],
+  [
+    "Di mana boleh saya semak borang ketibaan Vietnam?",
+    "Gunakan portal rasmi maklumat pra-ketibaan Imigresen Vietnam. Semak arahan semasa untuk pintu masuk dan tarikh anda. Borang ketibaan dan permohonan visa ialah dua urusan berasingan.",
+  ],
+  [
+    "Apa yang termasuk dalam pakej ground Vietnam?",
+    "Anda boleh mengatur perkhidmatan di Vietnam selepas menempah penerbangan dan hotel sendiri. Minta senarai bertulis untuk pengangkutan lapangan terbang, lawatan, tiket, makan dan caj menunggu. Beritahu kami jumlah beg besar serta masa ketibaan tempatan.",
+  ],
+
   [
     "Bolehkah saya bayar dengan DuitNow QR atau e-dompet Malaysia?",
     "Semak sokongan bank dan kod QR di premis sebelum membuat bayaran. Jangan bergantung pada satu kaedah sahaja. Sediakan wang tunai VND untuk pembelian kecil dan semak mata wang serta fi dengan penyedia bayaran.",
@@ -218,6 +233,20 @@ export default function MalaysiaHub() {
               satu hari penuh.
             </p>
             <a href="#jadual">Lihat jadual 4 hari 3 malam →</a>
+            <a
+              href={whatsapp(
+                "Hoi An dan Hutan Kelapa, perahu bakul dan bandar lama",
+              )}
+            >
+              Hoi An & Hutan Kelapa · Dari{" "}
+              {italyMarketConfig.prices.hoian.vnd.toLocaleString("ms-MY")} VND
+              seorang dewasa (pakej standard) →
+            </a>
+            <p>
+              Sahkan perahu, tiket bandar lama, makanan dan waktu pulang. Pakej
+              ini berbeza daripada kelas memasak di Cam Thanh dan lawatan
+              tanglung di Sungai Hoai.
+            </p>
             <a href="#central">Lawatan dari Da Nang dan Hoi An</a>
           </article>
           <article id="phuquoc">
@@ -294,8 +323,9 @@ export default function MalaysiaHub() {
       <section className={s.dining} id="persendirian">
         <img
           loading="lazy"
-          src="/b/img/gr-family.webp"
-          alt="Tetamu GoVietStay semasa lawatan di Vietnam"
+          className={styles.family}
+          src="/b/img/guests/golden-bridge-guest-family.webp"
+          alt="Kumpulan pelancong bergambar di Golden Bridge, Ba Na Hills"
         />
         <div>
           <p className="ey">Lawatan persendirian</p>
@@ -381,6 +411,38 @@ export default function MalaysiaHub() {
             </a>
           </article>
         </div>
+        <details>
+          <summary>
+            Di mana boleh saya tanya tentang menu di Da Nang dan Phu Quoc?
+          </summary>
+          <p>
+            Hubungi premis sebelum pergi. Tanya sama ada sijil merangkumi dapur
+            dan menu pada tarikh anda, termasuk sarapan jika menginap di hotel.
+            Pautan ini untuk pertanyaan sahaja. GoVietStay belum mengesahkan
+            sijil premis ini.
+          </p>
+          <div className={s.jump}>
+            {places
+              .filter((place) =>
+                ["Royale Lounge", "Javaher"].includes(place.name),
+              )
+              .map((place) => (
+                <a
+                  key={place.name}
+                  href={
+                    "https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(
+                      [place.name, place.address, place.city, "Vietnam"].join(
+                        ", ",
+                      ),
+                    )
+                  }
+                >
+                  Peta {place.city} · {place.name} ({place.address}) ↗
+                </a>
+              ))}
+          </div>
+        </details>
       </section>
       <div id="harga">
         <div className="w">
@@ -397,6 +459,10 @@ export default function MalaysiaHub() {
       <section className="w sec" id="soalan">
         <p className="ey">Sebelum menempah</p>
         <h2>Soalan lazim</h2>
+        <p>
+          Maklumat kemasukan disemak pada 29 Disember 2026. Semak semula sumber
+          rasmi sebelum bertolak.
+        </p>
         {faqs.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>
@@ -407,7 +473,11 @@ export default function MalaysiaHub() {
           <a href="https://www.kln.gov.my/web/vnm_hanoi/requirement_malaysians">
             Kedutaan Malaysia di Hanoi
           </a>
-          <a href="https://evisa.gov.vn">Imigresen Vietnam</a>
+          <a href="https://prearrival.immigration.gov.vn/">
+            Maklumat pra-ketibaan Vietnam
+          </a>
+          <a href="https://evisa.gov.vn">e-Visa rasmi Vietnam</a>
+          <a href="/en/travel-kit/arrival">Panduan ketibaan (EN)</a>
           <a href="/travel">Travel guides (EN)</a>
           <a href="/id">Bahasa Indonesia</a>
           <a href="/social">Saluran rasmi</a>
