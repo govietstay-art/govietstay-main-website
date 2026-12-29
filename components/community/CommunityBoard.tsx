@@ -195,6 +195,23 @@ const IconChat = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const IconCompass = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5z"/></svg>;
 const IconHeart = ({filled}: {filled: boolean}) => <svg viewBox="0 0 24 24" width="15" height="15" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.1a4.2 4.2 0 0 1 7.2 2.6C19.2 15.6 12 20 12 20Z"/></svg>;
 
+/* Fire-and-forget Admin alert for a submission that is waiting for review.
+   Never blocks, delays or fails the member's submission. */
+async function notifyModeration(type: "post" | "comment", id: string) {
+  try {
+    if (!db) return;
+    const {data} = await db.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return;
+    await fetch("/api/community/notify-moderation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify({ type, id }),
+      keepalive: true,
+    });
+  } catch { /* notification is best-effort */ }
+}
+
 export default function CommunityBoard({
   focusPostId,
   moderation = false,
@@ -438,6 +455,7 @@ export default function CommunityBoard({
     if (moderator && inserted?.id) {
       await db.from("gvs_community_posts").update({status:"published"}).eq("id",inserted.id);
     }
+    if (!moderator && inserted?.id) void notifyModeration("post", inserted.id);
     setBody(""); setPicture(null); setPlace(""); setKind("story"); setConsent(false);
     setMessage(moderator ? t.live : t.postSuccess);
     setBusy(false);
@@ -466,6 +484,7 @@ export default function CommunityBoard({
     if (moderator && inserted?.id) {
       await db.from("gvs_community_comments").update({status:"published"}).eq("id",inserted.id);
     }
+    if (!moderator && inserted?.id) void notifyModeration("comment", inserted.id);
     setReplyText(""); setReplyPost(null);
     setMessage(moderator ? t.live : t.replySuccess);
     setBusy(false); await loadFeed();
