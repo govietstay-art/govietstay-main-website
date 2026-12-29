@@ -15,6 +15,7 @@ import { koreanSeoGuides } from "../lib/koreanSeoGuides";
 import { aktualnoArticles } from "../lib/aktualnoArticles";
 import { russianSeoIndexableLandings } from "../lib/russian-seo-landings";
 import { secretGems } from "./secret/data";
+import { NORTH_TOURS } from "../lib/northTours";
 import { POLICY_META, POLICY_ORDER } from "../lib/policies";
 import { policyLocales, policyPath } from "../lib/policyI18n";
 
@@ -421,6 +422,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/ru/tours/ba-na-hills",
       ),
     },
+    // Northern Vietnam (draft 29/12/2026): hub and six tour pages.
+    ...["", ...NORTH_TOURS.map((t) => "/" + t.slug)].map((p) => ({
+      url: `${BASE_URL}/tours/northern-vietnam${p}`,
+      lastModified: new Date("2026-12-29T00:00:00.000Z"),
+      changeFrequency: "weekly" as const,
+      priority: p ? 0.65 : 0.7,
+    })),
     {
       url: `${BASE_URL}/tours/hoi-an-coconut-forest`,
       lastModified: SITE_UPDATED,

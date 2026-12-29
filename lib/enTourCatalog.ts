@@ -15,10 +15,11 @@
  * confirms the child price. `mode: "quote"` means no public price at all: request a quote only.
  */
 import { PHU_QUOC_PUBLISHED_RATES } from "./phuQuocPublishedRates";
+import { NORTH_TOURS } from "./northTours";
 
 /** childByQuote: the operator sets child/adult by age or height, so a head count cannot price a child. */
 export type EnTourOption = { id: string; label: string; adult: number; child: number | null; childByQuote?: boolean };
-export type EnTourRegion = "central" | "phu-quoc";
+export type EnTourRegion = "central" | "phu-quoc" | "north";
 export type EnTour = {
   code: string;
   name: string;
@@ -63,5 +64,8 @@ const PHU_QUOC: EnTour[] = Object.entries(PHU_QUOC_PUBLISHED_RATES).map(([key, r
   options: std(r.adult, r.child).map((o) => (CHILD_BY_QUOTE.has(key) ? { ...o, childByQuote: true } : o)),
 }));
 
-export const EN_TOURS: EnTour[] = [...CENTRAL, ...PHU_QUOC];
+// Northern Vietnam (DRAFT 29/12/2026): quote only until David sets selling prices. Detail in lib/northTours.ts.
+const NORTH: EnTour[] = NORTH_TOURS.map((t) => ({ code: t.code, name: t.name, region: "north" as const, slug: t.slug, mode: "quote" as const, options: [] }));
+
+export const EN_TOURS: EnTour[] = [...CENTRAL, ...PHU_QUOC, ...NORTH];
 export const EN_TOUR_BY_CODE: Record<string, EnTour> = Object.fromEntries(EN_TOURS.map((t) => [t.code, t]));
