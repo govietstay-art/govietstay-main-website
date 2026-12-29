@@ -1,113 +1,426 @@
+import { italyMarketConfig } from "../../lib/italyMarketConfig";
+
+import Budget from "./Budget";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { italyMarketConfig } from "../../lib/italyMarketConfig";
-import { italyGuestPhotos } from "../../lib/italyVisuals";
-import styles from "../it/ItalyHub.module.css";
-import local from "./IndonesiaHub.module.css";
+import "../../components/b/home/BHome.css";
+import s from "../in/Hub.module.css";
+import styles from "./Market.module.css";
+import Postcard from "./Postcard";
+import Tours, { quote } from "./Tours";
+import Services from "./Services";
+import RequestDialog from "./RequestDialog";
 
 const url = "https://www.govietstay.com/id";
 const title = "Paket Wisata Vietnam & Tur Privat Da Nang | GoVietStay";
-const description = "Rencanakan liburan Vietnam dari Indonesia: Da Nang, Hoi An, Ba Na Hills, Hue dan Phu Quoc. Tur privat, antar-jemput bandara, kebutuhan makanan dan bantuan lokal.";
-const whatsapp = (topic = "liburan Vietnam") => "https://wa.me/84937762607?text=" + encodeURIComponent(`Halo GoVietStay, saya ingin bertanya tentang ${topic}. Tanggal perjalanan: …\nDewasa / anak (usia): …\nHotel / tujuan: …\nKebutuhan makanan / bahasa pemandu: …\nSaya menemukan halaman Indonesia /id.`);
+const description =
+  "Rencanakan liburan Vietnam dari Indonesia: Da Nang, Hoi An, Ba Na Hills, Hue dan Phu Quoc. Tur privat, antar-jemput bandara, kebutuhan makanan dan bantuan lokal.";
+const whatsapp = (topic = "liburan Vietnam") =>
+  "https://wa.me/84937762607?text=" +
+  encodeURIComponent(
+    `Halo GoVietStay, saya ingin bertanya tentang ${topic}. Tanggal perjalanan: …\nDewasa / anak (usia): …\nHotel / tujuan: …\nKebutuhan makanan / bahasa pemandu: …\nSaya menemukan halaman Indonesia /id.`,
+  );
 
 export const metadata: Metadata = {
-  title: { absolute: title }, description,
+  title: { absolute: title },
+  description,
   alternates: { canonical: url, languages: hreflangFor(url, { "id-ID": url }) },
-  robots: { index: true, follow: true },
-  openGraph: { type: "website", url, title, description, locale: "id_ID", siteName: "GoVietStay", images: [{ url: "https://www.govietstay.com/og/hoi-an.jpg", alt: "Suasana malam di Hoi An, Vietnam" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["https://www.govietstay.com/og/hoi-an.jpg"] },
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
+  openGraph: {
+    type: "website",
+    url,
+    title,
+    description,
+    locale: "id_ID",
+    siteName: "GoVietStay",
+    images: [
+      {
+        url: "https://www.govietstay.com/og/hoi-an.jpg",
+        alt: "Suasana malam di Hoi An, Vietnam",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["https://www.govietstay.com/og/hoi-an.jpg"],
+  },
   other: { "content-language": "id-ID" },
 };
 
-const tours = [
-  { key: "bana", name: "Ba Na Hills & Golden Bridge", destination: "Da Nang", image: "/tour/bana.jpg", text: "Satu hari untuk jembatan ikonik, kereta gantung dan suasana pegunungan. Pilih paket setelah mengecek tiket, makan dan penjemputan.", note: "Tiket, buffet, transfer dan pemandu mengikuti paket yang dikonfirmasi." },
-  { key: "hoian", name: "Hoi An & Coconut Forest", destination: "Hoi An", image: "/tour/coconut.jpg", text: "Naik perahu keranjang di sore hari, lalu berjalan di kota tua saat lampion menyala. Cocok untuk pasangan, keluarga dan teman-teman.", note: "Konfirmasikan perahu, tiket kota tua, makan dan waktu kembali." },
-  { key: "cham", name: "Cham Island & Snorkeling", destination: "Hoi An", image: "/tour/cham.jpg", text: "Hari untuk laut dan snorkeling. Keberangkatan menyesuaikan kondisi laut; siapkan rencana darat jika perjalanan tidak dapat beroperasi.", note: "Cek kondisi laut, perlengkapan dan kebutuhan makan sebelum membayar." },
-  { key: "hue", name: "Wisata Budaya ke Hue", destination: "Hue", image: "/tour/hue.jpg", text: "Jelajahi warisan kekaisaran dengan waktu yang cukup. Rute privat dapat disesuaikan dengan anak, orang tua dan titik penjemputan.", note: "Konfirmasikan monumen, tiket, makan, bahasa pemandu dan durasi." },
-  { key: "pq3", name: "Phu Quoc: Tur 3 Pulau", destination: "Phu Quoc", image: "/tour/phuquoc/tour-05-1.jpg", text: "Program kapal TRIP 3 dari John’s Tours untuk menikmati pulau dan snorkeling. Sesuaikan rencana dengan lokasi hotel dan kondisi laut.", note: "Harga untuk TRIP 3; bukan sewa kapal privat. Cek transfer dan ketentuan anak." },
-  { key: "pq4", name: "Phu Quoc: 4 Pulau & Hon Thom", destination: "Phu Quoc", image: "/tour/phuquoc/tour-06-1.jpg", text: "Program CABLE CAR TRIP dari John’s Tours untuk laut dan kereta gantung Hon Thom. Sisihkan satu hari penuh untuk perjalanan ini.", note: "Harga untuk CABLE CAR TRIP; konfirmasikan transfer, tiket dan ketentuan anak." },
-] as const;
-const price = (key: string) => new Intl.NumberFormat("id-ID").format(italyMarketConfig.prices[key].vnd) + " VND";
+const price = (key: string) =>
+  new Intl.NumberFormat("id-ID").format(italyMarketConfig.prices[key].vnd) +
+  " VND";
 const itinerary = [
-  ["Hari 1 · Tiba & bersantai", "Antar-jemput bandara, check-in dan waktu santai di sekitar hotel atau Pantai My Khe. Sesuaikan dengan jam penerbangan."],
-  ["Hari 2 · Ba Na Hills", "Luangkan satu hari untuk Golden Bridge dan area pegunungan. Cek cuaca serta paket tiket sebelum menentukan jam berangkat."],
-  ["Hari 3 · Hoi An sore–malam", "Pagi bebas. Sore ke Coconut Forest, lalu kota tua Hoi An untuk menikmati lampion. Waktu makan dan pulang disepakati sebelumnya."],
-  ["Hari 4 · Pilih sesuai energi", "Bersantai, belanja di Han Market atau kunjungan singkat jika waktu cukup. Hue atau Cham Island lebih cocok saat tersedia satu hari tambahan penuh."],
+  [
+    "Hari 1 · Tiba & bersantai",
+    "Antar-jemput bandara, check-in dan waktu santai di sekitar hotel atau Pantai My Khe. Sesuaikan dengan jam penerbangan.",
+  ],
+  [
+    "Hari 2 · Ba Na Hills",
+    "Luangkan satu hari untuk Golden Bridge dan area pegunungan. Cek cuaca serta paket tiket sebelum menentukan jam berangkat.",
+  ],
+  [
+    "Hari 3 · Hoi An sore–malam",
+    "Pagi bebas. Sore ke Coconut Forest, lalu kota tua Hoi An untuk menikmati lampion. Waktu makan dan pulang disepakati sebelumnya.",
+  ],
+  [
+    "Hari 4 · Pilih sesuai energi",
+    "Bersantai, belanja di Han Market atau kunjungan singkat jika waktu cukup. Hue atau Cham Island lebih cocok saat tersedia satu hari tambahan penuh.",
+  ],
 ];
 const faqs = [
-  ["Apakah ada pemandu berbahasa Indonesia?", "Pemandu berbahasa Indonesia harus diminta dan dikonfirmasi untuk tanggal perjalanan. Jangan menganggapnya sudah termasuk. Bahasa pemandu dan biaya akan dijelaskan sebelum pembayaran."],
-  ["Bisakah mengatur kebutuhan makanan halal?", "Sampaikan kebutuhan halal, alergi dan preferensi makanan saat bertanya. Kami akan mengecek pilihan tempat makan dan ketentuan paket. Menu tanpa babi tidak otomatis berarti bersertifikat halal; tanyakan sertifikasi jika itu penting bagi Anda."],
-  ["Apakah harus membeli paket lengkap?", "Tidak. Anda bisa memesan antar-jemput bandara, mobil dengan sopir, tiket atau tur tertentu saja. Jika penerbangan dan hotel sudah dipesan, kirim detailnya agar rute menyesuaikan."],
-  ["Apakah harga yang ditampilkan untuk tur privat?", "Harga mulai yang ditampilkan adalah untuk produk standar yang disebutkan, per orang dewasa. Tur privat dihitung terpisah berdasarkan jumlah tamu, mobil, pemandu, durasi dan tiket. Harga akhir, biaya anak dan layanan yang termasuk dikonfirmasi sebelum pembayaran."],
-  ["Bagaimana jika cuaca berubah?", "Sampaikan tanggal dan prioritas perjalanan. Kegiatan laut mengikuti kondisi operasional; kegiatan gunung juga perlu mempertimbangkan cuaca. Pilihan perubahan, pembatalan dan pengembalian dana mengikuti ketentuan pemesanan yang dikonfirmasi."],
-  ["Di mana mengecek informasi masuk Vietnam?", "Periksa informasi terbaru melalui sumber resmi imigrasi Vietnam sesuai paspor, durasi tinggal dan tujuan perjalanan Anda. Jangan menggunakan aturan untuk negara lain; hubungi kami jika perlu bantuan menemukan informasi resmi."],
+  [
+    "Apakah WNI perlu visa ke Vietnam?",
+    "Sejak 15 Juli 2026, pemegang paspor biasa Indonesia dengan masa berlaku minimal enam bulan dapat berkunjung tanpa visa hingga 14 hari untuk wisata atau kunjungan keluarga. Untuk tujuan lain atau masa tinggal lebih lama, cek persyaratan visa sebelum berangkat.",
+  ],
+  [
+    "Apakah perlu mengisi Pre-Arrival Information?",
+    "Cek ketentuan bandara kedatangan dan maskapai untuk penerbangan Anda. Jika diminta, gunakan portal resmi imigrasi Vietnam. Periksa juga batas bagasi kabin dan bagasi tercatat pada setiap tiket.",
+  ],
+  [
+    "Bisa bayar dengan QRIS di Vietnam?",
+    "Jangan mengandalkan QRIS. Kami belum mengonfirmasi penerimaan QRIS. Siapkan dong Vietnam (VND) dan cek metode pembayaran serta biaya dengan bank dan penyedia layanan. Kalkulator rupiah di atas hanya untuk menyusun anggaran.",
+  ],
+  [
+    "Apakah ada pemandu berbahasa Indonesia?",
+    "Pemandu berbahasa Indonesia harus diminta dan dikonfirmasi untuk tanggal perjalanan. Jangan menganggapnya sudah termasuk. Bahasa pemandu dan biaya akan dijelaskan sebelum pembayaran.",
+  ],
+  [
+    "Bisakah mengatur kebutuhan makanan halal?",
+    "Sampaikan kebutuhan halal, alergi dan preferensi makanan saat bertanya. Kami akan mengecek pilihan tempat makan dan ketentuan paket. Menu tanpa babi tidak otomatis berarti bersertifikat halal; tanyakan sertifikasi jika itu penting bagi Anda.",
+  ],
+  [
+    "Apakah harus membeli paket lengkap?",
+    "Tidak. Anda bisa memesan antar-jemput bandara, mobil dengan sopir, tiket atau tur tertentu saja. Jika penerbangan dan hotel sudah dipesan, kirim detailnya agar rute menyesuaikan.",
+  ],
+  [
+    "Apakah harga yang ditampilkan untuk tur privat?",
+    "Harga mulai yang ditampilkan adalah untuk produk standar yang disebutkan, per orang dewasa. Tur privat dihitung terpisah berdasarkan jumlah tamu, mobil, pemandu, durasi dan tiket. Harga akhir, biaya anak dan layanan yang termasuk dikonfirmasi sebelum pembayaran.",
+  ],
+  [
+    "Bagaimana jika cuaca berubah?",
+    "Sampaikan tanggal dan prioritas perjalanan. Kegiatan laut mengikuti kondisi operasional; kegiatan gunung juga perlu mempertimbangkan cuaca. Pilihan perubahan, pembatalan dan pengembalian dana mengikuti ketentuan pemesanan yang dikonfirmasi.",
+  ],
+  [
+    "Di mana mengecek informasi masuk Vietnam?",
+    "Periksa informasi terbaru melalui sumber resmi imigrasi Vietnam sesuai paspor, durasi tinggal dan tujuan perjalanan Anda. Jangan menggunakan aturan untuk negara lain; hubungi kami jika perlu bantuan menemukan informasi resmi.",
+  ],
 ];
 
 export default function IndonesiaHub() {
-  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url, inLanguage: "id-ID", isPartOf: { "@id": "https://www.govietstay.com/#website" } };
-  return <main className={`${styles.page} ${local.page}`} lang="id-ID">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <div className={styles.top}><span>INDONESIA → VIETNAM</span><b>Da Nang · Hoi An · Hue · Phu Quoc</b><a href="/travel" lang="en">English →</a></div>
-    <header className={styles.nav}>
-      <a href="/id" className={styles.brand}><Image src="/govietstay-logo.jpg" width={48} height={48} alt="GoVietStay" /><span><b>GoVietStay</b><small>UNTUK WISATAWAN INDONESIA</small></span></a>
-      <nav aria-label="Navigasi utama"><a href="#privat">Tur privat</a><a href="#wisata">Destinasi</a><a href="#itinerary">Itinerary</a><a href="#harga">Harga</a><a className={styles.cta} href={whatsapp()} target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
-    </header>
-    <section className={styles.hero}>
-      <div className={`${styles.heroMain} ${local.hero}`}>
-        <Image src="/hero-hoian-new.png" alt="Lampion dan perahu di Hoi An saat malam" fill sizes="(max-width: 900px) 100vw, 70vw" preload />
-        <div className={styles.shade} />
-        <div className={`${styles.heroCopy} ${local.heroCopy}`}>
-          <p>LIBURAN SESUAI CARA ANDA · BANTUAN LOKAL DI VIETNAM</p>
-          <h1>Vietnam, tanpa ribet. <em>Rencana perjalanan sesuai Anda.</em></h1>
-          <h2>Sudah punya tiket pesawat dan hotel? Kami bantu tur, mobil dengan sopir dan antar-jemput bandara — untuk pasangan, keluarga atau grup kecil Anda.</h2>
-          <div className={styles.actions}><a href="#wisata">Jelajahi wisata</a><a href="#itinerary">Rencana 4 hari</a><a href={whatsapp()} target="_blank" rel="noopener noreferrer">Tanya di WhatsApp</a></div>
-          <div className={styles.proof}><span>✓ Tim lokal di Vietnam</span><span>✓ Rincian sebelum bayar</span><span>✓ Pilihan tur privat</span></div>
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    url,
+    inLanguage: "id-ID",
+    isPartOf: { "@id": "https://www.govietstay.com/#website" },
+  };
+  return (
+    <main className={`gvsb ${s.hub} ${styles.market}`} lang="id-ID">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map(([name, text]) => ({
+              "@type": "Question",
+              name,
+              acceptedAnswer: { "@type": "Answer", text },
+            })),
+          }),
+        }}
+      />
+      <header className="w top">
+        <a className="brand" href="/id">
+          <img
+            fetchPriority="low"
+            src="/b/img/logo.webp"
+            width="44"
+            height="44"
+            alt=""
+          />
+          <span>
+            GoVietStay<small>Bahasa Indonesia</small>
+          </span>
+        </a>
+        <nav>
+          <a href="#wisata">Destinasi</a>
+          <a href="#tours">Tur</a>
+          <a href="#services">Mobil & tiket</a>
+          <a href="#kebutuhan">Makanan</a>
+        </nav>
+        <div className="rt">
+          <a className="hdr-wa" href={whatsapp()}>
+            WhatsApp
+          </a>
         </div>
+      </header>
+      <section className="w hero2">
+        <div className="htxt">
+          <p className="ey2">
+            <span className="dot" />
+            Paket wisata Vietnam dari Indonesia
+          </p>
+          <h1>
+            Vietnam, tanpa ribet. <i>Rencana perjalanan sesuai Anda.</i>
+          </h1>
+          <p className={s.note}>
+            Sudah pesan tiket pesawat dan hotel? Pilih tur sehari, tiket wisata
+            atau mobil dengan sopir. Untuk liburan keluarga, kirim jam tiba dan
+            lokasi hotel agar kami bisa menyusun rute privat dan menghitung
+            biaya seluruh rombongan.
+          </p>
+          <div className="hcta2">
+            <a className="go" href={quote("liburan keluarga")}>
+              Tanya biaya tur privat →
+            </a>
+            <a className="go" href="#tours">
+              Lihat 28 tur
+            </a>
+          </div>
+          <div className={s.jump}>
+            <a href="#itinerary">Da Nang 4 hari</a>
+            <a href="#phuquoc">Phu Quoc</a>
+            <a href="#harga">VND ke IDR</a>
+            <a href="#kebutuhan">Halal & salat</a>
+            <a href="#pertanyaan">Visa WNI</a>
+          </div>
+        </div>
+        <Postcard />
+      </section>
+      <section className="w sec" id="wisata">
+        <p className="ey">Pilih tempat menginap</p>
+        <h2>Liburan pertama ke Vietnam, mulai dari mana?</h2>
+        <div className={s.grid}>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-central.webp"
+              alt="Jembatan Jepang di Hoi An"
+            />
+            <h3>Da Nang, Hoi An & Hue</h3>
+            <p>
+              Menginap di Da Nang (Danang) memudahkan Anda ke Ba Na Hills dan
+              Hoi An tanpa pindah hotel. Sisihkan satu hari penuh untuk melihat
+              istana dan makam kekaisaran di Hue.
+            </p>
+            <a href="#itinerary">Itinerary Da Nang 4 hari 3 malam →</a>
+            <a href="#central">Tur dari Da Nang dan Hoi An</a>
+          </article>
+          <article id="phuquoc">
+            <img
+              loading="lazy"
+              src="/b/img/r-pq.webp"
+              alt="Pemandangan selatan Phu Quoc"
+            />
+            <h3>Phu Quoc</h3>
+            <p>
+              Selang-selingkan wisata pulau dengan hari santai di pantai. Cek
+              area penjemputan hotel dan kondisi laut. TRIP 3 dan CABLE CAR TRIP
+              dari John’s Tours adalah paket standar. Untuk menyewa kapal
+              privat, minta harga terpisah.
+            </p>
+            <a href="#phu-quoc">Bandingkan tur pulau dan Hon Thom →</a>
+            <a
+              href={whatsapp(
+                "TRIP 3 atau CABLE CAR TRIP dari John’s Tours dan area penjemputan",
+              )}
+            >
+              Cek penjemputan
+            </a>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="/b/img/r-south.webp"
+              alt="Vietnam bagian selatan"
+            />
+            <h3>Ho Chi Minh City, Ho Tram & Mui Ne</h3>
+            <p>
+              Setelah belanja di Saigon, pilih Ho Tram untuk bersantai di resor
+              atau Mui Ne untuk bukit pasir. Long Thanh hanya untuk perencanaan.
+              Ikuti kode bandara pada tiket pesawat Anda.
+            </p>
+            <div className={s.jump}>
+              {["Saigon", "Ho Tram", "Mui Ne", "Long Thanh"].map((n) => (
+                <a
+                  key={n}
+                  href={
+                    "https://" +
+                    n.toLowerCase().replace(" ", "") +
+                    ".govietstay.com/" +
+                    (n === "Ho Tram" ? "" : "en")
+                  }
+                >
+                  {n} (EN) ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        </div>
+        <aside className="north">
+          <div>
+            <h3>Hanoi, Teluk Ha Long atau singgah dengan kapal pesiar?</h3>
+            <p>
+              Dari Hanoi, bandingkan perjalanan sehari dan menginap di Teluk Ha
+              Long (Halong Bay). Tanyakan jadwal kapal dan waktu kembali. Untuk
+              penjemputan di pelabuhan, kirim nama kapal, terminal dan batas
+              waktu naik kembali. Phu My dan Phuoc An berbeda lokasi.
+            </p>
+            <div className={s.jump}>
+              <a href={whatsapp("rute Hanoi dan Teluk Ha Long")}>
+                Tanya pilihan di Vietnam utara
+              </a>
+              <a href="/en/cruise-port-shore-excursions">
+                Phu My, Phuoc An, Chan May & Tien Sa (EN) →
+              </a>
+              <a href="https://phumy.govietstay.com/en">Panduan Phu My (EN)</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section className={s.dining} id="privat">
+        <img
+          className={styles.family}
+          loading="lazy"
+          src="/b/img/guests/golden-bridge-guest-family.webp"
+          alt="Keluarga di Golden Bridge, Ba Na Hills"
+        />
+        <div>
+          <p className="ey">Wisata Vietnam bersama keluarga</p>
+          <h2>Tiga generasi, satu mobil</h2>
+          <p>
+            Kalau orang tua ingin beristirahat setelah makan siang, jadwalkan
+            Hoi An menjelang sore. Kirim usia dan tinggi anak, jumlah koper
+            serta kebutuhan kursi roda. Tanyakan jarak berjalan kaki dan akses
+            tangga sebelum memilih rute.
+          </p>
+          <div className={s.jump}>
+            <a href={quote("tur privat untuk tiga generasi")}>
+              Susun tur privat
+            </a>
+            <a href="#cars">Sewa mobil dengan sopir</a>
+            <a href="/travel/da-nang-family-travel">Panduan keluarga (EN)</a>
+          </div>
+        </div>
+      </section>
+      <section className="w sec" id="itinerary">
+        <p className="ey">Contoh perjalanan mandiri</p>
+        <h2>Itinerary Da Nang dan Hoi An 4 hari 3 malam</h2>
+        <div className={styles.days}>
+          {itinerary.map(([day, plan]) => (
+            <article key={day}>
+              <h3>{day}</h3>
+              <p>{plan}</p>
+            </article>
+          ))}
+        </div>
+        <p>
+          Hoi An & Coconut Forest mulai {price("hoian")} per orang dewasa untuk
+          paket standar. Konfirmasikan perahu keranjang, tiket kota tua, makan
+          dan jam pulang. Jika punya 5 hari 4 malam, tambahkan Hue atau
+          snorkeling di Pulau Cham sebelum hari kepulangan.
+        </p>
+        <div className={s.jump}>
+          <a href={whatsapp("Hoi An & Coconut Forest dan rincian paket")}>
+            Cek paket Hoi An
+          </a>
+          <a href="#tickets">Tiket Ba Na Hills & Golden Bridge</a>
+          <a href="#cars">Harga antar-jemput</a>
+        </div>
+      </section>
+      <section className="w sec" id="kebutuhan">
+        <p className="ey">Sebelum memesan</p>
+        <h2>Makanan halal, vegetarian dan waktu salat</h2>
+        <div className={s.grid}>
+          <article>
+            <h3>Perlu sertifikat halal?</h3>
+            <p>
+              Menu tanpa daging babi atau label ramah Muslim belum tentu berarti
+              bersertifikat halal. Minta nama cabang, penerbit dan masa berlaku
+              sertifikat. Tanyakan juga tentang kaldu, lemak babi, alkohol dan
+              peralatan masak bersama.
+            </p>
+          </article>
+          <article>
+            <h3>Vegetarian atau alergi?</h3>
+            <p>
+              Sebutkan kebutuhan tiap orang. Untuk makanan vegetarian, cek kecap
+              ikan, terasi, kaldu, telur dan susu. Jika ada alergi, tanyakan
+              risiko kontak silang. Cek pilihan pengganti sebelum mengambil
+              paket prasmanan.
+            </p>
+          </article>
+          <article>
+            <h3>Kapan bisa berhenti untuk salat?</h3>
+            <p>
+              Kirim perkiraan waktu salat dan kebutuhan tempat wudu. Minta
+              konfirmasi lokasi dan durasi berhenti sebelum membayar. Tur
+              gabungan dan kapal punya jadwal yang lebih ketat.
+            </p>
+          </article>
+        </div>
+        <a
+          className="go"
+          href={whatsapp(
+            "pilihan makanan per orang, sertifikasi halal dan waktu salat selama tur",
+          )}
+        >
+          Tanyakan kebutuhan selama tur →
+        </a>
+      </section>
+      <div id="harga">
+        <div className="w">
+          <Budget />
+          <p className={s.note}>
+            Harga tur standar dihitung per orang. Cek tiket, makanan dan
+            transportasi untuk tanggal Anda. Harga tur privat dihitung terpisah.
+          </p>
+        </div>
+        <Tours />
       </div>
-      <aside className={styles.answer}><small>MULAI DARI SINI</small><h2>Kirim 5 detail. Kita susun bersama.</h2>
-        {["Tanggal perjalanan", "Jumlah dewasa & usia anak", "Hotel atau kota tujuan", "Tempat yang ingin dikunjungi", "Kebutuhan makan & bahasa pemandu"].map((item, i) => <div key={item}><b>0{i + 1}</b><span>{item}</span></div>)}
-        <a href={whatsapp()} target="_blank" rel="noopener noreferrer">Kirim rencana saya</a><p>Program, harga akhir dan layanan yang termasuk dikonfirmasi sebelum pembayaran.</p>
-      </aside>
-    </section>
-    <section className={styles.quick} aria-label="Pilih kebutuhan perjalanan">
-      <a href="#itinerary"><small>WAKTU</small><b>Da Nang 3–4 hari</b><span>Rute yang realistis →</span></a>
-      <a href="#kebutuhan"><small>MAKANAN</small><b>Ada kebutuhan halal?</b><span>Beritahu kami dahulu →</span></a>
-      <a href={whatsapp("antar-jemput bandara Da Nang")} target="_blank" rel="noopener noreferrer"><small>KEDATANGAN</small><b>Bandara → hotel</b><span>Kirim nomor penerbangan →</span></a>
-      <a href="#phuquoc"><small>PULAU</small><b>Liburan Phu Quoc</b><span>Rencanakan dari hotel →</span></a>
-    </section>
-    <section className={styles.privateZone} id="privat">
-      <div className={`${styles.privatePhoto} ${local.privatePhoto}`}><Image src="/travelers/germany.jpg" alt="Tamu GoVietStay menikmati perjalanan di Vietnam" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
-      <div className={styles.privateCopy}><p>01 · WAKTU MILIK GRUP ANDA</p><h2>Tur privat yang mengikuti ritme liburan Anda.</h2><span>Pilih mobil, rute dan waktu yang cocok untuk grup sendiri. Tur standar tetap tersedia; kami jelaskan pilihan yang paling sesuai sebelum Anda memutuskan.</span>
-        <div>{["Pasangan", "Keluarga & anak", "Teman-teman", "Jadwal fleksibel", "Pilihan bahasa*", "Kebutuhan makan*"].map((item, i) => <b key={item}><i>0{i + 1}</i>{item}</b>)}</div>
-        <p>*Bahasa pemandu dan kebutuhan khusus mengikuti ketersediaan serta konfirmasi.</p><a href={whatsapp("tur privat dan mobil dengan sopir")} target="_blank" rel="noopener noreferrer">Minta penawaran privat →</a>
-      </div>
-    </section>
-    <section className={styles.section} id="wisata">
-      <div className={styles.head}><div><p>02 · DA NANG · HOI AN · HUE</p><h2>Satu pengalaman utama setiap hari.</h2></div><span>Pilih tempat yang benar-benar ingin Anda nikmati. Sisakan waktu untuk pantai, makan dan istirahat; jangan habiskan liburan hanya di jalan.</span></div>
-      <div className={styles.cards}>{tours.slice(0, 4).map(tour => <a href={whatsapp(tour.name)} key={tour.key} target="_blank" rel="noopener noreferrer"><div className={styles.photo}><Image src={tour.image} alt={tour.name} fill sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" /><span>{tour.destination}</span></div><div className={styles.body}><h3>{tour.name}</h3><p>{tour.text}</p><div><strong>Mulai {price(tour.key)}</strong><b>Tanya →</b></div></div></a>)}</div>
-    </section>
-    <section className={styles.priceZone} id="harga"><div className={styles.priceIntro}><p>03 · HARGA YANG JELAS</p><h2>Bandingkan isi paket sebelum memilih.</h2><span>Harga mulai untuk produk standar, per orang dewasa, dalam VND. Tur privat, pemandu bahasa tertentu dan kebutuhan khusus dikonfirmasi serta dihitung terpisah.</span></div>
-      <div className={styles.priceGrid}>{tours.map(tour => <a key={tour.key} href={whatsapp(`harga dan rincian paket ${tour.name}`)} target="_blank" rel="noopener noreferrer"><small>{tour.destination}</small><h3>{tour.name}</h3><strong>Mulai {price(tour.key)}</strong><b>Per orang dewasa · paket standar</b><span>{tour.note}</span><span>Cek tanggal & rincian →</span></a>)}</div>
-      <p className={styles.disclaimer}>Harga anak, penjemputan, makan, tiket, biaya tambahan dan ketersediaan perlu dikonfirmasi untuk tanggal Anda. Produk Phu Quoc dijalankan oleh operator lokal sesuai paket, termasuk John’s Tours. GoVietStay membantu pemesanan dan komunikasi.</p>
-    </section>
-    <section className={styles.section} id="itinerary"><div className={styles.head}><div><p>04 · CONTOH ITINERARY</p><h2>Empat hari di Da Nang, tanpa terburu-buru.</h2></div><span>Ini contoh rencana, bukan paket dengan semua layanan sudah termasuk. Untuk tiga hari, sesuaikan hari kedatangan dan keberangkatan; jangan memaksakan semua tempat.</span></div>
-      <div className={styles.whyGrid}>{itinerary.map(([heading, body]) => <div key={heading}><h3>{heading}</h3><p>{body}</p></div>)}</div><a className={styles.reviews} href={whatsapp("itinerary Da Nang 3–4 hari")} target="_blank" rel="noopener noreferrer">Sesuaikan dengan penerbangan saya →</a>
-    </section>
-    <section className={styles.why} id="kebutuhan"><div className={styles.head}><div><p>05 · NYAMAN UNTUK ANDA</p><h2>Kebutuhan setiap tamu berbeda.</h2></div><span>Beri tahu apa yang penting bagi Anda. Kami mengecek detail sebelum menjanjikan layanan.</span></div>
-      <div className={styles.whyGrid}>
-        <div><b>01</b><h3>Makanan halal jika diperlukan</h3><p>Kirim kebutuhan halal dan alergi. Pilihan restoran serta menu tur diperiksa per layanan; sertifikasi perlu dikonfirmasi bila Anda mensyaratkannya.</p></div>
-        <div><b>02</b><h3>Waktu ibadah</h3><p>Jika diperlukan, sampaikan waktu dan kebutuhan tempat ibadah sejak awal agar dapat dipertimbangkan dalam rute privat.</p></div>
-        <div><b>03</b><h3>Anak & orang tua</h3><p>Usia anak, mobilitas dan jeda istirahat membantu kami menyusun pilihan transportasi serta durasi perjalanan.</p></div>
-        <div><b>04</b><h3>Bahasa pemandu</h3><p>Pemandu berbahasa Indonesia tidak otomatis tersedia. Bahasa, ketersediaan dan biaya dikonfirmasi sebelum pemesanan.</p></div>
-      </div>
-    </section>
-    <section className={styles.phu} id="phuquoc"><div className={styles.phuText}><p>06 · PHU QUOC</p><h2>Pilih area hotel, baru susun hari wisata.</h2><span>Pulau, pantai dan waktu santai di resort tidak perlu dipadatkan dalam satu hari. Kirim lokasi hotel agar perjalanan ke utara dan selatan pulau lebih masuk akal.</span><div><a href={whatsapp("liburan keluarga di Phu Quoc")} target="_blank" rel="noopener noreferrer">Liburan keluarga →</a><a href={whatsapp("mobil privat di Phu Quoc")} target="_blank" rel="noopener noreferrer">Mobil privat →</a></div></div>
-      <div className={`${styles.phuCards} ${local.phuCards}`}>{tours.slice(4).map(tour => <a key={tour.key} href={whatsapp(tour.name)} target="_blank" rel="noopener noreferrer"><Image src={tour.image} alt={tour.name} fill sizes="(max-width: 560px) 85vw, 35vw" /><div><small>{tour.destination}</small><h3>{tour.name}</h3><b>Mulai {price(tour.key)}</b><span>Tanya paket →</span></div></a>)}</div>
-    </section>
-    <section className={styles.guests}><div className={styles.head}><div><p>07 · PERJALANAN BERSAMA GOVIETSTAY</p><h2>Lihat pengalaman tamu kami.</h2></div><span>Foto tamu GoVietStay dari berbagai negara. Lihat profil dan ulasan di Google Maps sebelum merencanakan perjalanan Anda.</span></div><div className={styles.guestStrip}>{italyGuestPhotos.slice(0, 5).map((src, i) => <figure key={src}><Image src={src} alt={`Tamu GoVietStay dalam perjalanan di Vietnam, foto ${i + 1}`} width={320} height={240} sizes="(max-width: 560px) 45vw, 20vw" /></figure>)}</div><a className={styles.reviews} href={italyMarketConfig.googleMaps} target="_blank" rel="noopener noreferrer">Lihat GoVietStay di Google Maps →</a></section>
-    <section className={`${styles.section} ${local.faq}`} id="pertanyaan"><div className={styles.head}><div><p>08 · SEBELUM MEMESAN</p><h2>Pertanyaan yang sering ditanyakan.</h2></div></div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}<p>Informasi resmi: <a href="https://evisa.gov.vn" target="_blank" rel="noopener noreferrer">Portal e-Visa Vietnam ↗</a></p><p><a href="/travel" lang="en">Baca panduan perjalanan dalam bahasa Inggris →</a></p></section>
-    <section className={styles.final}><Image src="/tour/cham.jpg" alt="Wisata pulau di Vietnam" fill sizes="100vw" /><div><p>TIM LOKAL ANDA DI VIETNAM</p><h2>Mulai dari tanggal, jumlah tamu dan hotel. Kami bantu susun langkah berikutnya.</h2><a href={whatsapp()} target="_blank" rel="noopener noreferrer">Hubungi GoVietStay di WhatsApp</a><p>WhatsApp +84 937 762 607 · Da Nang · Hoi An · Hue · Phu Quoc</p></div></section>
-    <nav className={styles.mobile} aria-label="Akses cepat"><a href={whatsapp()} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#harga">Lihat harga</a><a href="#itinerary">Rencana 4 hari</a></nav>
-  </main>;
+      <Services />
+      <section className="w sec" id="pertanyaan">
+        <p className="ey">Persiapan ke Vietnam</p>
+        <h2>Pertanyaan wisatawan Indonesia</h2>
+        <p>
+          Informasi masuk diperiksa 29 Desember 2026. Cek kembali aturan resmi
+          menjelang keberangkatan.
+        </p>
+        {faqs.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <div className={s.jump}>
+          <a href="https://kemlu.go.id/id/hanoi/berita/berita/travel-advice-bagi-wni-di-viet-nam?type=publication">
+            KBRI Hanoi
+          </a>
+          <a href="https://vnembassy-jakarta.mofa.gov.vn/vi/web/guest/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html">
+            Kedutaan Vietnam (VI)
+          </a>
+          <a href="https://prearrival.immigration.gov.vn/">
+            Pre-Arrival Information
+          </a>
+          <a href="https://evisa.gov.vn">e-Visa Vietnam</a>
+          <a href="/travel">Panduan perjalanan (EN)</a>
+          <a href="/social">Kanal resmi</a>
+        </div>
+      </section>
+      <RequestDialog />
+    </main>
+  );
 }
