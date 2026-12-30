@@ -233,6 +233,9 @@ export default function Home() {
             </a>
           </div>
           <div className={s.jump}>
+            <a href="/ar/vietnam-ground-support-checklist">
+              قائمة ما بعد حجز الفندق
+            </a>
             <a href="#tickets">التذاكر</a>
             <a href="#cars">سيارة بسائق</a>
             <a href="#north">هانوي</a>
@@ -348,6 +351,8 @@ export default function Home() {
         <div className={s.jump}>
           <a href="/esim">شريحة إلكترونية</a>
           <a href="/social">قنواتنا الرسمية</a>
+          <a href="/ar/phu-quoc-private-pool-villas">فلل بمسابح خاصة</a>
+          <a href="/ar/vietnam-honeymoon">شهر العسل</a>
           <a href="#top">أعلى الصفحة</a>
         </div>
       </section>

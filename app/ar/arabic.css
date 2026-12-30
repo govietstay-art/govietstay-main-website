@@ -380,3 +380,14 @@
 .arabic-shell .arJourney{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(5px,1vw,16px);max-width:1110px;width:92%;margin:32px auto}
 .arabic-shell .arJourney img{width:100%;height:clamp(125px,22vw,280px);object-fit:cover;border-radius:14px}
 .arabic-shell .arJourney img:nth-child(2){transform:translateY(-12px)}
+.arabic-shell .arGuide .sub-plan input[type=checkbox]{width:22px;height:22px;vertical-align:middle;accent-color:#155640}
+.arabic-shell .arGuide .sub-plan label{cursor:pointer}
+.arabic-shell .arStay,.arabic-shell .arStay main,.arabic-shell .arStay main>section:first-of-type{background:#fbf5ea;color:#193b33}
+.arabic-shell .arStayHead{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:auto;padding:14px 6%;font-weight:bold;color:#155640}
+.arabic-shell .arStay figure{max-width:1140px;width:90%;margin:12px auto;font-size:13px}
+.arabic-shell .arStay figure img{width:100%;height:clamp(240px,31vw,410px);object-fit:cover;border-radius:20px}
+.arabic-shell .arStay main>section:first-of-type{padding-block:28px 44px}
+.arabic-shell .arStay main>section:first-of-type :is(p,a){color:#193b33;border-color:#155640}
+.arabic-shell .arStay main>section:first-of-type a:first-child{background:#155640;color:white}
+.arabic-shell .arStay :is(h1,h2,h3){letter-spacing:normal;line-height:1.5}
+.arabic-shell .arStay h1{font-size:clamp(28px,3.6vw,48px)}

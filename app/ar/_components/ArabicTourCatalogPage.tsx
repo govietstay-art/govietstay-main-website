@@ -144,7 +144,7 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
             {props.facts.map((fact) => <span key={fact}><Check size={16} /> {fact}</span>)}
           </div>
         </div>
-      </section><nav className="arTools" aria-label="خدمات الرحلة"><a href="/ar#tours">برامج الجولات</a><a href="/ar#tickets">تذاكر</a><a href="/ar#cars">سيارة بسائق</a><a href="/ar#budget">الميزانية</a><a href="/esim">eSIM</a><a href="/social">حساباتنا</a></nav>
+      </section><nav className="arTools" aria-label="خدمات الرحلة"><a href="/ar#tours">برامج الجولات</a><a href="/ar#tickets">تذاكر</a><a href="/ar#cars">سيارة بسائق</a><a href="/ar/vietnam-ground-support-checklist">قائمة قبل السفر</a><a href="/ar#budget">الميزانية</a><a href="/esim">eSIM</a><a href="/social">حساباتنا</a></nav>
 
       {/* SECTION 2 — Google Reviews, intentionally placed before the tour catalogue. */}
       <section className="section google-review-section" id="reviews">

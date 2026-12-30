@@ -60,10 +60,11 @@ export type LandingPageProps = {
   bookingLabel?: string;
 };
 
-const whatsapp =
+const generalWa =
   "https://wa.me/84937762607?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20GoVietStay%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%B7%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D9%84%D8%B1%D8%AD%D9%84%D8%AA%D9%8A%20%D8%A5%D9%84%D9%89%20%D9%81%D9%8A%D8%AA%D9%86%D8%A7%D9%85";
 
 const journeys: Record<string, string[]> = {
+  "/ar/vietnam-ground-support-checklist": ["s-airport", "guests/hoi-an-ao-dai-family", "x-4islands"],
   "/ar/da-nang-hoi-an-private-tour": ["guests/da-nang-evening-walk-family", "gr-basket", "guests/hoi-an-lantern-boat-couple"],
   "/ar/phu-quoc-family-tour": ["phuquoc", "guests/phu-quoc-boat-couple", "guests/phu-quoc-sunset-family"],
   "/ar/halal-travel-vietnam": ["danang", "day-hoian", "phuquoc"],
@@ -71,6 +72,8 @@ const journeys: Record<string, string[]> = {
   "/ar/vietnam-family-private-tour": ["guests/hoi-an-ao-dai-family", "guests/ha-long-bay-viewpoint-guest", "guests/phu-quoc-grand-world-family"],
 };
 export default function ArabicLandingPage(props: LandingPageProps) {
+  const checklist = props.path === "/ar/vietnam-ground-support-checklist";
+  const whatsapp = checklist ? "https://wa.me/84937762607?text="+encodeURIComponent("حجزنا الطيران والفندق ونحتاج عرضًا للخدمات المتبقية في فيتنام. التاريخ… المطار… عدد الركاب… الحقائب… الخدمات المطلوبة…") : generalWa;
   const canonical = `https://www.govietstay.com${props.path}`;
   const faqSchema = {
     "@context": "https://schema.org",
@@ -182,7 +185,7 @@ export default function ArabicLandingPage(props: LandingPageProps) {
           {props.plan.map((item, index) => (
             <article key={item.title}>
               <span className="plan-index">{String(index + 1).padStart(2, "0")}</span>
-              <div><small>{item.label}</small><h3>{item.title}</h3><p>{item.text}</p></div>
+              <div><small>{item.label}</small><h3>{checklist ? <label><input type="checkbox" /> {item.title}</label> : item.title}</h3><p>{item.text}</p></div>
             </article>
           ))}
         </div>
@@ -223,6 +226,8 @@ export default function ArabicLandingPage(props: LandingPageProps) {
       <section className="related-section">
         <div><small>تابع التخطيط</small><h2>أدلة وصفحات قد تساعدكم أيضاً</h2></div>
         <div className="related-links">
+          {checklist ? <a href="https://evisa.gov.vn/">بوابة التأشيرة الإلكترونية الرسمية</a> : <Link href="/ar/vietnam-ground-support-checklist">قائمة ما بعد حجز الطيران والفندق</Link>}
+          {props.path.includes("phu-quoc") && <Link href="/ar/phu-quoc-private-pool-villas">فلل بمسابح خاصة</Link>}
           {props.related.map((item) => <Link href={item.href} key={item.href}>{item.label}<ChevronLeft /></Link>)}
         </div>
       </section>
