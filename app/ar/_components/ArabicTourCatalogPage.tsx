@@ -1,3 +1,5 @@
+import Contact from "../Contact";
+import m from "../Market.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -107,14 +109,14 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
   };
 
   return (
-    <main className="catalog-page">
+    <main className={m.market+" catalog-page arGuide"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <header className="site-header subpage-header">
         <Link className="brand" href="/ar" aria-label="GoVietStay العربية">
-          <Image src="/ar-assets/logo.webp" alt="شعار GoVietStay الرسمي" width={56} height={56} priority />
+          <Image src="/ar-assets/logo.webp" alt="شعار GoVietStay الرسمي" width={56} height={56} />
           <span><b>GoVietStay</b><small>دعم محلي موثوق في فيتنام</small></span>
         </Link>
         <nav aria-label="التنقل الرئيسي">
@@ -127,7 +129,7 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
       </header>
 
       <section className="catalog-hero">
-        <Image src={props.heroImage} alt={props.heroAlt} fill priority sizes="100vw" className="catalog-hero-image" />
+        <Image src={props.heroImage} alt={props.heroAlt} fill priority sizes="(max-width: 760px) 92vw, 460px" className="catalog-hero-image" />
         <div className="catalog-hero-shade" />
         <div className="catalog-hero-inner">
           <Link className="breadcrumb" href="/ar"><ChevronLeft size={17} /> GoVietStay العربية</Link>
@@ -142,7 +144,7 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
             {props.facts.map((fact) => <span key={fact}><Check size={16} /> {fact}</span>)}
           </div>
         </div>
-      </section>
+      </section><nav className="arTools" aria-label="خدمات الرحلة"><a href="/ar#tours">برامج الجولات</a><a href="/ar#tickets">تذاكر</a><a href="/ar#cars">سيارة بسائق</a><a href="/ar/vietnam-ground-support-checklist">قائمة قبل السفر</a><a href="/ar#budget">الميزانية</a><a href="/esim">eSIM</a><a href="/social">حساباتنا</a></nav>
 
       {/* SECTION 2 — Google Reviews, intentionally placed before the tour catalogue. */}
       <section className="section google-review-section" id="reviews">
@@ -172,7 +174,9 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
         </div>
       </section>
 
-      <section className="section tour-catalog-section" id="tours">
+      <aside className="section arCompare"><h2>أربع ليالٍ في دا نانغ أم فو كوك؟</h2><p>اختاروا دا نانغ إذا أردتم الجمع بين الجبل والبلدة القديمة والشاطئ من فندق واحد. أما إذا كانت الأولوية للمنتجع ويوم بحري مع وقت احتياطي للطقس، فقارنوا فو كوك. راجعوا وقت الانتقال من الفندق إلى المطار في الاتجاهين قبل اختيار الجزيرة.</p>
+{props.path.includes("phu-quoc") ? <Link href="/ar/da-nang-hoi-an-tours">قارنوا جولات دا نانغ وهوي آن ←</Link> : <Link href="/ar/phu-quoc-tours">قارنوا جولات فو كوك ←</Link>}</aside>
+<section className="section tour-catalog-section" id="tours">
         <div className="section-heading split-heading">
           <div><p className="eyebrow green">احجز جولة واحدة أو أكثر</p><h2>{props.catalogTitle}</h2></div>
           <p>{props.catalogLead}</p>
@@ -236,15 +240,12 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
       </section>
 
       <footer>
-        <Link className="brand footer-brand" href="/ar"><Image src="/ar-assets/logo.webp" alt="GoVietStay" width={56} height={56} /><span><b>GoVietStay</b><small>Trusted Local Support</small></span></Link>
+        <Link className="brand footer-brand" href="/ar"><Image src="/ar-assets/logo.webp" alt="GoVietStay" width={56} height={56} /><span><b>GoVietStay</b><small>دعم محلي في فيتنام</small></span></Link>
         <p><MapPin size={17} /> دا نانغ · هوي آن · هوي · فو كوك</p>
         <p>© 2026 GoVietStay</p>
       </footer>
 
-      <div className="mobile-sticky-bar">
-        <a href={baseWhatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> واتساب</a>
-        <a href="#tours">الجولات</a>
-      </div>
+      <Contact wa={baseWhatsapp}/>
     </main>
   );
 }
