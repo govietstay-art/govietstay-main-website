@@ -43,7 +43,7 @@ export default function RequestDialog({
     setCode("");
   }
   return (
-    <dialog
+    <dialog dir="ltr"
       ref={ref}
       className="gvsb-dlg"
       aria-labelledby="ar-request"
@@ -63,7 +63,7 @@ export default function RequestDialog({
             <h2 id="ar-request" lang="en" dir="ltr">
               {EN_TOUR_BY_CODE[code].name}
             </h2>
-            <p>
+            <p dir="rtl" lang="ar">
               النموذج بالإنجليزية. راجعوا التاريخ وعدد الأشخاص واذكروا لغة
               المرشد واحتياجات الطعام في الملاحظات. لا يتطلب إرسال الطلب دفعًا.
             </p>

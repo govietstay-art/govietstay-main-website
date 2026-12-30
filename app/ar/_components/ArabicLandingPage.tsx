@@ -63,6 +63,13 @@ export type LandingPageProps = {
 const whatsapp =
   "https://wa.me/84937762607?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20GoVietStay%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%B7%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%20%D9%84%D8%B1%D8%AD%D9%84%D8%AA%D9%8A%20%D8%A5%D9%84%D9%89%20%D9%81%D9%8A%D8%AA%D9%86%D8%A7%D9%85";
 
+const journeys: Record<string, string[]> = {
+  "/ar/da-nang-hoi-an-private-tour": ["guests/da-nang-evening-walk-family", "gr-basket", "guests/hoi-an-lantern-boat-couple"],
+  "/ar/phu-quoc-family-tour": ["phuquoc", "guests/phu-quoc-boat-couple", "guests/phu-quoc-sunset-family"],
+  "/ar/halal-travel-vietnam": ["danang", "day-hoian", "phuquoc"],
+  "/ar/vietnam-11-day-itinerary": ["north/hn-ba-dinh-square-guests-640w", "gr-hoian", "r-pq"],
+  "/ar/vietnam-family-private-tour": ["guests/hoi-an-ao-dai-family", "guests/ha-long-bay-viewpoint-guest", "guests/phu-quoc-grand-world-family"],
+};
 export default function ArabicLandingPage(props: LandingPageProps) {
   const canonical = `https://www.govietstay.com${props.path}`;
   const faqSchema = {
@@ -162,6 +169,9 @@ export default function ArabicLandingPage(props: LandingPageProps) {
         </section>
       )}
 
+      <div className="arJourney" aria-hidden="true">
+        {journeys[props.path]?.map(id => <img key={id} loading="lazy" decoding="async" src={`/b/img/${id}.webp`} alt="" />)}
+      </div>
       <section className="section sub-plan" id="plan">
         <div className="sub-plan-heading">
           <p className="eyebrow green">خطة واضحة وقابلة للتعديل</p>

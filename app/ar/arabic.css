@@ -375,3 +375,8 @@
 .arabic-shell .arGuide :is(.sub-hero-content,.catalog-hero-inner){order:-1}
 .arabic-shell .arGuide .hero-actions{margin-bottom:0}
 }
+.arabic-shell .arGuide .arCompare{padding-block:30px;line-height:1.9}
+.arabic-shell .arGuide .arCompare a{color:#155640;text-decoration:underline;font-weight:bold}
+.arabic-shell .arJourney{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(5px,1vw,16px);max-width:1110px;width:92%;margin:32px auto}
+.arabic-shell .arJourney img{width:100%;height:clamp(125px,22vw,280px);object-fit:cover;border-radius:14px}
+.arabic-shell .arJourney img:nth-child(2){transform:translateY(-12px)}

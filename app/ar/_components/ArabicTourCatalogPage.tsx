@@ -174,7 +174,9 @@ export default function ArabicTourCatalogPage(props: TourCatalogProps) {
         </div>
       </section>
 
-      <section className="section tour-catalog-section" id="tours">
+      <aside className="section arCompare"><h2>أربع ليالٍ في دا نانغ أم فو كوك؟</h2><p>اختاروا دا نانغ إذا أردتم الجمع بين الجبل والبلدة القديمة والشاطئ من فندق واحد. أما إذا كانت الأولوية للمنتجع ويوم بحري مع وقت احتياطي للطقس، فقارنوا فو كوك. راجعوا وقت الانتقال من الفندق إلى المطار في الاتجاهين قبل اختيار الجزيرة.</p>
+{props.path.includes("phu-quoc") ? <Link href="/ar/da-nang-hoi-an-tours">قارنوا جولات دا نانغ وهوي آن ←</Link> : <Link href="/ar/phu-quoc-tours">قارنوا جولات فو كوك ←</Link>}</aside>
+<section className="section tour-catalog-section" id="tours">
         <div className="section-heading split-heading">
           <div><p className="eyebrow green">احجز جولة واحدة أو أكثر</p><h2>{props.catalogTitle}</h2></div>
           <p>{props.catalogLead}</p>
