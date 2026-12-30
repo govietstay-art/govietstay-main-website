@@ -20,6 +20,18 @@ export const metadata = {
 };
 const faq = [
   [
+    "Czy mogę zamówić sam transfer z lotniska z fotelikiem?",
+    "Tak, możesz zapytać o sam przejazd. Podaj numer lotu, lotnisko (HAN, DAD, PQC lub SGN), hotel, liczbę pasażerów i bagaży. Podaj też wiek, wzrost i wagę dziecka. Potwierdź dostępność, rozmiar i koszt fotelika przed rezerwacją.",
+  ],
+  [
+    "Czy w Wietnamie zapłacę kartą Revolut?",
+    "To zależy od punktu i karty. Miej przy sobie również gotówkę w VND. Przed wypłatą porównaj opłatę bankomatu z warunkami swojego banku i sprawdź koszt przewalutowania. Przelicznik PLN służy do planowania. Sposób zapłaty za usługę potwierdź przy wycenie.",
+  ],
+  [
+    "Czy potrzebuję eSIM w Wietnamie?",
+    "Wietnam jest poza unijną strefą roamingu. Porównaj pakiet operatora z lokalną kartą SIM lub eSIM. Przed zakupem sprawdź zgodność telefonu, limit danych i moment aktywacji pakietu.",
+  ],
+  [
     "Czy mogę zamówić tylko jedną wycieczkę fakultatywną?",
     "Tak. Jeśli masz już lot i hotel, podaj nazwę hotelu i wolny dzień. Sprawdź, czy w pakiecie masz transfer z lotniska, żeby nie płacić za niego drugi raz.",
   ],

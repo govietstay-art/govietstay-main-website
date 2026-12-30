@@ -99,7 +99,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
             </div>
           </aside>
           <article className="min-w-0 space-y-8">
-            {page.sections.map(s=><section id={s.id} key={s.id} className="scrollrounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+            {page.sections.map(s=><section id={s.id} key={s.id} className="scroll-mt-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
               <p className="text-sm font-bold uppercase tracking-[0.13em] text-emerald-800">{s.overline}</p>
               <h2 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{s.heading}</h2>
               {s.paragraphs.map((p,i)=><p key={i} className="mt-5 text-base leading-8 text-slate-700 sm:text-lg">{p}</p>)}
@@ -134,7 +134,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           </figure>)}</div>
         </section>
 
-        <section id="faq" className="mt-16 scrollrounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
+        <section id="faq" className="mt-16 scroll-mt-7 rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
           <h2 className="text-3xl font-extrabold tracking-tight">Najczęściej zadawane pytania</h2>
           <div className="mt-6 divide-y divide-slate-200">{page.faq.map(f=><details key={f.q} className="group py-5">
             <summary className="cursor-pointer text-lg font-bold leading-8 text-emerald-950">{f.q}</summary>
@@ -142,7 +142,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           </details>)}</div>
         </section>
 
-        <section id="kontakt" className="mt-14 scrolloverflow-hidden rounded-3xl bg-emerald-950 px-6 py-9 text-white sm:px-10 sm:py-12">
+        <section id="kontakt" className="mt-14 scroll-mt-7 overflow-hidden rounded-3xl bg-emerald-950 px-6 py-9 text-white sm:px-10 sm:py-12">
           <p className="text-sm font-bold uppercase tracking-widest text-emerald-200">GoVietStay · Trusted Local Support</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl">Masz daty, ale nie masz jeszcze planu?</h2>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-emerald-50">Napisz, kiedy przyjeżdżasz, gdzie nocujesz i co naprawdę Cię interesuje. Możemy pomóc w transferze z lotniska, rejsie, bilecie albo prywatnej trasie — bez obowiązku kupowania całego pakietu. Uzgodnimy szczegóły po angielsku lub rosyjsku. Inne języki tylko po wcześniejszym potwierdzeniu.</p>
@@ -160,7 +160,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
 
         <section className="mt-16">
           <h2 className="text-3xl font-extrabold tracking-tight">Czytaj dalej i porównaj trasy</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">{page.related.map(r=><a key={r.href} href={r.href} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-emerald-400 hover:shadow-md">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">{page.related.map(r=>r.href.startsWith("/ru/") ? { href:r.href.endsWith("phu-quoc") ? "/pl#phu-quoc" : "/pl#central", title:r.href.endsWith("phu-quoc") ? "Wycieczki na Phu Quoc" : r.title, description:"Porównaj programy i ceny po polsku." } : r).map(r=><a key={r.title} href={r.href} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-emerald-400 hover:shadow-md">
             <h3 className="text-xl font-bold text-emerald-950">{r.title}</h3><p className="mt-3 text-base leading-7 text-slate-600">{r.description}</p><span className="mt-5 block font-bold text-emerald-800">Czytaj dalej →</span>
           </a>)}</div>
         </section>

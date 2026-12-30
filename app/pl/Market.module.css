@@ -215,6 +215,27 @@
 .visa h1 {
   font-family: Georgia, serif;
 }
-.market .go {
+.market :global(.go) {
   white-space: normal;
+}
+@media (max-width: 580px) {
+  .market.market :global(.hero2) {
+    padding-top: 16px;
+    gap: 16px;
+  }
+  .market.market :global(.hcta2) {
+    gap: 8px 14px;
+    margin-top: 14px;
+  }
+  .market.market :global(.hcta2) a {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .market.market :global(.hcta2) a:first-child {
+    padding: 11px 13px;
+  }
+  .market.market :global(.postcard) figcaption {
+    flex-wrap: nowrap;
+    font-size: 15px;
+  }
 }
