@@ -16,7 +16,7 @@ export default function StayFrame({
     <div className={m.market + " arStay"}>
       <div className="arStayHead">
         <a href="/ar">
-          <img src="/b/img/logo.webp" alt="GoVietStay" width="48" height="48" />
+          <img loading="lazy" src="/b/img/logo.webp" alt="GoVietStay" width="48" height="48" />
         </a>
         <a href="/ar/vietnam-ground-support-checklist">قائمة ما قبل السفر ←</a>
       </div>
