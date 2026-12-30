@@ -5,7 +5,7 @@ import { getVisaPrice } from "./prices";
 
 type Language = "en" | "tr" | "pl" | "nl" | "ro" | "uk";
 
-const regionCodes = `AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW`.split(" ");
+import { regionCodes } from "./visaRegions";
 
 const broadExemption = new Set(["DE", "FR", "IT", "ES", "GB", "RU", "JP", "KR", "DK", "SE", "NO", "FI"]);
 const tourismExemption = new Set(["BE", "BG", "HR", "CZ", "HU", "LU", "NL", "PL", "RO", "SK", "SI", "CH"]);
@@ -68,7 +68,7 @@ const speeds = [
   { id: "2 hours", key: "hours2" }, { id: "1 hour", key: "hour1" },
 ] as const;
 
-export default function VisaQuickQuote({ language = "en", showDetailedFormLink = true }: { language?: Language; showDetailedFormLink?: boolean }) {
+export default function VisaQuickQuote({ language = "en", showDetailedFormLink = true, countryOptions }: { countryOptions?: {code:string;name:string}[]; language?: Language; showDetailedFormLink?: boolean }) {
   const t = translations[language];
   const [country, setCountry] = useState("");
   const [stay, setStay] = useState(30);
@@ -77,10 +77,11 @@ export default function VisaQuickQuote({ language = "en", showDetailedFormLink =
   const [travelers, setTravelers] = useState(1);
 
   const countries = useMemo(() => {
+    if (countryOptions) return countryOptions;
     const display = new Intl.DisplayNames([language === "uk" ? "uk" : language, "en"], { type: "region" });
     return regionCodes.map(code => ({ code, name: display.of(code) || code }))
       .sort((a, b) => a.name.localeCompare(b.name, language));
-  }, [language]);
+  }, [language, countryOptions]);
   const bilateralDays = bilateralVisaFreeDays[country] || 0;
   const exemption = country && stay <= 45 && broadExemption.has(country) ? "broad" : country && stay <= 45 && tourismExemption.has(country) ? "tourism" : country && bilateralDays >= stay ? "bilateral" : null;
   // A single retail price table drives the selector, the detailed form and every language.
