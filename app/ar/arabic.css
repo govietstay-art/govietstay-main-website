@@ -345,3 +345,33 @@
   .arabic-shell .floating-whatsapp { display:none; }
   .arabic-shell footer { padding-bottom:90px; }
 }
+
+/* Arabic Design B, scoped to the travel hub and its seven guides. */
+.arabic-shell :is(.arGuide,.arB) {--paper:#fbf5ea;--ink:#1e2a22;--herb:#176044;--line:#e8dcc6;--sans:Tahoma,Arial,sans-serif;--serif:Tahoma,Arial,sans-serif;background:#fbf5ea;color:#1e2a22;font-family:var(--sans);line-height:1.8}
+.arabic-shell :is(.arGuide,.arB) :is(h1,h2,h3,h4,.ey,.ey2,.eyebrow,small,summary,i){letter-spacing:normal!important;line-height:1.5!important;font-style:normal}
+.arabic-shell .arB :is(h1,h2,h3){font-weight:700}
+.arabic-shell .arB .postcard{transform:rotate(-1.6deg)}
+.arabic-shell .arB .pc-photo img{object-position:50% 53%}
+.arabic-shell .arB :is(input,output){direction:ltr}
+.arabic-shell .arB output{text-align:right;direction:rtl}
+.arabic-shell .arB .w :is(p,li,summary,h3,details){text-align:start}
+.arabic-shell .arB ol{padding-inline:1.5rem 0}
+.arabic-shell .arB select{font:inherit;min-width:0;max-width:100%}
+.arabic-shell .arB .dlg-in [lang=en]{text-align:left;direction:ltr}
+.arabic-shell .arGuide .site-header{background:#fbf5ea;border-bottom:1px solid #e8dcc6}
+.arabic-shell .arGuide :is(.sub-hero,.catalog-hero){background:#fbf5ea;color:#1e2a22;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);max-width:1200px;margin:auto;gap:32px;padding:52px 5%;min-height:0;overflow:visible}
+.arabic-shell .arGuide :is(.sub-hero-image,.catalog-hero-image){position:relative!important;inset:auto!important;grid-column:2;grid-row:1;aspect-ratio:5/4;height:auto!important;object-fit:cover;border:9px solid white;border-radius:16px;box-shadow:0 12px 26px #19391c22;transform:rotate(-1.5deg)}
+.arabic-shell .arGuide :is(.sub-hero-shade,.catalog-hero-shade){display:none}
+.arabic-shell .arGuide :is(.sub-hero-content,.catalog-hero-inner){margin:0;width:auto;padding:0;grid-column:1;grid-row:1}
+.arabic-shell .arGuide :is(.sub-hero,.catalog-hero) :is(h1,p,.eyebrow,.breadcrumb,.button-ghost,.catalog-facts span){color:#184932;background:transparent;text-shadow:none;border-color:#cdbda3}
+.arabic-shell .arGuide h1{font-size:clamp(28px,3.1vw,46px);margin:12px 0}
+.arabic-shell .arGuide .sub-facts{grid-column:1/-1;position:static;transform:none;margin:0;width:100%}
+.arabic-shell .arGuide .button-primary,.arabic-shell .arGuide .header-cta{background:#155640;color:white;border-radius:30px}
+.arabic-shell .arGuide .arTools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px;background:#fffdf8}
+.arabic-shell .arGuide .arTools a{color:#155640;border:1px solid #e8dcc6;padding:8px 15px;border-radius:28px;font-weight:bold}
+.arabic-shell .arGuide .quick-answer-wrap{margin-top:18px}
+@media(max-width:760px){
+.arabic-shell .arGuide :is(.sub-hero,.catalog-hero){display:flex;flex-direction:column;align-items:stretch;padding:26px 6%;gap:20px}
+.arabic-shell .arGuide :is(.sub-hero-content,.catalog-hero-inner){order:-1}
+.arabic-shell .arGuide .hero-actions{margin-bottom:0}
+}
