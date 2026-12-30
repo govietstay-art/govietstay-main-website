@@ -85,6 +85,11 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           <strong>Ważne przed podróżą:</strong> zasady wjazdu, rozkłady lotów, bilety i godziny atrakcji mogą ulec zmianie. Rejsy zależą od warunków na morzu. Informacje sprawdzono przy opracowaniu przewodnika 11 października 2026 r.; konkretne daty i ceny należy potwierdzić.
         </div>
 
+        {slug==="danang-hoi-an-hue" && <aside className="mt-10 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-9">
+          <h2 className="text-2xl font-bold">Polskie ślady w Hội An – Kazimierz Kwiatkowski, „Kazik”</h2>
+          <p className="mt-3 text-lg leading-8">Podczas spaceru po starym mieście warto przystanąć przy pomniku Kazika w parku przy 138 Trần Phú. Polski architekt Kazimierz Kwiatkowski (1944–1997) pracował przy ochronie zabytków Hội An, Mỹ Sơn i Huế. Jeśli chcesz zobaczyć pomnik z przewodnikiem, zapytaj o możliwość krótkiego postoju przy ustalaniu trasy.</p>
+          <p className="mt-3 text-sm">Źródła sprawdzone 30 grudnia 2026 r. · <a className="underline" href="https://www.gov.pl/attachment/c944f59d-4829-49dc-b59f-12b3e2be455e#page=27">Ambasada RP w Hanoi (PDF)</a> · <a className="underline" href="https://hoianworldheritage.org.vn/vi/news/Dat-va-nguoi-Hoi-An/thang-3-dong-day-noi-nho-co-kts-kazik-2124.hwh">Ośrodek ochrony dziedzictwa Hội An (po wietnamsku)</a></p>
+        </aside>}
         <div className="mt-12 grid gap-10 lg:grid-cols-[270px_minmax(0,1fr)]" id="przewodnik">
           <aside className="self-start lg:sticky lg:top-7">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">

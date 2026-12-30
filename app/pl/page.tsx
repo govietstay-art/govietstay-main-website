@@ -79,9 +79,9 @@ const guides = [
   ],
   [
     "Sajgon i wybrzeże",
-    "Po zwiedzaniu Ho Chi Minh zaplanuj wypoczynek w Ho Tram lub Mui Ne. Przy transferze podaj lotnisko z biletu. Long Thanh uwzględniaj dopiero po potwierdzeniu przez linię.",
-    "#cars",
-    "Sprawdź przejazdy",
+    "Wakacje w Mui Ne z wylotem z Katowic? Jeśli na bilecie widnieje Tan Son Nhat (SGN), lądujesz w Ho Chi Minh. Do Mui Ne lub Ho Tram jedziesz dalej drogą lądową. Sprawdź, czy masz już transfer w pakiecie. Long Thanh uwzględniaj dopiero po potwierdzeniu przez linię.",
+    quote("a private road transfer from Tan Son Nhat (SGN) to Mui Ne or Ho Tram"),
+    "Zapytaj o cenę transferu",
   ],
   [
     "Dzień w porcie",
