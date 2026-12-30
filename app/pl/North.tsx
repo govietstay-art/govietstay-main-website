@@ -33,6 +33,13 @@ export default function North() {
     <section id="north" className="w sec">
       <p className="ey">Północ Wietnamu</p>
       <h2>Dokąd pojechać z Hanoi?</h2>
+      <p className={s.note}>
+        Po locie z Warszawy zostaw pierwszy dzień na odbiór z lotniska Noi Bai,
+        odpoczynek i krótki spacer. Drugiego dnia poznaj Hanoi, a na trzeci
+        wybierz łódź w Ninh Binh albo rejs po zatoce Ha Long. Nie planuj lotu
+        na ten sam wieczór. Na dalszą część krótszego urlopu wybierz jedną bazę
+        – Da Nang lub Ho Chi Minh.
+      </p>
       <p>
         Ceny orientacyjne. Przed wpłatą potwierdź koszt dla całej grupy, zniżki
         dla dzieci i ewentualną dopłatę świąteczną.

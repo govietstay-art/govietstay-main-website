@@ -6,7 +6,7 @@ import VisaQuickQuote from "../visa/VisaQuickQuote";
 
 const countryStatuses: Record<string,string> = {
   tr:"Turkish passport holders should check Vietnam e-visa requirements before departure.",
-  pl:"Polish tourists may enter visa-free for up to 45 days under the tourism exemption through 14 August 2028, if eligible.",
+  pl:"Do 14 sierpnia 2028 r. obywatele Polski spełniający warunki wjazdu mogą podróżować turystycznie bez wizy do 45 dni.",
   nl:"Dutch tourists may enter visa-free for up to 45 days under the tourism exemption through 14 August 2028, if eligible.",
   ro:"Romanian tourists may enter visa-free for up to 45 days under the tourism exemption through 14 August 2028, if eligible.",
   uk:"Ukrainian passport holders should check their individual e-visa or exemption eligibility before departure."
@@ -29,16 +29,16 @@ export default function LocalizedVisa({lang,countryOptions}:{lang:VisaLang;count
  return <main lang={t.language} className="min-h-screen bg-[#f7f1df] text-[#06251b]">
  <header className="sticky top-0 z-40 border-b border-[#0b6b4f]/15 bg-white/95 shadow-sm backdrop-blur-xl">
    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-5 md:flex-nowrap md:gap-6 md:px-8">
-     <Link href="/" aria-label="GoVietStay home" className="order-1 flex shrink-0 items-center gap-2.5">
-       <img src="/ar-assets/logo.webp" alt="GoVietStay official logo" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full bg-white object-contain sm:h-14 sm:w-14" />
+     <Link prefetch={lang==="pl"?false:undefined} href="/" aria-label="GoVietStay home" className="order-1 flex shrink-0 items-center gap-2.5">
+       <img loading={lang==="pl"?"lazy":undefined} src="/ar-assets/logo.webp" alt="GoVietStay official logo" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full bg-white object-contain sm:h-14 sm:w-14" />
        <span className="flex flex-col">
          <span className="text-lg font-black tracking-tight text-[#0b6b4f] sm:text-xl">GoVietStay</span>
          <span className="hidden text-[11px] font-semibold text-[#06251b]/60 sm:block">Trusted Local Support</span>
        </span>
      </Link>
      <nav aria-label="Visa page language" className="order-3 flex w-full items-center gap-4 overflow-x-auto whitespace-nowrap border-t border-[#0b6b4f]/10 pt-2 text-sm font-bold text-[#06251b]/80 md:order-2 md:w-auto md:justify-center md:gap-3 md:border-0 md:pt-0">
-       <Link href="/visa" className="shrink-0 py-1 hover:text-[#0b6b4f]">EN</Link>
-       {locales.map(l => <Link key={l} href={"/"+l+"/visa"} aria-current={l===lang?"page":undefined} className={`shrink-0 py-1 hover:text-[#0b6b4f] ${l===lang?"text-[#0b6b4f] underline underline-offset-4":""}`}>{l==="uk"?"UA":l.toUpperCase()}</Link>)}
+       <Link prefetch={lang==="pl"?false:undefined} href="/visa" className="shrink-0 py-1 hover:text-[#0b6b4f]">EN</Link>
+       {locales.map(l => <Link prefetch={lang==="pl"?false:undefined} key={l} href={"/"+l+"/visa"} aria-current={l===lang?"page":undefined} className={`shrink-0 py-1 hover:text-[#0b6b4f] ${l===lang?"text-[#0b6b4f] underline underline-offset-4":""}`}>{l==="uk"?"UA":l.toUpperCase()}</Link>)}
      </nav>
      <a href={wa} target="_blank" rel="noopener noreferrer" className="order-2 inline-flex shrink-0 items-center justify-center rounded-full bg-[#0b6b4f] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#06432f] md:order-3 md:px-5">
        WhatsApp
