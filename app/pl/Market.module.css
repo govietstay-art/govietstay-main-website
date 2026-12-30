@@ -1,0 +1,220 @@
+.market.market.market h1 {
+  font-size: clamp(31px, 3.6vw, 54px);
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.days article {
+  border-top: 2px solid var(--line);
+  padding: 20px 4px;
+}
+.days h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.market :is(section, article, div)[id] {
+  scroll-margin-top: 85px;
+}
+.budget {
+  padding: clamp(18px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin-bottom: 32px;
+  background: #fffdf8;
+}
+.budget > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.budget label {
+  display: grid;
+  align-content: end;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+}
+.budget input {
+  background: white;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #8e8572;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 17px;
+}
+.budget output {
+  display: block;
+  padding: 16px;
+  background: #143d35;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.market.market h2,
+.market.market h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.market {
+  overflow-wrap: anywhere;
+  padding-bottom: 90px;
+}
+.bar {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  white-space: nowrap;
+  background: white;
+  box-shadow: 0 6px 28px #182c2830;
+  padding: 6px;
+  border-radius: 18px;
+}
+.market:has(dialog[open]) .bar {
+  display: none;
+}
+@media (max-width: 740px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .market.market h2 {
+    font-size: 26px;
+  }
+  .market.market h3 {
+    font-size: 21px;
+  }
+  .market .message {
+    padding: 12px;
+  }
+  .market.market.market h1 {
+    font-size: clamp(26px, 7.9vw, 34px);
+  }
+}
+.market.market.market h1 {
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.market .bar a {
+  background: #116b47;
+  color: white;
+  padding: 12px 22px;
+  font-weight: bold;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.market .bar a + a {
+  background: #136e99;
+  margin-left: 6px;
+}
+.days img {
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 18px;
+  margin-bottom: 17px;
+}
+.days article {
+  min-width: 0;
+}
+.days a,
+.copy a,
+.copy summary {
+  font-weight: 700;
+  color: #16543f;
+}
+.days a {
+  display: block;
+  margin-top: 12px;
+}
+.copy {
+  max-width: 850px;
+  line-height: 1.75;
+}
+.copy p,
+.copy li {
+  margin: 12px 0;
+}
+.copy ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.copy details,
+.copy article {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.copy summary {
+  cursor: pointer;
+  font-size: 18px;
+}
+.market .copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.market section > div {
+  min-width: 0;
+}
+.market .days p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.market .days h3 {
+  font-size: 22px;
+}
+.market :is(input, select) {
+  max-width: 100%;
+}
+@media (max-width: 580px) {
+  .market :global(.top) :global(.rt) {
+    display: none;
+  }
+  .market :global(.hero2) {
+    padding-top: 32px;
+  }
+}
+.market :global(.hcta2) a:first-child {
+  background: #155640;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 17px;
+  text-decoration: none;
+}
+.market :global(.hcta2) {
+  align-items: center;
+}
+.market :global(.postcard) figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.market :global(.postcard) figcaption button {
+  flex-shrink: 0;
+}
+.visa,
+.visa main > section:first-of-type {
+  background: #fffaf0;
+  color: #163c32;
+}
+.visa main > section:first-of-type p {
+  color: #34534a;
+}
+.visa h1 {
+  font-family: Georgia, serif;
+}
+.market .go {
+  white-space: normal;
+}

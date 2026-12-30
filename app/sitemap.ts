@@ -98,9 +98,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: {languages: {"cs-CZ": BASE_URL + path}},
     })),
-    ...["/pl/phu-quoc-przewodnik", "/pl/phu-quoc-wycieczki-prywatne", "/pl/danang-hoi-an-hue"].map(path => ({
+    ...["/pl", "/pl/phu-quoc-przewodnik", "/pl/phu-quoc-wycieczki-prywatne", "/pl/danang-hoi-an-hue"].map(path => ({
       url: BASE_URL + path,
-      lastModified: new Date("2026-10-11T00:00:00.000Z"),
+      lastModified: new Date(path === "/pl" ? "2026-12-30" : "2026-10-11T00:00:00.000Z"),
       changeFrequency: "monthly" as const,
       priority: 0.86,
       alternates: { languages: { "pl-PL": BASE_URL + path } },
