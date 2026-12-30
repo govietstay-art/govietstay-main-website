@@ -1,3 +1,4 @@
+import {Header,paper,Entry} from "../HeadPL";
 import { hreflangFor } from "../../../lib/seo/hreflangClusters";
 import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
@@ -35,7 +36,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
     "@graph":[
       {"@type":"BreadcrumbList",itemListElement:[
         {"@type":"ListItem",position:1,name:"GoVietStay",item:BASE},
-        {"@type":"ListItem",position:2,name:"Wietnam – przewodniki po polsku",item:BASE+"/pl/phu-quoc-przewodnik"},
+        {"@type":"ListItem",position:2,name:"Wietnam – przewodniki po polsku",item:BASE+"/pl"},
         {"@type":"ListItem",position:3,name:page.title,item:canonical}
       ]},
       {"@type":"Article","@id":canonical+"#article",
@@ -50,41 +51,31 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
       {"@type":"FAQPage",mainEntity:page.faq.map(x=>({"@type":"Question",name:x.q,acceptedAnswer:{"@type":"Answer",text:x.a}}))}
     ]
   };
-  return <div lang="pl-PL" className="min-h-screen bg-[#f5f7f4] text-slate-950">
+  return <div lang="pl-PL" className="min-h-screen bg-[#fffaf0] text-slate-950">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
-    <div className="bg-emerald-950 px-4 py-2.5 text-center text-sm font-medium text-white">GoVietStay · Lokalna pomoc w Wietnamie · Da Nang · Hoi An · Hue · Phu Quoc</div>
-    <header className="border-b border-emerald-100 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <a href="/" className="flex items-center gap-3">
-          <Image src="/govietstay-logo.jpg" width={44} height={44} alt="GoVietStay" className="h-11 w-11 rounded-xl object-cover" />
-          <span><strong className="block text-xl font-extrabold text-emerald-950">GoVietStay</strong><small className="block text-slate-500">Przewodniki dla turystów z Polski</small></span>
-        </a>
-        <nav aria-label="Główna nawigacja" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold text-slate-700 sm:text-base">
-          <a href="/pl/phu-quoc-przewodnik" className="hover:text-emerald-800">Phu Quoc</a>
-          <a href="/pl/phu-quoc-wycieczki-prywatne" className="hover:text-emerald-800">Wycieczki prywatne</a>
-          <a href="/pl/danang-hoi-an-hue" className="hover:text-emerald-800">Da Nang · Hue</a>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="rounded-full bg-emerald-900 px-5 py-3 text-white hover:bg-emerald-800">WhatsApp</a>
+    <main>
+      <div className={paper}>
+        <Header/>
+        <section className="w hero2">
+          <div className="htxt">
+            <p className="ey2">{page.kicker}</p>
+            <h1>{page.title}</h1>
+            <p className="mt-5 text-lg leading-8">{page.lead}</p>
+            <div className="hcta2">
+              <a className="go" href="#przewodnik">Przeczytaj przewodnik ↓</a>
+              <a href="#plany">Gotowe trasy</a>
+            </div>
+          </div>
+          <figure className="relative aspect-[5/4] w-full rotate-1 overflow-hidden rounded-3xl border-8 border-white shadow-xl">
+            <Image priority src={page.hero} alt={page.heroAlt} fill sizes="(max-width:768px) 90vw, 45vw" className="object-cover" />
+          </figure>
+        </section>
+        <nav className="w flex flex-wrap gap-5 py-6 font-bold" aria-label="Zaplanuj wyjazd">
+          <a href="/pl#tours">Wycieczki</a><a href="/pl#tickets">Bilety</a><a href="/pl#cars">Transfery</a><a href="/pl#budget">Przelicz na PLN</a><a href="/pl/visa">Wiza</a><a href={wa}>WhatsApp</a>
         </nav>
       </div>
-    </header>
-
-    <main>
-      <section className="relative isolate overflow-hidden bg-emerald-950 text-white">
-        <Image priority src={page.hero} alt={page.heroAlt} fill sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-950/95 via-emerald-950/80 to-emerald-950/30" />
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-          <p className="max-w-3xl text-xs font-bold uppercase tracking-[0.18em] text-emerald-100 sm:text-sm">{page.kicker}</p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{page.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-emerald-50 sm:text-xl">{page.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#przewodnik" className="rounded-full bg-white px-6 py-3.5 font-bold text-emerald-950 hover:bg-emerald-50">Przeczytaj przewodnik ↓</a>
-            <a href="#plany" className="rounded-full border border-white/70 bg-white/15 px-6 py-3.5 font-bold text-white hover:bg-white/25">Gotowe trasy</a>
-          </div>
-        </div>
-      </section>
-
       <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
-        <section aria-label="Najważniejsze informacje" className="relative z-10 -mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Najważniejsze informacje" className="relative z-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {page.quick.map(q=><div key={q.label} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-emerald-900">{q.label}</h2><p className="mt-2 text-base leading-7 text-slate-700">{q.value}</p>
           </div>)}
@@ -94,6 +85,11 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           <strong>Ważne przed podróżą:</strong> zasady wjazdu, rozkłady lotów, bilety i godziny atrakcji mogą ulec zmianie. Rejsy zależą od warunków na morzu. Informacje sprawdzono przy opracowaniu przewodnika 11 października 2026 r.; konkretne daty i ceny należy potwierdzić.
         </div>
 
+        {slug==="danang-hoi-an-hue" && <aside className="mt-10 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-9">
+          <h2 className="text-2xl font-bold">Polskie ślady w Hội An – Kazimierz Kwiatkowski, „Kazik”</h2>
+          <p className="mt-3 text-lg leading-8">Podczas spaceru po starym mieście warto przystanąć przy pomniku Kazika w parku przy 138 Trần Phú. Polski architekt Kazimierz Kwiatkowski (1944–1997) pracował przy ochronie zabytków Hội An, Mỹ Sơn i Huế. Jeśli chcesz zobaczyć pomnik z przewodnikiem, zapytaj o możliwość krótkiego postoju przy ustalaniu trasy.</p>
+          <p className="mt-3 text-sm">Źródła sprawdzone 30 grudnia 2026 r. · <a className="underline" href="https://www.gov.pl/attachment/c944f59d-4829-49dc-b59f-12b3e2be455e#page=27">Ambasada RP w Hanoi (PDF)</a> · <a className="underline" href="https://hoianworldheritage.org.vn/vi/news/Dat-va-nguoi-Hoi-An/thang-3-dong-day-noi-nho-co-kts-kazik-2124.hwh">Ośrodek ochrony dziedzictwa Hội An (po wietnamsku)</a></p>
+        </aside>}
         <div className="mt-12 grid gap-10 lg:grid-cols-[270px_minmax(0,1fr)]" id="przewodnik">
           <aside className="self-start lg:sticky lg:top-7">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -169,7 +165,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
 
         <section className="mt-16">
           <h2 className="text-3xl font-extrabold tracking-tight">Czytaj dalej i porównaj trasy</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">{page.related.map(r=><a key={r.href} href={r.href} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-emerald-400 hover:shadow-md">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">{page.related.map(r=>r.href.startsWith("/ru/") ? { href:r.href.endsWith("phu-quoc") ? "/pl#phu-quoc" : "/pl#central", title:r.href.endsWith("phu-quoc") ? "Wycieczki na Phu Quoc" : r.title, description:"Porównaj programy i ceny po polsku." } : r).map(r=><a key={r.title} href={r.href} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-emerald-400 hover:shadow-md">
             <h3 className="text-xl font-bold text-emerald-950">{r.title}</h3><p className="mt-3 text-base leading-7 text-slate-600">{r.description}</p><span className="mt-5 block font-bold text-emerald-800">Czytaj dalej →</span>
           </a>)}</div>
         </section>
@@ -180,7 +176,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           <ul className="mt-4 space-y-2">{page.references.map(r=><li key={r.url} className="text-base leading-7"><a className="font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950" href={r.url} target="_blank" rel="noopener noreferrer">{r.label} ↗</a></li>)}</ul>
         </section>
       </div>
-    </main>
+    <Entry/></main>
     <footer className="bg-slate-950 px-5 py-10 text-slate-200">
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-6">
         <div><strong className="text-xl text-white">GoVietStay</strong><p className="mt-3 text-base leading-8">Trusted Local Support<br/>Da Nang · Hoi An · Hue · Phu Quoc<br/>WhatsApp: +84 937 762 607</p></div>

@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills i Złoty Most",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Wyjazd z hotelu do Ba Na",
+      "09:00 – 09:30 / 12:30 – 13:00: Wjazd kolejką linową",
+      "09:30 – 11:30 / 13:00 – 16:30: Złoty Most, ogrody francuskie i pagoda Linh Ung",
+      "11:30 – 13:00: Obiad w formie bufetu na górze dla grupy porannej",
+      "13:00 – 15:30: Czas wolny we Francuskiej Wiosce i Fantasy Parku",
+      "15:30 – 16:00 / 17:30 – 18:00: Zjazd kolejką",
+      "16:00 – 17:00 / 18:00 – 19:00: Powrót do hotelu"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hoi An po zmroku",
+    "steps": [
+      "14:00 – 15:00: Przejazd do starego miasta",
+      "15:00 – 17:30: Spacer uliczkami wpisanymi na listę UNESCO o zachodzie słońca",
+      "17:30 – 18:00: Drewniana łódź na rzece Hoai",
+      "18:00 – 18:30: Puszczanie lampionów na wodzie",
+      "18:30 – 19:30: Kolacja w lokalnej restauracji"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Góry Marmurowe i spektakl Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Wyjazd z Da Nang",
+      "13:30 – 15:30: Góry Marmurowe i wioska kamieniarzy",
+      "15:30 – 17:30: Spacer po starym mieście w Hoi An",
+      "17:30 – 18:30: Rejs po Hoai i lampiony",
+      "18:30 – 19:30: Kolacja z ustalonym menu lub bufet",
+      "19:30 – 21:00: Plenerowy spektakl Hoi An Memories",
+      "21:00 – 22:00: Powrót do Da Nang"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Cesarskie Hue",
+    "steps": [
+      "07:30 – 08:00: Z Da Nang przez tunel Hai Van lub drogą górską",
+      "09:00 – 09:15: Przerwa nad zatoką Lang Co",
+      "10:30 – 12:00: Brama Ngo Mon, pałac Thai Hoa i ruiny Zakazanego Miasta",
+      "12:15 – 13:15: Obiad z daniami kuchni Hue",
+      "13:30 – 14:30: Grobowiec Tu Duc",
+      "14:45 – 15:45: Architektura Wschodu i Zachodu w grobowcu Khai Dinh",
+      "16:00 – 16:45: Pagoda Thien Mu nad Rzeką Perfumową",
+      "16:45 – 18:30: Powrót do Da Nang"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Pociągiem do Hue",
+    "steps": [
+      "07:30 – 08:00: Przejazd na dworzec w Da Nang",
+      "08:00 – 10:30: Widoki na zatokę Lang Co i przełęcz Hai Van",
+      "10:30 – 12:30: Odbiór na stacji Hue i przejazd do Cesarskiego Miasta",
+      "12:30 – 14:00: Regionalny obiad",
+      "14:00 – 16:00: Grobowiec Khai Dinh i pagoda Thien Mu",
+      "16:00 – 18:30: Powrót drogą lądową do Da Nang"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Góry Marmurowe i półwysep Son Tra",
+    "steps": [
+      "08:00 – 09:00: Wyjazd w Góry Marmurowe",
+      "09:00 – 11:30: Jaskinie i pagody Tam Thai oraz Linh Ung",
+      "11:30 – 12:30: Wioska kamieniarzy",
+      "12:30 – 13:00: Obiad u miejscowej rodziny u podnóża gór dla grupy porannej",
+      "13:00 – 13:30: Przejazd na półwysep Son Tra",
+      "13:30 – 14:00: Widok na morze z pagody Linh Ung",
+      "Krótszy wariant popołudniowy od 14:00 do 18:30 nie obejmuje kolacji"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Łódź koszowa i warsztaty kuchni wietnamskiej",
+    "steps": [
+      "08:00 / 14:00: Odbiór z hotelu w centrum Hoi An",
+      "09:00 / 14:30: Zakupy na targu",
+      "10:00 / 15:30: Łódź koszowa w Cam Thanh i obserwacja rybaków",
+      "11:00 / 16:30: Przygotowanie m.in. sałatki z zielonej papai, ryby w glinianym naczyniu, sajgonek, szpinaku wodnego i wietnamskich naleśników",
+      "12:15 / 17:45: Obiad lub kolacja z przygotowanych dań",
+      "13:00 / 19:00: Zakończenie zajęć i powrót"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Snorkeling na wyspach Cham",
+    "steps": [
+      "07:30 – 08:30: Z hotelu na przystań Cua Dai",
+      "09:15: Motorówka na wyspy Cham",
+      "09:40 – 10:30: Wioska rybacka, muzeum morskie, pagoda Hai Tang i rezerwat morski",
+      "10:30 – 12:00: Snorkeling przy rafie",
+      "12:00 – 14:00: Obiad z owocami morza, odpoczynek lub kąpiel na plaży Bai Ong",
+      "14:30 – 15:30: Rejs na ląd i powrót do hotelu"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Rafting w Hoa Phu Thanh",
+    "steps": [
+      "08:00: Z hotelu w Da Nang na miejsce spływu",
+      "10:00: Spływ z instruktorem i sprzętem ochronnym",
+      "12:00: Obiad i czas wolny",
+      "Po południu zdjęcia, za dopłatą tyrolka lub wędkowanie",
+      "17:30: Powrót do hotelu"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Motocyklem przez przełęcz Hai Van",
+    "steps": [
+      "08:30 – 09:30: Ustalenie jazdy z kierowcą lub samodzielnej po spełnieniu miejscowych wymogów",
+      "09:30 – 12:00: Drogą nadmorską na przełęcz Hai Van z postojami na zdjęcia",
+      "12:00 – 14:00: Obiad z owocami morza w wiosce Lang Co",
+      "14:00 – 16:30: Powrót do hotelu przez centrum"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Smaki Da Nang i rejs po Han",
+    "steps": [
+      "15:30 – 16:00: Odbiór z hotelu",
+      "16:00 – 19:00: Degustacja co najmniej sześciu lokalnych przysmaków w małych lokalach",
+      "19:00 – 20:00: Światła miasta z pokładu łodzi na Han",
+      "20:00 – 21:15: Od piątku do niedzieli pokaz na Smoczym Moście według harmonogramu, w inne wieczory panorama miasta",
+      "21:15 – 21:30: Powrót do hotelu"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Kolacja o zachodzie słońca na Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Z hotelu na przystań",
+      "18:00 – 19:00: Wejście na Aphrodite S16, napój i zachód słońca",
+      "19:00 – 21:00: Kolacja z muzyką na żywo",
+      "21:00 – 21:30: Powrót do portu i hotelu"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Prywatny dzień w Da Nang",
+    "steps": [
+      "Opowiedz, co Cię interesuje",
+      "Ustal z nami trasę i tempo",
+      "Wybierz przystanki na jedzenie, kawę, kulturę, plażę, spa lub widoki",
+      "Zwiedzaj z pomocą lokalnego zespołu",
+      "W razie potrzeby omów zmiany z zespołem"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Quady w terenie i grill",
+    "steps": [
+      "07:00 / 11:30: Około 75 minut z Da Nang na farmę w Duy Xuyen",
+      "08:30 / 13:00: Instruktaż, jazda próbna i podpisanie oświadczenia o odpowiedzialności",
+      "09:00 – 11:00 / 13:30 – 15:30: Około 1,5–2 godzin jazdy przez wsie, pola ryżowe i las",
+      "11:00 / 15:30: Grill z lokalnych produktów, opcję wegetariańską potwierdź wcześniej",
+      "11:30 / 16:00: Wyjazd w stronę Da Nang",
+      "12:45 / 17:15: Przyjazd do hotelu"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Termy Nui Than Tai",
+    "steps": [
+      "08:30 – 09:30: Wyjazd do Nui Than Tai",
+      "09:30 – 12:00: Źródła termalne i baseny z hydromasażem",
+      "12:00 – 13:30: Bufet obiadowy w ośrodku",
+      "13:30 – 15:30: Zjeżdżalnie i basen z falami",
+      "15:30 – 16:30: Zbiórka i powrót do miejsca odbioru"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Wędkowanie i snorkeling",
+    "steps": [
+      "Z hotelu w uzgodnionej strefie do portu An Thoi",
+      "Około 30 minut tradycyjnego łowienia ryb z załogą",
+      "Snorkeling przy Xuong lub Gam Ghi",
+      "Obiad na łodzi",
+      "Kąpiel, spacer lub relaks na May Rut Trong",
+      "Powrót do hotelu około 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Trzy wyspy łodzią",
+    "steps": [
+      "Wyjazd do portu An Thoi",
+      "Snorkeling przy Xuong lub Buom",
+      "Rafa koralowa Gam Ghi",
+      "Obiad na łodzi",
+      "Pływanie, zdjęcia i relaks na May Rut Trong",
+      "Powrót do hotelu około 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Trzy wyspy i kolejka na Hon Thom",
+    "steps": [
+      "Wyjazd do An Thoi",
+      "Snorkeling przy Xuong lub innej rafie zależnie od warunków",
+      "Pływanie i odpoczynek na May Rut Trong",
+      "Park wodny Hon Thom",
+      "Widok z kolejki na południowe wyspy",
+      "Powrót do hotelu około 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Zachód słońca i nocny połów kalmarów",
+    "steps": [
+      "Port Duong Dong lub przystań sezonowa",
+      "Zachód słońca na morzu przy dobrej pogodzie",
+      "Nocny połów kalmarów",
+      "Jeśli warunki pozwolą, załoga może pomóc w przygotowaniu połowu",
+      "Lekka kolacja na pokładzie w drodze powrotnej",
+      "Powrót do hotelu około 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Motorówką na południowe wyspy",
+    "steps": [
+      "Wyjazd do portu An Thoi",
+      "Motorówka na południowe wyspy",
+      "Snorkeling przy Xuong lub Buom",
+      "Obserwacja koralowców przy Gam Ghi",
+      "Obiad, pływanie i zdjęcia na May Rut Trong",
+      "Za dopłatą spacer po dnie morskim, jeśli jest dostępny",
+      "Powrót do hotelu około 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Motorówka i kolejka linowa",
+    "steps": [
+      "Wyjazd do portu An Thoi",
+      "Motorówką na Xuong lub Buom i snorkeling",
+      "Snorkeling przy Gam Ghi",
+      "Obiad i odpoczynek na May Rut Trong",
+      "Park wodny Hon Thom",
+      "Około 15 minut kolejką z widokiem na wyspy i wioskę rybacką, bez czasu oczekiwania",
+      "Powrót do hotelu około 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Grill na wyspie o zachodzie słońca",
+    "steps": [
+      "Popołudniowy wyjazd na wyspy An Thoi",
+      "Snorkeling przy Xuong lub odpowiedniej rafie",
+      "Pływanie i zdjęcia na May Rut Trong",
+      "Odpoczynek na plaży do zachodu słońca",
+      "Grill z owocami morza na wyspie",
+      "Powrót po zachodzie słońca około 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Motorówką w małej grupie",
+    "steps": [
+      "Wyjazd do portu An Thoi",
+      "Wejście na motorówkę w grupie do 15 osób",
+      "Snorkeling przy Xuong",
+      "Koralowce przy Buom",
+      "Snorkeling na płyciznach Gam Ghi",
+      "Napój powitalny, obiad, kąpiel i zdjęcia na May Rut Trong, w miarę dostępności kajak lub deska SUP",
+      "Powrót do hotelu około 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Życie na wyspie i wędkowanie",
+    "steps": [
+      "08:45–09:00 · Odbiór i wyjazd około 09:00",
+      "09:30 · Motorówką z An Thoi",
+      "10:00 · Nauka łowienia na żyłkę z załogą",
+      "11:00 · Snorkeling na rafie",
+      "12:30 · Odpoczynek na wyspie do obiadu",
+      "13:00 · Uzgodniony grill i bezpłatne piwo",
+      "15:30 · Pływanie, snorkeling, spacer lub opalanie",
+      "16:00 · Powrót do portu, przyjazd do hotelu około 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Noc pod namiotem na wyspie",
+    "steps": [
+      "Pierwszy dzień, wyjazd do portu An Thoi",
+      "Snorkeling przy Xuong lub Buom",
+      "Snorkeling przy Gam Ghi",
+      "Obiad na łodzi",
+      "Rozbicie obozu na May Rut Trong i zajęcia dodatkowe",
+      "Grill o zachodzie słońca, ognisko i noc w osobnym namiocie",
+      "Drugi dzień, czas wolny po śniadaniu",
+      "Obiad w restauracji na wyspie około 12:00–13:00",
+      "Wejście na łódź około 15:00, powrót do hotelu około 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Południe Phu Quoc i Sunset Town",
+    "steps": [
+      "Hodowla i obróbka pereł",
+      "Wytwórnia wina sim, przed degustacją zapytaj o skład",
+      "Plantacja pieprzu",
+      "Tradycyjna produkcja sosu rybnego",
+      "Widok na góry i morze z pagody Ho Quoc",
+      "Obiad i kąpiel na plaży Sao",
+      "Historyczne więzienie Phu Quoc",
+      "Spacer po Sunset Town, wieża zegarowa i widok na Kiss Bridge z oddali",
+      "Powrót do hotelu około 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Północ Phu Quoc i wioski rybackie",
+    "steps": [
+      "Kajaki na rzece Cua Can",
+      "Degustacja miodu w pasiece",
+      "Spacer po lesie",
+      "Obiad w wiosce Rach Vem",
+      "Rejs na przylądek Ham Rong i plażę rozgwiazd zwykle w porze suchej od listopada do kwietnia",
+      "Kąpiel, jeśli pozwolą warunki",
+      "Wystawa jedwabiu",
+      "Powrót do hotelu około 16:00 lub wcześniej uzgodnione zakończenie w Grand World"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Południowe wybrzeże i park wodny",
+    "steps": [
+      "Farma pereł",
+      "Widok na morze z pagody Ho Quoc",
+      "Dawne więzienie",
+      "Relaks na plaży Sao",
+      "Odprawa na stacji kolejki An Thoi",
+      "Około 15 minut jazdy kolejką bez oczekiwania",
+      "Atrakcje parku wodnego",
+      "Powrót do hotelu około 16:30"
+    ]
+  }
+}
