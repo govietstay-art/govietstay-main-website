@@ -8,7 +8,7 @@ export const photos: Record<string, string> = {
   "g/guest-ha-long-kayak-cliffs-640w": "На каяку сярод скал Халонга",
   "g/guest-sapa-balcony-morning-mist-640w": "Ранішні туман у Сапе",
   "north/nb-hoa-lu-gate-guests-640w": "Брама Хоалы",
-  "north/hn-ethnology-museum-guests-640w": "Музей этналогіі ў Ханоі",
+  "north/hn-noi-bai-terminal-2-640w": "Тэрмінал 2 аэрапорта Нойбай",
   saigon: "Вячэрні Хашымін",
   "north/sapa-rice-terraces-640w": "Рысавыя тэрасы Сапы",
   "g/guest-hoi-an-hoai-river-sunset-couple-640w": "Над ракой у Хойане",

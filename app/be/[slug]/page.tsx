@@ -1,12 +1,12 @@
-import {
-  NORTH_TOURS,
-  holidayNote,
-  holidayDates,
-} from "../../../lib/northTours";
+import { NORTH_TOURS, TET_2027, holidayDates } from "../../../lib/northTours";
 import Heading, { payPath } from "../Heading";
 import m from "../Market.module.css";
 import Tours from "../Tours";
-import North from "../North";
+import guideLabels from "../guideLabels.json";
+import programs from "../programs.json";
+import { EN_TOURS } from "../../../lib/enTourCatalog";
+import { tr } from "../terms";
+import North, { info } from "../North";
 import Services from "../Services";
 import Budget from "../Budget";
 import RequestDialog from "../RequestDialog";
@@ -73,6 +73,19 @@ export async function generateMetadata({
   };
 }
 
+function holidayNote(t: (typeof NORTH_TOURS)[number]) {
+  const dates = t.holidays
+    ? "24–26 і 31 снежня, 1 студзеня, на Тэт, 30 красавіка, 1 мая і 2 верасня"
+    : "на Тэт, Новы год, 30 красавіка, 1 мая і 2 верасня";
+  const { coach, limo, carPercent } = TET_2027;
+  const amounts =
+    t.tet === "car50"
+      ? `за аўто на ${carPercent} % больш`
+      : t.tet === "group17" || t.tet === "coach-limo"
+        ? `даплата за чалавека ${coach.toLocaleString("en-US")} VND ${t.tet === "group17" ? "у звычайнай групе" : "ў звычайным аўтобусе"} або ${limo.toLocaleString("en-US")} VND ${t.tet === "group17" ? "у групе да 17 чалавек" : "у аўтобусе класа «лімузін»"}`
+        : "";
+  return `Цэны прыведзены для звычайных дзён. У святы (${dates}) яны вышэйшыя. ${amounts ? "Тэт, 5–8 лютага 2027 года — " + amounts + ". " : ""}Цану на вашу дату пацвердзім да перадаплаты.`;
+}
 const wa = "https://wa.me/84937762607";
 function ExternalLink({
   href,
@@ -245,6 +258,49 @@ export default async function Page({
               браніраваннем.
             </p>
           </section>
+          {slug === "phu-quoc" && (
+            <section className="w sec" id="charter">
+              <h2>
+                Чартар з Мінска і гатэль ужо аплачаны. Як спланаваць вольны
+                дзень?
+              </h2>
+              <div className={m.days}>
+                <article>
+                  <h3>Звярцеся з ваўчарам</h3>
+                  <p>
+                    Праверце, ці ўключаны групавы трансфер, харчаванне і
+                    экскурсіі. Калі рэйс перанеслі, спачатку звяжыцеся з
+                    тураператарам. Асобнае аўто замаўляйце толькі пры патрэбе.
+                  </p>
+                  <a href="#inquiry">Удакладніць сустрэчу →</a>
+                </article>
+                <article>
+                  <h3>З дзецьмі на канікулах</h3>
+                  <p>
+                    Зімовыя школьныя канікулы ў Беларусі — з 25.12.2026 да
+                    10.01.2027, вясновыя — з 21 да 28 сакавіка 2027 года.
+                    Удакладніце даты ў школе. Пасля пералёту пакіньце дзень на
+                    адпачынак.
+                  </p>
+                  <a href="https://edu.gov.by/urovni-obrazovaniya/srenee-obr/srenee-obr/informatsiya/2026-2027-uchebnyy-god/">
+                    Каляндар Міністэрства адукацыі →
+                  </a>
+                </article>
+                <article>
+                  <h3>Сваёй кампаніяй да астравоў</h3>
+                  <p>
+                    Параўнайце кошт за ўсю лодку і за чалавека ў зборнай групе.
+                    Удакладніце трансфер з вашага гатэля, наяўнасць дзіцячых
+                    камізэлек і ўмовы пераносу праз хвалі. Не пакідайце выхад у
+                    мора на дзень вылету.
+                  </p>
+                  <a href="/be/phu-quoc-tours#islands">
+                    Тры ці чатыры астравы →
+                  </a>
+                </article>
+              </div>
+            </section>
+          )}
           <Tours islandFirst={pq} />
           <North />
           <Services />
@@ -284,6 +340,18 @@ export default async function Page({
             </div>
           </section>
           <RequestDialog
+            titles={Object.fromEntries([
+              ...Object.entries(programs).map(([code, item]) => [
+                code,
+                item.title,
+              ]),
+              ...Object.entries(info).map(([code, item]) => [code, item[0]]),
+            ])}
+            optionLabels={Object.fromEntries(
+              EN_TOURS.flatMap((t) =>
+                t.options.map((o) => [o.label, tr(o.label)]),
+              ),
+            )}
             north={Object.fromEntries(
               NORTH_TOURS.map((t) => [
                 t.code,
@@ -547,7 +615,7 @@ export default async function Page({
                 Можна пакінуць запыт праз сайт
               </h2>
               <p className="mt-3 text-base leading-8 text-slate-700">
-                Форма ніжэй на рускай мове. Не ўводзьце банкаўскія даныя. Яна не
+                На запыт адкажам па-руску. Не ўводзьце банкаўскія даныя. Яна не
                 абавязвае вас браніраваць экскурсію. Адкажам пасля праверкі
                 маршруту і наяўнасці паслуг.
               </p>
@@ -558,6 +626,7 @@ export default async function Page({
             </div>
             <div>
               <PublicInquiryForm
+                labels={guideLabels}
                 productCode={
                   guide.slug === "da-nang-hoi-an"
                     ? "BE-DANANG-HOIAN-GUIDE"

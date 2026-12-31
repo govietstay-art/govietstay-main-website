@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import tourLabels from "./tourLabels.json";
 import EnTourRequestForm from "../../components/EnTourRequestForm";
 import { EN_TOUR_BY_CODE } from "../../lib/enTourCatalog";
 import "../../components/b/BTourDialog.css";
@@ -8,7 +9,11 @@ import "../../components/b/BTourDialog.css";
 // rates, so legacy free-text prices in the EN popup cannot override the catalog.
 export default function RequestDialog({
   north,
+  titles,
+  optionLabels,
 }: {
+  titles: Record<string, string>;
+  optionLabels: Record<string, string>;
   north: Record<
     string,
     {
@@ -60,18 +65,20 @@ export default function RequestDialog({
         </button>
         {code && (
           <>
-            <h2 id="be-request" lang="en">
-              {EN_TOUR_BY_CODE[code].name}
+            <h2 id="be-request" lang="be">
+              {titles[code] ?? EN_TOUR_BY_CODE[code].name}
             </h2>
             <p>
-              Форма на англійскай мове. Праверце дату і колькасць удзельнікаў. У
-              заўвагах пазначце мову гіда і абмежаванні ў харчаванні. Запыт
-              бясплатны.
+              Чарнавік у WhatsApp будзе па-англійску. Для адказу па-руску
+              выберыце адпаведную мову ў форме. Праверце дату і колькасць
+              удзельнікаў. У заўвагах пазначце мову гіда і абмежаванні ў
+              харчаванні. Запыт бясплатны.
             </p>
-            <div lang="en" id="dlg-form">
+            <div lang="be" id="dlg-form">
               <EnTourRequestForm
                 key={code}
                 tourCode={code}
+                labels={{ ...tourLabels, ...optionLabels }}
                 {...north[code]}
                 sourcePage={location.pathname + "#tour-" + code}
               />

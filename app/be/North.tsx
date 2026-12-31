@@ -2,7 +2,7 @@ import { tr } from "./terms";
 import { NORTH_TOURS } from "../../lib/northTours";
 import s from "../in/Hub.module.css";
 import { quote } from "./Tours";
-const info: Record<string, string[]> = {
+export const info: Record<string, string[]> = {
   "HN-CITY": [
     "Дзень у Ханоі",
     "Стары квартал, пагада Чанкуок, маўзалей Хашыміна і пагада на адным слупе. Спытайце пра замены ў дні закрыцця музеяў.",
@@ -69,18 +69,17 @@ export default function North() {
                     ))}
                     {!t.noChildRule && (
                       <p>
-                        Ад 120 см дзейнічае дарослы тарыф. На дваіх дарослых
-                        адно дзіця аплачваецца паводле росту. За другое дзіця
-                        бяруць {t.secondChildFull ? "100 %" : "50 %"} дарослага
-                        тарыфу.
+                        Да 1 м — бясплатна, ад 1 м да 1,2 м — 50 % без уваходных
+                        квіткоў. Ад 120 см дзейнічае дарослы тарыф. На дваіх
+                        дарослых адно дзіця аплачваецца паводле росту. За другое
+                        дзіця бяруць {t.secondChildFull ? "100 %" : "50 %"}{" "}
+                        дарослага тарыфу.
                       </p>
                     )}
                     <a href={"/tours/northern-vietnam/" + t.slug}>
                       Падрабязнасці па-англійску →
                     </a>
-                    <a href={"#tour-" + t.code}>
-                      Запытаць цану (па-англійску) →
-                    </a>
+                    <a href={"#tour-" + t.code}>Запытаць цану →</a>
                     <a href={quote(t.code + " " + t.name)}>WhatsApp →</a>
                   </div>
                 </details>
