@@ -208,7 +208,7 @@ export const NORTH_TOURS: NorthTour[] = [
       { q: "Can I skip Mua Cave?", a: "Yes. The climb has almost 500 steps. You can wait at the bottom while others climb." },
       { q: "Are the entrance tickets included?", a: "Yes, for the Trang An boat and Mua Cave, and the electric cart at Bai Dinh is included both ways." },
       { q: "Trang An or Tam Coc?", a: "This tour takes you to Trang An: about 2 hours by boat through caves, plus Bai Dinh Pagoda. Our other Ninh Binh trip goes to Tam Coc: about 1.5 hours by rowing boat on an open river, plus Hoa Lu and cycling. Both end at Mua Cave. On normal dates they start from 1,310,000 VND and 1,040,000 VND per adult; holidays cost more." },
-      { q: "Is Trang An ever closed?", a: "Yes, at times. In 2026 the boats stopped several times: one route from 31 July after heavy rain raised the water in the caves, and the whole area from 9 November in heavy rain and strong wind. A route can also close for repairs. We check your date when we confirm your booking, and if the boats stop on the day, the plan may change." },
+      { q: "Is Trang An ever closed?", a: "Yes, at times. In 2026 the boats stopped several times: one route from 31 July after heavy rain raised the water in the caves, and the whole area from 9 November in heavy rain and strong wind. We check your date when we confirm your booking, and if the boats stop on the day, the plan may change." },
       { q: "Can I cancel for free?", a: "Yes, up to 24 hours before departure. From 12 to 24 hours before, the fee is 50% of the booking total; under 12 hours, or if you do not show up, it is 100%. If your confirmation states different terms, those apply. See our cancellation policy." },
     ],
   },
