@@ -1,4 +1,5 @@
 import {guides as dutchGuides} from "./nl/guides";
+import {guides as ukrainianGuides} from "./uk/guides";
 import type { MetadataRoute } from "next";
 import { CONNECT_LOCALES, CONNECT_PATH } from "../lib/social/connectContent";
 import { israelSeoPages } from "../lib/israelSeoPages";
@@ -88,6 +89,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dutchGuides.map(({slug}) => {
       const url = BASE_URL + (slug ? "/nl/" + slug : "/nl");
       return {url, changeFrequency:"monthly" as const, priority:slug ? 0.86 : 0.9, alternates:{languages:{"nl-NL":url}}};
+    }),
+    ...ukrainianGuides.map(({slug}) => {
+      const url = BASE_URL + (slug ? "/uk/" + slug : "/uk");
+      return {url, changeFrequency:"monthly" as const, priority:slug ? 0.86 : 0.9, alternates:{languages:{"uk-UA":url}}};
     }),
     ...["/fi/vietnam-matkaopas", "/fi/da-nang-hoi-an-hue", "/fi/phu-quoc-matkaopas"].map(path => ({
       url: BASE_URL + path,
