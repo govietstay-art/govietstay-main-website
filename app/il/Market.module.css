@@ -1,0 +1,244 @@
+.market.market.market h1 {
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.days article {
+  border-top: 2px solid var(--line);
+  padding: 20px 4px;
+}
+.days h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.market :is(section, article, div)[id] {
+  scroll-margin-top: 85px;
+}
+.budget {
+  padding: clamp(18px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin-bottom: 32px;
+  background: #fffdf8;
+}
+.budget > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.budget label {
+  display: grid;
+  align-content: end;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+}
+.budget input,
+.form input,
+.form textarea,
+.form select {
+  background: white;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #8e8572;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 17px;
+}
+.budget output {
+  display: block;
+  padding: 16px;
+  background: #143d35;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.market.market h2,
+.market.market h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.market {
+  overflow-wrap: anywhere;
+  padding-bottom: 90px;
+  direction: rtl;
+  text-align: right;
+}
+.bar {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  white-space: nowrap;
+  background: white;
+  box-shadow: 0 6px 28px #182c2830;
+  padding: 6px;
+  border-radius: 18px;
+}
+.market:has(dialog[open]) .bar {
+  display: none;
+}
+@media (max-width: 740px) {
+  .market.market h2 {
+    font-size: 26px;
+  }
+  .market.market h3 {
+    font-size: 21px;
+  }
+  .market.market.market h1 {
+    font-size: clamp(24px, 7.4vw, 32px);
+  }
+}
+.market .bar a {
+  background: #116b47;
+  color: white;
+  padding: 12px 22px;
+  font-weight: bold;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.market .bar a + a {
+  background: #136e99;
+  margin-inline-start: 6px;
+}
+.days a,
+.copy a,
+.copy summary {
+  font-weight: 700;
+  color: #16543f;
+}
+.days a {
+  display: block;
+  margin-top: 12px;
+}
+.copy {
+  max-width: 850px;
+  line-height: 1.75;
+}
+.copy p,
+.copy li {
+  margin: 12px 0;
+}
+.copy ul {
+  list-style: disc;
+  padding-inline-start: 22px;
+}
+.copy details,
+.copy article {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.copy summary {
+  cursor: pointer;
+  font-size: 18px;
+}
+.market .copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.market section > div {
+  min-width: 0;
+}
+.market .days p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.market :is(input, select, textarea) {
+  max-width: 100%;
+}
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.guides a {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  text-decoration: none;
+  background: #fffdf8;
+}
+.guides small {
+  color: var(--muted);
+}
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.heroPhoto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.market :global(.top) nav {
+  margin-inline-start: auto;
+  margin-left: 0;
+}
+.market :global(.hcta2) a:first-child {
+  background: #155640;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 17px;
+  text-decoration: none;
+}
+.market :global(.postcard) figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 360px) {
+  .market :global(.pc-photo) img {
+    max-height: 168px;
+    object-fit: cover;
+  }
+  .market .bar {
+    position: static;
+    transform: none;
+    left: auto;
+    width: max-content;
+    margin: 12px auto 0;
+  }
+}
+@media (max-width: 430px) {
+  .market :global(.pc-photo) img {
+    max-height: 196px;
+    object-fit: cover;
+  }
+}
+@media (max-width: 580px) {
+  .market :global(.top) :global(.rt) {
+    display: none;
+  }
+  .market.market :global(.hero2) {
+    padding-top: 16px;
+    gap: 16px;
+  }
+}
