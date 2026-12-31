@@ -79,6 +79,10 @@ export default async function Page({
   };
   const faq = [
     ...p.faq,
+    {
+      q: "Mitä sovin etukäteen lentokenttänoudosta?",
+      a: "Lähetä lennon numero, saapumispäivä, hotellin osoite sekä matkustajien ja laukkujen määrä englanniksi. Pyydä kirjallinen vahvistus kohtaamispaikasta, odotusajasta ja myöhästymisen vaikutuksesta hintaan. Tarkista ennen maksua kokonaishinta, maksutapa, asiointikieli sekä muutos- ja peruutusehdot.",
+    },
     slug === "da-nang-hoi-an-hue"
       ? {
           q: "Mitä tehdä, jos Hai Vanin solassa sataa?",
@@ -192,7 +196,7 @@ export default async function Page({
               </h1>
               <p className={styles.note}>{p.intro}</p>
               <div className="hcta2">
-                <a className="go" href={"#tours"}>
+                <a className="go" href="#tours">
                   Katso retket
                 </a>
                 <a href="#opas">Lue opas ↓</a>
@@ -266,11 +270,13 @@ export default async function Page({
                 </>
               )}
               <article>
-                <h3>Onko hotelli jo varattu?</h3>
+                <h3>Onko lennot tai hotelli jo varattu?</h3>
                 <p>
-                  Tarkista pakettiisi kuuluvat kuljetukset. Kerro vapaa päivä,
-                  hotellin osoite ja toivottu paluuaika. Kysy vain puuttuvien
-                  palveluiden hintaa englanniksi.
+                  {slug === "phu-quoc-matkaopas"
+                    ? "Jos et halua ajaa itse, pyydä autosta kuljettajineen erillinen tarjous pohjoisen tai etelän reitille. Kerro hotelli, pysähdykset ja paluuaika. Da Nangin hinnasto ei koske saarta."
+                    : slug === "da-nang-hoi-an-hue"
+                      ? "Valitse Da Nang, jos haluat yöpyä lähellä lentoasemaa, tai Hoi An, jos haluat kävellä illalla vanhaankaupunkiin. Varaa Cham-saarille oma säästä riippuva päivä."
+                      : "Tarkista pakettiin sisältyvät kyydit. Pyydä erikseen vain puuttuvat kuljetukset, retket tai liput. Kerro jatkolennon aika ja tarkista, pitääkö laukut noutaa vaihdossa."}
                 </p>
                 <a href="#yhteys">Pyydä oma suunnitelma →</a>
               </article>
