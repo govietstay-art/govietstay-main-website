@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills ja Kultainen silta",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Lähtö hotellilta kohti Ba Na Hillsiä",
+      "09:00 – 09:30 / 12:30 – 13:00: Nousu köysiradalla",
+      "09:30 – 11:30 / 13:00 – 16:30: Kultainen silta, ranskalaiset puutarhat ja Linh Ungin pagodi",
+      "11:30 – 13:00: Aamuryhmän buffetlounas huipulla",
+      "13:00 – 15:30: Vapaa-aikaa ranskalaisessa kylässä ja Fantasy Parkissa",
+      "15:30 – 16:00 / 17:30 – 18:00: Laskeutuminen köysiradalla",
+      "16:00 – 17:00 / 18:00 – 19:00: Paluu hotellille"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hoi An illalla",
+    "steps": [
+      "14:00 – 15:00: Kuljetus vanhaankaupunkiin",
+      "15:00 – 17:30: Kävely Unescon maailmanperintökohteen kujilla auringon laskiessa",
+      "17:30 – 18:00: Puuvenematka Hoai-joella",
+      "18:00 – 18:30: Lyhtyjen laskeminen veteen",
+      "18:30 – 19:30: Illallinen paikallisessa ravintolassa"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Marmorivuoret ja Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Lähtö Da Nangista",
+      "13:30 – 15:30: Marmorivuoret ja kivenhakkaajien kylä",
+      "15:30 – 17:30: Kävely Hoi Anin vanhassakaupungissa",
+      "17:30 – 18:30: Hoai-joen veneretki ja lyhdyt",
+      "18:30 – 19:30: Illallinen valmiin menun mukaan tai noutopöydästä",
+      "19:30 – 21:00: Hoi An Memories -ulkoilmaesitys",
+      "21:00 – 22:00: Paluu Da Nangiin"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Keisarillinen Hue",
+    "steps": [
+      "07:30 – 08:00: Da Nangista Hai Vanin tunnelin tai vuoristosolan kautta",
+      "09:00 – 09:15: Tauko Lang Con lahdella",
+      "10:30 – 12:00: Ngo Monin portti, Thai Hoan palatsi ja Kielletyn kaupungin rauniot",
+      "12:15 – 13:15: Lounaaksi Huen erikoisuuksia",
+      "13:30 – 14:30: Tu Ducin hauta",
+      "14:45 – 15:45: Idän ja lännen arkkitehtuuria Khai Dinhin haudalla",
+      "16:00 – 16:45: Thien Mun pagodi Tuoksujoen rannalla",
+      "16:45 – 18:30: Paluu Da Nangiin"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Junalla Hueen",
+    "steps": [
+      "07:30 – 08:00: Kuljetus Da Nangin rautatieasemalle",
+      "08:00 – 10:30: Maisemat Lang Con lahdelle ja Hai Vanin solaan",
+      "10:30 – 12:30: Nouto Huen asemalta ja matka keisarilliseen kaupunkiin",
+      "12:30 – 14:00: Paikallinen lounas",
+      "14:00 – 16:00: Khai Dinhin hauta ja Thien Mun pagodi",
+      "16:00 – 18:30: Paluu maanteitse Da Nangiin"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Marmorivuoret ja Son Tran niemimaa",
+    "steps": [
+      "08:00 – 09:00: Lähtö Marmorivuorille",
+      "09:00 – 11:30: Luolat sekä Tam Thain ja Linh Ungin pagodit",
+      "11:30 – 12:30: Kivenhakkaajien kylä",
+      "12:30 – 13:00: Aamuryhmä lounastaa paikallisen perheen luona vuorten juurella",
+      "13:00 – 13:30: Matka Son Tran niemimaalle",
+      "13:30 – 14:00: Merinäköala Linh Ungin pagodilta",
+      "Lyhyempi iltapäiväretki klo 14:00–18:30 ei sisällä illallista"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Koriveneretki ja vietnamilainen ruokakurssi",
+    "steps": [
+      "08:00 / 14:00: Nouto hotellilta Hoi Anin keskustasta",
+      "09:00 / 14:30: Ostokset torilla",
+      "10:00 / 15:30: Koriveneretki ja kalastajien työn seuraamista Cam Thanhissa",
+      "11:00 / 16:30: Valmistetaan muun muassa vihreää papaijasalaattia, saviruukkukalaa, kevätkääryleitä, vesipinaattia ja vietnamilaisia lettuja",
+      "12:15 / 17:45: Itse tehty lounas tai illallinen",
+      "13:00 / 19:00: Kurssin päätös ja paluu"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Snorklausta Cham-saarilla",
+    "steps": [
+      "07:30 – 08:30: Hotellilta Cua Dain laiturille",
+      "09:15: Pikaveneellä Cham-saarille",
+      "09:40 – 10:30: Kalastajakylä, merimuseo, Hai Tangin pagodi ja merensuojelualue",
+      "10:30 – 12:00: Snorklausta riutalla",
+      "12:00 – 14:00: Kala- ja äyriäislounas sekä lepoa tai uintia Bai Ongin rannalla",
+      "14:30 – 15:30: Venematka mantereelle ja paluu hotellille"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Koskenlaskua Hoa Phu Thanhissa",
+    "steps": [
+      "08:00: Hotellilta Da Nangista koskenlaskupaikalle",
+      "10:00: Koskenlasku ohjaajan kanssa turvavarusteissa",
+      "12:00: Lounas ja vapaa-aikaa",
+      "Iltapäivällä kuvausta, lisämaksusta vaijeriliuku tai kalastusta",
+      "17:30: Paluu hotellille"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Moottoripyörällä Hai Vanin solaan",
+    "steps": [
+      "08:30 – 09:30: Sovitaan kyydistä kuljettajan kanssa tai omasta ajosta, jos paikalliset vaatimukset täyttyvät",
+      "09:30 – 12:00: Rantatietä Hai Vanin solaan, pysähdyksiä valokuvia varten",
+      "12:00 – 14:00: Kala- ja äyriäislounas Lang Con kylässä",
+      "14:00 – 16:30: Paluu keskustan kautta hotellille"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Da Nangin makuja ja Hanjoen risteily",
+    "steps": [
+      "15:30 – 16:00: Nouto hotellilta",
+      "16:00 – 19:00: Vähintään kuusi paikallista herkkua pienissä ruokapaikoissa",
+      "19:00 – 20:00: Kaupungin valot Hanjoelta nähtyinä",
+      "20:00 – 21:15: Perjantaista sunnuntaihin Lohikäärmesillan esitys aikataulun mukaan, muina iltoina kaupunkimaisemat",
+      "21:15 – 21:30: Paluu hotellille"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Illallinen auringonlaskun aikaan Aphroditella",
+    "steps": [
+      "17:30 – 18:00: Hotellilta laituriin",
+      "18:00 – 19:00: Nousu Aphrodite S16 -alukseen, juoma ja auringonlasku",
+      "19:00 – 21:00: Illallinen elävän musiikin säestyksellä",
+      "21:00 – 21:30: Paluu satamaan ja hotellille"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Yksityisretki Da Nangissa",
+    "steps": [
+      "Kerro, mikä sinua kiinnostaa",
+      "Sovitaan reitti ja tahti",
+      "Valitse pysähdyksiä ruoan, kahvin, kulttuurin, rannan, kylpylän tai maisemien mukaan",
+      "Tutustu kaupunkiin paikallisen tiimin tuella",
+      "Keskustele tarvittavista muutoksista tiimin kanssa"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Mönkijäretki ja grilliateria",
+    "steps": [
+      "07:00 / 11:30: Noin 75 minuutin matka Da Nangista maatilalle Duy Xuyeniin",
+      "08:30 / 13:00: Turvallisuusohjeet, koeajo ja vastuusitoumuksen allekirjoitus",
+      "09:00 – 11:00 / 13:30 – 15:30: Noin 1,5–2 tuntia ajoa kylien, riisipeltojen ja metsän halki",
+      "11:00 / 15:30: Grilliateria paikallisista raaka-aineista, varmista kasvisvaihtoehto etukäteen",
+      "11:30 / 16:00: Lähtö Da Nangiin",
+      "12:45 / 17:15: Saapuminen hotellille"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Nui Than Tain kuumat lähteet",
+    "steps": [
+      "08:30 – 09:30: Lähtö Nui Than Taihin",
+      "09:30 – 12:00: Kuumat lähteet ja porealtaat",
+      "12:00 – 13:30: Buffetlounas alueella",
+      "13:30 – 15:30: Vesiliukumäet ja aaltoallas",
+      "15:30 – 16:30: Kokoontuminen ja paluu noutopaikkaan"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Kalastusta ja snorklausta",
+    "steps": [
+      "Sovitun noutoalueen hotellilta An Thoin satamaan",
+      "Noin 30 minuuttia perinteistä kalastusta miehistön kanssa",
+      "Snorklausta Xuongin tai Gam Ghin luona",
+      "Lounas veneessä",
+      "Uintia, kävelyä tai lepoa May Rut Trongilla",
+      "Paluu hotellille noin klo 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Veneellä kolmelle saarelle",
+    "steps": [
+      "Lähtö An Thoin satamaan",
+      "Snorklausta Xuongin tai Buomin luona",
+      "Gam Ghin koralliriutta",
+      "Lounas veneessä",
+      "Uintia, valokuvausta ja lepoa May Rut Trongilla",
+      "Paluu hotellille noin klo 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Kolme saarta ja Hon Thomin köysirata",
+    "steps": [
+      "Lähtö An Thoihin",
+      "Snorklausta Xuongin luona tai toisella riutalla olosuhteiden mukaan",
+      "Uintia ja lepoa May Rut Trongilla",
+      "Hon Thomin vesipuisto",
+      "Eteläiset saaret köysiradalta nähtyinä",
+      "Paluu hotellille noin klo 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Auringonlasku ja kalmarinpyyntiä illalla",
+    "steps": [
+      "Duong Dongin satama tai kauden mukainen laituri",
+      "Sään salliessa auringonlasku merellä",
+      "Kalmarinpyyntiä pimeällä",
+      "Olosuhteiden salliessa miehistö voi auttaa saaliin valmistuksessa",
+      "Kevyt illallinen veneessä paluumatkalla",
+      "Paluu hotellille noin klo 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Pikaveneellä eteläisille saarille",
+    "steps": [
+      "Lähtö An Thoin satamaan",
+      "Pikaveneellä eteläisille saarille",
+      "Snorklausta Xuongin tai Buomin luona",
+      "Korallien katselua Gam Ghin luona",
+      "Lounas, uintia ja valokuvausta May Rut Trongilla",
+      "Lisämaksusta kävely merenpohjassa saatavuuden mukaan",
+      "Paluu hotellille noin klo 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Pikavene ja köysirata",
+    "steps": [
+      "Matka An Thoin satamaan",
+      "Pikaveneellä Xuongille tai Buomille snorklaamaan",
+      "Snorklausta Gam Ghin luona",
+      "Lounas ja lepoa May Rut Trongilla",
+      "Hon Thomin vesipuisto",
+      "Köysiradalta näkyvät saaret ja kalastajakylä. Matka kestää noin 15 minuuttia jonotusaikaa lukuun ottamatta.",
+      "Paluu hotellille noin klo 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Grilli-ilta saarella auringon laskiessa",
+    "steps": [
+      "Iltapäivällä An Thoin saaristoon",
+      "Snorklausta Xuongin luona tai sopivalla riutalla",
+      "Uintia ja valokuvausta May Rut Trongilla",
+      "Rannalla rentoutumista auringonlaskuun asti",
+      "Grillattuja mereneläviä saarella",
+      "Paluu auringonlaskun jälkeen noin klo 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Pikavenematka pienryhmässä",
+    "steps": [
+      "Lähtö An Thoin satamaan",
+      "Nousu pikaveneeseen enintään 15 hengen ryhmässä",
+      "Snorklausta Xuongin luona",
+      "Buomin korallit",
+      "Snorklausta Gam Ghin matalikolla",
+      "Tervetuliaisjuoma, lounas, uintia ja kuvausta May Rut Trongilla sekä kajakki tai SUP-lauta saatavuuden mukaan",
+      "Paluu hotellille noin klo 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Saarielämää ja kalastusta",
+    "steps": [
+      "08:45–09:00 · Nouto ja lähtö noin klo 09:00",
+      "09:30 · Pikaveneellä An Thoista",
+      "10:00 · Siimakalastusta miehistön opastuksella",
+      "11:00 · Snorklausta riutalla",
+      "12:30 · Lepoa saarella ennen lounasta",
+      "13:00 · Sovittu grilliateria ja maksuton olut",
+      "15:30 · Uintia, snorklausta, kävelyä tai auringonottoa",
+      "16:00 · Paluu satamaan ja hotellille noin klo 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Telttayö saarella",
+    "steps": [
+      "Ensimmäisenä päivänä lähtö An Thoin satamaan",
+      "Snorklausta Xuongin tai Buomin luona",
+      "Snorklausta Gam Ghin luona",
+      "Lounas veneessä",
+      "Leirin pystytys May Rut Trongilla ja lisäaktiviteetteja",
+      "Grilliateria auringon laskiessa, leirinuotio ja yö omassa teltassa",
+      "Toisena päivänä vapaa-aikaa aamiaisen jälkeen",
+      "Lounas saaren ravintolassa noin klo 12:00–13:00",
+      "Veneeseen noin klo 15:00 ja hotellille noin klo 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Eteläinen Phu Quoc ja Sunset Town",
+    "steps": [
+      "Helmien kasvatus ja käsittely",
+      "Sim-viinitila, kysy ainesosista ennen maistelua",
+      "Pippuriviljelmä",
+      "Kalakastikkeen perinteinen valmistus",
+      "Vuori- ja merinäköala Ho Quocin pagodilta",
+      "Lounas ja uintia Sao-rannalla",
+      "Phu Quocin historiallinen vankila",
+      "Kävely Sunset Townissa, kellotorni ja Kiss Bridge kauempaa nähtynä",
+      "Paluu hotellille noin klo 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Pohjois-Phu Quoc ja kalastajakylät",
+    "steps": [
+      "Melontaa Cua Can -joella",
+      "Hunajan maistelu mehiläistarhalla",
+      "Metsäkävely",
+      "Lounas Rach Vemin kylässä",
+      "Veneretki Ham Rongin niemelle ja meritähtirannalle yleensä kuivalla kaudella marraskuusta huhtikuuhun",
+      "Uintia olosuhteiden salliessa",
+      "Silkkinäyttely",
+      "Paluu hotellille noin klo 16:00 tai ennalta sovittu lopetus Grand Worldissa"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Etelärannikko ja vesipuisto",
+    "steps": [
+      "Helmiviljelmä",
+      "Merinäköala Ho Quocin pagodilta",
+      "Entinen vankila",
+      "Lepoa Sao-rannalla",
+      "Lähtöselvitys An Thoin köysirata-asemalla",
+      "Köysiratamatka noin 15 minuuttia, jonotusaika ei sisälly arvioon",
+      "Vesipuiston aktiviteetit",
+      "Paluu hotellille noin klo 16:30"
+    ]
+  }
+}
