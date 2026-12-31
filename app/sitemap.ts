@@ -105,6 +105,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.86,
       alternates: { languages: { "pl-PL": BASE_URL + path } },
     })),
+    {
+      url: `${BASE_URL}/es`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly" as const,
+      priority: 0.86,
+      alternates: { languages: { es: `${BASE_URL}/es` } },
+    },
 
     ...["/be/phu-quoc", "/be/phu-quoc-tours", "/be/vietnam-travel"].map(path => ({
       url: BASE_URL + path,
