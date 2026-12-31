@@ -42,13 +42,31 @@ export function Entry() {
       de marzo de 2028. El pasaporte debe tener una validez mínima de seis
       meses. Para estancias más largas es necesario un visado. Esa exención
       corresponde al pasaporte español, no a todos los viajeros de habla
-      hispana. Si tienes otra nacionalidad, consulta los requisitos de tu
-      pasaporte en fuentes oficiales, incluido{" "}
+      hispana. Los pasaportes ordinarios de Chile y de Panamá, con una validez
+      mínima de seis meses, pueden entrar sin visado durante un máximo de 90
+      días si la estancia no es remunerada. Esa regla no cubre a toda América
+      Latina. Si tienes otra nacionalidad, consulta los requisitos de tu
+      pasaporte en fuentes
+      oficiales, incluido{" "}
       <a className="underline" href="https://evisa.gov.vn/">
         https://evisa.gov.vn
       </a>
-      . Comprueba las condiciones antes de viajar. Fuentes para el pasaporte
-      español:{" "}
+      . Comprueba las condiciones antes de viajar. Fuentes para Chile y
+      Panamá:{" "}
+      <a
+        className="underline"
+        href="https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html"
+      >
+        Ministerio de Asuntos Exteriores de Vietnam
+      </a>{" "}
+      y, para el pasaporte chileno,{" "}
+      <a
+        className="underline"
+        href="https://www.chile.gob.cl/vietnam/noticias/datos-utiles-para-los-chilenos-que-quieran-viajar-a-vietnam"
+      >
+        Embajada de Chile en Vietnam
+      </a>
+      . Fuentes para el pasaporte español:{" "}
       <a
         className="underline"
         href="https://www.vietnam.travel/vi/things-to-do/viet-nam-waives-visas-citizens-12-countries/"

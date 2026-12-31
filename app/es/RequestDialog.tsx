@@ -8,6 +8,7 @@ import "../../components/b/BTourDialog.css";
 // rates, so legacy free-text prices in the EN popup cannot override the catalog.
 export default function RequestDialog({
   north,
+  preview,
 }: {
   north: Record<
     string,
@@ -18,6 +19,8 @@ export default function RequestDialog({
       childRule?: "height";
     }
   >;
+  /** Set on the server from VERCEL_ENV. The browser must not guess this. */
+  preview: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [code, setCode] = useState("");
@@ -66,9 +69,10 @@ export default function RequestDialog({
             <p>
               El formulario está en inglés y muestra todos los campos. Revisa
               la fecha y el número de personas. En las notas indica el idioma
-              preferido y las necesidades de comida. En esta vista previa el
-              envío es de prueba: no se guarda una solicitud real, ni una
-              reserva, ni un pago.
+              preferido y las necesidades de comida.{" "}
+              {preview
+                ? "En esta vista previa el envío es de prueba: no se guarda una solicitud real, ni una reserva, ni un pago."
+                : "Al enviar se registra una consulta, no una reserva confirmada. GoVietStay confirma la disponibilidad y el precio final. En este paso no se cobra ningún pago."}
             </p>
             <div lang="en" id="dlg-form">
               <EnTourRequestForm

@@ -59,7 +59,7 @@ const faq = [
   ],
   [
     "¿Necesito visado para viajar a Vietnam?",
-    "Depende del pasaporte, no del idioma. Los ciudadanos españoles pueden entrar en Vietnam sin visado durante un máximo de 45 días desde la fecha de entrada, según la política vigente del 15 de marzo de 2025 al 14 de marzo de 2028. El pasaporte debe tener una validez mínima de seis meses. Para estancias más largas es necesario un visado. Si tienes otra nacionalidad, consulta los requisitos de tu pasaporte en fuentes oficiales, incluido https://evisa.gov.vn. Comprueba las condiciones antes de viajar.",
+    "Depende del pasaporte, no del idioma. Los ciudadanos españoles pueden entrar en Vietnam sin visado durante un máximo de 45 días desde la fecha de entrada, según la política vigente del 15 de marzo de 2025 al 14 de marzo de 2028. El pasaporte debe tener una validez mínima de seis meses. Para estancias más largas es necesario un visado. Los pasaportes ordinarios de Chile y de Panamá, con una validez mínima de seis meses, pueden entrar sin visado durante un máximo de 90 días si la estancia no es remunerada. Esa regla no cubre a toda América Latina. Si tienes otra nacionalidad, consulta los requisitos de tu pasaporte en fuentes oficiales, incluido https://evisa.gov.vn y el listado del Ministerio de Asuntos Exteriores de Vietnam. Comprueba las condiciones antes de viajar.",
   ],
   [
     "¿El traslado incluye guía? ¿En qué idioma es el servicio?",
@@ -427,6 +427,7 @@ export default function Page() {
       </section>
       <Contact wa={quote("a day trip in Vietnam")} />
       <RequestDialog
+        preview={process.env.VERCEL_ENV === "preview"}
         north={Object.fromEntries(
           NORTH_TOURS.map((t) => [
             t.code,

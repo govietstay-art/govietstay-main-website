@@ -113,6 +113,58 @@ test("hub copy stays in neutral Spanish and avoids forbidden promises", () => {
   assert.match(read("app/es/page.tsx"), /process\.env\.VERCEL_ENV !== "preview"/);
   assert.match(read("app/sitemap.ts"), /\/es/);
   assert.match(read("components/RootDocument.tsx"), /href="\/es"/);
+  assert.match(files, /pasaportes ordinarios de Chile y de Panamá/);
+  assert.match(files, /validez\s+mínima de seis meses/);
+  assert.match(files, /máximo de 90\s+días si la estancia no es remunerada/);
+  assert.match(files, /no cubre a toda América\s+Latina/);
+  assert.match(
+    files,
+    /mofa\.gov\.vn\/tin-chi-tiet\/chi-tiet\/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596\.html/,
+  );
+  assert.match(
+    files,
+    /chile\.gob\.cl\/vietnam\/noticias\/datos-utiles-para-los-chilenos-que-quieran-viajar-a-vietnam/,
+  );
+  assert.doesNotMatch(files, /vuelo directo a Phú Quốc|gasto medio en EE/i);
+});
+
+test("production request dialog does not use preview-only copy", () => {
+  const dialog = read("app/es/RequestDialog.tsx");
+  const page = read("app/es/page.tsx");
+  assert.match(page, /preview=\{process\.env\.VERCEL_ENV === "preview"\}/);
+  assert.match(dialog, /preview: boolean/);
+  assert.match(
+    dialog,
+    /preview\s*\?\s*"En esta vista previa el envío es de prueba: no se guarda una solicitud real, ni una reserva, ni un pago\."\s*:\s*"Al enviar se registra una consulta, no una reserva confirmada\. GoVietStay confirma la disponibilidad y el precio final\. En este paso no se cobra ningún pago\."/,
+  );
+  assert.doesNotMatch(
+    dialog.replace(
+      /preview\s*\?\s*"En esta vista previa[\s\S]*?pago\."\s*:/,
+      "",
+    ),
+    /vista previa el envío es de prueba/,
+  );
+  assert.match(dialog, /El formulario está en inglés y muestra todos los campos/);
+  assert.doesNotMatch(dialog, /location\.hostname|navigator\.language/);
+});
+
+test("English header language menu lists Español before market pages", () => {
+  const home = read("components/b/home/BHome.tsx");
+  const menu = home.split('className={"lmenu"}')[1].split("</div>")[0];
+  assert.match(menu, /className=\{"fav"\}>\{"🇷🇺 Русский"\}/);
+  assert.ok(menu.indexOf("Русский") < menu.indexOf("English"));
+  assert.ok(menu.indexOf('href={"/es"} lang={"es"}>{"Español"}') > menu.indexOf("Монгол"));
+  assert.ok(menu.indexOf("Español") < menu.indexOf("Market pages"));
+  assert.match(menu, /href=\{"\/tr"\}/);
+  assert.match(read("components/RootDocument.tsx"), /href="\/es"/);
+  const pages = [
+    "components/b/pages/BVisa/BVisa.tsx",
+    "components/b/pages/BBaNaHills/BBaNaHills.tsx",
+  ];
+  for (const file of pages) {
+    const block = read(file).split('className={"lmenu"}')[1].split("Market pages")[0];
+    assert.match(block, /href=\{"\/es"\} lang=\{"es"\}>\{"Español"\}/);
+  }
 });
 
 test("mock inquiry payload keeps catalog prices and source page", () => {
