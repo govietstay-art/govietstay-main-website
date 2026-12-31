@@ -58,7 +58,7 @@ export const plans: Record<string, Plan> = {
       ],
       [
         "Od dveří hotelu",
-        "Nejdřív si u cestovní kanceláře ověřte transfer z letiště. Pro výlet nám napište název resortu. Ověříme svoz i případný příplatek mimo běžnou trasu.",
+        "U zájezdu s charterovým letem si ověřte, zda cena zahrnuje transfer, jídlo a vstupenky. Cestujete na vlastní pěst? Pošlete adresu hotelu a termín. Ověříme svoz i případný příplatek mimo běžnou trasu.",
         "",
         "Ověřit vyzvednutí",
       ],
@@ -74,7 +74,7 @@ export const plans: Record<string, Plan> = {
     cards: [
       [
         "Kdo vás vyzvedne?",
-        "Po příletu na Tan Son Nhat (SGN) si nechte rezervu na odbavení. Pokud nemáte odvoz v zájezdu, pošlete číslo letu, název resortu, počet osob a kufrů.",
+        "Z letiště Tan Son Nhat (SGN) pojedete po silnici. Doba jízdy závisí na provozu i poloze hotelu. Pokud nemáte odvoz v zájezdu, pošlete číslo letu, název resortu, počet osob a kufrů.",
         "",
         "Ověřit cenu za celé auto",
       ],
@@ -96,18 +96,38 @@ export const plans: Record<string, Plan> = {
 export const extraFaq: Record<string, { q: string; a: string }[]> = {
   "stredni-vietnam": [
     {
+      q: "Jak spojit Hanoj, střední Vietnam a Phu Quoc?",
+      a: "Po příletu si odpočiňte v Hanoji a na další den si nechte nacenit jeden výlet na severu. Pak zvažte přelet do Da Nangu. Na Hoi An si vyhraďte odpoledne a večer, na Hue celý den. Před rezervací pobytu na Phu Quocu ověřte, jak na sebe lety navazují.",
+    },
+    {
       q: "Co když v Hoi Anu prší?",
-      a: "Při silném dešti ověřte průjezdnost silnic a provoz lodí. Místo výletu na moře zvažte kurz vaření nebo muzeum v Da Nangu. Změny a případné doplatky domluvte předem.",
+      a: "V zimě si s dětmi naplánujte jednu hlavní zastávku denně a nechte si volné odpoledne. Při silném dešti ověřte průjezdnost silnic a provoz lodí. Místo výletu na moře zvažte kurz vaření nebo muzeum v Da Nangu. Změny a případné doplatky domluvte předem.",
     },
     {
       q: "Je výhodnější auto, nebo organizovaný výlet?",
-      a: "U auta přičtěte vstupné, jídlo a případného průvodce za každého. Výsledek porovnejte s cenou stejného programu pro celou skupinu. Samotný řidič nenahrazuje průvodce.",
+      a: "Například pro čtyři dospělé na cestě z Da Nangu do Ba Na Hills započítejte zpáteční cenu za vhodné auto jen jednou a přidejte čtyři vstupenky. Zvlášť ověřte jídlo a cenu průvodce. Výsledek porovnejte s cenou stejného programu pro celou skupinu. Samotný řidič nenahrazuje průvodce.",
     },
   ],
   "phu-quoc": [
     {
       q: "Můžu si koupit jen výlet, když už mám pobyt od cestovní kanceláře?",
       a: "Ano. Pošlete název hotelu, volný den a počet cestujících. Ověříme dostupnost výletu a místo odjezdu. Transfer z letiště neobjednávejte znovu, pokud ho už máte v ceně.",
+    },
+    {
+      q: "Co stihneme za půl dne z resortu?",
+      a: "Na půlden vyberte jednu zastávku poblíž hotelu a domluvte si návrat třeba před večeří. Na plavbu kolem jižních ostrovů počítejte spíše s celým dnem. Hledáte klid? Krátce před odjezdem se hotelu zeptejte na aktuální ruch a případné práce v okolí.",
+    },
+    {
+      q: "Stačí u vstupu ukázat voucher?",
+      a: "Poukaz nemusí být vstupenka. Ověřte si u prodejce, zda je nutná výměna, na jaký den doklad platí a co zahrnuje. U zvýhodněné sazby si před nákupem zkontrolujte podmínky a požadované doklady.",
+    },
+    {
+      q: "Jakou rezervu nechat mezi lety?",
+      a: "U samostatných letenek počítejte s vyzvednutím zavazadel, případnou změnou terminálu a novým odbavením. Před dálkovým letem zvažte návrat na pevninu už den předem.",
+    },
+    {
+      q: "Stačí na ostrově karta a eSIM?",
+      a: "Na trhu a v menších podnicích mějte i hotovost ve vietnamských dongech. Před výběrem zkontrolujte poplatek bankomatu i své banky. Před nákupem eSIM ověřte podporu v telefonu, pokrytí a začátek platnosti dat.",
     },
     {
       q: "Co když je na moři vítr?",

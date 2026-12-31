@@ -225,9 +225,10 @@ export default async function Page({
               <article>
                 <h3>Z Prahy do Hanoje</h3>
                 <p>
-                  Linka Vietjet z Prahy do Hanoje má mezipřistání v Almaty.
-                  Ověřte si termín u dopravce. Po příletu si nechte čas na
-                  odpočinek. Na další den zvolte Ninh Binh nebo zátoku Ha Long.
+                  Linka Vietjet z Prahy do Hanoje má technické mezipřistání v
+                  Almaty. Ověřte si termín u dopravce. Po příletu si nechte čas
+                  na odpočinek. Na další den zvolte Ninh Binh nebo zátoku Ha
+                  Long.
                 </p>
                 <a className={styles.jump} href="#north">
                   Výlety a odvoz z letiště
@@ -409,9 +410,11 @@ export default async function Page({
               občanství, účelu nebo delší cesty ověřte pravidla zvlášť.
             </p>
             <p>
-              Před cestou ověřte u dopravce a cílového letiště, zda máte vyplnit
-              příjezdový formulář. Zkontrolujte také cestovní pojištění a limity
-              zavazadel.
+              MZV ČR doporučuje před cestou vyplnit bezplatný příjezdový
+              formulář na oficiálním portálu. Některé aerolinky požadují
+              potvrzení už při nástupu do letadla. Ověřte si aktuální postup u
+              dopravce a pro své příletové letiště. Zkontrolujte také pojištění
+              a limity zavazadel.
             </p>
             <div className="mt-4 flex flex-wrap gap-5 font-semibold text-emerald-900 underline">
               <a href="https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/vietnam/cestovani/visa.html">
