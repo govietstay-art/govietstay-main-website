@@ -113,9 +113,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { es: `${BASE_URL}/es` } },
     },
 
-    ...["/be/phu-quoc", "/be/phu-quoc-tours", "/be/vietnam-travel"].map(path => ({
+    ...["/be/phu-quoc", "/be/phu-quoc-tours", "/be/vietnam-travel", "/be/vietnam-payment-guide"].map(path => ({
       url: BASE_URL + path,
-      lastModified: new Date("2026-10-11T00:00:00.000Z"),
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
       changeFrequency: "monthly" as const,
       priority: 0.86,
       alternates: { languages: { "be-BY": BASE_URL + path } },
@@ -129,7 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...["/be/da-nang-hoi-an", "/be/hue-central-vietnam"].map(path => ({
       url: BASE_URL + path,
-      lastModified: new Date("2026-10-11T00:00:00.000Z"),
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
       changeFrequency: "monthly" as const,
       priority: 0.84,
       alternates: { languages: { "be-BY": BASE_URL + path } },
