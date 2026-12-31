@@ -15,7 +15,7 @@ export function Header() {
           alt=""
         />
         <span>
-          GoVietStay<small>Viaje por libre</small>
+          GoVietStay<small>Vietnam en español</small>
         </span>
       </a>
       <nav>
@@ -36,13 +36,19 @@ export function Header() {
 export function Entry() {
   return (
     <aside className="mx-auto max-w-6xl p-5 text-base leading-7">
-      <strong>Visado con pasaporte español.</strong> Los ciudadanos españoles
+      <strong>Visado según el pasaporte.</strong> Los ciudadanos españoles
       pueden entrar en Vietnam sin visado durante un máximo de 45 días desde la
       fecha de entrada, según la política vigente del 15 de marzo de 2025 al 14
       de marzo de 2028. El pasaporte debe tener una validez mínima de seis
-      meses. Para estancias más largas es necesario un visado. Si tienes otra
-      nacionalidad, consulta los requisitos que correspondan a tu pasaporte.
-      Comprueba las condiciones antes de viajar. Fuentes:{" "}
+      meses. Para estancias más largas es necesario un visado. Esa exención
+      corresponde al pasaporte español, no a todos los viajeros de habla
+      hispana. Si tienes otra nacionalidad, consulta los requisitos de tu
+      pasaporte en fuentes oficiales, incluido{" "}
+      <a className="underline" href="https://evisa.gov.vn/">
+        https://evisa.gov.vn
+      </a>
+      . Comprueba las condiciones antes de viajar. Fuentes para el pasaporte
+      español:{" "}
       <a
         className="underline"
         href="https://www.vietnam.travel/vi/things-to-do/viet-nam-waives-visas-citizens-12-countries/"
@@ -56,8 +62,9 @@ export function Entry() {
       >
         Ministerio de Asuntos Exteriores
       </a>
-      . El visado electrónico permite estancias de hasta 90 días y puede ser de
-      una o varias entradas. Solicítalo únicamente en el portal oficial{" "}
+      . Si tu pasaporte requiere visado, el visado electrónico permite
+      estancias de hasta 90 días y puede ser de una o varias entradas.
+      Solicítalo únicamente en el portal oficial{" "}
       <a className="underline" href="https://evisa.gov.vn/">
         https://evisa.gov.vn
       </a>

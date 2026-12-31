@@ -11,16 +11,23 @@ import Services from "./Services";
 import RequestDialog from "./RequestDialog";
 const url = "https://www.govietstay.com/es";
 export const metadata = {
-  title: "Vietnam por libre: rutas, traslados y excursiones | GoVietStay",
+  title: "Vietnam por cuenta propia: rutas, traslados y excursiones | GoVietStay",
   description:
-    "Viaje por libre con apoyo local para parejas, familias y grupos pequeños. Rutas de 10 a 21 días, coche privado, entradas y excursiones. Precios en VND.",
-  alternates: { canonical: url, languages: { "es-ES": url } },
-  robots: { index: process.env.VERCEL_ENV !== "preview", follow: true },
+    "Viaje independiente con apoyo local para parejas, familias y grupos pequeños. Rutas de 10 a 21 días, vehículo o auto privado, entradas y excursiones. Precios en VND.",
+  alternates: { canonical: url, languages: { es: url } },
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
 };
 const faq = [
   [
     "¿Cuántos días necesito para recorrer Vietnam?",
-    "Como orientación, 10 días suelen bastar para dos regiones a un ritmo razonable. Con 15 a 21 días puedes combinar el norte, el centro y un final de playa. Elige pocas bases y deja el primer día después de la llegada más ligero. Cada fecha se confirma al pedir presupuesto.",
+    "Como orientación, 10 días suelen bastar para dos regiones a un ritmo razonable. Con 15 a 21 días se puede combinar el norte, el centro y un final de playa. Conviene elegir pocas bases y dejar más ligero el primer día después de la llegada. Cada fecha se confirma al pedir presupuesto.",
+  ],
+  [
+    "¿Qué ruta conviene para 10, 15 o 21 días?",
+    "Con 10 días, dos regiones: norte y centro, o centro y una playa de estación seca. Con 15 días, norte, centro y una playa según la época. Con 21 días se puede sumar el sur con más calma. Son ejemplos, no paquetes cerrados. El norte se pide por presupuesto.",
   ],
   [
     "¿Cuántos días dedico a Hoi An y cuántos a Ninh Binh?",
@@ -28,31 +35,31 @@ const faq = [
   ],
   [
     "Ya tengo los vuelos y los hoteles. ¿Puedo reservar solo traslados o excursiones?",
-    "Sí. Puedes pedir solo el traslado, solo las entradas, una excursión con guía o un programa más amplio. En cada ficha indicamos si es solo vehículo, solo entrada, excursión con guía o paquete, y solo con lo que está confirmado. Si el hotel ya incluye el traslado, no lo pagues dos veces.",
+    "Sí. Se puede pedir solo el traslado o transporte privado, solo las entradas o boletos de visita, una excursión con guía o un programa más amplio. En cada ficha se indica si es solo vehículo, solo entrada, excursión con guía o paquete, y solo con lo confirmado. Si el hotel ya incluye el traslado, no hace falta pagarlo dos veces.",
   ],
   [
-    "¿Puedo ir en coche privado de Hoi An a Hue y parar por el camino con el equipaje?",
-    "Sí, en ambos sentidos. Se puede pedir un coche privado con conductor y paradas, por ejemplo en el puerto de Hải Vân, la laguna de Lập An o Lăng Cô, las Montañas de Mármol o las tumbas de Huế. No juntes demasiadas paradas; Bà Nà Hills va mejor en un día aparte. El precio es por vehículo. El equipaje viaja en el coche. La capacidad, las entradas, la comida y el idioma se confirman para ese servicio.",
+    "¿Puedo ir en auto o coche privado de Hoi An a Hue y parar por el camino con el equipaje?",
+    "Sí, en ambos sentidos. Se puede pedir un vehículo privado con conductor y paradas, por ejemplo en el puerto de Hải Vân, la laguna de Lập An o Lăng Cô, las Montañas de Mármol o las tumbas de Huế. No conviene juntar demasiadas paradas; Bà Nà Hills va mejor en un día aparte. El precio es por vehículo. El equipaje viaja en el vehículo. La capacidad, las entradas, la comida y el idioma se confirman para ese servicio.",
   ],
   [
     "¿Es mejor alojarse en Da Nang o en Hoi An?",
-    "Depende del ritmo. Đà Nẵng suele servir de base para aeropuerto, Bà Nà y salidas a Huế. Hội An encaja si quieres el casco antiguo a pie y cenas cerca. Muchas familias combinan ambas: noches en una y visitas a la otra. No hace falta cambiar de hotel cada día.",
+    "Depende del ritmo. Đà Nẵng suele servir de base para el aeropuerto, Bà Nà y las salidas a Huế. Hội An encaja si se quiere el casco antiguo a pie y cenas cerca. Muchas familias combinan ambas. No hace falta cambiar de hotel cada día.",
   ],
   [
-    "¿Adónde voy de playa en agosto? ¿Y en Navidad?",
-    "En agosto hace calor; algunos viajeros eligen Hội An y las islas Cham. En Navidad y Año Nuevo, Hội An y Mỹ Sơn suelen aparecer en los planes culturales, y Phú Quốc es un final habitual en estación seca. En octubre y noviembre puede llover y haber temporal en el centro. No garantizamos el tiempo ni el estado del mar.",
+    "¿Qué playa elegir en julio y agosto, y qué pasa en otras épocas?",
+    "En julio y agosto suele hacer calor. Algunos viajeros eligen Đà Nẵng o Hội An para playa, sabiendo que el calor es fuerte. Phú Quốc tiene más riesgo de lluvia o temporal entre julio y septiembre. En el centro, de septiembre a noviembre puede haber lluvia fuerte. En estación seca del sur, Phú Quốc, Mũi Né o Hồ Tràm suelen encajar mejor. Son patrones climáticos, no un pronóstico: hay que mirar las condiciones locales. No se garantiza el tiempo ni el estado del mar.",
   ],
   [
-    "¿Qué pasa si llueve o hay mal tiempo durante mi viaje?",
-    "Si un servicio no puede hacerse por tiempo peligroso, una decisión de las autoridades u otro hecho fuera de control, te lo comunicamos y vemos si se puede ajustar el itinerario, cambiar la fecha, sustituirlo por otra actividad o, cuando corresponda según las condiciones de tu reserva, un reembolso total o parcial. Las excursiones de un día se pueden cancelar sin cargo hasta 24 horas antes de la salida. Si tu confirmación indica otras condiciones, prevalecen esas. Escríbenos por WhatsApp o Telegram.",
+    "¿Qué pasa si llueve o hay mal tiempo durante el viaje?",
+    "Si un servicio no puede hacerse por tiempo peligroso, una decisión de las autoridades u otro hecho fuera de control, se comunica y se ve si se puede ajustar el itinerario, cambiar la fecha, sustituirlo por otra actividad o, cuando corresponda según las condiciones de la reserva, un reembolso total o parcial. Las excursiones de un día se pueden cancelar sin cargo hasta 24 horas antes de la salida. Si la confirmación indica otras condiciones, prevalecen esas. Se puede escribir por WhatsApp o Telegram.",
   ],
   [
-    "¿Hay vuelos directos de España a Vietnam?",
-    "Desde Madrid o Barcelona puedes volar a Hanói o Ciudad Ho Chi Minh con escala, por ejemplo con Qatar Airways vía Doha. Si vas al centro de Vietnam, puedes enlazar con un vuelo nacional a Da Nang o Hue. Te recomendamos dejar un margen suficiente entre conexiones y tomarte con calma el primer día. Consulta los horarios con la aerolínea antes de reservar.",
+    "¿Hay vuelos directos a Vietnam?",
+    "Desde España, Madrid o Barcelona, los vuelos a Hanói o Ciudad Ho Chi Minh son con escala, por ejemplo con Qatar Airways vía Doha. Desde otros orígenes también hay que comprobar las conexiones; esta página no describe rutas de cada país. Si el viaje sigue al centro, se puede enlazar con un vuelo nacional a Đà Nẵng o Huế. Conviene dejar margen entre conexiones y un primer día más tranquilo. Hay que consultar los horarios con la aerolínea antes de reservar. No se publican tarifas aéreas.",
   ],
   [
-    "¿Necesito visado para viajar a Vietnam con pasaporte español?",
-    "Los ciudadanos españoles pueden entrar en Vietnam sin visado durante un máximo de 45 días desde la fecha de entrada, según la política vigente del 15 de marzo de 2025 al 14 de marzo de 2028. El pasaporte debe tener una validez mínima de seis meses. Para estancias más largas es necesario un visado. Si tienes otra nacionalidad, consulta los requisitos que correspondan a tu pasaporte. Comprueba las condiciones antes de viajar.",
+    "¿Necesito visado para viajar a Vietnam?",
+    "Depende del pasaporte, no del idioma. Los ciudadanos españoles pueden entrar en Vietnam sin visado durante un máximo de 45 días desde la fecha de entrada, según la política vigente del 15 de marzo de 2025 al 14 de marzo de 2028. El pasaporte debe tener una validez mínima de seis meses. Para estancias más largas es necesario un visado. Si tienes otra nacionalidad, consulta los requisitos de tu pasaporte en fuentes oficiales, incluido https://evisa.gov.vn. Comprueba las condiciones antes de viajar.",
   ],
   [
     "¿El traslado incluye guía? ¿En qué idioma es el servicio?",
@@ -60,23 +67,31 @@ const faq = [
   ],
   [
     "¿Las entradas están incluidas en las excursiones?",
-    "Depende del programa. En cada ficha verás qué incluye y qué no. Las entradas sueltas se venden aparte, por persona, y no incluyen traslado. Compara el alcance para no pagar dos veces.",
+    "Depende del programa. En cada ficha se ve qué incluye y qué no. Las entradas sueltas se venden aparte, por persona, y no incluyen traslado. Conviene comparar el alcance para no pagar dos veces.",
   ],
   [
     "¿Cómo puedo pagar y cómo confirmo mi reserva?",
-    "Envías la solicitud, GoVietStay confirma itinerario, precio y disponibilidad, y después recibes un enlace de pago personal. En servicios estándar el depósito es el 30 % y el saldo el 70 %. Algunos servicios pueden tener otras condiciones, que se explican antes de confirmar. Se puede pagar por transferencia internacional con Wise, Revolut o tu banco, o con PayPal o tarjeta Visa/Mastercard cuando esa opción esté activa en tu reserva. No transfieras dinero antes de recibir el enlace oficial.",
+    "Se envía la solicitud, GoVietStay confirma itinerario, precio y disponibilidad, y después se recibe un enlace de pago personal. En servicios estándar el depósito es el 30 % y el saldo el 70 %. Algunos servicios pueden tener otras condiciones, que se explican antes de confirmar. Se puede pagar por transferencia internacional con Wise, Revolut o el banco, o con PayPal o tarjeta Visa/Mastercard cuando esa opción esté activa en la reserva. No hay que transferir dinero antes de recibir el enlace oficial.",
   ],
   [
-    "¿Me recogéis en el hotel para el crucero? ¿Puedo continuar después hacia Ninh Binh?",
-    "En el crucero de un día por Hạ Long, la recogida publicada es en el hotel del Barrio Antiguo de Hanói; si te alojas fuera, el punto de encuentro se confirma. El día en la bahía dura unas seis horas y depende del tiempo y de la autoridad del puerto. Seguir después hacia Ninh Bình se puede plantear en la ruta, pero no es un traslado incluido en el crucero: pídelo aparte.",
+    "¿Qué moneda usar y cómo se muestra el precio?",
+    "El precio exacto está en dongs (VND). Para viajeros desde España, la calculadora de esta página puede mostrar una referencia en euros si se introduce el tipo de cambio del banco. No se muestran otras monedas. En destino conviene llevar también efectivo en VND: no todos los comercios aceptan tarjeta.",
+  ],
+  [
+    "¿Me recogen en el hotel para el crucero? ¿Puedo continuar después hacia Ninh Binh?",
+    "En el crucero de un día por Hạ Long, la recogida publicada es en el hotel del Barrio Antiguo de Hanói; si el alojamiento está fuera, el punto de encuentro se confirma. El día en la bahía dura unas seis horas y depende del tiempo y de la autoridad del puerto. Seguir después hacia Ninh Bình se puede plantear en la ruta, pero no es un traslado incluido en el crucero: hay que pedirlo aparte.",
   ],
   [
     "¿Puedo comprar una eSIM o una tarjeta SIM para usar en Vietnam?",
-    "Vietnam queda fuera de la itinerancia de la Unión Europea. Compara el paquete de tu operador con una SIM local o una eSIM, y comprueba que el teléfono es compatible. En govietstay.com hay una página de eSIM con las condiciones publicadas. No des por hecho que va incluida en una excursión o un traslado.",
+    "La itinerancia depende del operador y del país de origen. Conviene comparar ese paquete con una SIM local o una eSIM, y comprobar que el celular o teléfono es compatible. En govietstay.com hay una página de eSIM con las condiciones publicadas. No hay que dar por hecho que va incluida en una excursión o un traslado.",
   ],
   [
-    "¿Qué puedo hacer en Hoi An en Nochevieja o durante unos días de descanso?",
-    "Puedes dejar días libres para el casco antiguo, cao lầu, white rose y un ritmo más lento. Mỹ Sơn o las islas Cham caben si el tiempo y el mar lo permiten. No prometemos un programa especial de Nochevieja: confirma horarios y disponibilidad para tus fechas.",
+    "¿Qué puedo hacer en Hoi An durante unos días de descanso?",
+    "Se pueden dejar días libres para el casco antiguo, cao lầu, white rose y un ritmo más lento. Mỹ Sơn o las islas Cham caben si el tiempo y el mar lo permiten. No se promete un programa especial para una fecha concreta: hay que confirmar horarios y disponibilidad.",
+  ],
+  [
+    "¿Cómo funcionan las excursiones desde los puertos de crucero?",
+    "Chân Mây, Phú Mỹ o Phước An son puntos distintos. Huế, Hội An, Đà Nẵng y Ciudad Ho Chi Minh no caben todos en el mismo día. Hay que indicar barco, terminal, hora de bajada y hora de regreso, y confirmar el punto de recogida y el margen de tiempo.",
   ],
 ];
 const routes = [
@@ -86,16 +101,16 @@ const routes = [
   ],
   [
     "15 días",
-    "Norte (Hanói, Ninh Bình, Hạ Long o Lan Ha), centro y unos días de playa. Llegada habitual por Hanói o Ciudad Ho Chi Minh, con el primer día ligero.",
+    "Norte (Hanói, Ninh Bình, Hạ Long o Lan Ha), centro y unos días de playa según la estación. Llegada habitual por Hanói o Ciudad Ho Chi Minh, con el primer día ligero.",
   ],
   [
     "21 días",
-    "Norte, centro, sur (Ciudad Ho Chi Minh y el Mekong) y playa. Un billete abierto, llegada a Hanói y salida desde Ciudad Ho Chi Minh, o al revés, es una opción frecuente.",
+    "Norte, centro, sur (Ciudad Ho Chi Minh y el Mekong) y playa. Un boleto o billete abierto, llegada a Hanói y salida desde Ciudad Ho Chi Minh, o al revés, es una opción frecuente.",
   ],
 ];
 export default function Page() {
   return (
-    <main lang="es-ES" className={paper} id="start">
+    <main lang="es" className={paper} id="start">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -118,12 +133,13 @@ export default function Page() {
             Parejas, familias y grupos pequeños
           </p>
           <h1>
-            Vietnam <i>por libre</i>
+            Vietnam <i>por cuenta propia</i>
           </h1>
           <p className={s.note}>
-            Viaje por libre con apoyo local. Puedes reservar servicios sueltos
-            o pedir una ruta a medida: coche privado, traslado, excursión o
-            entradas, según lo que ya tengas cerrado.
+            Viaje independiente con apoyo local, pensado primero para España y
+            útil también para otros viajeros de habla hispana. Se pueden
+            reservar servicios sueltos o pedir una ruta a medida: vehículo o
+            auto privado, traslado, excursión o entradas.
           </p>
           <div className="hcta2">
             <a className="go" href="#rutas">
@@ -139,10 +155,13 @@ export default function Page() {
       <section className="w sec" id="rutas">
         <h2>Rutas de 10 a 21 días</h2>
         <p className={s.note}>
-          El patrón habitual es norte (Hanói, Ninh Bình, Hạ Long o Lan Ha),
+          Un patrón habitual es norte (Hanói, Ninh Bình, Hạ Long o Lan Ha),
           centro (Huế, Đà Nẵng, Hội An), sur (Ciudad Ho Chi Minh y el Mekong) y
           un final de playa. Son ejemplos flexibles, no paquetes cerrados. El
-          norte se confirma por presupuesto.
+          norte se confirma por presupuesto. Al pedir precio, indica fecha,
+          aeropuerto de llegada, hotel, personas, equipaje, idioma preferido y
+          servicios deseados. El idioma o el país de residencia no bastan para
+          saber qué pasaporte viaja.
         </p>
         <div className={m.days}>
           {routes.map(([title, body]) => (
@@ -156,7 +175,7 @@ export default function Page() {
       <section className="w sec" id="sueltos">
         <h2>¿Ya tienes vuelos y hotel?</h2>
         <p className={s.note}>
-          Entonces puedes pedir solo lo que falta. Cada servicio se etiqueta
+          Entonces se puede pedir solo lo que falta. Cada servicio se etiqueta
           según lo confirmado: solo vehículo, solo entrada, excursión con guía
           o paquete.
         </p>
@@ -164,9 +183,10 @@ export default function Page() {
           <article>
             <h3>Solo vehículo</h3>
             <p>
-              Traslado de aeropuerto o coche privado, por ejemplo de Đà Nẵng a
-              Hội An, con parada opcional en las Montañas de Mármol cuando
-              esté disponible. No incluye guía, entradas, comidas ni barca.
+              Traslado de aeropuerto o auto/coche privado, por ejemplo de Đà
+              Nẵng a Hội An, con parada opcional en las Montañas de Mármol
+              cuando esté disponible. No incluye guía, entradas, comidas ni
+              barca.
             </p>
             <a className={s.jump} href="#cars">
               Ver traslados →
@@ -175,8 +195,8 @@ export default function Page() {
           <article>
             <h3>Solo entradas</h3>
             <p>
-              Billetes o entradas por persona, sin traslado. Compara el
-              alcance con el de una excursión para no pagar dos veces.
+              Entradas o boletos de visita por persona, sin traslado. Compara
+              el alcance con el de una excursión para no pagar dos veces.
             </p>
             <a className={s.jump} href="#tickets">
               Ver entradas →
@@ -216,13 +236,13 @@ export default function Page() {
         </p>
       </section>
       <section className="w sec" id="hue-coche">
-        <h2>Coche privado de Hội An a Huế</h2>
+        <h2>Vehículo privado de Hội An a Huế</h2>
         <p className={s.note}>
           Se puede pedir en ambos sentidos, con el equipaje en el vehículo.
           Paradas posibles: puerto de Hải Vân, laguna de Lập An o Lăng Cô,
           Montañas de Mármol y tumbas de Huế. No combines demasiadas; Bà Nà
           Hills merece un día aparte. El precio es por vehículo, no por
-          persona. Capacidad, espera e idioma se confirman para tu grupo.
+          persona. Capacidad, espera e idioma se confirman para el grupo.
         </p>
         <a className={s.jump} href="#cars">
           Ver precios por vehículo →
@@ -231,10 +251,10 @@ export default function Page() {
       <section className="w sec" id="hue-dia">
         <h2>Huế en un día</h2>
         <p className={s.note}>
-          Un conductor flexible puede cubrir la Ciudad Imperial y algunas
-          tumbas. Las entradas van aparte: consulta la ficha de la excursión o
-          pide el precio de las entradas antes de pagar. No metas Bà Nà, Hội
-          An y Huế en la misma jornada.
+          Un conductor puede cubrir la Ciudad Imperial y algunas tumbas. Las
+          entradas van aparte: consulta la ficha de la excursión o pide el
+          precio de las entradas antes de pagar. No metas Bà Nà, Hội An y Huế
+          en la misma jornada.
         </p>
         <a className={s.jump} href="#central">
           Ver la excursión a Huế →
@@ -244,35 +264,36 @@ export default function Page() {
         <h2>Playa y tiempo según la estación</h2>
         <div className={m.days}>
           <article>
-            <h3>Verano y agosto</h3>
+            <h3>Julio y agosto</h3>
             <p>
-              Muchos viajeros empiezan a planear con meses de antelación. Hace
-              calor. Algunos eligen Hội An y las islas Cham. No garantizamos
-              el tiempo.
+              Hace calor. Algunos viajeros eligen Hội An y las islas Cham.
+              Phú Quốc tiene más riesgo de lluvia o temporal entre julio y
+              septiembre. No se garantiza el tiempo.
             </p>
           </article>
           <article>
-            <h3>Semana Santa</h3>
+            <h3>Semana Santa y otras vacaciones</h3>
             <p>
-              Una opción compacta de 10 días puede encajar. La demanda que
-              vemos viene sobre todo de agencias; confirma fechas y ritmo con
-              el equipo.
+              Desde España, Semana Santa puede encajar en una ruta compacta de
+              10 días. En otros países las vacaciones caen en otras fechas,
+              también en el verano del hemisferio sur. Confirma el calendario
+              real del viaje.
             </p>
           </article>
           <article>
-            <h3>Octubre y noviembre</h3>
+            <h3>Septiembre a noviembre</h3>
             <p>
-              En el centro puede llover y haber temporal. El plan puede tener
-              que cambiar. Las condiciones de cancelación son las de tu
-              reserva.
+              En el centro puede haber lluvia fuerte o inundación. El plan
+              puede tener que cambiar. Las condiciones de cancelación son las
+              de la reserva.
             </p>
           </article>
           <article>
-            <h3>Navidad y Año Nuevo</h3>
+            <h3>Final de año y estación seca del sur</h3>
             <p>
-              Hội An y Mỹ Sơn aparecen en planes culturales. Phú Quốc es un
-              final habitual en estación seca. Confirma horarios para tus
-              fechas.
+              Hội An y Mỹ Sơn aparecen en planes culturales. Phú Quốc, Mũi Né
+              o Hồ Tràm suelen encajar mejor en estación seca del sur.
+              Confirma horarios para las fechas concretas.
             </p>
           </article>
         </div>
@@ -283,11 +304,10 @@ export default function Page() {
         <h2>Otras zonas</h2>
         <p className={s.note}>
           Phú Quốc, Ciudad Ho Chi Minh, Mũi Né, Hồ Tràm y los puertos de
-          crucero se pueden incluir con menos peso que el centro. En Mũi Né y
-          Hồ Tràm no tenemos preguntas de viajeros de España en la
-          investigación de esta página: pide el traslado o la excursión con
-          tus fechas. Si el billete indica Tân Sơn Nhất (SGN), aterrizas en
-          Ciudad Ho Chi Minh y sigues por carretera.
+          crucero se pueden incluir con menos peso que el centro. Pide el
+          traslado o la excursión con las fechas reales. Si el boleto o
+          billete indica Tân Sơn Nhất (SGN), la llegada es a Ciudad Ho Chi
+          Minh y se sigue por carretera.
         </p>
         <div className={m.days}>
           <article>
@@ -300,7 +320,7 @@ export default function Page() {
           <article>
             <h3>Ciudad Ho Chi Minh, Mũi Né y Hồ Tràm</h3>
             <p>
-              Traslado por carretera desde SGN si tu vuelo llega allí.
+              Traslado por carretera desde SGN si el vuelo llega allí.
               Pregunta si el hotel ya lo incluye.
             </p>
             <a
@@ -329,17 +349,16 @@ export default function Page() {
         <p className={s.note}>
           En el crucero de un día por Hạ Long, la recogida publicada es en el
           Barrio Antiguo, el tiempo en la bahía es de unas seis horas y la
-          salida depende del tiempo y del puerto. Quien pregunta por seguir
-          hacia Ninh Bình, Huế o Hội An debe tratar ese tramo como otro
-          servicio. No garantizamos que el barco salga.
+          salida depende del tiempo y del puerto. Seguir hacia Ninh Bình, Huế
+          o Hội An es otro servicio. No se garantiza que el barco salga.
         </p>
       </section>
       <section className="w sec" id="mesa">
         <h2>Comida y un ritmo más lento</h2>
         <p className={s.note}>
-          En Hội An, deja hueco para cao lầu, white rose y un paseo sin
-          prisas por el patrimonio. Los días libres también forman parte del
-          viaje por libre.
+          En Hội An, deja hueco para cao lầu, white rose y un paseo sin prisas
+          por el patrimonio. Los días libres también forman parte del viaje
+          por cuenta propia.
         </p>
       </section>
       <Services />
@@ -352,8 +371,9 @@ export default function Page() {
           GoVietStay organiza traslados, entradas y excursiones con base en Đà
           Nẵng. Cada presupuesto indica el total, lo incluido, lo no incluido
           y las condiciones de pago y cancelación antes de confirmar. El
-          depósito estándar es el 30 %. Puedes escribir por WhatsApp o
-          Telegram.
+          depósito estándar es el 30 %. Se puede escribir por WhatsApp o
+          Telegram. Al consultar, indica fecha, aeropuerto, hotel, personas,
+          equipaje, idioma preferido y servicios.
         </p>
         <div className="hcta2">
           {[
@@ -372,12 +392,12 @@ export default function Page() {
         <h2>Antes de viajar a Vietnam</h2>
         <Entry />
         <p className={s.note}>
-          Desde Madrid o Barcelona puedes volar a Hanói o Ciudad Ho Chi Minh
-          con escala, por ejemplo con Qatar Airways vía Doha. Si vas al centro
-          de Vietnam, puedes enlazar con un vuelo nacional a Da Nang o Hue. Te
-          recomendamos dejar un margen suficiente entre conexiones y tomarte
-          con calma el primer día. Consulta los horarios con la aerolínea
-          antes de reservar.
+          Desde España, Madrid o Barcelona, los vuelos a Hanói o Ciudad Ho Chi
+          Minh son con escala, por ejemplo con Qatar Airways vía Doha. Desde
+          otros orígenes hay que comprobar las conexiones. Si el viaje sigue
+          al centro, se puede enlazar con un vuelo nacional a Đà Nẵng o Huế.
+          Deja margen entre conexiones y un primer día más tranquilo. Consulta
+          los horarios con la aerolínea antes de reservar.
         </p>
         {faq.map(([q, a]) => (
           <details className="border-b py-4" key={q}>
@@ -389,7 +409,7 @@ export default function Page() {
           {[
             [
               "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=vietnam",
-              "Recomendaciones de viaje",
+              "Recomendaciones de viaje para pasaporte español",
             ],
             ["https://evisa.gov.vn/", "Visado electrónico"],
             [

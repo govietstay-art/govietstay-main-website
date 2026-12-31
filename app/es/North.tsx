@@ -89,7 +89,7 @@ export default function North() {
       <p className="ey">Norte de Vietnam</p>
       <h2>¿Adónde ir desde Hanói?</h2>
       <p className={s.note}>
-        Tras el vuelo con escala desde España, deja el primer día para la
+        Tras un vuelo largo con escala, deja el primer día para la
         recogida en Nội Bài, el descanso y un paseo corto. El segundo día
         conoce Hanói y, al tercero, elige barca en Ninh Bình o crucero por Hạ
         Long. No pongas un vuelo esa misma noche. En el norte los precios de

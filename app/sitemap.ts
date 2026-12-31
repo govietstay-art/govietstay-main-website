@@ -110,7 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-12-31T00:00:00.000Z"),
       changeFrequency: "monthly" as const,
       priority: 0.86,
-      alternates: { languages: { "es-ES": `${BASE_URL}/es` } },
+      alternates: { languages: { es: `${BASE_URL}/es` } },
     },
 
     ...["/be/phu-quoc", "/be/phu-quoc-tours", "/be/vietnam-travel"].map(path => ({

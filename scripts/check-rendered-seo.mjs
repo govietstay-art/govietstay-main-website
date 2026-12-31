@@ -54,7 +54,7 @@ try{
   ["/cn","zh-CN","ltr"],["/tw","zh-TW","ltr"],["/ko","ko-KR","ltr"],
   ["/ja","ja-JP","ltr"],["/ja/da-nang","ja-JP","ltr"],["/ja/hoi-an","ja-JP","ltr"],["/ja/hue","ja-JP","ltr"],["/ja/phu-quoc","ja-JP","ltr"],
   ["/kz","ru-KZ","ltr"],["/fr","fr-FR","ltr"],["/de","de-DE","ltr"],
-  ["/tr","tr-TR","ltr"],["/es","es-ES","ltr"],["/ph","en-PH","ltr"],["/in","en-IN","ltr"],
+  ["/tr","tr-TR","ltr"],["/es","es","ltr"],["/ph","en-PH","ltr"],["/in","en-IN","ltr"],
   ["/mn","mn","ltr"],["/go/threads","ru","ltr"],
  ];
  const html=await Promise.all(routes.map(([path,lang,dir])=>check(path,lang,dir)));

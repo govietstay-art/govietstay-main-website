@@ -3,5 +3,5 @@ import RootDocument, { rootMetadata } from "../../components/RootDocument";
 export const metadata = rootMetadata;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <RootDocument locale="es-ES">{children}</RootDocument>;
+  return <RootDocument locale="es">{children}</RootDocument>;
 }

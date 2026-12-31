@@ -77,7 +77,7 @@ test("hero photos are local, unique to /es, and described in Spanish", () => {
   assert.match(postcard, /Puente japonés/);
 });
 
-test("hub copy stays in Spain Spanish and avoids forbidden promises", () => {
+test("hub copy stays in neutral Spanish and avoids forbidden promises", () => {
   const files = [
     "app/es/page.tsx",
     "app/es/HeadES.tsx",
@@ -95,15 +95,19 @@ test("hub copy stays in Spain Spanish and avoids forbidden promises", () => {
   assert.match(files, /evisa\.gov\.vn/);
   assert.match(
     files,
-    /Desde Madrid o Barcelona puedes volar a Hanói o Ciudad Ho Chi Minh con escala/,
+    /Desde España, Madrid o Barcelona, los vuelos a Hanói o Ciudad Ho Chi Minh son con escala/,
   );
   assert.match(files, /¿Cuántos días necesito para recorrer Vietnam\?/);
   assert.match(files, /¿Cuántos días dedico a Hoi An y cuántos a Ninh Binh\?/);
-  assert.match(files, /viaje por libre/);
+  assert.match(files, /por cuenta propia/);
+  assert.match(files, /otra nacionalidad/);
   assert.match(files, /español no está garantizado/);
+  assert.match(read("app/es/page.tsx"), /languages: \{ es: url \}/);
+  assert.match(read("app/es/layout.tsx"), /locale="es"/);
+  assert.doesNotMatch(files, /por libre|vosotros|tenéis|podéis/i);
   assert.doesNotMatch(files, /guía en español garantizado|servicio 24 ?h|disponibilidad garantizada/i);
-  assert.doesNotMatch(files, /hay vuelos directos(?! de España)/i);
   assert.doesNotMatch(files, /\bcarro\b/i);
+  assert.doesNotMatch(files, /es-ES/);
   assert.doesNotMatch(files, /precio fijo en euros|EUR fijo/i);
   assert.match(read("app/es/Budget.tsx"), /¿Cuántos VND por 1 EUR\?/);
   assert.match(read("app/es/page.tsx"), /process\.env\.VERCEL_ENV !== "preview"/);

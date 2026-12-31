@@ -47,7 +47,7 @@ export default function Services() {
   return (
     <section className="w sec" id="services">
       <p className="ey">Por tu cuenta</p>
-      <h2>Entradas y coche privado con conductor</h2>
+      <h2>Entradas y vehículo privado con conductor</h2>
       <p>
         Las entradas se cuentan por persona y los trayectos por vehículo. Un
         traslado solo vehículo no incluye guía, entradas, comidas ni barca.

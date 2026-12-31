@@ -14,7 +14,7 @@ export default function Budget() {
     Number.isInteger(+count) &&
     +count > 0;
   const eur = (n: number) =>
-    n.toLocaleString("es-ES", {
+    n.toLocaleString("es", {
       style: "currency",
       currency: "EUR",
       minimumFractionDigits: 2,
@@ -22,11 +22,12 @@ export default function Budget() {
     });
   return (
     <section id="budget" className={styles.budget}>
-      <h2>¿Cuánto sería en euros?</h2>
+      <h2>Referencia en euros para viajeros desde España</h2>
       <p>
-        Los precios de GoVietStay se publican en dongs (VND). Esta calculadora
-        solo sirve de referencia: introduce el tipo de cambio de tu banco. El
-        euro no es un precio fijo.
+        Los precios exactos están en dongs (VND). Esta calculadora solo
+        convierte a euros como cifra indicativa para España: introduce el tipo
+        de cambio de tu banco. No muestra otras monedas. El euro no es un
+        precio fijo ni se aplica por defecto a otros países.
       </p>
       <div>
         <label>
