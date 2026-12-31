@@ -36,6 +36,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Cum adaptez o excursie pentru bunici și copii?",
+        "Spune-ne cât puteți merge pe jos, dacă preferați să evitați treptele și la ce oră vreți să ajungeți înapoi. Puteți cere o singură oprire principală și o pauză de prânz. Verifică dacă programul este flexibil sau plecarea se face cu un grup la oră fixă.",
+      ],
+      [
         "Ce înseamnă o excursie privată?",
         "Cere în scris ca programul să fie doar pentru grupul tău. O mașină privată nu îți rezervă automat o barcă separată sau un ghid. La excursiile de grup pot veni și alți turiști.",
       ],
@@ -52,7 +56,7 @@ export const guides: Guide[] = [
   {
     slug: "circuit-vietnam",
     name: "Circuit",
-    title: "Circuit în Vietnam de 10 sau 14 zile",
+    title: "Circuit în Vietnam de 10, 14 sau 21 de zile",
     intro:
       "În zece zile poți combina Hanoi și coasta centrală fără o mutare zilnică. În două săptămâni adaugă sudul doar dacă zborul de întoarcere se potrivește cu traseul.",
     slides: [27, 3, 9, 19, 8, 5],
@@ -75,6 +79,14 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Ce adaug dacă am trei săptămâni?",
+        "La cele 13 nopți ale traseului de două săptămâni adaugă 4 pe Phu Quoc la început, după sosirea în sud, 2 la Sa Pa înainte de ultima oprire în Hanoi și o noapte de rezervă în orașul de plecare. Verifică legăturile interne înainte să plătești hotelurile.",
+      ],
+      [
+        "Cum împart nopțile dacă sosesc în Ho Chi Minh și plec din Hanoi?",
+        "Pentru 10 zile la destinație, ai de obicei 9 nopți. Încearcă 3 în Ho Chi Minh, 3 în Hoi An și 3 în Hanoi. Aș lăsa Phu Quoc și Sa Pa pentru altă dată. La 14 zile adaugă două nopți în Hue și două la Ninh Binh, înainte de Hanoi. Scade separat nopțile petrecute în avion.",
+      ],
       [
         "Există zbor direct din București spre Hanoi?",
         "Ruta anunțată de LOT pentru 31 martie 2027 este Varșovia–Hanoi. Din România presupune legătură la Varșovia. Verifică operarea pe data aleasă, timpul de escală și dacă bagajul ajunge direct la destinație.",
@@ -152,6 +164,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Cum schimb planul dacă se anunță furtună în Hoi An?",
+        "Verifică întâi cu hotelul dacă drumul este deschis. Dacă sunt avertizări sau străzi inundate, amână deplasarea și evită barca. Cere separat șoferului, organizatorului și emitentului biletelor opțiunile de reprogramare și costurile. Confirmarea uneia dintre schimbări nu le acoperă automat pe celelalte.",
+      ],
+      [
         "Merită să merg la Ba Na Hills când este ceață?",
         "Podul poate fi acoperit de nori. Verifică vremea de pe munte și condițiile de schimbare a datei înainte să cumperi un bilet fix.",
       ],
@@ -212,7 +228,7 @@ export const guides: Guide[] = [
     cards: [
       [
         "Sosire în oraș",
-        "Copiezi codul de aeroport de pe bilet. SGN înseamnă Tan Son Nhat. Folosește Long Thanh în plan doar dacă operatorul aerian confirmă acel aeroport pentru zborul tău. Evită să programezi o plecare fixă imediat după aterizare.",
+        "Copiază codul de aeroport de pe bilet. SGN înseamnă Tan Son Nhat. Folosește Long Thanh în plan doar dacă operatorul aerian confirmă acel aeroport pentru zborul tău. Evită să programezi o plecare fixă imediat după aterizare.",
         "transfer-si-bilete",
       ],
       [
@@ -227,6 +243,10 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Pot combina orașul cu Da Lat în două zile?",
+        "Drumul până în zona montană ar ocupa o parte mare din timpul disponibil. Pentru două zile aș păstra orașul și o ieșire mai aproape. Dacă alegi Da Lat, tratează-l ca pe o etapă separată și verifică transportul înainte de rezervare.",
+      ],
       [
         "Pot face o excursie din portul Phu My sau Phuoc An?",
         "Trimite numele navei, terminalul, ora debarcării și ora limită de revenire. Verifică accesul mașinii în port și păstrează o marjă pentru trafic. Confirmăm traseul după aceste detalii.",
@@ -263,6 +283,14 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Bilet simplu sau excursie la Ba Na Hills?",
+        "În lista de bilete, alege tariful pentru vizitatori internaționali dacă nu ești rezident local. Verifică dacă varianta include doar telecabina, un bufet sau un voucher de masă. Adaugă drumul dus-întors și compară cu excursia ghidată. Unele atracții din parc se plătesc separat.",
+      ],
+      [
+        "Aterizez dimineața după un zbor de noapte. Unde îl găsesc pe șofer?",
+        "Cere înainte de îmbarcare terminalul, ieșirea, numele de pe pancartă și telefonul de contact. Verifică limba în care poți vorbi cu șoferul. Dacă eSIM-ul nu s-a activat, folosește informațiile salvate offline. Întreabă hotelul dacă poți lăsa bagajele până la check-in și evită biletele cu oră fixă în prima dimineață.",
+      ],
       [
         "Grab, autobuz sau mașină privată?",
         "Pentru o cursă scurtă verifică prețul în aplicație. Cu bagaje puține poți compara și autobuzul. Pentru mai multe opriri sau preluare la o oră fixă cere prețul întregii mașini, inclusiv așteptarea.",
