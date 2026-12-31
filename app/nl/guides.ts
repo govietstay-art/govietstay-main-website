@@ -36,6 +36,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Hoe herken ik een echte betaalvraag?",
+        "Vergelijk de afzender met onze officiële kanalen. Controleer het bedrag, de naam van de ontvanger en het boekingsnummer. Deel nooit een pincode of eenmalige bankcode via chat. Kijk bij je bank of je pas buiten Europa werkt.",
+      ],
+      [
         "Is een privéauto ook een privétour?",
         "Nee. Bij privévervoer deel je de auto alleen met je eigen gezelschap. Een gids, eigen boot of exclusieve excursie is pas inbegrepen als dat op je offerte staat.",
       ],
@@ -75,6 +79,10 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Welke bestemming laat ik met kinderen als eerste weg?",
+        "Schrap de stop die een extra reisdag kost. Voor twee weken met strand zou ik vanuit Hanoi voor Ninh Binh kiezen en Sa Pa bewaren voor een langere reis. Houd na een nachtvlucht de eerste middag vrij.",
+      ],
       [
         "Vliegt er een rechtstreekse vlucht van Amsterdam naar Hanoi?",
         "Vietnam Airlines heeft een rechtstreekse verbinding geopend. Controleer op je reisdatum of je vlucht zonder tussenstop gaat. Reken een doorreis naar Da Nang apart mee.",
@@ -152,6 +160,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Hoe combineer ik kleding laten maken en eten in Hoi An?",
+        "Plan de eerste afspraak vroeg in je verblijf en leg de pasbeurt en ophaaltijd vast. Spreek bij een kookles vooraf af welke ingrediënten je vermijdt. Vraag bij een allergie expliciet naar vissaus, pinda’s en gedeelde pannen.",
+      ],
+      [
         "Is één avond in Hoi An genoeg?",
         "Voor een wandeling en diner wel. Wil je ook koken of naar de Chameilanden, reserveer dan een extra dag. Een zeetocht kan bij onrustig weer veranderen.",
       ],
@@ -224,6 +236,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Hoe kies ik een uitstap met dieren?",
+        "Vraag naar afstand tot de dieren, verblijfsruimte en de mogelijkheid om zonder aanraken of voeren te kijken. Laat zeesterren in het water liggen. Kies bij twijfel een strandwandeling.",
+      ],
+      [
         "Phu Quoc of Da Nang in juli?",
         "Da Nang geeft doorgaans meer kans op strandweer. Op Phu Quoc valt juli in de regentijd. Kies daar een hotel waar je ook op een natte dag prettig zit.",
       ],
@@ -260,6 +276,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Met de nachttrein of over de weg naar Sa Pa?",
+        "De trein brengt je naar Lao Cai. Reken de rit van het station naar Sa Pa apart mee. Controleer het aantal bedden per coupé en de aankomsttijd. Met een auto kun je een hoteladres afspreken en rustpauzes inplannen.",
+      ],
+      [
         "Kan ik vanaf Noi Bai meteen door naar de cruise?",
         "De boot heeft een vaste inscheeptijd. Houd rekening met paspoortcontrole, bagage en de rit naar de haven. Een overnachting vooraf geeft meer ruimte.",
       ],
@@ -272,9 +292,9 @@ export const guides: Guide[] = [
   {
     slug: "zuid-vietnam",
     name: "Zuid-Vietnam",
-    title: "Ho Chi Minhstad, Ho Tram en Mui Ne",
+    title: "Van Ho Chi Minhstad naar de Mekongdelta of de kust",
     intro:
-      "Kies Ho Tram voor rustige dagen aan zee en Mui Ne voor duinen en kust. Vanaf een cruiseschip bepaal je eerst de beschikbare tijd aan land en daarna pas de bestemming.",
+      "Heb je twee volle dagen in Ho Chi Minhstad? Houd er één vrij voor de stad en kies voor de andere een uitstap naar de Mekongdelta. Voor strand zijn een paar extra nachten prettiger.",
     slides: [5, 21],
     target: "services",
     cards: [
@@ -295,6 +315,10 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Hoe kies ik een dag in de Mekongdelta?",
+        "Kijk naar de vertrekplaats van de boot en hoeveel tijd je op het water doorbrengt. Voor een dag vanuit de stad kun je naar Ben Tre kijken. Voor een vroege drijvende markt bij Can Tho is een overnachting ter plaatse praktischer. Vraag apart naar de haalbaarheid en een prijs.",
+      ],
       [
         "Gelden de prijzen uit Da Nang ook in het zuiden?",
         "Nee. Vraag een aparte offerte met route, bagage, tol, eventuele haventoegang en wachttijd. Het overzicht voor Chan May geldt niet voor Phu My.",
@@ -332,6 +356,10 @@ export const guides: Guide[] = [
     ],
     faq: [
       [
+        "Grab, bus, trein of privéauto?",
+        "Vergelijk voor een korte stadsrit de actuele appprijs van Grab. Voor een vaste route met weinig bagage kan de bus voordelig zijn. Tel bij de trein vervoer van en naar het station mee. Vraag bij meerdere stops, veel koffers of een kinderzitje een totaalprijs voor een auto met chauffeur.",
+      ],
+      [
         "Hoe vergelijk ik de kosten met een excursie?",
         "Tel één retourrit, alle entrees en eventuele maaltijden op. Deel pas daarna door het aantal reizigers. Vergelijk met een excursie met dezelfde stops en controleer de gidstaal.",
       ],
@@ -367,6 +395,10 @@ export const guides: Guide[] = [
       ],
     ],
     faq: [
+      [
+        "Wat als een storm of overstroming mijn route verandert?",
+        "Volg de lokale waarschuwingen en ga niet door overstroomde straten. Neem eerst contact op met de vervoerder en daarna met je hotel en excursieaanbieder. Vraag per losse boeking om schriftelijke bevestiging van een alternatief, eventuele kosten en de terugbetalingsvoorwaarden.",
+      ],
       [
         "Kun je in het najaar naar Hoi An?",
         "Ja, maar zware regen en hoogwater kunnen de oude stad en de wegen treffen. Volg lokale waarschuwingen en houd de planning flexibel. Boek geen boottocht zonder de weersvoorwaarden te kennen.",

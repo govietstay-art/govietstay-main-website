@@ -263,3 +263,14 @@
 .market.market {
   overflow-wrap: anywhere;
 }
+.market.market.market :global(.postcard) figcaption {
+  padding: 10px 4px;
+  overflow-wrap: normal;
+}
+@media (max-width: 480px) {
+  .market.market.market :global(.postcard) figcaption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    text-align: left;
+  }
+}

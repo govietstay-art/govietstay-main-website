@@ -61,7 +61,13 @@ export default function GuidePage({ g }: { g: Guide }) {
       />
       <header className="w top">
         <a href="/nl" className="brand">
-          <img src="/b/img/logo.webp" width="44" height="44" alt="" />
+          <img
+            loading="lazy"
+            src="/b/img/logo.webp"
+            width="44"
+            height="44"
+            alt=""
+          />
           <span>
             GoVietStay<small>Nederlandse reisgids</small>
           </span>
