@@ -390,7 +390,7 @@ export const guides: Guide[] = [
       ],
       [
         "Zomer 2027 · Vlaanderen",
-        "De Vlaamse zomervakantie loopt van 1 juli t/m 31 augustus. Plan buitenactiviteiten in het noorden met een uitwijkdag voor zware buien. Check de eigen schoolkalender voor je vluchten vastlegt.",
+        "Gebruik voor Vlaanderen de Vlaamse schoolkalender, niet de Nederlandse regio-indeling. Plan buitenactiviteiten in het noorden met een uitwijkdag voor zware buien. Check de eigen schoolkalender voor je vluchten vastlegt.",
         "noord-vietnam",
       ],
     ],

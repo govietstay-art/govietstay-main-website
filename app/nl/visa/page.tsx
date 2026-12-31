@@ -26,15 +26,39 @@ export default function Page() {
             Controleer de voorwaarden voor iedere reiziger afzonderlijk.
           </p>
           <p className="mt-3">
-            Vraag uw luchtvaartmaatschappij of u voor uw aankomst een{" "}
+            Volgens het{" "}
+            <a
+              className="underline"
+              href="https://www.nederlandwereldwijd.nl/reisadvies/vietnam"
+            >
+              Nederlandse reisadvies
+            </a>{" "}
+            moet u ook bij visumvrij reizen het{" "}
             <a
               className="underline"
               href="https://prearrival.immigration.gov.vn/"
             >
-              digitaal aankomstformulier
+              digitale aankomstformulier
             </a>{" "}
-            moet invullen. Dit staat los van de visumplicht. Volg de instructies
-            van de Vietnamese immigratiedienst en bewaar uw bevestiging.
+            invullen als u Vietnam binnenkomt via Ho Chi Minhstad (SGN), Hanoi
+            (HAN), Da Nang (DAD) of Phu Quoc (PQC). Het{" "}
+            <a
+              className="underline"
+              href="https://diplomatie.belgium.be/nl/landen/vietnam/reizen-naar-vietnam-reisadvies/laatste-update-vietnam"
+            >
+              Belgische reisadvies
+            </a>{" "}
+            vraagt dit vanaf drie dagen vóór de reis te doen. Controleer voor
+            vertrek bij uw luchtvaartmaatschappij welke regels gelden voor uw
+            route en bewaar de bevestiging.
+          </p>
+          <p className="mt-3">
+            <a
+              className="underline"
+              href="https://vanban.chinhphu.vn/?classid=2&amp;docid=214878&amp;pageid=27160"
+            >
+              Vietnamees besluit 229/NQ-CP over visumvrij reizen
+            </a>
           </p>
         </div>
         <img
