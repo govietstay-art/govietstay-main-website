@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills y el Puente Dorado",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Salida del hotel hacia Ba Na",
+      "09:00 – 09:30 / 12:30 – 13:00: Subida en teleférico",
+      "09:30 – 11:30 / 13:00 – 16:30: Puente Dorado, jardines franceses y pagoda Linh Ung",
+      "11:30 – 13:00: Almuerzo buffet en la montaña para el turno de mañana",
+      "13:00 – 15:30: Tiempo libre en el Pueblo Francés y Fantasy Park",
+      "15:30 – 16:00 / 17:30 – 18:00: Bajada en teleférico",
+      "16:00 – 17:00 / 18:00 – 19:00: Regreso al hotel"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hội An al anochecer",
+    "steps": [
+      "14:00 – 15:00: Traslado al casco antiguo",
+      "15:00 – 17:30: Paseo por las calles UNESCO al atardecer",
+      "17:30 – 18:00: Barca de madera en el río Hoai",
+      "18:00 – 18:30: Suelta de farolillos en el agua",
+      "18:30 – 19:30: Cena en un restaurante local"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Montañas de Mármol y el espectáculo Hội An Memories",
+    "steps": [
+      "13:00 – 13:30: Salida desde Đà Nẵng",
+      "13:30 – 15:30: Montañas de Mármol y el pueblo de canteros",
+      "15:30 – 17:30: Paseo por el casco antiguo de Hội An",
+      "17:30 – 18:30: Paseo por el Hoai y farolillos",
+      "18:30 – 19:30: Cena con menú cerrado o buffet",
+      "19:30 – 21:00: Espectáculo al aire libre Hội An Memories",
+      "21:00 – 22:00: Regreso a Đà Nẵng"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Huế imperial",
+    "steps": [
+      "07:30 – 08:00: Desde Đà Nẵng por el túnel o el puerto de Hải Vân",
+      "09:00 – 09:15: Parada junto a la bahía de Lăng Cô",
+      "10:30 – 12:00: Puerta Ngọ Môn, palacio Thái Hòa y ruinas de la Ciudad Prohibida",
+      "12:15 – 13:15: Almuerzo con cocina de Huế",
+      "13:30 – 14:30: Tumba de Tự Đức",
+      "14:45 – 15:45: Arquitectura de Oriente y Occidente en la tumba de Khải Định",
+      "16:00 – 16:45: Pagoda Thiên Mụ junto al Río de los Perfumes",
+      "16:45 – 18:30: Regreso a Đà Nẵng"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Huế en tren",
+    "steps": [
+      "07:30 – 08:00: Traslado a la estación de Đà Nẵng",
+      "08:00 – 10:30: Vistas de la bahía de Lăng Cô y el puerto de Hải Vân",
+      "10:30 – 12:30: Recogida en la estación de Huế y traslado a la Ciudad Imperial",
+      "12:30 – 14:00: Almuerzo regional",
+      "14:00 – 16:00: Tumba de Khải Định y pagoda Thiên Mụ",
+      "16:00 – 18:30: Regreso por carretera a Đà Nẵng"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Montañas de Mármol y la península de Sơn Trà",
+    "steps": [
+      "08:00 – 09:00: Salida hacia las Montañas de Mármol",
+      "09:00 – 11:30: Cuevas y pagodas Tam Thai y Linh Ung",
+      "11:30 – 12:30: Pueblo de canteros",
+      "12:30 – 13:00: Almuerzo en casa de una familia local, solo en el turno de mañana",
+      "13:00 – 13:30: Traslado a la península de Sơn Trà",
+      "13:30 – 14:00: Vistas al mar desde la pagoda Linh Ung",
+      "El turno corto de tarde, de 14:00 a 18:30, no incluye cena"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Barca de cesta y clase de cocina en Hội An",
+    "steps": [
+      "08:00 / 14:00: Recogida en el hotel del centro de Hội An",
+      "09:00 / 14:30: Compra en el mercado",
+      "10:00 / 15:30: Barca de cesta en Cẩm Thanh y observación de pescadores",
+      "11:00 / 16:30: Preparación, entre otros, de ensalada de papaya verde, pescado en cazuela de barro, rollitos, espinaca de agua y crepes vietnamitas",
+      "12:15 / 17:45: Almuerzo o cena con los platos preparados",
+      "13:00 / 19:00: Fin de la actividad y regreso"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Esnórquel en las islas Cham",
+    "steps": [
+      "07:30 – 08:30: Del hotel al embarcadero de Cửa Đại",
+      "09:15: Lancha rápida hacia las islas Cham",
+      "09:40 – 10:30: Pueblo pesquero, museo del mar, pagoda Hải Tạng y reserva marina",
+      "10:30 – 12:00: Esnórquel junto al arrecife",
+      "12:00 – 14:00: Almuerzo de marisco, descanso o baño en la playa Bãi Ông",
+      "14:30 – 15:30: Regreso a tierra y al hotel"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Rafting en Hoa Phu Thanh",
+    "steps": [
+      "08:00: Del hotel en Đà Nẵng al punto de embarque",
+      "10:00: Descenso con instructor y equipo de protección",
+      "12:00: Almuerzo y tiempo libre",
+      "Por la tarde, fotos; tirolina o pesca con suplemento",
+      "17:30: Regreso al hotel"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Puerto de Hải Vân en moto",
+    "steps": [
+      "08:30 – 09:30: Acuerdo de ir con conductor o de conducir uno mismo si se cumplen los requisitos locales",
+      "09:30 – 12:00: Carretera costera hasta el puerto de Hải Vân, con paradas para fotos",
+      "12:00 – 14:00: Almuerzo de marisco en el pueblo de Lăng Cô",
+      "14:00 – 16:30: Regreso al hotel por el centro"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Sabores de Đà Nẵng y crucero por el río Han",
+    "steps": [
+      "15:30 – 16:00: Recogida en el hotel",
+      "16:00 – 19:00: Degustación de al menos seis platos locales en locales pequeños",
+      "19:00 – 20:00: Luces de la ciudad desde una barca en el Han",
+      "20:00 – 21:15: De viernes a domingo, espectáculo del Puente del Dragón según el horario; el resto de noches, panorama urbano",
+      "21:15 – 21:30: Regreso al hotel"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Cena al atardecer en el Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Del hotel al embarcadero",
+      "18:00 – 19:00: Embarque en el Aphrodite S16, bebida y atardecer",
+      "19:00 – 21:00: Cena con música en directo",
+      "21:00 – 21:30: Regreso al puerto y al hotel"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Día privado en Đà Nẵng",
+    "steps": [
+      "Cuéntanos qué te interesa",
+      "Acordamos la ruta y el ritmo",
+      "Elige paradas de comida, café, cultura, playa, spa o miradores",
+      "Recorre la ciudad con el apoyo del equipo local",
+      "Si hace falta, comenta los cambios con el equipo"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Quads por el campo y barbacoa",
+    "steps": [
+      "07:00 / 11:30: Unos 75 minutos desde Đà Nẵng hasta la finca en Duy Xuyên",
+      "08:30 / 13:00: Instrucciones, prueba de conducción y firma de la declaración de responsabilidad",
+      "09:00 – 11:00 / 13:30 – 15:30: Unas 1,5–2 horas por aldeas, arrozales y bosque",
+      "11:00 / 15:30: Barbacoa con productos locales; confirma antes la opción vegetariana",
+      "11:30 / 16:00: Salida hacia Đà Nẵng",
+      "12:45 / 17:15: Llegada al hotel"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Aguas termales de Núi Thần Tài",
+    "steps": [
+      "08:30 – 09:30: Salida hacia Núi Thần Tài",
+      "09:30 – 12:00: Fuentes termales y piscinas de hidromasaje",
+      "12:00 – 13:30: Almuerzo buffet en el complejo",
+      "13:30 – 15:30: Toboganes y piscina de olas",
+      "15:30 – 16:30: Reencuentro y regreso al punto de recogida"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Pesca y esnórquel",
+    "steps": [
+      "Del hotel, en la zona acordada, al puerto de An Thới",
+      "Unos 30 minutos de pesca tradicional con la tripulación",
+      "Esnórquel junto a Xuong o Gam Ghi",
+      "Almuerzo a bordo",
+      "Baño, paseo o descanso en May Rut Trong",
+      "Regreso al hotel hacia las 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Tres islas en barco",
+    "steps": [
+      "Salida hacia el puerto de An Thới",
+      "Esnórquel junto a Xuong o Buom",
+      "Arrecife de coral de Gam Ghi",
+      "Almuerzo a bordo",
+      "Baño, fotos y descanso en May Rut Trong",
+      "Regreso al hotel hacia las 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Tres islas y teleférico a Hon Thom",
+    "steps": [
+      "Salida hacia An Thới",
+      "Esnórquel junto a Xuong u otro arrecife, según las condiciones",
+      "Baño y descanso en May Rut Trong",
+      "Parque acuático de Hon Thom",
+      "Vistas del teleférico sobre las islas del sur",
+      "Regreso al hotel hacia las 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Atardecer y pesca nocturna de calamar",
+    "steps": [
+      "Puerto de Dương Đông o embarcadero de temporada",
+      "Atardecer en el mar si el tiempo lo permite",
+      "Pesca nocturna de calamar",
+      "Si las condiciones lo permiten, la tripulación puede ayudar a preparar la captura",
+      "Cena ligera a bordo en el regreso",
+      "Regreso al hotel hacia las 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Lancha rápida a las islas del sur",
+    "steps": [
+      "Salida hacia el puerto de An Thới",
+      "Lancha rápida a las islas del sur",
+      "Esnórquel junto a Xuong o Buom",
+      "Observación de corales en Gam Ghi",
+      "Almuerzo, baño y fotos en May Rut Trong",
+      "Paseo por el fondo marino con suplemento, si está disponible",
+      "Regreso al hotel hacia las 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Lancha rápida y teleférico",
+    "steps": [
+      "Salida hacia el puerto de An Thới",
+      "Lancha a Xuong o Buom y esnórquel",
+      "Esnórquel junto a Gam Ghi",
+      "Almuerzo y descanso en May Rut Trong",
+      "Parque acuático de Hon Thom",
+      "Unos 15 minutos de teleférico con vistas a las islas y al pueblo pesquero, sin contar la espera",
+      "Regreso al hotel hacia las 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Barbacoa en la isla al atardecer",
+    "steps": [
+      "Salida por la tarde hacia las islas de An Thới",
+      "Esnórquel junto a Xuong o el arrecife adecuado",
+      "Baño y fotos en May Rut Trong",
+      "Descanso en la playa hasta el atardecer",
+      "Barbacoa de marisco en la isla",
+      "Regreso tras el atardecer, hacia las 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Lancha rápida en grupo reducido",
+    "steps": [
+      "Salida hacia el puerto de An Thới",
+      "Embarque en lancha en un grupo de hasta 15 personas",
+      "Esnórquel junto a Xuong",
+      "Corales junto a Buom",
+      "Esnórquel en los bajíos de Gam Ghi",
+      "Bebida de bienvenida, almuerzo, baño y fotos en May Rut Trong; kayak o paddle surf si hay disponibilidad",
+      "Regreso al hotel hacia las 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Vida isleña y pesca",
+    "steps": [
+      "08:45–09:00 · Recogida y salida hacia las 09:00",
+      "09:30 · Lancha desde An Thới",
+      "10:00 · Aprender a pescar con sedal junto a la tripulación",
+      "11:00 · Esnórquel en el arrecife",
+      "12:30 · Descanso en la isla hasta el almuerzo",
+      "13:00 · Barbacoa acordada y cerveza incluida",
+      "15:30 · Baño, esnórquel, paseo o tomar el sol",
+      "16:00 · Regreso al puerto; llegada al hotel hacia las 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Noche en tienda en la isla",
+    "steps": [
+      "Primer día, salida hacia el puerto de An Thới",
+      "Esnórquel junto a Xuong o Buom",
+      "Esnórquel junto a Gam Ghi",
+      "Almuerzo a bordo",
+      "Montaje del campamento en May Rut Trong y actividades extra",
+      "Barbacoa al atardecer, hoguera y noche en tienda propia",
+      "Segundo día, tiempo libre tras el desayuno",
+      "Almuerzo en un restaurante de la isla hacia las 12:00–13:00",
+      "Embarque hacia las 15:00; regreso al hotel hacia las 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Sur de Phú Quốc y Sunset Town",
+    "steps": [
+      "Cría y trabajo de las perlas",
+      "Bodega de vino sim; pregunta la composición antes de catar",
+      "Plantación de pimienta",
+      "Elaboración tradicional de salsa de pescado",
+      "Vistas de montaña y mar desde la pagoda Ho Quoc",
+      "Almuerzo y baño en la playa Sao",
+      "Antigua prisión de Phú Quốc",
+      "Paseo por Sunset Town, torre del reloj y vista lejana del Kiss Bridge",
+      "Regreso al hotel hacia las 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Norte de Phú Quốc y pueblos pesqueros",
+    "steps": [
+      "Kayak en el río Cửa Cạn",
+      "Cata de miel en un colmenar",
+      "Paseo por el bosque",
+      "Almuerzo en el pueblo de Rạch Vẹm",
+      "Paseo en barca al cabo Ham Rong y a la playa de las estrellas de mar, normalmente en estación seca de noviembre a abril",
+      "Baño si las condiciones lo permiten",
+      "Exposición de seda",
+      "Regreso al hotel hacia las 16:00, o final acordado antes en Grand World"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Costa sur y parque acuático",
+    "steps": [
+      "Granja de perlas",
+      "Vistas al mar desde la pagoda Ho Quoc",
+      "Antigua prisión",
+      "Descanso en la playa Sao",
+      "Facturación en la estación del teleférico de An Thới",
+      "Unos 15 minutos de teleférico, sin contar la espera",
+      "Atracciones del parque acuático",
+      "Regreso al hotel hacia las 16:30"
+    ]
+  }
+}
