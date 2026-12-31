@@ -30,7 +30,7 @@ export default function LocalizedVisa({lang,countryOptions}:{lang:VisaLang;count
  <header className="sticky top-0 z-40 border-b border-[#0b6b4f]/15 bg-white/95 shadow-sm backdrop-blur-xl">
    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-5 md:flex-nowrap md:gap-6 md:px-8">
      <Link prefetch={lang==="pl"?false:undefined} href="/" aria-label="GoVietStay home" className="order-1 flex shrink-0 items-center gap-2.5">
-       <img loading={lang==="pl"?"lazy":undefined} src="/ar-assets/logo.webp" alt="GoVietStay official logo" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full bg-white object-contain sm:h-14 sm:w-14" />
+       <img loading={lang==="pl"||lang==="nl"?"lazy":undefined} src="/ar-assets/logo.webp" alt="GoVietStay official logo" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full bg-white object-contain sm:h-14 sm:w-14" />
        <span className="flex flex-col">
          <span className="text-lg font-black tracking-tight text-[#0b6b4f] sm:text-xl">GoVietStay</span>
          <span className="hidden text-[11px] font-semibold text-[#06251b]/60 sm:block">Trusted Local Support</span>
