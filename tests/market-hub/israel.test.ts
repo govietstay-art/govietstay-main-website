@@ -100,6 +100,12 @@ test("hub copy stays in Hebrew and avoids forbidden promises", () => {
     .join("\n");
   assert.match(files, /evisa\.gov\.vn/);
   assert.match(files, /5 בינואר 2026|05 בינואר 2026|5 בינואר/);
+  assert.match(files, /לא מצאנו אישור עדכני לטיסה ישירה מתל אביב להו צ'י מין סיטי/);
+  assert.match(files, /13–28\.4|13 ל־28 באפריל/);
+  assert.match(files, /יולי–אוגוסט|יולי ואוגוסט/);
+  assert.match(files, /סוכות 2027/);
+  assert.doesNotMatch(files, /אין לטעון|אין לציין לוח טיסות/);
+  assert.doesNotMatch(read("lib/israelSeoEditorial.ts"), /אין לטעון|אין לציין לוח טיסות/);
   assert.match(files, /עברית אינה מובטחת|עברית אינה מובטחת/);
   assert.match(read("app/il/page.tsx"), /he-IL/);
   assert.match(read("app/il/layout.tsx"), /locale="he-IL"/);
