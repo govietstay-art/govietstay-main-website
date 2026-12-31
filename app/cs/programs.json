@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills a Zlatý most",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Odjezd z hotelu do Ba Na",
+      "09:00 – 09:30 / 12:30 – 13:00: Výjezd lanovkou",
+      "09:30 – 11:30 / 13:00 – 16:30: Zlatý most, francouzské zahrady a pagoda Linh Ung",
+      "11:30 – 13:00: Oběd na vrcholu formou bufetu pro ranní skupinu",
+      "13:00 – 15:30: Volno ve Francouzské vesnici a Fantasy Parku",
+      "15:30 – 16:00 / 17:30 – 18:00: Sjezd lanovkou",
+      "16:00 – 17:00 / 18:00 – 19:00: Návrat do hotelu"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Večerní Hoi An",
+    "steps": [
+      "14:00 – 15:00: Cesta do historického centra",
+      "15:00 – 17:30: Procházka uličkami zapsanými na seznamu UNESCO při západu slunce",
+      "17:30 – 18:00: Dřevěná loď na řece Hoai",
+      "18:00 – 18:30: Pouštění lampionů na vodu",
+      "18:30 – 19:30: Večeře v místní restauraci"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Mramorové hory a Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Odjezd z Da Nangu",
+      "13:30 – 15:30: Mramorové hory a kamenická vesnice",
+      "15:30 – 17:30: Procházka starým Hoi Anem",
+      "17:30 – 18:30: Plavba po Hoai s lampiony",
+      "18:30 – 19:30: Večeře formou menu nebo bufetu",
+      "19:30 – 21:00: Venkovní představení Hoi An Memories",
+      "21:00 – 22:00: Návrat do Da Nangu"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Císařské Hue",
+    "steps": [
+      "07:30 – 08:00: Z Da Nangu tunelem Hai Van nebo přes průsmyk",
+      "09:00 – 09:15: Zastávka u zátoky Lang Co",
+      "10:30 – 12:00: Brána Ngo Mon, palác Thai Hoa a pozůstatky Zakázaného města",
+      "12:15 – 13:15: Oběd se specialitami z Hue",
+      "13:30 – 14:30: Hrobka Tu Duc",
+      "14:45 – 15:45: Východní a západní architektura hrobky Khai Dinh",
+      "16:00 – 16:45: Pagoda Thien Mu u Voňavé řeky",
+      "16:45 – 18:30: Návrat do Da Nangu"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Vlakem do Hue",
+    "steps": [
+      "07:30 – 08:00: Odvoz na nádraží v Da Nangu",
+      "08:00 – 10:30: Výhledy na zátoku Lang Co a průsmyk Hai Van",
+      "10:30 – 12:30: Vyzvednutí na nádraží v Hue a cesta do Císařského města",
+      "12:30 – 14:00: Místní oběd",
+      "14:00 – 16:00: Hrobka Khai Dinh a pagoda Thien Mu",
+      "16:00 – 18:30: Po silnici zpět do Da Nangu"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Mramorové hory a poloostrov Son Tra",
+    "steps": [
+      "08:00 – 09:00: Odjezd do Mramorových hor",
+      "09:00 – 11:30: Jeskyně a pagody Tam Thai a Linh Ung",
+      "11:30 – 12:30: Kamenická vesnice",
+      "12:30 – 13:00: Ranní skupina obědvá u místní rodiny na úpatí hor",
+      "13:00 – 13:30: Přejezd na poloostrov Son Tra",
+      "13:30 – 14:00: Výhled na moře od pagody Linh Ung",
+      "Kratší odpolední varianta 14:00–18:30 je bez večeře"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Bambusové čluny a kurz vietnamské kuchyně",
+    "steps": [
+      "08:00 / 14:00: Vyzvednutí v hotelu v centru Hoi Anu",
+      "09:00 / 14:30: Nákup na trhu",
+      "10:00 / 15:30: Plavba v kulatém člunu a pozorování rybářů v Cam Thanh",
+      "11:00 / 16:30: Příprava salátu ze zelené papáji, ryby v hliněném hrnci, závitků, vodního špenátu a vietnamských palačinek",
+      "12:15 / 17:45: Společný oběd nebo večeře z připravených jídel",
+      "13:00 / 19:00: Zakončení kurzu a návrat"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Šnorchlování u ostrovů Cham",
+    "steps": [
+      "07:30 – 08:30: Z hotelu do přístavu Cua Dai",
+      "09:15: Rychlým člunem na ostrovy Cham",
+      "09:40 – 10:30: Rybářská vesnice, námořní muzeum, pagoda Hai Tang a mořská rezervace",
+      "10:30 – 12:00: Šnorchlování u útesu",
+      "12:00 – 14:00: Oběd z mořských plodů, odpočinek či koupání na pláži Bai Ong",
+      "14:30 – 15:30: Plavba na pevninu a návrat do hotelu"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Rafting v Hoa Phu Thanh",
+    "steps": [
+      "08:00: Odjezd z hotelu v Da Nangu k řece",
+      "10:00: Sjezd s instruktorem a ochranným vybavením",
+      "12:00: Oběd a volno",
+      "Odpolední focení, za příplatek zipline či rybaření",
+      "17:30: Návrat do hotelu"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Na motorce přes průsmyk Hai Van",
+    "steps": [
+      "08:30 – 09:30: Volba jízdy s řidičem nebo samostatně po splnění místních podmínek",
+      "09:30 – 12:00: Pobřežní silnicí do průsmyku se zastávkami na focení",
+      "12:00 – 14:00: Oběd z mořských plodů ve vesnici Lang Co",
+      "14:00 – 16:30: Návrat přes centrum do hotelu"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Chutě Da Nangu a plavba po řece Han",
+    "steps": [
+      "15:30 – 16:00: Vyzvednutí v hotelu",
+      "16:00 – 19:00: Ochutnávka nejméně šesti místních jídel v malých podnicích",
+      "19:00 – 20:00: Světla města z lodi na řece Han",
+      "20:00 – 21:15: Od pátku do neděle show na Dračím mostě podle programu, jindy večerní panorama",
+      "21:15 – 21:30: Návrat do hotelu"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Večeře při západu slunce na lodi Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Z hotelu do přístavu",
+      "18:00 – 19:00: Nalodění na Aphrodite S16, nápoj a západ slunce",
+      "19:00 – 21:00: Večeře s živou hudbou",
+      "21:00 – 21:30: Návrat do přístavu a hotelu"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Soukromý den v Da Nangu",
+    "steps": [
+      "Napište nám, co vás zajímá",
+      "Domluvíme trasu a tempo",
+      "Vyberte si zastávky na jídlo, kávu, kulturu, pláž, wellness či vyhlídky",
+      "Poznávejte město s místní podporou",
+      "Případné změny proberte s týmem"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Čtyřkolky v terénu a grilování",
+    "steps": [
+      "07:00 / 11:30: Asi 75 minut z Da Nangu na farmu v Duy Xuyen",
+      "08:30 / 13:00: Instruktáž, zkušební jízda a podpis prohlášení o odpovědnosti",
+      "09:00 – 11:00 / 13:30 – 15:30: Přibližně 1,5–2 hodiny jízdy přes vesnice, rýžová pole a les",
+      "11:00 / 15:30: Grilování z místních surovin, vegetariánskou variantu ověřte předem",
+      "11:30 / 16:00: Odjezd do Da Nangu",
+      "12:45 / 17:15: Příjezd do hotelu"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Termály Nui Than Tai",
+    "steps": [
+      "08:30 – 09:30: Odjezd do Nui Than Tai",
+      "09:30 – 12:00: Termální prameny a masážní bazény",
+      "12:00 – 13:30: Oběd v areálu formou bufetu",
+      "13:30 – 15:30: Tobogány a bazén s vlnami",
+      "15:30 – 16:30: Sraz a návrat na místo vyzvednutí"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Rybaření a šnorchlování",
+    "steps": [
+      "Z hotelu v dohodnuté oblasti do přístavu An Thoi",
+      "Asi 30 minut tradičního rybolovu s posádkou",
+      "Šnorchlování u Xuong nebo Gam Ghi",
+      "Oběd na lodi",
+      "Koupání, procházka či odpočinek na May Rut Trong",
+      "Návrat do hotelu kolem 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Lodí na tři ostrovy",
+    "steps": [
+      "Cesta do přístavu An Thoi",
+      "Šnorchlování u Xuong nebo Buom",
+      "Korálový útes Gam Ghi",
+      "Oběd na lodi",
+      "Koupání, focení a odpočinek na May Rut Trong",
+      "Návrat do hotelu kolem 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Tři ostrovy a lanovka na Hon Thom",
+    "steps": [
+      "Odjezd do An Thoi",
+      "Šnorchlování u Xuong či jiného útesu podle podmínek",
+      "Koupání a odpočinek na May Rut Trong",
+      "Aquapark Hon Thom",
+      "Výhled na jižní ostrovy z lanovky",
+      "Návrat do hotelu kolem 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Západ slunce a noční lov olihní",
+    "steps": [
+      "Přístav Duong Dong nebo sezónní přístaviště",
+      "Za dobrého počasí západ slunce na moři",
+      "Noční lov olihní",
+      "Dovolí-li to podmínky, posádka může pomoci připravit úlovek",
+      "Lehká večeře na palubě cestou zpět",
+      "Návrat do hotelu kolem 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Rychlým člunem na jižní ostrovy",
+    "steps": [
+      "Odjezd do přístavu An Thoi",
+      "Člunem na jih souostroví",
+      "Šnorchlování u Xuong nebo Buom",
+      "Pozorování korálů u Gam Ghi",
+      "Oběd, koupání a focení na May Rut Trong",
+      "Za příplatek procházka po mořském dně podle dostupnosti",
+      "Návrat do hotelu kolem 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Rychlý člun a lanovka",
+    "steps": [
+      "Cesta do přístavu An Thoi",
+      "Člunem na Xuong či Buom a šnorchlování",
+      "Šnorchlování u Gam Ghi",
+      "Oběd a odpočinek na May Rut Trong",
+      "Aquapark Hon Thom",
+      "Výhled na ostrovy a rybářskou vesnici z lanovky. Samotná jízda trvá přibližně 15 minut. Čekání není započítáno.",
+      "Návrat do hotelu kolem 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Grilování na ostrově při západu slunce",
+    "steps": [
+      "Odpolední odjezd na ostrovy An Thoi",
+      "Šnorchlování u Xuong či vhodného útesu",
+      "Koupání a focení na May Rut Trong",
+      "Odpočinek na pláži do západu slunce",
+      "Grilované mořské plody na ostrově",
+      "Návrat po západu slunce kolem 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Rychlým člunem v malé skupině",
+    "steps": [
+      "Odjezd do přístavu An Thoi",
+      "Nalodění ve skupině do 15 osob",
+      "Šnorchlování u Xuong",
+      "Korály u Buom",
+      "Šnorchlování na mělčině u Gam Ghi",
+      "Nápoj na uvítanou, oběd, koupání a focení na May Rut Trong, dle dostupnosti kajak či paddleboard",
+      "Návrat do hotelu kolem 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Život na ostrově a rybaření",
+    "steps": [
+      "08:45–09:00 · Vyzvednutí a odjezd kolem 9:00",
+      "09:30 · Člunem z An Thoi",
+      "10:00 · Lov na vlasec s posádkou",
+      "11:00 · Šnorchlování na útesu",
+      "12:30 · Odpočinek na ostrově do oběda",
+      "13:00 · Dohodnuté grilování a pivo zdarma",
+      "15:30 · Koupání, šnorchlování, procházka či opalování",
+      "16:00 · Návrat do přístavu a hotelu kolem 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Noc ve stanu na ostrově",
+    "steps": [
+      "První den cesta do přístavu An Thoi",
+      "Šnorchlování u Xuong či Buom",
+      "Šnorchlování u Gam Ghi",
+      "Oběd na lodi",
+      "Táboření na May Rut Trong a další aktivity",
+      "Grilování při západu slunce, táborák a noc ve vlastním stanu",
+      "Druhý den volno po snídani",
+      "Oběd v ostrovní restauraci kolem 12:00–13:00",
+      "Nalodění kolem 15:00 a návrat do hotelu kolem 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Jih Phu Quocu a Sunset Town",
+    "steps": [
+      "Chov a zpracování perel",
+      "Výroba vína sim, před ochutnávkou se zeptejte na složení",
+      "Pepřová plantáž",
+      "Tradiční výroba rybí omáčky",
+      "Výhled na hory a moře od pagody Ho Quoc",
+      "Oběd a koupání na pláži Sao",
+      "Historická věznice Phu Quoc",
+      "Procházka po Sunset Town, hodinová věž a výhled na Kiss Bridge z dálky",
+      "Návrat do hotelu kolem 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Sever Phu Quocu a rybářské vesnice",
+    "steps": [
+      "Kajaky na řece Cua Can",
+      "Ochutnávka medu u včelaře",
+      "Procházka lesem",
+      "Oběd ve vesnici Rach Vem",
+      "Plavba na mys Ham Rong a pláž s hvězdicemi obvykle v období sucha od listopadu do dubna",
+      "Koupání podle podmínek",
+      "Výstava hedvábí",
+      "Návrat do hotelu kolem 16:00 nebo předem domluvený konec v Grand World"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Jižní pobřeží a aquapark",
+    "steps": [
+      "Perlová farma",
+      "Výhled na moře od pagody Ho Quoc",
+      "Bývalá věznice",
+      "Odpočinek na pláži Sao",
+      "Odbavení u lanovky v An Thoi",
+      "Samotná jízda lanovkou trvá přibližně 15 minut. Čekání není započítáno.",
+      "Atrakce aquaparku",
+      "Návrat do hotelu kolem 16:30"
+    ]
+  }
+}
