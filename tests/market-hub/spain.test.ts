@@ -108,6 +108,7 @@ test("hub copy stays in Spain Spanish and avoids forbidden promises", () => {
   assert.match(read("app/es/Budget.tsx"), /¿Cuántos VND por 1 EUR\?/);
   assert.match(read("app/es/page.tsx"), /process\.env\.VERCEL_ENV !== "preview"/);
   assert.match(read("app/sitemap.ts"), /\/es/);
+  assert.match(read("components/RootDocument.tsx"), /href="\/es"/);
 });
 
 test("mock inquiry payload keeps catalog prices and source page", () => {

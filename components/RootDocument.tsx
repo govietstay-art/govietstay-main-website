@@ -314,6 +314,7 @@ export default function RootDocument({
             <a href="/il" hrefLang="he-IL" style={{ color: "#315c51" }}>עברית</a>
             <a href="/ar" hrefLang="ar" style={{ color: "#315c51" }}>العربية</a>
             <a href="/tr" hrefLang="tr-TR" style={{ color: "#315c51" }}>Türkçe</a>
+            <a href="/es" hrefLang="es-ES" style={{ color: "#315c51" }}>Español</a>
             <a href="/th" hrefLang="th-TH" style={{ color: "#315c51" }}>ไทย</a>
             <a href="/mn" hrefLang="mn" style={{ color: "#315c51" }}>Монгол</a>
             <a href="/ph" hrefLang="en-PH" style={{ color: "#315c51" }}>English (Philippines)</a>
