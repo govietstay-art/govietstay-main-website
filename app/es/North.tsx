@@ -60,7 +60,7 @@ const stepsEs: Record<string, string[]> = {
     "07:45–08:45: Recogida en el hotel del Barrio Antiguo. Si te alojas fuera, quedamos en la Ópera.",
     "Parada de unos 30 minutos en ruta, con comida y tiendas (por cuenta propia).",
     "12:00: Embarque en el puerto de Tuần Châu. Almuerzo a bordo.",
-    "Cueva Sung Sot: unos 200 escalones de subida y 40 a 45 minutos dentro.",
+    "Cueva Sung Sot: escalones de subida y 40 a 45 minutos dentro.",
     "Cueva Luon en kayak (incluido) o barca de bambú.",
     "Isla Ti Top: baño en la playa o subida al mirador.",
     "Fiesta del atardecer a bordo.",
