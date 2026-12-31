@@ -20,7 +20,7 @@ const cars: Choice[] = rows
       options: [4, 7, 16, 29].map((n) => {
         const value = row.split('data-l="' + n + ' seats">')[1]?.split("<")[0];
         return {
-          label: n + " місць",
+          label: n + (n === 4 ? " місця" : " місць"),
           english: n + " seats",
           amount:
             value && /^\d{1,3}(,\d{3})+$/.test(value)
