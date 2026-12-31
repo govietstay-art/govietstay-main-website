@@ -186,7 +186,7 @@ export default async function Page({
                 najdete i zimní zájezdy s charterovým letem z Prahy na Phu Quoc,
                 konkrétní termín si ale ověřte u cestovní kanceláře.
               </p>
-            )
+            )}
             <div className={m.days}>
               {plan.cards.map(([title, body, href, label]) => (
                 <article key={title}>
