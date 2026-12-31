@@ -180,6 +180,13 @@ export default async function Page({
           </nav>
           <section className="w sec" id="guides">
             <h2>{plan.heading}</h2>
+            {slug === "phu-quoc" && (
+              <p className={styles.note}>
+                V <a className="underline" href="https://www.prg.aero/zajezdy">nabídce Letiště Praha</a>{" "}
+                najdete i zimní zájezdy s charterovým letem z Prahy na Phu Quoc,
+                konkrétní termín si ale ověřte u cestovní kanceláře.
+              </p>
+            )
             <div className={m.days}>
               {plan.cards.map(([title, body, href, label]) => (
                 <article key={title}>
