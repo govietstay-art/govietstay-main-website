@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills en de Gouden Brug",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Ophalen bij je hotel",
+      "09:00 – 09:30 / 12:30 – 13:00: Met de kabelbaan omhoog",
+      "09:30 – 11:30 / 13:00 – 16:30: Gouden Brug, Le Jardin d’Amour en Linh Ung-pagode",
+      "11:30 – 13:00: Lunchbuffet bij de ochtendvariant",
+      "13:00 – 15:30: Frans dorp en Fantasy Park",
+      "15:30 – 16:00 / 17:30 – 18:00: Met de kabelbaan omlaag",
+      "16:00 – 17:00 / 18:00 – 19:00: Terug naar het hotel"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hoi An bij avond",
+    "steps": [
+      "14:00 – 15:00: Transfer naar Hoi An",
+      "15:00 – 17:30: Wandeling door de oude stad",
+      "17:30 – 18:00: Traditionele boottocht op de Hoai",
+      "18:00 – 18:30: Bloemenlampionnen te water laten",
+      "18:30 – 19:30: Lokaal diner"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Marmerbergen en Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Vertrek uit Da Nang",
+      "13:30 – 15:30: Grotten en pagodes in de Marmerbergen",
+      "15:30 – 17:30: Wandeling door het oude Hoi An",
+      "17:30 – 18:30: Varen en lampionnen te water laten",
+      "18:30 – 19:30: Diner met vast menu of buffet",
+      "19:30 – 21:00: Hoi An Memories bijwonen",
+      "21:00 – 22:00: Terug naar Da Nang"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Keizerlijk Hue",
+    "steps": [
+      "07:30 – 08:00: Vertrek uit Da Nang",
+      "09:00 – 09:15: Korte pauze bij Lang Co",
+      "10:30 – 12:00: Keizerlijke citadel",
+      "12:15 – 13:15: Lunch met streekgerechten",
+      "13:30 – 14:30: Graf van Tu Duc",
+      "14:45 – 15:45: Graf van Khai Dinh",
+      "16:00 – 16:45: Thien Mu-pagode",
+      "16:45 – 18:30: Terug naar Da Nang"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Met de kusttrein naar Hue",
+    "steps": [
+      "07:30 – 08:00: Naar het station",
+      "08:00 – 10:30: Treinrit langs de Hai Vanpas",
+      "10:30 – 12:30: Vanaf het station naar de citadel",
+      "12:30 – 14:00: Lunch in Hue",
+      "14:00 – 16:00: Graf van Khai Dinh en Thien Mu-pagode",
+      "16:00 – 18:30: Terug naar Da Nang"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Marmerbergen en Son Tra",
+    "steps": [
+      "08:00 – 09:00: Ophalen en vertrek",
+      "09:00 – 11:30: Grotten en pagodes",
+      "11:30 – 12:30: Steenhouwers van Non Nuoc",
+      "12:30 – 13:00: Lokale lunch",
+      "13:00 – 13:30: Naar Son Tra",
+      "13:30 – 14:00: Linh Ung-pagode",
+      "De kortere middagvariant duurt van 14.00 tot 18.30 uur, zonder diner"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Mandboot en kookles in Cam Thanh",
+    "steps": [
+      "08:00 / 14:00: Ophalen bij het hotel",
+      "09:00 / 14:30: Boodschappen op de markt",
+      "10:00 / 15:30: Met een mandboot door het palmbos",
+      "11:00 / 16:30: Samen koken",
+      "12:15 / 17:45: Je eigen gerechten proeven",
+      "13:00 / 19:00: Einde en terugreis"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Snorkelen bij de Chameilanden",
+    "steps": [
+      "07:30 – 08:30: Van het hotel naar de haven",
+      "09:15: Overtocht per speedboot",
+      "09:40 – 10:30: Aankomst en verkenning van het eiland",
+      "10:30 – 12:00: Snorkelen",
+      "12:00 – 14:00: Lunch met vis en zeevruchten en vrije tijd",
+      "14:30 – 15:30: Terug naar het vasteland"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Raften vanuit Da Nang",
+    "steps": [
+      "08:00: Ophalen in Da Nang",
+      "10:00: Raften met gids en veiligheidsuitrusting",
+      "12:00: Lunch en vrije tijd",
+      "’s Middags ontspannen, foto’s maken of een extra activiteit kiezen",
+      "17:30: Terug bij het hotel"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Per motor over de Hai Vanpas",
+    "steps": [
+      "08:30 – 09:30: Ophalen en instructie",
+      "09:30 – 12:00: Kustroute over de pas",
+      "12:00 – 14:00: Pauze en lunch bij Lang Co",
+      "14:00 – 16:30: Rustig terugrijden"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Proeverij en rondvaart op de Han",
+    "steps": [
+      "15:30 – 16:00: Ophalen bij het hotel",
+      "16:00 – 19:00: Lokale gerechten proeven",
+      "19:00 – 20:00: Aan boord voor de rondvaart",
+      "20:00 – 21:15: Drakenbrug, show afhankelijk van de dag",
+      "21:15 – 21:30: Terug naar het hotel"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Avonddiner op de Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Transfer naar de aanlegplaats",
+      "18:00 – 19:00: Welkom aan boord",
+      "19:00 – 21:00: Uitgebreid diner tijdens de vaart",
+      "21:00 – 21:30: Terug naar de kade en je hotel"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "Een dag op maat in Da Nang",
+    "steps": [
+      "Vertel wat je graag doet",
+      "Samen een flexibele route uitstippelen",
+      "Kies uit eten, cafés, cultuur en strand",
+      "Privé op stap",
+      "Onderweg waar mogelijk bijsturen"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Quadtocht met barbecue",
+    "steps": [
+      "07:00 / 11:30: Ophalen bij het hotel",
+      "08:30 / 13:00: Aankomst op de boerderij",
+      "09:00 – 11:00 / 13:30 – 15:30: Anderhalf tot twee uur rijden langs dorpen, rijstvelden en bospaden",
+      "11:00 / 15:30: Barbecue",
+      "11:30 / 16:00: Vertrek naar het hotel",
+      "12:45 / 17:15: Aankomst bij het hotel"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Warmwaterbronnen van Nui Than Tai",
+    "steps": [
+      "08:30 – 09:30: Ophalen en vertrek",
+      "09:30 – 12:00: Baden in de warme bronnen",
+      "12:00 – 13:30: Lunchbuffet",
+      "13:30 – 15:30: Waterpark",
+      "15:30 – 16:30: Verzamelen en terugreis"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Vissen en snorkelen bij Phu Quoc",
+    "steps": [
+      "Ophalen binnen het afgesproken gebied",
+      "Ongeveer een halfuur traditioneel vissen met de bemanning",
+      "Snorkelen bij Xuong of Gam Ghi",
+      "Lunch aan boord",
+      "Strandpauze op May Rut Trong",
+      "Rond 16.30 uur terug"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Drie eilanden per boot",
+    "steps": [
+      "Naar de haven van An Thoi",
+      "Eerste snorkelstop bij Xuong of Buom",
+      "Tweede stop bij Gam Ghi",
+      "Lunch aan boord",
+      "Strandtijd op May Rut Trong",
+      "Rond 17.00 uur terug"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Snorkelen en Hon Thom per boot",
+    "steps": [
+      "Naar An Thoi",
+      "Snorkelen bij Xuong of een alternatief",
+      "Zwemmen op May Rut Trong",
+      "Aquatopia op Hon Thom",
+      "Kabelbaan boven de zuidelijke eilanden",
+      "Rond 17.30 uur terug"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "’s Avonds op inktvis vissen",
+    "steps": [
+      "Transfer naar de boot",
+      "Uitvaren in de avond",
+      "Leren vissen op inktvis",
+      "De bemanning bereidt de vangst als dat kan",
+      "Lichte avondmaaltijd aan boord",
+      "Rond 21.00 uur terug"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Eilandhoppen per speedboot",
+    "steps": [
+      "Naar An Thoi",
+      "Per speedboot naar het zuiden",
+      "Snorkelen bij Xuong of Buom",
+      "Tweede stop bij Gam Ghi",
+      "Lunch en zwemmen op May Rut Trong",
+      "Seawalker optioneel tegen betaling",
+      "Rond 16.00 uur terug"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Speedboot, Aquatopia en kabelbaan",
+    "steps": [
+      "Naar An Thoi",
+      "Per speedboot naar Xuong of Buom",
+      "Snorkelen bij Gam Ghi",
+      "Lunch en strand op May Rut Trong",
+      "Waterpark Aquatopia",
+      "Kabelbaan van Hon Thom, circa 15 minuten exclusief wachttijd",
+      "Rond 17.30 uur terug"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Barbecue bij zonsondergang",
+    "steps": [
+      "Vertrek in de middag",
+      "Snorkelen bij Xuong of een alternatief",
+      "Door naar May Rut Trong",
+      "Vrije tijd tot de avond",
+      "Barbecue met vis en zeevruchten",
+      "Na zonsondergang rond 19.00 uur terug"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Snorkelen in een kleine groep",
+    "steps": [
+      "Naar An Thoi",
+      "Vertrek per speedboot",
+      "Snorkelen bij Xuong",
+      "Koraal bekijken bij Buom",
+      "Snorkelen bij Gam Ghi",
+      "Welkomstdrankje en strandpauze op May Rut Trong",
+      "Rond 16.00 uur terug"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Vissen en barbecue op het eiland",
+    "steps": [
+      "08.45–09.00 uur ophalen",
+      "09.30 uur haven van An Thoi",
+      "10.00 uur vissen met een handlijn",
+      "11.00 uur snorkelen",
+      "12.30 uur ontspannen op het eiland",
+      "13.00 uur privébarbecue",
+      "15.30 uur zwemmen of snorkelen",
+      "16.00 uur naar de haven, rond 16.30 uur bij het hotel"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "Kamperen op May Rut Trong",
+    "steps": [
+      "Dag 1 naar An Thoi",
+      "Snorkelen bij Xuong of Buom",
+      "Tweede stop bij Gam Ghi",
+      "Lunch aan boord",
+      "Tent betrekken op May Rut Trong",
+      "Barbecue en kampvuur",
+      "Dag 2 ontbijt en vrije tijd",
+      "Lunch in het eilandrestaurant",
+      "Rond 15.00 uur inschepen, circa 17.00 uur terug"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Zuidelijk Phu Quoc over land",
+    "steps": [
+      "Parelkwekerij",
+      "Sim-wijnmakerij",
+      "Peperplantage",
+      "Vissausfabriek",
+      "Ho Quoc-pagode met uitzicht op zee",
+      "Lunch en zwemmen bij Sao Beach",
+      "Historische gevangenis",
+      "Wandeling door Sunset Town",
+      "Rond 16.30 uur terug"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Per kajak door Noord-Phu Quoc",
+    "steps": [
+      "Kajakken op de Cua Can",
+      "Imkerij",
+      "Korte boswandeling",
+      "Vissersdorp Rach Vem en lunch",
+      "Motorboot naar Ham Rong",
+      "Zwemmen bij Starfish Beach als dat kan",
+      "Zijdehuis",
+      "Rond 16.00 uur terug, uitstappen bij Grand World op verzoek"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Zuidkust en waterpark",
+    "steps": [
+      "Parelkwekerij",
+      "Ho Quoc-pagode",
+      "Historische gevangenis",
+      "Sao Beach",
+      "Inchecken in An Thoi",
+      "Kabelbaan naar Hon Thom, circa 15 minuten exclusief wachttijd",
+      "Glijbanen in Aquatopia",
+      "Rond 16.30 uur terug"
+    ]
+  }
+}
