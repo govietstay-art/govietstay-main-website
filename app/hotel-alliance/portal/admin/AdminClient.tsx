@@ -24,7 +24,7 @@ export default function AdminClient() {
   }, [actor]);
 
   if (actor.kind !== "admin") {
-    return <div className={s.wrap} lang="vi"><DemoBar id={actorId} onChoose={choose} />
+    return <div data-stay-portal="" className={s.wrap} lang="vi"><DemoBar id={actorId} onChoose={choose} />
       <div className={s.head}><h1>Trang này chỉ dành cho GoVietStay</h1>
         <p>Vai hiện tại thấy {items.length} hồ sơ (chỉ của chính mình). <a href="/hotel-alliance/portal">Về cổng đối tác →</a></p></div></div>;
   }
@@ -34,7 +34,7 @@ export default function AdminClient() {
   const waiting = items.filter(x => x.status === "submitted").length;
 
   return (
-    <div className={s.wrap} lang="vi">
+    <div data-stay-portal="" className={s.wrap} lang="vi">
       <DemoBar id={actorId} onChoose={choose} />
       <div className={s.head}><h1>Duyệt hồ sơ Stay Alliance</h1><p>{waiting} hồ sơ chờ duyệt. Mỗi hồ sơ là một lần gửi gộp; trả lại từng mục thiếu, duyệt thì lưu thành bản có số phiên bản.</p></div>
       <main className={s.main}>

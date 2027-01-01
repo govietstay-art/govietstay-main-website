@@ -31,13 +31,13 @@ export default function PortalClient() {
   }, [actor]);
 
   if (actor.kind === "admin") {
-    return <div className={s.wrap}><DemoBar id={actorId} onChoose={choose} />
+    return <div data-stay-portal="" className={s.wrap}><DemoBar id={actorId} onChoose={choose} />
       <div className={s.head}><h1>Đang ở vai GoVietStay</h1><p><a href="/hotel-alliance/portal/admin">Mở trang duyệt hồ sơ →</a></p></div></div>;
   }
 
   const open = items.find(x => x.id === openId) ?? null;
   return (
-    <div className={s.wrap} lang="vi">
+    <div data-stay-portal="" className={s.wrap} lang="vi">
       <DemoBar id={actorId} onChoose={choose} />
       <div className={s.head}>
         <h1>Cổng đối tác GoVietStay Stay Alliance</h1>
@@ -60,7 +60,7 @@ function ListView({ items, onOpen, onCreate }: { items: Submission[]; onOpen: (i
   return (
     <>
       <div className={s.row}><h2 className={s.h}>Chỗ ở của tôi</h2><button className={s.btn} onClick={onCreate}>＋ Thêm chỗ ở</button></div>
-      {items.length === 0 && <div className={s.card}><p>Chưa có chỗ ở nào. Bấm <b>Thêm chỗ ở</b> để bắt đầu. Bước đầu chỉ cần 5 thông tin, khoảng 2 phút.</p></div>}
+      {items.length === 0 && <div className={s.card}><p>Chưa có chỗ ở nào. Bấm <b>Thêm chỗ ở</b> để bắt đầu. Bước đầu chỉ cần 7 thông tin bắt buộc, khoảng 2 phút.</p></div>}
       <div className={s.list}>
         {items.map(x => (
           <div key={x.id} className={s.itemWrap}>

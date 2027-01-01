@@ -27,6 +27,8 @@ export function useDemoActor(fallback: "a" | "admin") {
 export function DemoBar({ id, onChoose }: { id: string; onChoose: (id: string) => void }) {
   return (
     <div className={s.demo} role="region" aria-label="Chế độ thử">
+      {/* Partner tool: hide the site-wide language footer on these pages only. */}
+      <style>{"body:has([data-stay-portal]) .gvs-langfoot{display:none}"}</style>
       <span><b>Bản thử</b> · dữ liệu giả, chỉ lưu trên máy này, không gửi đi đâu.</span>
       <span className={s.who}>
         {Object.entries(ACTORS).map(([k, v]) => (
