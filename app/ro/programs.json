@@ -1,0 +1,321 @@
+{
+  "DN-BANA": {
+    "title": "Ba Na Hills și Podul de Aur",
+    "steps": [
+      "08:00 – 09:00 / 11:30 – 12:30: Plecare de la hotel spre Ba Na Hills",
+      "09:00 – 09:30 / 12:30 – 13:00: Urcare cu telecabina",
+      "09:30 – 11:30 / 13:00 – 16:30: Podul de Aur, grădina Le Jardin d’Amour și pagoda Linh Ung",
+      "11:30 – 13:00: Prânz tip bufet pentru varianta de dimineață",
+      "13:00 – 15:30: Satul Francez și timp liber în Fantasy Park",
+      "15:30 – 16:00 / 17:30 – 18:00: Coborâre cu telecabina",
+      "16:00 – 17:00 / 18:00 – 19:00: Întoarcere la hotel"
+    ]
+  },
+  "HA-NIGHT": {
+    "title": "Hoi An la ceas de seară",
+    "steps": [
+      "14:00 – 15:00: Transfer în Hoi An",
+      "15:00 – 17:30: Plimbare pe străduțele centrului vechi",
+      "17:30 – 18:00: Cu barca tradițională pe Hoai",
+      "18:00 – 18:30: Lansarea lampioanelor pe apă",
+      "18:30 – 19:30: Cină cu preparate locale"
+    ]
+  },
+  "HA-MEMORIES": {
+    "title": "Munții de Marmură și Hoi An Memories",
+    "steps": [
+      "13:00 – 13:30: Plecare din Da Nang",
+      "13:30 – 15:30: Peșteri și pagode în Munții de Marmură",
+      "15:30 – 17:30: Plimbare prin orașul vechi",
+      "17:30 – 18:30: Plimbare cu barca și lampioane",
+      "18:30 – 19:30: Cină cu meniu fix sau bufet",
+      "19:30 – 21:00: Spectacolul Hoi An Memories",
+      "21:00 – 22:00: Întoarcere în Da Nang"
+    ]
+  },
+  "HUE-CITY": {
+    "title": "Hue, fosta capitală imperială",
+    "steps": [
+      "07:30 – 08:00: Plecare din Da Nang",
+      "09:00 – 09:15: Pauză la Lang Co",
+      "10:30 – 12:00: Vizită la Citadela Imperială",
+      "12:15 – 13:15: Prânz cu specialități locale",
+      "13:30 – 14:30: Mormântul lui Tu Duc",
+      "14:45 – 15:45: Mormântul lui Khai Dinh",
+      "16:00 – 16:45: Pagoda Thien Mu",
+      "16:45 – 18:30: Întoarcere în Da Nang"
+    ]
+  },
+  "HUE-TRAIN": {
+    "title": "Cu trenul de coastă spre Hue",
+    "steps": [
+      "07:30 – 08:00: Transfer la gară",
+      "08:00 – 10:30: Călătorie pe lângă pasul Hai Van",
+      "10:30 – 12:30: Preluare din gara Hue și vizită la citadelă",
+      "12:30 – 14:00: Prânz în Hue",
+      "14:00 – 16:00: Mormântul lui Khai Dinh și pagoda Thien Mu",
+      "16:00 – 18:30: Întoarcere în Da Nang"
+    ]
+  },
+  "DN-MARBLE": {
+    "title": "Munții de Marmură și Son Tra",
+    "steps": [
+      "08:00 – 09:00: Preluare și plecare",
+      "09:00 – 11:30: Peșteri și pagode",
+      "11:30 – 12:30: Atelierele de sculptură în piatră din Non Nuoc",
+      "12:30 – 13:00: Prânz tradițional",
+      "13:00 – 13:30: Transfer spre Son Tra",
+      "13:30 – 14:00: Pagoda Linh Ung",
+      "Varianta de după-amiază este mai scurtă, între 14:00 și 18:30, fără cină"
+    ]
+  },
+  "HA-BASKET": {
+    "title": "Atelier de gătit și bărci rotunde la Cam Thanh",
+    "steps": [
+      "08:00 / 14:00: Preluare de la hotel",
+      "09:00 / 14:30: Cumpărături la piață",
+      "10:00 / 15:30: Cu barca prin pădurea de cocotieri",
+      "11:00 / 16:30: Începe atelierul de gătit",
+      "12:15 / 17:45: Gustăm ce am gătit",
+      "13:00 / 19:00: Încheiere și întoarcere"
+    ]
+  },
+  "HA-CHAM": {
+    "title": "Snorkeling în insulele Cham",
+    "steps": [
+      "07:30 – 08:30: De la hotel la debarcader",
+      "09:15: Cu șalupa spre insule",
+      "09:40 – 10:30: Sosire și plimbare pe insulă",
+      "10:30 – 12:00: Snorkeling",
+      "12:00 – 14:00: Prânz cu fructe de mare și timp liber",
+      "14:30 – 15:30: Înapoi pe continent"
+    ]
+  },
+  "DN-RAFTING": {
+    "title": "Rafting din Da Nang",
+    "steps": [
+      "08:00: Preluare de la hotel",
+      "10:00: Rafting cu ghid și echipament de siguranță",
+      "12:00: Prânz și timp liber",
+      "După-amiaza, relaxare, fotografii sau activități la alegere contra cost",
+      "17:30: Întoarcere la hotel"
+    ]
+  },
+  "DN-HAIVAN": {
+    "title": "Cu motocicleta prin pasul Hai Van",
+    "steps": [
+      "08:30 – 09:30: Preluare și instructaj",
+      "09:30 – 12:00: Pe drumul de coastă prin pas",
+      "12:00 – 14:00: Oprire și prânz la Lang Co",
+      "14:00 – 16:30: Drumul de întoarcere în ritm lejer"
+    ]
+  },
+  "DN-FOOD": {
+    "title": "Degustări în Da Nang și croazieră pe Han",
+    "steps": [
+      "15:30 – 16:00: Preluare de la hotel",
+      "16:00 – 19:00: Degustări la localuri alese",
+      "19:00 – 20:00: Îmbarcare pe râul Han",
+      "20:00 – 21:15: Podul Dragonului, spectacol în funcție de program",
+      "21:15 – 21:30: Întoarcere la hotel"
+    ]
+  },
+  "DN-SUNSET": {
+    "title": "Cină la bordul navei Aphrodite",
+    "steps": [
+      "17:30 – 18:00: Transfer la debarcader",
+      "18:00 – 19:00: Primire la bord",
+      "19:00 – 21:00: Cină în timpul croazierei",
+      "21:00 – 21:30: Revenire la ponton și transfer la hotel"
+    ]
+  },
+  "DN-OMAKASE": {
+    "title": "O zi în Da Nang după gustul tău",
+    "steps": [
+      "Spune-ne ce te interesează",
+      "Schităm împreună un traseu flexibil",
+      "Alege între gastronomie, cafenele, cultură și plajă",
+      "Plecare în excursia privată",
+      "Adaptăm traseul pe parcurs, dacă este posibil"
+    ]
+  },
+  "DN-ATV": {
+    "title": "Tur cu ATV-ul și grătar",
+    "steps": [
+      "07:00 / 11:30: Preluare de la hotel",
+      "08:30 / 13:00: Sosire la fermă",
+      "09:00 – 11:00 / 13:30 – 15:30: O oră și jumătate până la două ore cu ATV-ul prin sate, orezării și pădure",
+      "11:00 / 15:30: Masă la grătar",
+      "11:30 / 16:00: Plecare spre hotel",
+      "12:45 / 17:15: Sosire la hotel"
+    ]
+  },
+  "DN-THANTAI": {
+    "title": "Izvoarele termale Nui Than Tai",
+    "steps": [
+      "08:30 – 09:30: Preluare și plecare",
+      "09:30 – 12:00: Băi în izvoarele termale",
+      "12:00 – 13:30: Prânz tip bufet",
+      "13:30 – 15:30: Distracție în parcul acvatic",
+      "15:30 – 16:30: Regrupare și întoarcere"
+    ]
+  },
+  "PQ-TRIP-2": {
+    "title": "Pescuit și snorkeling lângă Phu Quoc",
+    "steps": [
+      "Preluare din zona confirmată",
+      "Circa 30 de minute de pescuit tradițional cu echipajul",
+      "Snorkeling la Xuong sau Gam Ghi",
+      "Prânz la bord",
+      "Plajă pe May Rut Trong",
+      "Întoarcere la hotel în jurul orei 16:30"
+    ]
+  },
+  "PQ-TRIP-3": {
+    "title": "Trei insule cu barca",
+    "steps": [
+      "Transfer în portul An Thoi",
+      "Snorkeling la Xuong sau Buom",
+      "A doua oprire la Gam Ghi",
+      "Prânz la bord",
+      "Plajă pe May Rut Trong",
+      "Întoarcere în jurul orei 17:00"
+    ]
+  },
+  "PQ-TRIP-4": {
+    "title": "Insulele din sud și telecabina Hon Thom",
+    "steps": [
+      "Transfer în portul An Thoi",
+      "Snorkeling la Xuong sau într-un loc alternativ",
+      "Înot și relaxare la May Rut Trong",
+      "Aquatopia pe insula Hon Thom",
+      "Telecabină deasupra arhipelagului",
+      "Întoarcere în jurul orei 17:30"
+    ]
+  },
+  "PQ-OPTION-2": {
+    "title": "Pescuit de calamari seara",
+    "steps": [
+      "Transfer la barcă",
+      "Ieșire în larg la lăsarea serii",
+      "Învățăm să pescuim calamari",
+      "Echipajul poate găti captura când este posibil",
+      "Cină ușoară la bord",
+      "Întoarcere în jurul orei 21:00"
+    ]
+  },
+  "PQ-CANO-TRIP": {
+    "title": "Insulele cu șalupa rapidă",
+    "steps": [
+      "Transfer la An Thoi",
+      "Plecare spre insulele din sud",
+      "Snorkeling la Xuong sau Buom",
+      "Oprire la Gam Ghi",
+      "Prânz și înot la May Rut Trong",
+      "Seawalker opțional, contra cost",
+      "Întoarcere în jurul orei 16:00"
+    ]
+  },
+  "PQ-CABLE-CAR-TRIP": {
+    "title": "Șalupă, Aquatopia și telecabină",
+    "steps": [
+      "Transfer la An Thoi",
+      "Cu șalupa la Xuong sau Buom",
+      "Snorkeling la Gam Ghi",
+      "Prânz și plajă pe May Rut Trong",
+      "Parcul acvatic Aquatopia",
+      "Telecabina Hon Thom, circa 15 minute de mers, fără timpul de așteptare",
+      "Întoarcere în jurul orei 17:30"
+    ]
+  },
+  "PQ-BBQ-TRIP": {
+    "title": "Grătar la apus",
+    "steps": [
+      "Plecare după-amiaza",
+      "Snorkeling la Xuong sau în alt loc potrivit",
+      "Continuare spre May Rut Trong",
+      "Timp liber până spre seară",
+      "Fructe de mare la grătar pe insulă",
+      "Întoarcere după apus, în jurul orei 19:00"
+    ]
+  },
+  "PQ-LUXURY-TRIP": {
+    "title": "Snorkeling în grup mic",
+    "steps": [
+      "Transfer în portul An Thoi",
+      "Plecare cu șalupa în grup mic",
+      "Snorkeling la Xuong",
+      "Corali la Buom",
+      "Snorkeling la Gam Ghi",
+      "Băutură de bun venit și plajă pe May Rut Trong",
+      "Întoarcere în jurul orei 16:00"
+    ]
+  },
+  "PQ-ISLAND-LIFE": {
+    "title": "Pescuit și grătar pe insulă",
+    "steps": [
+      "08:45–09:00 preluare",
+      "09:30 sosire în portul An Thoi",
+      "10:00 pescuit tradițional cu fir",
+      "11:00 snorkeling",
+      "12:30 relaxare pe insulă",
+      "13:00 grătar pentru grupul vostru",
+      "15:30 înot și snorkeling",
+      "16:00 spre port, la hotel în jurul orei 16:30"
+    ]
+  },
+  "PQ-CAMPING": {
+    "title": "O noapte la cort pe May Rut Trong",
+    "steps": [
+      "Ziua 1, transfer la An Thoi",
+      "Snorkeling la Xuong sau Buom",
+      "A doua oprire la Gam Ghi",
+      "Prânz la bord",
+      "Instalare pe May Rut Trong",
+      "Grătar la apus și foc de tabără",
+      "Ziua 2, mic dejun și timp liber",
+      "Prânz la restaurantul insulei",
+      "Îmbarcare în jurul orei 15:00, sosire la hotel în jurul orei 17:00"
+    ]
+  },
+  "PQ-LAND-TOUR-1": {
+    "title": "Sudul insulei Phu Quoc pe uscat",
+    "steps": [
+      "Ferma de perle",
+      "Crama de vin din fructe de sim",
+      "Plantația de piper",
+      "Atelier de sos de pește",
+      "Pagoda Ho Quoc cu vedere la mare",
+      "Prânz și înot pe plaja Sao",
+      "Fosta închisoare Coconut Prison",
+      "Plimbare prin Sunset Town",
+      "Întoarcere în jurul orei 16:30"
+    ]
+  },
+  "PQ-LAND-TOUR-2": {
+    "title": "Cu caiacul în nordul insulei Phu Quoc",
+    "steps": [
+      "Caiac pe râul Cua Can",
+      "Vizită la stupină",
+      "Plimbare ușoară prin pădure",
+      "Satul pescăresc Rach Vem și prânz",
+      "Cu barca la capul Ham Rong",
+      "Înot la Starfish Beach dacă vremea permite",
+      "Casa Mătăsii",
+      "Întoarcere în jurul orei 16:00, oprire la Grand World la cerere"
+    ]
+  },
+  "PQ-LAND-TOUR-4": {
+    "title": "Coasta de sud și parcul acvatic",
+    "steps": [
+      "Ferma de perle",
+      "Pagoda Ho Quoc cu vedere la mare",
+      "Fosta închisoare Coconut Prison",
+      "Plaja Sao",
+      "Acces la stația An Thoi",
+      "Telecabina Hon Thom, circa 15 minute fără timpul de așteptare",
+      "Tobogane la Aquatopia",
+      "Întoarcere în jurul orei 16:30"
+    ]
+  }
+}

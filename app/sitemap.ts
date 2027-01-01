@@ -1,3 +1,4 @@
+import {guides as romanianGuides} from "./ro/guides";
 import {guides as dutchGuides} from "./nl/guides";
 import {guides as ukrainianGuides} from "./uk/guides";
 import type { MetadataRoute } from "next";
@@ -86,6 +87,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages: { "id-ID": `${BASE_URL}/id` } },
     },
+    ...romanianGuides.map(({slug}) => {
+      const url = BASE_URL + (slug ? "/ro/" + slug : "/ro");
+      return {url, changeFrequency:"monthly" as const, priority:slug ? 0.86 : 0.9, alternates:{languages:{"ro-RO":url}}};
+    }),
     ...dutchGuides.map(({slug}) => {
       const url = BASE_URL + (slug ? "/nl/" + slug : "/nl");
       return {url, changeFrequency:"monthly" as const, priority:slug ? 0.86 : 0.9, alternates:{languages:{"nl-NL":url}}};
