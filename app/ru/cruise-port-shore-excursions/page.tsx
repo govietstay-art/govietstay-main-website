@@ -4,54 +4,36 @@ import {lightPreviewImage} from "../../../lib/seo/previewImage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import JsonLd from "../../../components/JsonLd";
 import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../components/ru/RuShell";
 
 const BASE_URL = "https://www.govietstay.com";
 const canonical = `${BASE_URL}/ru/cruise-port-shore-excursions`;
-const LAST_CHECKED = "12 сентября 2026";
+const LAST_CHECKED = "27 декабря 2026";
 
 // Официальный план заходов судов порта Чан Мэй, проверен 12 сентября 2026.
 // ETA/ETD — портовое расписание, а НЕ персональное время all aboard.
 const chanMayCalls: string[][] = [
-  ["14 сен 2026", "Adora Magic City", "08:00", "20:00"],
-  ["22 сен 2026", "Dream", "06:00", "15:00"],
-  ["13 окт 2026", "Royal Princess", "07:00", "17:00"],
-  ["16 окт 2026", "Viking Venus", "06:00", "18:00"],
-  ["17 окт 2026", "Dream", "08:00", "21:00"],
-  ["26 окт 2026", "Navigator of the Seas", "07:00", "19:00"],
-  ["03 ноя 2026", "Dream", "08:00", "21:00"],
-  ["04 ноя 2026", "Viking Orion", "08:00", "18:30"],
-  ["17 ноя 2026", "Celebrity Millennium", "07:00", "18:00"],
-  ["18 ноя 2026", "Spectrum of the Seas", "07:00", "19:00"],
-  ["25 ноя 2026", "Adora Flora City", "08:00", "20:00"],
-  ["05 дек 2026", "Diamond Princess", "07:00", "17:00"],
-  ["07 дек 2026", "Adora Flora City", "07:00", "20:00"],
-  ["16 дек 2026", "Diamond Princess", "07:00", "17:00"],
-  ["21 дек 2026", "Sapphire Princess", "07:00", "19:00"],
-  ["25 дек 2026", "Nautica", "07:00", "18:00"],
-  ["26 дек 2026", "Silver Muse", "08:00", "23:00"],
-  ["27 дек 2026", "Celebrity Solstice", "07:00", "18:00"],
-  ["30 дек 2026", "Norwegian Jade", "07:00", "15:30"],
+  ["26 дек 2026", "Silver Muse", "08:00", "23:00", "2026-12-26"],
+  ["27 дек 2026", "Celebrity Solstice", "07:00", "18:00", "2026-12-27"],
+  ["30 дек 2026", "Norwegian Jade", "07:00", "15:30", "2026-12-30"],
+  ["04 янв 2027", "Adora Flora City", "08:00", "20:00", "2027-01-04"],
+  ["06 янв 2027", "Celebrity Solstice", "08:00", "20:00", "2027-01-06"],
+  ["18 янв 2027", "Adora Flora City", "07:00", "20:00", "2027-01-18"],
+  ["21 янв 2027", "Celebrity Solstice", "07:00", "19:00", "2027-01-21"],
+  ["24 янв 2027", "Norwegian Jade", "07:00", "15:30", "2027-01-24"],
+  ["27 янв 2027", "Silver Muse", "07:00", "23:00", "2027-01-27"],
+  ["30 янв 2027", "Celebrity Solstice", "08:00", "20:00", "2027-01-30"],
+  ["31 янв 2027", "Adora Flora City", "07:00", "17:00", "2027-01-31"],
 ];
 
 // Предварительный календарь заходов в регионе Дананга.
 // Финальный причал (Тьен Са / Чан Мэй / другой разрешённый) нужно перепроверить.
 const daNangRegionalCalls: string[][] = [
-  ["04 ноя 2026", "Azamara Pursuit", "08:00", "20:00"],
-  ["17 ноя 2026", "Star Seeker", "06:00", "23:00"],
-  ["24 ноя 2026", "Seabourn Encore", "07:00", "17:00"],
-  ["25 ноя 2026", "Ritz-Carlton Luminara", "08:00", "20:00"],
-  ["27 ноя 2026", "Westerdam", "08:00", "18:00"],
-  ["15 дек 2026", "Westerdam", "07:00", "23:00"],
-  ["29 дек 2026", "Star Seeker", "06:00", "23:00"],
-  ["31 дек 2026", "Seabourn Encore", "08:00", "18:00"],
-  ["06 янв 2027", "Celebrity Solstice", "08:00", "20:00"],
-  ["08 янв 2027", "Seabourn Encore", "08:00", "18:00"],
-  ["21 янв 2027", "Celebrity Solstice", "07:00", "19:00"],
-  ["24 янв 2027", "Norwegian Jade", "07:00", "15:30"],
-  ["27 янв 2027", "Silver Muse", "07:00", "23:00"],
-  ["30 янв 2027", "Celebrity Solstice", "08:00", "20:00"],
+  ["29 дек 2026", "Star Seeker", "06:00", "23:00", "2026-12-29"],
+  ["31 дек 2026", "Seabourn Encore", "08:00", "18:00", "2026-12-31"],
+  ["08 янв 2027", "Seabourn Encore", "08:00", "18:00", "2027-01-08"],
 ];
 
 export const metadata: Metadata = ruShare("/ru/cruise-port-shore-excursions", {
@@ -180,8 +162,63 @@ const CRUISE_IMAGES = {
   haivan: "https://images.unsplash.com/photo-1700796502868-463e9b8eb52f?auto=format&fit=crop&w=1100&q=80",
   mykhe: "https://images.unsplash.com/photo-1723142282970-1fd415eec1ad?auto=format&fit=crop&w=1100&q=80",
 };
-const CHAN_MAY_PHOTOS = [CRUISE_IMAGES.haivan, CRUISE_IMAGES.hue, CRUISE_IMAGES.hue];
-const TIEN_SA_PHOTOS = [CRUISE_IMAGES.mykhe, CRUISE_IMAGES.hoian, CRUISE_IMAGES.banahills];
+const GVS = {
+  hue: "/b/img/guests/hue-khai-dinh-tomb-guest.webp",
+  hueVillage: "/b/img/g/hue-day-trip-from-da-nang.webp",
+  hoian: "/b/img/guests/hoi-an-covered-bridge-guest.webp",
+  hoianBoat: "/b/img/guests/hoi-an-lantern-boat-couple.webp",
+  bana: "/b/img/guests/golden-bridge-guest-family.webp",
+  danang: "/b/img/guests/da-nang-evening-walk-family.webp",
+  saigonPalace: "/b/img/guests/saigon-independence-palace-guest.webp",
+  saigonHall: "/b/img/guests/saigon-city-hall-guest.webp",
+  saigonMuseum: "/b/img/guests/saigon-war-remnants-museum-guest.webp",
+  halong: "/b/img/guests/ha-long-bay-sunset-guest.webp",
+  halongView: "/b/img/guests/ha-long-bay-viewpoint-guest.webp",
+};
+const CHAN_MAY_PHOTOS = [CRUISE_IMAGES.haivan, GVS.hue, GVS.hueVillage];
+const TIEN_SA_PHOTOS = [CRUISE_IMAGES.mykhe, GVS.hoian, GVS.bana];
+
+type Port = { id: string; name: string; region: string; img: string; alt: string; facts: string[]; note: string; price?: string; guide: string; guideLabel: string };
+const PORTS: Port[] = [
+  { id: "phuoc-an", name: "Фыокан (Phuoc An)", region: "Юг · для Хошимина", img: GVS.saigonPalace, alt: "Гость у Дворца Независимости в Хошимине",
+    facts: ["Хошимин: около 1,5–2 ч по дороге", "Побережье Вунгтау: около 1,5–2 ч", "Дельта Меконга или Кути: только при долгой стоянке"],
+    note: "Отдельный терминал, не Фуми. Заходы лайнеров здесь идут по официальной пилотной программе на один год с 7 января 2026 года, поэтому сначала сверяем последнее уведомление вашей круизной компании.",
+    guide: "https://phumy.govietstay.com/ru/phuoc-an-cruise-port", guideLabel: "Гид по порту Фыокан" },
+  { id: "chan-may", name: "Чан Май", region: "Центр · для Хюэ, Лангко и Хайвана", img: GVS.hueVillage, alt: "Гостья среди сушащихся благовоний в деревне рядом с Хюэ",
+    facts: ["Лангко: около 20–25 мин", "Хюэ: около 75–90 мин", "Дананг: около 75–90 мин"],
+    note: "Чаще всего наши круизные гости сходят на берег именно здесь. Хюэ — для долгой стоянки; при короткой остаёмся в Лангко и на перевале Хайван.",
+    price: "Частный автомобиль Чан Май — Хюэ и обратно: от 1 700 000 VND за машину на 4 места (≈ 65 USD), 7 мест — 1 800 000 VND. Чан Май — Дананг с Хойаном или Бана Хиллс: от 2 000 000 VND. Только машина и водитель; билеты, гид и питание отдельно. Цены для обычных дат; в праздники дороже.",
+    guide: "/ru/kruiznye-ekskursii-chan-may-tien-sa", guideLabel: "Экскурсии из Чан Май и Тьен Са" },
+  { id: "tien-sa", name: "Тьен Са", region: "Центр · для Дананга и Хойана", img: GVS.danang, alt: "Семья на вечерней прогулке в Дананге",
+    facts: ["Центр Дананга: около 20–30 мин", "Мраморные горы: около 35–45 мин", "Хойан: около 50–65 мин"],
+    note: "Порт рядом с городом: даже при короткой стоянке остаётся время на прогулку.",
+    guide: "https://phumy.govietstay.com/ru/tien-sa-port-shore-excursions", guideLabel: "Гид по порту Тьен Са" },
+  { id: "ha-long", name: "Халонг", region: "Север · для бухты Халонг", img: GVS.halong, alt: "Закат над бухтой Халонг, лодки среди известняковых островов",
+    facts: ["Прогулочная лодка — с отдельного причала", "Пещеры: много ступенек, по желанию", "Ханой — только при долгой стоянке"],
+    note: "Причал лайнера и причал прогулочной лодки — разные точки встречи. Подтверждаем обе и заранее готовим наземный вариант, если бухту закроют из-за погоды.",
+    guide: "https://phumy.govietstay.com/ru/halong-international-cruise-port", guideLabel: "Гид по порту Халонг" },
+  { id: "phu-my", name: "Фуми (Phu My)", region: "Юг · район Кайметь", img: GVS.saigonHall, alt: "Гостья у здания мэрии в Хошимине",
+    facts: ["Хошимин: около 80 км, 1,5–2 ч", "Вунгтау: около 30–40 км, 45–60 мин", "На Хошимин нужно от 8 часов на берегу"],
+    note: "Это не то же место встречи, что Фыокан. Проверьте точное название порта в круизном планере и пришлите его нам.",
+    guide: "https://phumy.govietstay.com/ru/shore-excursions", guideLabel: "Гид по Фуми и Фыокан" },
+];
+
+type Plan = { time: string; title: string; plan: string; note: string };
+const phuocAnPlans: Plan[] = [
+  { time: "Около 5 часов на берегу", title: "Короткая стоянка: рядом с портом", plan: "Порт → одно место поблизости, согласованное под ваш причал: кофе или местный рынок → порт.", note: "Для Хошимина или Вунгтау этого мало, если учесть дорогу и резерв на возвращение." },
+  { time: "Около 8 часов на берегу", title: "Хошимин или побережье Вунгтау", plan: "Порт → один район Хошимина (Дворец Независимости или Музей войны, Центральный почтамт, кофе и обед) → порт. Или один район побережья Вунгтау с обедом из морепродуктов.", note: "При обычной 8-часовой стоянке — только один район. Часы работы уточняем под вашу дату." },
+  { time: "Около 10–11 часов на берегу", title: "Дельта Меконга или Кути", plan: "Порт → Митхо и Бенче: лодка и фруктовый сад, или тоннели Кути в Бендыок → порт.", note: "Такого времени хватает не на каждой стоянке. Если день сокращается, убираем остановку, а не резерв на возвращение." },
+];
+const phuMyPlans: Plan[] = [
+  { time: "Около 5–6 часов на берегу", title: "Вунгтау или побережье рядом", plan: "Порт → Вунгтау: один район побережья, например Фронт-Бич или мыс Нгинь Фонг, кофе или обед из морепродуктов → порт.", note: "Лучший выбор, когда стоянка слишком коротка для города." },
+  { time: "Около 8 часов на берегу", title: "Хошимин, один район", plan: "Порт → один главный музей, Центральный почтамт и короткая прогулка рядом, местный обед или кофе → порт.", note: "На дорогу туда и обратно уходит около 3–4 часов, и мы оставляем не меньше 1,5 часа резерва на возвращение." },
+  { time: "Долгая стоянка", title: "Спросите под ваш лайнер", plan: "Пришлите лайнер, дату и время all aboard. Подскажем, что лучше подходит: более длинный день в городе или спокойный день на побережье.", note: "Мы не считаем, что на каждой стоянке хватит времени на дельту Меконга или Кути." },
+];
+const haLongPlans: Plan[] = [
+  { time: "Около 5 часов на берегу", title: "Частная лодка по бухте, короткий маршрут", plan: "Точка встречи → переезд к причалу прогулочных лодок, если нужно → короткий маршрут среди островов → причал → лайнер.", note: "Считаем переезд, регистрацию и возвращение до того, как подтвердить время лодки." },
+  { time: "Около 7 часов на берегу", title: "Лодка с пещерой или смотровой площадкой", plan: "Причал → более длинный маршрут с одной пещерой или смотровой площадкой, обед на борту по желанию → причал → лайнер.", note: "Сообщите об ограничениях по ходьбе: на лодках, трапах и в пещерах есть ступеньки." },
+  { time: "Долгая стоянка или ночёвка", title: "Ханой, один район", plan: "Точка встречи → Ханой → один район: Старый квартал или комплекс мавзолея Хо Ши Мина → обратно к лайнеру.", note: "Только если дорога в обе стороны и резерв на возвращение укладываются во время. Время разворота назначаем заранее." },
+];
 const WHATSAPP_CRUISE = "https://wa.me/84937762607?text=" + encodeURIComponent("Здравствуйте, GoVietStay! Интересует экскурсия с круизного лайнера. Название лайнера: __  Дата: __  Порт: __  Количество гостей: __  Время all aboard: __");
 
 function ScheduleTable({ rows }: { rows: string[][] }) {
@@ -193,8 +230,8 @@ function ScheduleTable({ rows }: { rows: string[][] }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={`${row[0]}-${row[1]}`} style={{ borderTop: "1px solid #eee4cf" }}>
-              {row.map((cell, index) => <td key={`${cell}-${index}`} style={{ padding: "9px 12px", whiteSpace: "nowrap", color: "#3e4b44" }}>{cell}</td>)}
+            <tr key={`${row[0]}-${row[1]}`} data-d={row[4]} style={{ borderTop: "1px solid #eee4cf" }}>
+              {row.slice(0, 4).map((cell, index) => <td key={`${cell}-${index}`} style={{ padding: "9px 12px", whiteSpace: "nowrap", color: "#3e4b44" }}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -203,12 +240,12 @@ function ScheduleTable({ rows }: { rows: string[][] }) {
   );
 }
 
-function PlanGrid({ plans, photos }: { plans: { time: string; title: string; plan: string; note: string }[]; photos: string[] }) {
+function PlanGrid({ plans, photos = [] }: { plans: { time: string; title: string; plan: string; note: string }[]; photos?: string[] }) {
   return (
     <div className={s.grid3}>
       {plans.map((x, i) => (
         <article key={x.time} className={s.card} style={{ overflow: "hidden", padding: 0, display: "flex", flexDirection: "column" }}>
-          <Image src={photos[i]} alt={x.title} width={1100} height={688} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "16/10", objectFit: "cover", display: "block" }} />
+          {photos[i] ? <Image src={photos[i]} alt={x.title} width={1100} height={688} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "16/10", objectFit: "cover", display: "block" }} /> : null}
           <div className={s.block} style={{ flex: 1 }}>
             <p className={s.cond}>{x.time}</p>
             <h3>{x.title}</h3>
@@ -255,15 +292,15 @@ export default function Page() {
         <div className={s.heroInner}>
           <div>
             <nav aria-label="Хлебные крошки" className={s.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">Круизные экскурсии</span></nav>
-            <p className={s.pill}>Чан Май · Тьен Са · Центральный Вьетнам</p>
+            <p className={s.pill}>Фыокан · Чан Май · Тьен Са · Халонг · Фуми</p>
             <h1 id="cruise-title">С лайнера — <em>в настоящий Вьетнам</em></h1>
-            <p className={s.lead}>Индивидуальные экскурсии в Хюэ, Дананг и Хойан. Встреча у порта, комфортный транспорт и маршрут с учётом времени возвращения на лайнер.</p>
+            <p className={s.lead}>Частные береговые экскурсии для семей, пар и небольших групп: Хюэ, Дананг и Хойан, Хошимин и Вунгтау, бухта Халонг. Встреча в вашем порту, свой автомобиль и маршрут, рассчитанный от времени all aboard.</p>
             <div className={s.actions}>
               <a className={s.btnTg} href={ruTg(src, "hero")} {...ruExt}><RuIco name="telegram" size={22} />Маршрут и цена в Telegram</a>
               <a className={s.btnWa} href={WHATSAPP_CRUISE} {...ruExt}><RuIco name="whatsapp" size={20} color="#178049" />WhatsApp</a>
             </div>
-            <ul className={s.assure}><li>Частные поездки, без чужой группы</li><li>Время all aboard — в приоритете</li><li>Русскоязычная поддержка по запросу</li></ul>
-            <p className={s.fine} style={{ textAlign: "left" }}><Link href="/cn/cruise-port-shore-excursions" lang="zh-CN">简体中文</Link> · <Link href="/tw/cruise-port-shore-excursions" lang="zh-TW">繁體中文</Link></p>
+            <ul className={s.assure}><li>Свой автомобиль, без чужой группы</li><li>Встреча в вашем фактическом порту</li><li>Время all aboard — в приоритете</li><li>Русскоязычный гид по запросу</li></ul>
+            <p className={s.fine} style={{ textAlign: "left" }}><Link href="/en/cruise-port-shore-excursions" lang="en">English</Link> · <Link href="/cn/cruise-port-shore-excursions" lang="zh-CN">简体中文</Link> · <Link href="/tw/cruise-port-shore-excursions" lang="zh-TW">繁體中文</Link></p>
           </div>
           <div className={s.heroVisual}>
             <Image className={s.heroImg} src="/social/van-ride-2.webp" alt="Гости GoVietStay в комфортном микроавтобусе во время экскурсии" width={1400} height={1050} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
@@ -276,9 +313,10 @@ export default function Page() {
           <div className={s.head}><p className={s.eyebrow}>За один день можно увидеть так много</p><h2 id="cruise-places" className={s.orn}>Ваше путешествие только начинается на берегу</h2></div>
           <div className={s.grid3}>
             {[
-              { image: CRUISE_IMAGES.hue, title: "Хюэ", detail: "Императорский город" },
-              { image: CRUISE_IMAGES.hoian, title: "Хойан", detail: "Старый город" },
-              { image: CRUISE_IMAGES.banahills, title: "Бана Хиллс", detail: "Золотой мост" },
+              { image: GVS.hue, title: "Хюэ", detail: "Гробница Кхайдинь" },
+              { image: GVS.hoianBoat, title: "Хойан", detail: "Лодка с фонариками вечером" },
+              { image: GVS.saigonMuseum, title: "Хошимин", detail: "Из портов Фыокан и Фуми" },
+              { image: GVS.halongView, title: "Халонг", detail: "Бухта с высоты" },
             ].map((place) => (
               <a href="#itineraries" key={place.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
                 <Image src={place.image} alt={place.detail} width={1100} height={825} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "4/3", objectFit: "cover", display: "block" }} />
@@ -290,18 +328,20 @@ export default function Page() {
         </div>
       </section>
 
-      <section className={s.section} aria-labelledby="cruise-ports">
+      <section className={s.section} aria-labelledby="cruise-ports" id="ports">
         <div className={s.wrap}>
-          <div className={s.head}><p className={s.eyebrow}>Круизные порты</p><h2 id="cruise-ports" className={s.orn}>Чан Май и Тьен Са</h2></div>
-          <div className={s.grid2}>
-            {portCards.map((p, i) => (
-              <article key={p.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
-                <Image src={i === 0 ? CRUISE_IMAGES.haivan : CRUISE_IMAGES.mykhe} alt={i === 0 ? "Виды перевала Хайван недалеко от порта Чан Май" : "Побережье Дананга недалеко от порта Тьен Са"} width={1100} height={619} sizes="(max-width: 700px) 100vw, 560px" style={{ width: "100%", height: "auto", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
-                <div className={s.block}>
-                  <h3>{p.title}</h3>
-                  <p>{p.subtitle}</p>
+          <div className={s.head}><p className={s.eyebrow}>Пять портов, одна местная команда</p><h2 id="cruise-ports" className={s.orn}>Выберите свой порт</h2><p>Начните с порта, который указан в вашем круизном планере. Время в пути ориентировочное и зависит от дороги, погоды и выхода из порта.</p></div>
+          <div className={s.grid3}>
+            {PORTS.map((p) => (
+              <article key={p.id} id={`port-${p.id}`} className={s.card} style={{ overflow: "hidden", padding: 0, display: "flex", flexDirection: "column" }}>
+                <Image src={p.img} alt={p.alt} width={800} height={600} sizes="(max-width: 700px) 100vw, 380px" style={{ width: "100%", height: "auto", aspectRatio: "16/10", objectFit: "cover", display: "block" }} />
+                <div className={s.block} style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
+                  <p className={s.cond}>{p.region}</p>
+                  <h3>{p.name}</h3>
                   <ul className={s.check}>{p.facts.map((x) => <li key={x}>{x}</li>)}</ul>
-                  <p className={s.cond} style={{ marginTop: 12 }}>Время в пути ориентировочное и зависит от дорожных и портовых условий.</p>
+                  <p style={{ fontSize: 14, background: "#f6efe0", borderRadius: 12, padding: "10px 12px", margin: "6px 0 0" }}>{p.price ? <>{p.price} <a href="/#cars">Все цены на автомобили (англ.)</a></> : <><strong>Цена по запросу</strong> — одна письменная сумма под ваш лайнер до любой оплаты.</>}</p>
+                  <p className={s.cond}>{p.note}</p>
+                  <p style={{ marginTop: "auto", display: "flex", flexWrap: "wrap", gap: "8px 16px" }}><a className={s.more} href={`#plan-${p.id}`}>Маршруты →</a><a className={s.more} href={p.guide}>{p.guideLabel} →</a></p>
                 </div>
               </article>
             ))}
@@ -312,10 +352,35 @@ export default function Page() {
       <section id="itineraries" className={s.sectionIvory} aria-labelledby="cruise-it">
         <div className={s.wrap}>
           <div className={s.head}><p className={s.eyebrow}>Маршруты</p><h2 id="cruise-it" className={s.orn}>Сколько реально можно увидеть за один круизный день?</h2><p>Ниже — ориентиры. Реальное время на экскурсию начинается после выхода гостей с лайнера и прохождения портовых процедур. Мы сокращаем или расширяем маршрут под конкретную стоянку.</p></div>
-          <h3 style={{ margin: "8px 0 14px" }}>Из порта Чан Май</h3>
+          <h3 id="plan-chan-may" style={{ margin: "8px 0 14px" }}>Из порта Чан Май</h3>
           <PlanGrid plans={chanMayPlans} photos={CHAN_MAY_PHOTOS} />
-          <h3 style={{ margin: "34px 0 14px" }}>Из порта Тьен Са</h3>
+          <h3 id="plan-tien-sa" style={{ margin: "34px 0 14px" }}>Из порта Тьен Са</h3>
           <PlanGrid plans={tienSaPlans} photos={TIEN_SA_PHOTOS} />
+          <h3 id="plan-phuoc-an" style={{ margin: "34px 0 14px" }}>Из порта Фыокан (для Хошимина)</h3>
+          <PlanGrid plans={phuocAnPlans} />
+          <p className={s.cond} style={{ marginTop: 10 }}>Фыокан и Фуми — разные порты. Круизные компании и агенты называют их по-разному, поэтому сверяйте название в своём планере. Маршруты и время в пути подробно — в <a href="https://phumy.govietstay.com/ru/phuoc-an-cruise-port">гиде по порту Фыокан</a>.</p>
+          <h3 id="plan-ha-long" style={{ margin: "34px 0 14px" }}>Из порта Халонг</h3>
+          <PlanGrid plans={haLongPlans} />
+          <p className={s.cond} style={{ marginTop: 10 }}>Выход лодок в бухту могут отменить из-за погоды; наземный вариант согласуем заранее.</p>
+          <h3 id="plan-phu-my" style={{ margin: "34px 0 14px" }}>Из порта Фуми (район Кайметь)</h3>
+          <PlanGrid plans={phuMyPlans} />
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="cruise-private">
+        <div className={s.wrap}>
+          <div className={s.grid2}>
+            <article className={`${s.card} ${s.block}`}>
+              <p className={s.eyebrow}>Почему частная экскурсия</p>
+              <h2 id="cruise-private">Ваша группа, ваш темп, часы вашего лайнера</h2>
+              <ul className={s.check}>{["Одна машина или микроавтобус для вашей семьи, пары или небольшой группы, а не автобус с незнакомыми людьми.", "Встречаем в той точке, которую порт разрешает для вашего лайнера; подтверждаем заранее.", "Маршрут строим назад от времени all aboard и не сокращаем резерв на возвращение.", "Местный контакт в WhatsApp весь день, если очередь, дождь или пробки меняют план.", "Водитель — не лицензированный гид. Если нужен гид, подтверждаем русско- или англоязычного на вашу дату."].map((x) => <li key={x}>{x}</li>)}</ul>
+            </article>
+            <article className={`${s.card} ${s.block}`}>
+              <h2>Как считается цена</h2>
+              <ul className={s.check}>{["До любой оплаты присылаем одну письменную сумму под ваш лайнер.", "Машина или микроавтобус — за группу; билеты, лодки и питание — отдельно, за человека, где это применимо.", "Гид, доступ в порт и переработка указываются отдельными строками.", "Предоплату 30% просим только после подтверждения маршрута и цены."].map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className={s.cond} style={{ marginTop: 12 }}>В праздничные дни цена выше или рассчитывается отдельно — это указываем в расчёте.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -340,7 +405,7 @@ export default function Page() {
               <h3>Чан Мэй — официальный план порта</h3>
               <p>Эти заходы пассажирских лайнеров взяты из опубликованного плана порта Чан Мэй. В таблице указаны портовые ETA/ETD, а не персональное время all aboard. Оперативные изменения возможны.</p>
               <details><summary style={{ cursor: "pointer", fontWeight: 700, color: "#1d5b43" }}>Показать расписание Чан Май</summary><ScheduleTable rows={chanMayCalls} /></details>
-              <p className={s.cond} style={{ marginTop: 12 }}>Источник проверен 12 сентября 2026: официальный раздел порта Чан Мэй «Kế hoạch tàu vào cảng». Перед выходом с лайнера обязательно сверяйтесь с актуальной информацией круизной компании.</p>
+              <p className={s.cond} style={{ marginTop: 12 }}>Источник проверен 27 декабря 2026: официальный раздел порта Чан Мэй «Kế hoạch tàu vào cảng». Перед выходом с лайнера обязательно сверяйтесь с актуальной информацией круизной компании.</p>
               <a className={s.more} href="https://www.chanmayport.com.vn/ke-hoach-tau-vao-cang" target="_blank" rel="noreferrer">Официальный план судов порта Чан Мэй ↗</a>
             </article>
             <article className={`${s.card} ${s.block}`}>
@@ -361,7 +426,7 @@ export default function Page() {
           <div className={s.grid2}>
             <article className={`${s.card} ${s.block}`}>
               <h2 id="cruise-send">Что прислать нам для точного маршрута</h2>
-              <ul className={s.check}>{["Название лайнера", "Дата захода", "Порт: Чан Май или Тьен Са", "Время прибытия", "Время all aboard", "Количество взрослых / детей", "Желаемый язык гида", "Ограничения по ходьбе"].map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul className={s.check}>{["Название лайнера", "Дата захода", "Порт: Фыокан, Чан Май, Тьен Са, Халонг или Фуми — как указано в круизном планере", "Время прибытия", "Время all aboard", "Количество взрослых / детей", "Желаемый язык гида", "Ограничения по ходьбе"].map((x) => <li key={x}>{x}</li>)}</ul>
             </article>
             <article className={`${s.card} ${s.block}`}>
               <h2>Наше правило круизного дня</h2>
@@ -403,6 +468,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <Script id="ru-cruise-past" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: "(function(){var t=new Date().toISOString().slice(0,10);document.querySelectorAll('#schedule tr[data-d]').forEach(function(r){if(r.getAttribute('data-d')<t)r.remove()})})();" }} />
       <RuFooter />
       <RuBar source={src} whatsapp={WHATSAPP_CRUISE} />
     </main>
