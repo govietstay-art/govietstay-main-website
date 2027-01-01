@@ -306,16 +306,16 @@ export default function MalaysiaHub() {
               Dari Hanoi, bandingkan lawatan sehari dengan bermalam di Teluk Ha
               Long. Semak jeti, waktu bertolak dan perjalanan balik. Untuk
               lawatan dari kapal, hantar nama kapal, terminal dan waktu wajib
-              naik semula. Phu My dan Phuoc An ialah lokasi jemputan berbeza.
+              naik semula. Di selatan kami menjemput di Phuoc An.
             </p>
             <div className={s.jump}>
               <a href={whatsapp("Hanoi dan Teluk Ha Long")}>
                 Semak pilihan di utara
               </a>
               <a href="/en/cruise-port-shore-excursions">
-                Phu My, Phuoc An, Chan May & Tien Sa (EN) →
+                Phuoc An, Chan May & Tien Sa (EN) →
               </a>
-              <a href="https://phumy.govietstay.com/">Panduan Phu My (EN)</a>
+              <a href="https://phumy.govietstay.com/">Panduan Phuoc An (EN)</a>
             </div>
           </div>
         </aside>

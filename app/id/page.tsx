@@ -277,16 +277,16 @@ export default function IndonesiaHub() {
               Dari Hanoi, bandingkan perjalanan sehari dan menginap di Teluk Ha
               Long (Halong Bay). Tanyakan jadwal kapal dan waktu kembali. Untuk
               penjemputan di pelabuhan, kirim nama kapal, terminal dan batas
-              waktu naik kembali. Phu My dan Phuoc An berbeda lokasi.
+              waktu naik kembali. Di selatan kami menjemput di Phuoc An.
             </p>
             <div className={s.jump}>
               <a href={whatsapp("rute Hanoi dan Teluk Ha Long")}>
                 Tanya pilihan di Vietnam utara
               </a>
               <a href="/en/cruise-port-shore-excursions">
-                Phu My, Phuoc An, Chan May & Tien Sa (EN) →
+                Phuoc An, Chan May & Tien Sa (EN) →
               </a>
-              <a href="https://phumy.govietstay.com/en">Panduan Phu My (EN)</a>
+              <a href="https://phumy.govietstay.com/en">Panduan Phuoc An (EN)</a>
             </div>
           </div>
         </aside>

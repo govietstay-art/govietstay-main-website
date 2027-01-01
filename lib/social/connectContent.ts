@@ -211,7 +211,7 @@ const en: ConnectCopy = {
       stories: { name: "GoVietStay Stories", text: "Travel stories from our guests and team." },
     },
     websitesTitle: "Destination websites",
-    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Phu My cruise port", longthanh: "Long Thanh airport" },
+    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Phuoc An cruise port", longthanh: "Long Thanh airport" },
   },
   save: {
     title: "Save GoVietStay to your phone",
@@ -485,7 +485,7 @@ const it: ConnectCopy = {
       stories: { name: "GoVietStay Stories", text: "Racconti di viaggio dei nostri ospiti e del team." },
     },
     websitesTitle: "Siti delle destinazioni",
-    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Porto crociere di Phu My", longthanh: "Aeroporto di Long Thanh" },
+    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Porto crociere di Phuoc An", longthanh: "Aeroporto di Long Thanh" },
   },
   save: {
     title: "Salva GoVietStay sul telefono",
@@ -623,7 +623,7 @@ const de: ConnectCopy = {
       stories: { name: "GoVietStay Stories", text: "Reisegeschichten unserer Gäste und unseres Teams." },
     },
     websitesTitle: "Reiseziel-Websites",
-    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Kreuzfahrthafen Phu My", longthanh: "Flughafen Long Thanh" },
+    websites: { hotram: "Ho Tram", muine: "Mui Ne", saigon: "Saigon", phumy: "Kreuzfahrthafen Phuoc An", longthanh: "Flughafen Long Thanh" },
   },
   save: {
     title: "GoVietStay im Handy speichern",
@@ -760,7 +760,7 @@ const zhTW: ConnectCopy = {
       stories: { name: "GoVietStay Stories", text: "旅客與團隊的旅行故事。" },
     },
     websitesTitle: "目的地網站",
-    websites: { hotram: "何甘 Ho Tram", muine: "美奈", saigon: "西貢", phumy: "富美郵輪港", longthanh: "隆城機場" },
+    websites: { hotram: "何甘 Ho Tram", muine: "美奈", saigon: "西貢", phumy: "福安郵輪港", longthanh: "隆城機場" },
   },
   save: {
     title: "把 GoVietStay 存進手機",

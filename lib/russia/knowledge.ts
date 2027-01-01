@@ -156,7 +156,7 @@ const manual: Entry[] = [
   // Cruise
   { id: "cruise-hub", title: "Экскурсии из портов Чан Мэй и Тьен Са", summary: "Календарь лайнеров, встреча у порта, возврат на борт.", href: "/ru/cruise-port-shore-excursions", kind: "guide", cats: ["cruise"], keywords: "круиз лайнер порт чан мэй тьен са дананг" },
   { id: "cruise-all", title: "Береговые экскурсии во Вьетнаме: все порты", summary: "Халонг, Тьенша, Чанмэй, Фуми, Фыокан.", href: `${P}/vietnam-cruise-shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "халонг порты" },
-  { id: "cruise-phumy", title: "Экскурсии из Фуми и Фыокан", summary: "Хошимин или Вунгтау — как выбрать.", href: `${P}/shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "фу ми фуми хошимин вунгтау" },
+  { id: "cruise-phumy", title: "Экскурсии из порта Фыокан", summary: "Хошимин или Вунгтау — как выбрать.", href: `${P}/shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "фу ми фуми хошимин вунгтау" },
   { id: "cruise-back", title: "Фуми и Фыокан: возвращение на лайнер", summary: "Как закладывать время, чтобы успеть на борт.", href: `${P}/back-to-ship-planning`, external: true, kind: "south", cats: ["cruise"], keywords: "вернуться на борт опоздать корабль" },
   { id: "cruise-pickup", title: "Встреча круизных пассажиров в порту", summary: "Где вас встретят в Фуми и Фыокан.", href: `${P}/port-pickup`, external: true, kind: "south", cats: ["cruise", "transport"], keywords: "встреча порт" },
   { id: "cruise-tiensa", title: "Экскурсии из порта Тьенша: Дананг и Хойан", summary: "Программы на время стоянки.", href: `${P}/tien-sa-port-shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "тьенша тьен са" },

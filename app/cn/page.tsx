@@ -244,18 +244,18 @@ export default function ChinaHub() {
               Tram），看沙丘可选美奈。龙城机场资料仅供规划，接机请按机票上的实际机场代码确认。
             </p>
             <p>
-              富美港和福安港的接送点不同。请发船名、码头、靠港及最晚回船时间，核实上车地点和返程余量。
+              在南部，我们在福安港接送。船票上仍写富美港的，请核对码头并发给我们。请发船名、靠港及最晚回船时间，核实上车地点和返程余量。
             </p>
             <div className={s.jump}>
               <a href="/cn/cruise-port-shore-excursions">
-                富美港、福安港、真美港和仙沙港岸上游
+                福安港、真美港、仙沙港和下龙湾岸上游
               </a>
               {[
                 ["saigon", "胡志明市"],
                 ["hotram", "胡潭"],
                 ["muine", "美奈"],
                 ["longthanh", "龙城机场"],
-                ["phumy", "富美港"],
+                ["phumy", "福安港"],
               ].map(([host, label]) => (
                 <a
                   key={host}

@@ -85,7 +85,7 @@ const guides = [
   ],
   [
     "Dzień w porcie",
-    "Phu My, Phuoc An czy Chan May? Podaj statek, terminal, godzinę zejścia na ląd i wymaganego powrotu. Potwierdź miejsce odbioru i zapas czasu.",
+    "Phuoc An czy Chan May? Podaj statek, terminal, godzinę zejścia na ląd i wymaganego powrotu. Potwierdź miejsce odbioru i zapas czasu.",
     "/en/cruise-port-shore-excursions",
     "Wycieczki z portu (EN)",
   ],

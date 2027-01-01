@@ -271,7 +271,7 @@ export default function Page() {
           <article>
             <h3>יום בנמל</h3>
             <p>
-              Phu My, Phuoc An או Chan May: ציינו אונייה, מסוף, שעת ירידה
+              Phuoc An או Chan May: ציינו אונייה, מסוף, שעת ירידה
               ושעת חזרה.
             </p>
             <a className={s.jump} href="/en/cruise-port-shore-excursions">

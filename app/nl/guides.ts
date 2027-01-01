@@ -309,7 +309,7 @@ export const guides: Guide[] = [
         "rondreis-vietnam",
       ],
       [
-        "Phu My of Phuoc An",
+        "Phuoc An (zuiden)",
         "Stuur de naam van het schip, de terminal, de tijd waarop je van boord mag en de uiterste terugkeertijd. Laat bevestigen of de chauffeur bij de kade of buiten de haven wacht.",
         "beste-reistijd",
       ],
@@ -321,7 +321,7 @@ export const guides: Guide[] = [
       ],
       [
         "Gelden de prijzen uit Da Nang ook in het zuiden?",
-        "Nee. Vraag een aparte offerte met route, bagage, tol, eventuele haventoegang en wachttijd. Het overzicht voor Chan May geldt niet voor Phu My.",
+        "Nee. Vraag een aparte offerte met route, bagage, tol, eventuele haventoegang en wachttijd. Het overzicht voor Chan May geldt niet voor Phuoc An.",
       ],
       [
         "Kan ik vanaf het schip naar Ho Chi Minhstad?",

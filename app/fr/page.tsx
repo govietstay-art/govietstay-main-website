@@ -251,7 +251,7 @@ export default function FrenchHub() {
         <aside className="north">
           <h3>Vous arrivez en croisière ?</h3>
           <p>
-            Phu My et Phuoc An sont deux ports distincts. Pour une escale à
+            Dans le sud, nous accueillons les croisiéristes à Phuoc An. Pour une escale à
             Saïgon, à Chan May ou en baie d’Ha Long, indiquez le navire, le quai
             et l’heure limite de retour à bord. Excursions sur devis. Aucun
             circuit à Hanoï au catalogue pour le moment.

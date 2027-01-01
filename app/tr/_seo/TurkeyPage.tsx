@@ -122,8 +122,8 @@ const days = [
   ],
   [
     "central",
-    "Phu My, Phuoc An ve Chan May",
-    "Liman adını, geminizi ve gemiye son dönüş saatini paylaşın. Phu My ile Phuoc An farklı limanlardır. Chan May’den Hue veya Da Nang için aracınızı ayrıca kontrol edin.",
+    "Phuoc An ve Chan May",
+    "Liman adını, geminizi ve gemiye son dönüş saatini paylaşın. Güneyde sizi Phuoc An’da karşılıyoruz. Chan May’den Hue veya Da Nang için aracınızı ayrıca kontrol edin.",
     "/en/cruise-port-shore-excursions",
     "Liman rehberi (İngilizce)",
   ],

@@ -309,7 +309,7 @@ export default async function Page({
                 <a href={wa}>Kysy kuljetushintaa →</a>
               </article>
               <article>
-                <h3>Phu My, Phuoc An ja Chan May</h3>
+                <h3>Phuoc An ja Chan May</h3>
                 <p>
                   Tarkista laiturin nimi ja aika, jolloin pitää olla takaisin
                   laivalla. Jätä paluumatkalle pelivaraa.

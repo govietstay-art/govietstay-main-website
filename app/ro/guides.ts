@@ -248,7 +248,7 @@ export const guides: Guide[] = [
         "Drumul până în zona montană ar ocupa o parte mare din timpul disponibil. Pentru două zile aș păstra orașul și o ieșire mai aproape. Dacă alegi Da Lat, tratează-l ca pe o etapă separată și verifică transportul înainte de rezervare.",
       ],
       [
-        "Pot face o excursie din portul Phu My sau Phuoc An?",
+        "Pot face o excursie din portul Phuoc An?",
         "Trimite numele navei, terminalul, ora debarcării și ora limită de revenire. Verifică accesul mașinii în port și păstrează o marjă pentru trafic. Confirmăm traseul după aceste detalii.",
       ],
       [

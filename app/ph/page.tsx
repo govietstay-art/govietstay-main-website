@@ -272,8 +272,8 @@ export default function PhilippinesHub() {
               For a Hanoi stay, compare a Ha Long day trip with an overnight
               cruise. Ask us to check the pier, transfer time and sailing date
               before booking. For a shore excursion, share the ship, exact
-              terminal and all-aboard time. Phu My and Phuoc An are different
-              pickups.
+              terminal and all-aboard time. In the south we pick up at Phuoc
+              An.
             </p>
             <div className={s.jump}>
               <a href="/en/cruise-port-shore-excursions">

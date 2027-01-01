@@ -91,7 +91,7 @@ const faq = [
   ],
   [
     "¿Cómo funcionan las excursiones desde los puertos de crucero?",
-    "Chân Mây, Phú Mỹ o Phước An son puntos distintos. Huế, Hội An, Đà Nẵng y Ciudad Ho Chi Minh no caben todos en el mismo día. Hay que indicar barco, terminal, hora de bajada y hora de regreso, y confirmar el punto de recogida y el margen de tiempo.",
+    "Chân Mây y Phước An son puertos distintos; en el sur recogemos en Phước An. Huế, Hội An, Đà Nẵng y Ciudad Ho Chi Minh no caben todos en el mismo día. Hay que indicar barco, terminal, hora de bajada y hora de regreso, y confirmar el punto de recogida y el margen de tiempo.",
   ],
 ];
 const routes = [
@@ -335,7 +335,7 @@ export default function Page() {
           <article>
             <h3>Un día en puerto</h3>
             <p>
-              Phú Mỹ, Phước An o Chân Mây: indica barco, terminal, hora de
+              Phước An o Chân Mây: indica barco, terminal, hora de
               bajada y de regreso.
             </p>
             <a className={s.jump} href="/en/cruise-port-shore-excursions">

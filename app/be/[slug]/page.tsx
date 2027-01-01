@@ -328,9 +328,9 @@ export default async function Page({
                 <a href="#inquiry">Запытаць аўто →</a>
               </article>
               <article>
-                <h3>Фумі, Фыакан і Чанмай</h3>
+                <h3>Фыакан і Чанмай</h3>
                 <p>
-                  Укажыце порт (Phu My, Phuoc An ці Chan May), назву лайнера і
+                  Укажыце порт (Phuoc An ці Chan May), назву лайнера і
                   крайні час вяртання на борт. Пакіньце запас часу.
                 </p>
                 <a href="/en/cruise-port-shore-excursions">

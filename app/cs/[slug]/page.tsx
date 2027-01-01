@@ -264,7 +264,7 @@ export default async function Page({
               <article>
                 <h3>Z přístavu na výlet</h3>
                 <p>
-                  Phu My, Phuoc An nebo Chan May? Uveďte jméno lodi, terminál,
+                  Phuoc An nebo Chan May? Uveďte jméno lodi, terminál,
                   čas vylodění a nejpozdější návrat. Ověříme místo setkání a
                   časovou rezervu.
                 </p>

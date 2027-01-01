@@ -230,8 +230,8 @@ export default function India() {
             <h3>Hanoi, Ha Long or a cruise call?</h3>
             <p>
               Ask about northern routes by date. For a shore excursion, share
-              the ship, exact terminal and all-aboard time. Phu My and Phuoc An
-              are different pickups.
+              the ship, exact terminal and all-aboard time. In the south we pick
+              up at Phuoc An.
             </p>
             <div className={s.jump}>
               <a href="/en/cruise-port-shore-excursions">
