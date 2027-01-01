@@ -32,7 +32,7 @@ const en: Record<string, TourLanding> = {
     title: "Ba Na Hills & Golden Bridge Tour",
     eyebrow: "Da Nang's iconic mountain experience",
     promise: "Golden Bridge, cable car, French Village and buffet—with clear local support from booking to hotel drop-off.",
-    duration: "08:00–17:00 or 11:30–19:00",
+    duration: "07:30–17:00 or 13:00–21:15",
     location: "Pickup in Da Nang",
     adultPrice: 1550000,
     childPrice: 1450000,
