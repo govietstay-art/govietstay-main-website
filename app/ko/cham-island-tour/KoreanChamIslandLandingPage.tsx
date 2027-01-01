@@ -1,13 +1,14 @@
 import KoreanSerifFont from "../_components/KoreanSerifFont";
 import Link from "next/link";
-import { KOREA_CONTACT } from "../../../lib/korea/channels";
+import { KOREA_CONTACT, koTelegram } from "../../../lib/korea/channels";
 import { KO_GUIDE_VERIFIED } from "../../../lib/korea/guideMeta";
 import { SOCIAL_ICON_PATHS } from "../../../lib/socialHubIcons";
 import styles from "../KoreaHome.module.css";
 
 const BASE = "https://www.govietstay.com";
 const CANONICAL = `${BASE}/ko/cham-island-tour`;
-const { kakao: KAKAO, telegram: TG } = KOREA_CONTACT;
+const { kakao: KAKAO } = KOREA_CONTACT;
+const TG = koTelegram("cham_island");
 const WA = "https://wa.me/84937762607?text=" + encodeURIComponent("안녕하세요. GoVietStay 다낭 참섬 투어와 30분 마사지 혜택을 문의하고 싶어요. 날짜 / 인원 / 다낭 호텔:");
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -147,7 +148,7 @@ export default function KoreanChamIslandLandingPage() {
               <div>
                 <small>요금</small>
                 <h3>성인 950,000 VND부터</h3>
-                <p>날짜, 인원, 픽업 위치에 따라 정확한 요금을 예약 전에 글로 안내합니다. 아이는 나이와 키를 알려주세요.</p>
+                <p>날짜, 인원, 픽업 위치에 따라 정확한 요금을 예약 전에 글로 안내합니다. 아이는 나이와 키를 알려주세요. 설(뗏)·공휴일에는 요금이 오르거나 별도로 책정됩니다.</p>
                 <p className={styles.tourNote}>예약금 30% · 출발 24시간 전까지 무료 취소</p>
                 <Link href="/ko/cancellation-policy">취소 규정 →</Link>
               </div>

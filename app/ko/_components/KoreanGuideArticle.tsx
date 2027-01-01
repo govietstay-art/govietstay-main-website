@@ -1,11 +1,12 @@
 import KoreanSerifFont from "./KoreanSerifFont";
 import Link from "next/link";
-import { KOREA_CONTACT } from "../../../lib/korea/channels";
+import { KOREA_CONTACT, koTelegram } from "../../../lib/korea/channels";
 import { KO_GUIDE_VERIFIED, koGuideMeta } from "../../../lib/korea/guideMeta";
 import { SOCIAL_ICON_PATHS } from "../../../lib/socialHubIcons";
 import styles from "./KoreanGuideArticle.module.css";
 
-const { kakao: KAKAO, whatsapp: WA, telegram: TG } = KOREA_CONTACT;
+const { kakao: KAKAO, whatsapp: WA } = KOREA_CONTACT;
+const TG = koTelegram("guide");
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const BASE = "https://www.govietstay.com";
 
