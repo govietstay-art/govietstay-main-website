@@ -38,9 +38,9 @@ const daNangRegionalCalls: string[][] = [
 ];
 
 export const metadata: Metadata = ruShare("/ru/cruise-port-shore-excursions", {
-  title: "Экскурсии из портов Чан Май и Тьен Са 2026–2027 | GoVietStay",
+  title: "Экскурсии из портов Чан Мэй и Тьен Са 2026–2027 | GoVietStay",
   description:
-    "Индивидуальные экскурсии из портов Чан Май и Тьен Са: актуальный календарь лайнеров, встреча в порту, Хюэ, Дананг, Хойан, Бана Хиллс и безопасный возврат к судну.",
+    "Индивидуальные экскурсии из портов Чан Мэй и Тьен Са: актуальный календарь лайнеров, встреча в порту, Хюэ, Дананг, Хойан, Бана Хиллс и безопасный возврат к судну.",
   keywords: [
     "порт Чан Май экскурсия",
     "порт Тьен Са экскурсия",
@@ -322,7 +322,7 @@ export default function Page() {
 
       <section className={s.section} aria-labelledby="cruise-ports" id="ports">
         <div className={s.wrap}>
-          <div className={s.head}><p className={s.eyebrow}>Пять портов, одна местная команда</p><h2 id="cruise-ports" className={s.orn}>Выберите свой порт</h2><p>Начните с порта, который указан в вашем круизном планере. Время в пути ориентировочное и зависит от дороги, погоды и выхода из порта.</p></div>
+          <div className={s.head}><p className={s.eyebrow}>Четыре порта, одна местная команда</p><h2 id="cruise-ports" className={s.orn}>Выберите свой порт</h2><p>Начните с порта, который указан в вашем круизном планере. Время в пути ориентировочное и зависит от дороги, погоды и выхода из порта.</p></div>
           <div className={s.grid3}>
             {PORTS.map((p) => (
               <article key={p.id} id={`port-${p.id}`} className={s.card} style={{ overflow: "hidden", padding: 0, display: "flex", flexDirection: "column" }}>
