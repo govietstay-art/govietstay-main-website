@@ -5,14 +5,15 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import { koreanSeoGuides } from "../../lib/koreanSeoGuides";
 import { koreanPhuQuocGuides } from "../../lib/koreanPhuQuocGuides";
-import { KOREA_COMMUNITY, KOREA_CONTACT } from "../../lib/korea/channels";
+import { KOREA_COMMUNITY, KOREA_CONTACT, koTelegram } from "../../lib/korea/channels";
 import { SOCIAL_ICON_PATHS } from "../../lib/socialHubIcons";
 import KoreanInquiryForm from "./_components/KoreanInquiryForm";
 import styles from "./KoreaHome.module.css";
 
 const BASE = "https://www.govietstay.com";
 const CANONICAL = `${BASE}/ko`;
-const { kakao: KAKAO, whatsapp: WA, telegram: TG } = KOREA_CONTACT;
+const { kakao: KAKAO, whatsapp: WA } = KOREA_CONTACT;
+const TG = koTelegram("home");
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const UPDATED = "2026-12-11";
 
@@ -221,7 +222,7 @@ export default function KoreanHome() {
           <div className={styles.head}>
             <p className={styles.eyebrow}>POPULAR EXPERIENCES</p>
             <h2>한국 여행객이 많이 찾는 일정</h2>
-            <p>가격만 나열하기보다 누구에게 맞는 일정인지 먼저 보여드립니다. 표시 가격은 1인 기준 시작가이며, 최종 금액과 픽업은 예약 전에 확인합니다.</p>
+            <p>가격만 나열하기보다 누구에게 맞는 일정인지 먼저 보여드립니다. 표시 가격은 1인 기준 시작가이며, 최종 금액과 픽업은 예약 전에 확인합니다. 표시 가격은 일반 날짜 기준이며, 설(뗏)·공휴일에는 요금이 오르거나 별도로 책정됩니다.</p>
           </div>
           <div className={styles.tourGrid}>
             {tours.map((t) => (

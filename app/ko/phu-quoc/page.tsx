@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { koreanPhuQuocGuides } from "../../../lib/koreanPhuQuocGuides";
 import Link from "next/link";
 import styles from "../_components/KoreanGuideArticle.module.css";
-import { KOREA_CONTACT } from "../../../lib/korea/channels";
+import { KOREA_CONTACT, koTelegram } from "../../../lib/korea/channels";
 import { KO_GUIDE_VERIFIED, koGuideMeta } from "../../../lib/korea/guideMeta";
 import { SOCIAL_ICON_PATHS } from "../../../lib/socialHubIcons";
 
@@ -69,7 +69,8 @@ export const metadata: Metadata = {
   },
 };
 
-const { kakao: KAKAO, whatsapp: WA, telegram: TG } = KOREA_CONTACT;
+const { kakao: KAKAO, whatsapp: WA } = KOREA_CONTACT;
+const TG = koTelegram("pq");
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const quickAnswers = [

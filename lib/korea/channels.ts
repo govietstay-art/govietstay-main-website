@@ -14,6 +14,14 @@ export const KOREA_CONTACT = {
   naverBlog: "https://blog.naver.com/govietstay",
 } as const;
 
+/**
+ * Telegram bot link with a source tag (`/start ko_…`) so Korean-page leads can be
+ * told apart. The bot keeps choosing the language from the guest's Telegram app.
+ */
+export function koTelegram(source: "home" | "guide" | "pq" | "cham_island") {
+  return `${KOREA_CONTACT.telegram}?start=ko_${source}`;
+}
+
 export const KOREA_COMMUNITY = [
   { key: "naver", label: "Naver Blog", note: "다낭·푸꾸옥 현지 소식과 여행 팁", href: KOREA_CONTACT.naverBlog },
   { key: "instagram", label: "Instagram", note: "@govietstay 베트남 풍경과 현지 일상", href: "https://www.instagram.com/govietstay/" },
