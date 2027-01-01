@@ -348,7 +348,7 @@ const ru: ConnectCopy = {
       stories: { name: "GoVietStay Stories", text: "Истории наших гостей и команды." },
     },
     websitesTitle: "Сайты направлений",
-    websites: { hotram: "Хо Трам", muine: "Муйне", saigon: "Сайгон", phumy: "Круизный порт Фу Ми", longthanh: "Аэропорт Лонг Тхань" },
+    websites: { hotram: "Хо Трам", muine: "Муйне", saigon: "Сайгон", phumy: "Круизный порт Фыокан", longthanh: "Аэропорт Лонг Тхань" },
   },
   save: {
     title: "Сохраните GoVietStay в телефоне",

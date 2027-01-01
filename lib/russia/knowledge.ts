@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
   { id: "food", title: "Еда и культура", ask: "Что попробовать и как себя вести?", short: "Гастрогид, фразы, местные впечатления.", needs: ["arrived", "solo", "family"], state: "growing" },
   { id: "scams", title: "Как не попасть на обман", ask: "На что обратить внимание, чтобы не потерять деньги?", short: "Такси, обмен, предоплаты и безопасные способы оплаты.", needs: ["before", "arrived", "solo"], state: "ready" },
   { id: "health", title: "Помощь и экстренные номера", ask: "Что делать, если что-то случилось?", short: "Экстренные номера и куда писать. Врачей и клиники подбираем лично.", needs: ["arrived", "family", "long", "cruise"], state: "growing" },
-  { id: "cruise", title: "Круизные туристы", ask: "Как успеть вернуться на лайнер?", short: "Порты Чан Мэй, Тьен Са, Фу Ми, Фуок Ан, Халонг.", needs: ["cruise"], state: "ready" },
+  { id: "cruise", title: "Круизные туристы", ask: "Как успеть вернуться на лайнер?", short: "Порты Чан Мэй, Тьен Са, Фуок Ан, Халонг.", needs: ["cruise"], state: "ready" },
   { id: "budget", title: "Бюджет и стоимость", ask: "Сколько это стоит и что входит?", short: "Что влияет на цену, предоплата и отмена. Цены — только по подтверждению.", needs: ["before"], state: "growing" },
 ];
 
@@ -155,10 +155,10 @@ const manual: Entry[] = [
   { id: "local-point", title: "Local Point: помощь на месте", summary: "Курсы валют, ИИ-маршруты и поддержка GoVietStay.", href: "/ru/local-point", kind: "guide", cats: ["health", "money"], keywords: "поддержка 24/7 аптека врач" },
   // Cruise
   { id: "cruise-hub", title: "Экскурсии из портов Чан Мэй и Тьен Са", summary: "Календарь лайнеров, встреча у порта, возврат на борт.", href: "/ru/cruise-port-shore-excursions", kind: "guide", cats: ["cruise"], keywords: "круиз лайнер порт чан мэй тьен са дананг" },
-  { id: "cruise-all", title: "Береговые экскурсии во Вьетнаме: все порты", summary: "Халонг, Тьенша, Чанмэй, Фуми, Фыокан.", href: `${P}/vietnam-cruise-shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "халонг порты" },
+  { id: "cruise-all", title: "Береговые экскурсии во Вьетнаме: все порты", summary: "Халонг, Тьенша, Чанмэй, Фыокан.", href: `${P}/vietnam-cruise-shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "халонг порты" },
   { id: "cruise-phumy", title: "Экскурсии из порта Фыокан", summary: "Хошимин или Вунгтау — как выбрать.", href: `${P}/shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "фу ми фуми хошимин вунгтау" },
-  { id: "cruise-back", title: "Фуми и Фыокан: возвращение на лайнер", summary: "Как закладывать время, чтобы успеть на борт.", href: `${P}/back-to-ship-planning`, external: true, kind: "south", cats: ["cruise"], keywords: "вернуться на борт опоздать корабль" },
-  { id: "cruise-pickup", title: "Встреча круизных пассажиров в порту", summary: "Где вас встретят в Фуми и Фыокан.", href: `${P}/port-pickup`, external: true, kind: "south", cats: ["cruise", "transport"], keywords: "встреча порт" },
+  { id: "cruise-back", title: "Фыокан: возвращение на лайнер", summary: "Как закладывать время, чтобы успеть на борт.", href: `${P}/back-to-ship-planning`, external: true, kind: "south", cats: ["cruise"], keywords: "вернуться на борт опоздать корабль" },
+  { id: "cruise-pickup", title: "Встреча круизных пассажиров в порту", summary: "Где вас встретят в порту Фыокан.", href: `${P}/port-pickup`, external: true, kind: "south", cats: ["cruise", "transport"], keywords: "встреча порт" },
   { id: "cruise-tiensa", title: "Экскурсии из порта Тьенша: Дананг и Хойан", summary: "Программы на время стоянки.", href: `${P}/tien-sa-port-shore-excursions`, external: true, kind: "south", cats: ["cruise"], keywords: "тьенша тьен са" },
   { id: "cruise-halong", title: "Международный круизный порт Халонг", summary: "Экскурсии из порта Халонг.", href: `${P}/halong-international-cruise-port`, external: true, kind: "south", cats: ["cruise"], keywords: "халонг" },
   { id: "cruise-phuocan", title: "Порт Фыокан: экскурсии и частный трансфер", summary: "Новый порт у Вунгтау.", href: `${P}/phuoc-an-cruise-port`, external: true, kind: "south", cats: ["cruise"], keywords: "фыокан фуок ан" },

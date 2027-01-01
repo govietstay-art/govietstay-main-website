@@ -77,7 +77,7 @@ const help = [
   { tag: "Экскурсии", t: "Экскурсии и цены", d: "Готовые программы с ценами и бронированием, а также индивидуальные маршруты.", href: "#catalog" },
   { tag: "Жильё", t: "Отели и районы", d: "Подскажем район под ваш отдых: море, семья, тишина или вечерняя жизнь.", href: "/ru/phu-quoc/gde-ostanovitsya" },
   { tag: "На месте", t: "Местная помощь", d: "Подскажем, куда обратиться на месте: аптека, врач, сервис, транспорт.", href: "/ru/local-point" },
-  { tag: "Круизы", t: "Береговые экскурсии", d: "Порты Чан Мэй, Тьен Са, Фу Ми, Фуок Ан и Халонг. Уточним время отправления и заложим запас на обратную дорогу.", href: "#cruise" },
+  { tag: "Круизы", t: "Береговые экскурсии", d: "Порты Чан Мэй, Тьен Са, Фуок Ан и Халонг. Уточним время отправления и заложим запас на обратную дорогу.", href: "#cruise" },
   { tag: "Срочно", t: "Непредвиденная ситуация", d: "Напишите в Telegram или WhatsApp. Экстренные службы Вьетнама: 113, 114, 115.", href: TG_HELP, urgent: true },
 ] as const;
 
@@ -157,8 +157,7 @@ const personal = [
 
 const ports = [
   { t: "Чан Мэй и Тьен Са", d: "Хюэ, Хойан, Дананг", href: "/ru/cruise-port-shore-excursions" },
-  { t: "Фу Ми", d: "Сайгон, Вунгтау", href: "https://phumy.govietstay.com/ru", external: true },
-  { t: "Фуок Ан", d: "Новый порт у Вунгтау", href: "https://phumy.govietstay.com/ru/phuoc-an-cruise-port", external: true },
+  { t: "Фуок Ан", d: "Сайгон, Вунгтау", href: "https://phumy.govietstay.com/ru", external: true },
   { t: "Халонг", d: "Международный круизный порт", href: "https://phumy.govietstay.com/ru/halong-international-cruise-port", external: true },
 ] as const;
 
