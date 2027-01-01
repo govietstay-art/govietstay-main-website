@@ -30,7 +30,7 @@ export const tours: Tour[] = [
     category: "Mountain • Iconic Landmark • Family Favorite",
     price: {
       adult: 1550000,
-      child: 1450000,
+      child: 1400000,
       note: "Morning tour: Adult 1,770,000 VND, Child 1,450,000 VND. Afternoon tour: Adult 1,700,000 VND, Child 1,350,000 VND. Includes tour fee, cable car ticket and Ba Na buffet meal according to selected option.",
     },
     description:

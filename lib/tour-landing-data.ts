@@ -35,7 +35,7 @@ const en: Record<string, TourLanding> = {
     duration: "07:30–17:00 or 13:00–21:15",
     location: "Pickup in Da Nang",
     adultPrice: 1550000,
-    childPrice: 1450000,
+    childPrice: 1400000,
     priceNote: "From price. Final price depends on morning/afternoon option, meal package, travel date and current Sun World policy. We confirm the exact total before payment.",
     highlights: ["Golden Bridge photo time", "Round-trip cable car", "French Village", "Le Jardin D’Amour & Linh Ung Pagoda", "Fantasy Park free time", "Buffet meal according to package"],
     itinerary: ["Hotel pickup in Da Nang", "Cable car and panoramic mountain views", "Golden Bridge, gardens and pagoda", "Buffet meal according to selected option", "French Village and Fantasy Park", "Cable car down and hotel drop-off"],
