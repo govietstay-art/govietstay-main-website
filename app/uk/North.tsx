@@ -57,9 +57,15 @@ export default function North() {
                     )}
                     {title}
                     <strong>
-                      Від{" "}
-                      {Math.min(...t.prices.map((p) => p.vnd)).toLocaleString("en-US")}{" "}
-                      VND
+                      {(() => {
+                        const m = t.prices.reduce((a, p) => (p.vnd < a.vnd ? p : a));
+                        return (
+                          "Від " +
+                          m.vnd.toLocaleString("en-US") +
+                          " VND / " +
+                          (m.unit === "per adult" ? "дорослий" : "авто")
+                        );
+                      })()}
                     </strong>
                   </summary>
                   <div className={s.program}>
