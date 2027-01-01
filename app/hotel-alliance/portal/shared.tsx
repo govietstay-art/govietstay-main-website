@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { setBackend, type Backend } from "../../../lib/stay-alliance/staging";
 import { formatVnd, PROPERTY_TYPES, rateStatus } from "../../../lib/stay-alliance/logic";
 import type { Actor, SubmissionData, SubmissionStatus } from "../../../lib/stay-alliance/types";
 import s from "./portal.module.css";
@@ -26,12 +27,18 @@ export function useDemoActor(fallback: "me" | "a" | "admin") {
   return { id, actor: ACTORS[id].actor, choose };
 }
 
-export function DemoBar({ id, onChoose }: { id: string; onChoose: (id: string) => void }) {
+export function DemoBar({ id, onChoose, backend }: { id: string; onChoose: (id: string) => void; backend?: Backend | null }) {
   return (
     <div className={s.demo} role="region" aria-label="Chế độ thử">
       {/* Partner tool: hide the site-wide language footer on these pages only. */}
       <style>{"body:has([data-stay-portal]) .gvs-langfoot{display:none}"}</style>
-      <span><b>Bản thử</b> · dữ liệu giả, chỉ lưu trên máy này, email là hộp thư mô phỏng, không gửi đi đâu.</span>
+      {backend === "staging"
+        ? <span><b>Bản thử · kho thử</b> · lưu vào kho dữ liệu thử của GoVietStay, gửi email đăng nhập thật. Không phải web thật.</span>
+        : <span><b>Bản thử</b> · dữ liệu giả, chỉ lưu trên máy này, email là hộp thư mô phỏng, không gửi đi đâu.</span>}
+      {backend !== undefined && <span className={s.who} aria-label="Nơi lưu">
+        <button type="button" aria-pressed={backend !== "staging"} onClick={() => setBackend("sim")} data-testid="mode-sim">Trên máy</button>
+        <button type="button" aria-pressed={backend === "staging"} onClick={() => setBackend("staging")} data-testid="mode-staging">Kho thử</button>
+      </span>}
       <span className={s.who}>
         {Object.entries(ACTORS).map(([k, v]) => (
           <button key={k} type="button" aria-pressed={id === k} onClick={() => onChoose(k)}>{v.label}</button>

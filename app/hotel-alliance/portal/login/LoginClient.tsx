@@ -1,20 +1,48 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AuthFailure, deviceTenant } from "../../../../lib/stay-alliance/auth";
+import { AUTH_MESSAGES, AuthFailure, deviceTenant } from "../../../../lib/stay-alliance/auth";
 import { deviceId, openLink } from "../../../../lib/stay-alliance/authClient";
-import { claimDeviceDrafts } from "../../../../lib/stay-alliance/repo";
+import { claimDeviceDrafts, listFor as localList, removeTenant } from "../../../../lib/stay-alliance/repo";
+import { claimFromDevice, remoteActor } from "../../../../lib/stay-alliance/remote";
+import { setBackend, stagingClient } from "../../../../lib/stay-alliance/staging";
 import SignIn from "../SignIn";
 import s from "../portal.module.css";
 
 type View = { kind: "checking" } | { kind: "ok"; email: string; moved: number; crossDevice: boolean } | { kind: "error"; msg: string };
 
 export default function LoginClient() {
-  const token = useSearchParams().get("t") ?? "";
+  const params = useSearchParams();
+  const token = params.get("t") ?? "";
+  const staging = params.get("kho") === "thu";
   const [view, setView] = useState<View>({ kind: "checking" });
 
   useEffect(() => {
     let alive = true;
+    if (staging) {
+      setBackend("staging");
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      const code = hash.get("error_code") ?? "";
+      if (code) {
+        const msg = code === "otp_expired" ? AUTH_MESSAGES.expired + " Nếu link đã được mở một lần rồi, link cũng không dùng lại được." : "Link không hợp lệ (" + code + "). Gửi link mới để đăng nhập.";
+        setTimeout(() => { if (alive) setView({ kind: "error", msg }); }, 0);
+        return () => { alive = false; };
+      }
+      (async () => {
+        const sb = stagingClient();
+        const { data } = await sb.auth.getSession();
+        if (!data.session) throw new Error(AUTH_MESSAGES.unknown);
+        const actor = await remoteActor();
+        if (!actor) throw new Error(AUTH_MESSAGES.unknown);
+        const devTenant = deviceTenant(deviceId());
+        const drafts = await localList({ kind: "partner", tenantId: devTenant, userId: "device" }).catch(() => []);
+        const moved = actor.kind === "partner" && drafts.length ? await claimFromDevice(actor, drafts) : 0;
+        if (moved) await removeTenant(devTenant);
+        return { email: data.session.user.email ?? "", moved };
+      })().then(r => { if (alive) setView({ kind: "ok", email: r.email, moved: r.moved, crossDevice: false }); },
+        e => { if (alive) setView({ kind: "error", msg: e instanceof Error ? e.message : String(e) }); });
+      return () => { alive = false; };
+    }
     openLink(token, false)
       .then(async r => {
         const moved = await claimDeviceDrafts(deviceTenant(deviceId()), r.session.tenantId, r.session.userId).catch(() => 0);
@@ -22,7 +50,7 @@ export default function LoginClient() {
       })
       .catch(e => { if (alive) setView({ kind: "error", msg: e instanceof AuthFailure || e instanceof Error ? e.message : String(e) }); });
     return () => { alive = false; };
-  }, [token]);
+  }, [token, staging]);
 
   return (
     <div data-stay-portal="" className={s.wrap} lang="vi">
@@ -39,7 +67,7 @@ export default function LoginClient() {
           {view.kind === "error" && <div data-testid="login-error">
             <h1 className={s.h}>Chưa đăng nhập được</h1>
             <div className={s.notice} role="alert">{view.msg}</div>
-            <SignIn title="Gửi link mới" />
+            <SignIn staging={staging} title="Gửi link mới" />
             <p><a href="/hotel-alliance/portal">← Về cổng đối tác</a></p>
           </div>}
         </div>

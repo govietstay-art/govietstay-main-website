@@ -1,23 +1,41 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
-import { AuthFailure, normalizeEmail } from "../../../lib/stay-alliance/auth";
+import { AUTH_MESSAGES, AuthFailure, emailOk, normalizeEmail } from "../../../lib/stay-alliance/auth";
+import { stagingClient } from "../../../lib/stay-alliance/staging";
 import { loadAuth, onAuthChange, sendLink } from "../../../lib/stay-alliance/authClient";
 import s from "./portal.module.css";
 
 const outboxSnap = () => JSON.stringify(loadAuth().outbox);
 
 /** Email-link sign-in. In this preview the email lands in a simulated inbox below. */
-export default function SignIn({ title, note }: { title: string; note?: string }) {
+/** Supabase's message, said plainly. */
+export function stagingAuthMessage(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes("rate") || m.includes("security purposes")) return "Đã gửi nhiều link trong thời gian ngắn. Mở link mới nhất trong hộp thư, hoặc đợi ít phút rồi gửi lại.";
+  if (m.includes("not authorized")) return "Kho thử chỉ gửi được email tới thành viên nhóm Supabase của GoVietStay. Thử bằng email đó, hoặc dùng chế độ Trên máy.";
+  if (m.includes("fetch") || m.includes("network")) return "Không kết nối được kho thử. Kiểm tra mạng rồi bấm gửi lại.";
+  if (m.includes("redirect")) return "Địa chỉ trả về chưa được thêm trong Supabase, nên link chưa dùng được.";
+  return "Chưa gửi được link: " + msg;
+}
+
+export default function SignIn({ title, note, staging = false }: { title: string; note?: string; staging?: boolean }) {
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const outboxRaw = useSyncExternalStore(onAuthChange, outboxSnap, () => "[]");
-  const mails = sentTo ? (JSON.parse(outboxRaw) as { id: string; to: string; subject: string; link: string; at: number }[]).filter(m => m.to === sentTo).slice(-3).reverse() : [];
+  const mails = sentTo && !staging ? (JSON.parse(outboxRaw) as { id: string; to: string; subject: string; link: string; at: number }[]).filter(m => m.to === sentTo).slice(-3).reverse() : [];
 
   const send = async () => {
     setErr(""); setBusy(true);
-    try { await sendLink(email); setSentTo(normalizeEmail(email)); }
+    try {
+      if (staging) {
+        if (!emailOk(email)) throw new AuthFailure("bad_email", AUTH_MESSAGES.bad_email);
+        const { error } = await stagingClient().auth.signInWithOtp({ email: normalizeEmail(email), options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/hotel-alliance/portal/login?kho=thu` } });
+        if (error) throw new Error(stagingAuthMessage(error.message));
+      } else await sendLink(email);
+      setSentTo(normalizeEmail(email));
+    }
     catch (e) { setErr(e instanceof AuthFailure || e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   };

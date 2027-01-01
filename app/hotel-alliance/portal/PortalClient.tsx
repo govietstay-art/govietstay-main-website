@@ -5,7 +5,11 @@ import {
   PILOT_CITIES, PROPERTY_TYPES, rangeErrors, rateErrors, rateStatus, RECOMMENDED_PHOTOS, REVIEW_KEYS, startRevision, stepEditable,
   submit, submitBlockers, todayIct, TransitionError, unitErrors,
 } from "../../../lib/stay-alliance/logic";
-import { listFor, newId, save } from "../../../lib/stay-alliance/repo";
+import { newId } from "../../../lib/stay-alliance/repo";
+import { store, type Store } from "../../../lib/stay-alliance/store";
+import { useBackend, useStagingMe } from "../../../lib/stay-alliance/useStaging";
+import { setBackend, stagingClient } from "../../../lib/stay-alliance/staging";
+import { deviceTenant } from "../../../lib/stay-alliance/auth";
 import { processPhoto } from "../../../lib/stay-alliance/photo";
 import type { Actor, Listing, RatePeriod, Submission, SubmissionData, Unit } from "../../../lib/stay-alliance/types";
 import { DemoBar, StatusBadge, Summary, typeLabel, useDemoActor } from "./shared";
@@ -20,8 +24,19 @@ type SaveState = { kind: "idle" | "saving" | "saved" | "error"; at?: string; msg
 
 export default function PortalClient() {
   const { id: actorId, actor: demoActor, choose } = useDemoActor("me");
-  const me = useMe();
-  const actor: Actor | null = actorId === "me" ? me?.actor ?? null : demoActor;
+  const backend = useBackend();
+  const simMe = useMe();
+  const stg = useStagingMe(backend === "staging");
+  const onStaging = backend === "staging";
+  // On the test database, "me" is the signed-in account; before sign-in, drafts stay on this device.
+  const me: Me | null = !backend || !simMe ? null
+    : !onStaging ? simMe
+    : !stg.ready ? null
+    : stg.me?.signedIn ? stg.me
+    : { actor: { kind: "partner", tenantId: deviceTenant(simMe.device), userId: "device-" + simMe.device }, email: null, signedIn: false, device: simMe.device };
+  const remoteOn = onStaging && actorId === "me" && !!me?.signedIn;
+  const st = useMemo(() => store(remoteOn), [remoteOn, backend]); // eslint-disable-line react-hooks/exhaustive-deps
+  const actor: Actor | null = actorId === "me" ? me?.actor ?? null : (onStaging ? null : demoActor);
   const [items, setItems] = useState<Submission[] | null>(null);
   const [signInOpen, setSignInOpen] = useState(false);
   const [opened, setOpened] = useState<{ actor: string; id: string; step: number | null } | null>(null);
@@ -30,17 +45,21 @@ export default function PortalClient() {
   const openStep = opened?.step ?? null;
   const setOpenId = (id: string | null, step: number | null = null) => setOpened(id ? { actor: actorId, id, step } : null);
 
-  const reload = useCallback(() => { if (actor) void listFor(actor).then(x => { setItems(x); setLoadErr(""); }, e => setLoadErr(e instanceof Error ? e.message : String(e))); }, [actor]);
+  const reload = useCallback(() => { if (actor) void st.listFor(actor).then(x => { setItems(x); setLoadErr(""); }, e => setLoadErr(e instanceof Error ? e.message : String(e))); }, [actor, st]);
   useEffect(() => {
     let alive = true;
     if (!actor) return;
-    listFor(actor).then(x => { if (alive) { setItems(x); setLoadErr(""); } }, e => { if (alive) setLoadErr(e instanceof Error ? e.message : String(e)); });
+    st.listFor(actor).then(x => { if (alive) { setItems(x); setLoadErr(""); } }, e => { if (alive) setLoadErr(e instanceof Error ? e.message : String(e)); });
     return () => { alive = false; };
-  }, [actor]);
+  }, [actor, st]);
 
+  if (onStaging && actorId !== "me") return <div data-stay-portal="" className={s.wrap} lang="vi"><DemoBar id={actorId} onChoose={choose} backend={backend} />
+    <main className={s.main}><div className={s.notice}>Trên kho thử chỉ dùng tài khoản thật (đăng nhập bằng email). Đối tác giả A/B và vai duyệt chỉ có ở chế độ Trên máy.</div></main></div>;
+  if (stg.error && onStaging) return <div data-stay-portal="" className={s.wrap} lang="vi"><DemoBar id={actorId} onChoose={choose} backend={backend} />
+    <main className={s.main}><div className={s.notice} role="alert">Chưa kết nối được kho thử: {stg.error}</div></main></div>;
   if (!actor) return <div data-stay-portal="" className={s.wrap} />;
   if (actor.kind === "admin") {
-    return <div data-stay-portal="" className={s.wrap}><DemoBar id={actorId} onChoose={choose} />
+    return <div data-stay-portal="" className={s.wrap}><DemoBar id={actorId} onChoose={choose} backend={backend} />
       <div className={s.head}><h1>Đang ở vai GoVietStay</h1><p><a href="/hotel-alliance/portal/admin">Mở trang duyệt hồ sơ →</a></p></div></div>;
   }
 
@@ -48,14 +67,13 @@ export default function PortalClient() {
   const open = list.find(x => x.id === openId) ?? null;
   const isMe = actorId === "me" && !!me;
   const create = async () => {
-    const sub = newSubmission(actor, newId());
-    try { await save(actor, sub); setItems(v => [sub, ...(v ?? [])]); setOpenId(sub.id); } catch (e) { setLoadErr(e instanceof Error ? e.message : String(e)); }
+    try { const sub = await st.create(actor, newSubmission(actor, newId())); setItems(v => [sub, ...(v ?? [])]); setOpenId(sub.id); } catch (e) { setLoadErr(e instanceof Error ? e.message : String(e)); }
   };
   const showWelcome = isMe && items !== null && list.length === 0 && !open && !signInOpen;
   return (
     <div data-stay-portal="" className={s.wrap} lang="vi">
-      <DemoBar id={actorId} onChoose={choose} />
-      {isMe && <AccountBar me={me} onSignIn={() => setSignInOpen(true)} />}
+      <DemoBar id={actorId} onChoose={choose} backend={backend} />
+      {isMe && <AccountBar me={me} onSignIn={() => setSignInOpen(true)} onSignOut={() => { if (onStaging) void stagingClient().auth.signOut(); else signOut(); }} />}
       {!showWelcome && <div className={s.head}>
         <h1>Cổng đối tác GoVietStay Stay Alliance</h1>
         <p>Điền thông tin chỗ ở theo từng bước. Mọi thay đổi tự lưu; đóng trang rồi mở lại vẫn còn.</p>
@@ -63,23 +81,23 @@ export default function PortalClient() {
       <main className={s.main}>
         {loadErr && <div className={s.notice}>{loadErr} <button className={`${s.btn} ${s.ghost}`} onClick={() => void reload()}>Thử lại</button></div>}
         {signInOpen && isMe && !me.signedIn && !open && <div className={s.card}>
-          <SignIn title="Nhận link đăng nhập" note="Nhập email đã dùng khi gửi hồ sơ. Hồ sơ nháp trên máy này sẽ tự chuyển vào tài khoản." />
+          <SignIn staging={onStaging} title="Nhận link đăng nhập" note="Nhập email đã dùng khi gửi hồ sơ. Hồ sơ nháp trên máy này sẽ tự chuyển vào tài khoản." />
           <button className={`${s.btn} ${s.ghost}`} onClick={() => setSignInOpen(false)}>← Quay lại</button>
         </div>}
         {showWelcome && <Welcome onStart={() => void create()} onSignIn={() => setSignInOpen(true)} signedIn={me.signedIn} />}
         {open
-          ? <Editor key={open.id} actor={actor} me={isMe ? me : null} initial={open} initialStep={openStep} onBack={() => { setOpenId(null); void reload(); }} onChanged={x => setItems(v => (v ?? []).map(i => i.id === x.id ? x : i))} />
+          ? <Editor key={open.id} st={st} staging={onStaging} actor={actor} me={isMe ? me : null} initial={open} initialStep={openStep} onBack={() => { setOpenId(null); void reload(); }} onChanged={x => setItems(v => (v ?? []).map(i => i.id === x.id ? x : i))} />
           : !showWelcome && !signInOpen && items !== null && <ListView items={list} onOpen={(id, st) => setOpenId(id, st ?? null)} onCreate={() => void create()} />}
       </main>
     </div>
   );
 }
 
-function AccountBar({ me, onSignIn }: { me: Me; onSignIn: () => void }) {
+function AccountBar({ me, onSignIn, onSignOut }: { me: Me; onSignIn: () => void; onSignOut: () => void }) {
   return (
     <div className={s.account} data-testid="account">
       {me.signedIn
-        ? <><span>Đã đăng nhập: <b>{me.email}</b></span><button className={s.linkBtn} onClick={signOut} data-testid="sign-out">Đăng xuất</button></>
+        ? <><span>Đã đăng nhập: <b>{me.email}</b></span><button className={s.linkBtn} onClick={onSignOut} data-testid="sign-out">Đăng xuất</button></>
         : <><span>Chưa đăng nhập · nháp lưu trên máy này</span><button className={s.linkBtn} onClick={onSignIn}>Đăng nhập</button></>}
     </div>
   );
@@ -127,7 +145,7 @@ function ListView({ items, onOpen, onCreate }: { items: Submission[]; onOpen: (i
   );
 }
 
-function Editor({ actor, me, initial, initialStep, onBack, onChanged }: { actor: Actor; me: Me | null; initial: Submission; initialStep: number | null; onBack: () => void; onChanged: (x: Submission) => void }) {
+function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChanged }: { st: Store; staging: boolean; actor: Actor; me: Me | null; initial: Submission; initialStep: number | null; onBack: () => void; onChanged: (x: Submission) => void }) {
   const [sub, setSub] = useState(initial);
   const [step, setStep] = useState(() => initialStep ?? (initial.status === "returned" ? firstReturnedStep(initial) : 1));
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
@@ -142,14 +160,14 @@ function Editor({ actor, me, initial, initialStep, onBack, onChanged }: { actor:
     const next = pending.current; if (!next) return;
     setSaveState({ kind: "saving" });
     try {
-      await save(actor, next);
+      await st.save(actor, next);
       if (pending.current === next) pending.current = null;
       setSaveState({ kind: "saved", at: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) });
       onChanged(next);
     } catch (e) {
       setSaveState({ kind: "error", msg: e instanceof Error ? e.message : String(e) });
     }
-  }, [actor, onChanged]);
+  }, [actor, onChanged, st]);
 
   useEffect(() => {
     const onHide = () => { if (document.visibilityState === "hidden") void flush(); };
@@ -174,7 +192,7 @@ function Editor({ actor, me, initial, initialStep, onBack, onChanged }: { actor:
     try {
       await flush();
       const next = fn();
-      await save(actor, next);
+      await st.save(actor, next);
       latest.current = next; setSub(next); onChanged(next); setSaveState({ kind: "saved", at: new Date().toLocaleTimeString("vi-VN") });
       if (next.status === "draft") setStep(1);
     } catch (e) { setActionErr(e instanceof TransitionError || e instanceof Error ? e.message : String(e)); }
@@ -227,7 +245,7 @@ function Editor({ actor, me, initial, initialStep, onBack, onChanged }: { actor:
             <ul className={s.checklist}>{checks.map(c => <li key={c.key} className={`${c.ok ? s.ok : ""} ${c.required ? s.req : ""}`}>{c.label}{c.required ? " (bắt buộc)" : ""}</li>)}</ul>
             {blockers.length > 0 && (sub.status === "draft" || sub.status === "returned") && <div className={s.notice}>Chưa gửi được:<ul>{blockers.map(b => <li key={b}>{b}</li>)}</ul></div>}
             {me && !me.signedIn && (sub.status === "draft" || sub.status === "returned") && (
-              <SignIn title="Nhập email để gửi hồ sơ" note="GoVietStay gửi link đăng nhập tới email này. Bấm link xong, hồ sơ nháp tự chuyển vào tài khoản và anh/chị bấm Gửi là xong." />
+              <SignIn staging={staging} title="Nhập email để gửi hồ sơ" note="GoVietStay gửi link đăng nhập tới email này. Bấm link xong, hồ sơ nháp tự chuyển vào tài khoản và anh/chị bấm Gửi là xong." />
             )}
             {(!me || me.signedIn) && (sub.status === "draft" || sub.status === "returned") && (
               <button className={s.btn} disabled={blockers.length > 0} onClick={() => void doTransition(() => submit(actor, sub, today))} data-testid="submit">
