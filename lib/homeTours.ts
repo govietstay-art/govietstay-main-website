@@ -26,7 +26,7 @@ export const tours: Tour[] = [
   {
     title: "Ba Na Hills Tour & Golden Bridge From Da Nang",
     image: "/tour/bana.jpg",
-    duration: "08:00 – 17:00 / 11:30 – 19:00",
+    duration: "07:30 – 17:00 / 13:00 – 21:15",
     category: "Mountain • Iconic Landmark • Family Favorite",
     price: {
       adult: 1550000,
@@ -46,13 +46,13 @@ export const tours: Tour[] = [
       "Buffet lunch or dinner depending on selected option",
     ],
     itinerary: [
-      "08:00 – 09:00 / 11:30 – 12:30: Hotel pickup and transfer to Sun World Ba Na Hills.",
-      "09:00 – 09:30 / 12:30 – 13:00: Take the cable car and enjoy panoramic mountain views.",
-      "09:30 – 11:30 / 13:00 – 16:30: Check in at Golden Bridge, Le Jardin D’Amour Garden and Linh Ung Pagoda.",
-      "11:30 – 13:00: Morning option enjoys buffet lunch at Ba Na Hills restaurant.",
-      "13:00 – 15:30: Explore French Village and enjoy free time at Fantasy Park.",
-      "15:30 – 16:00 / 17:30 – 18:00: Take the cable car down the mountain.",
-      "16:00 – 17:00 / 18:00 – 19:00: Transfer back and drop off at your hotel.",
+      "Morning tour 07:30–08:00: Hotel pickup in Da Nang; cable car about 09:00.",
+      "09:30 – 11:30: Golden Bridge, Le Jardin D’Amour Garden and Linh Ung Pagoda.",
+      "11:30 – 12:45: Buffet lunch at Ba Na Hills.",
+      "13:00 – 15:30: French Village and free time at Fantasy Park.",
+      "15:30 – 17:00: Cable car down and drop-off at your hotel.",
+      "Afternoon tour 13:00 / 13:30–14:00: Hotel pickup; cable car about 15:00, Golden Bridge 15:30–16:30, French Village 16:30–17:15.",
+      "17:15 – 18:45: Buffet dinner; cable car down 18:45–19:20; hotel drop-off about 20:30 / 21:15.",
     ],
     included: [
       "Door-to-door hotel transfer",
