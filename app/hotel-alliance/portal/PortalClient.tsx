@@ -9,49 +9,99 @@ import { listFor, newId, save } from "../../../lib/stay-alliance/repo";
 import { processPhoto } from "../../../lib/stay-alliance/photo";
 import type { Actor, Listing, RatePeriod, Submission, SubmissionData, Unit } from "../../../lib/stay-alliance/types";
 import { DemoBar, StatusBadge, Summary, typeLabel, useDemoActor } from "./shared";
+import { useMe, type Me } from "../../../lib/stay-alliance/useMe";
+import { signOut } from "../../../lib/stay-alliance/authClient";
+import Welcome from "./Welcome";
+import SignIn from "./SignIn";
 import s from "./portal.module.css";
 
 const STEPS = ["Thông tin chính", "Phòng / căn", "Ảnh", "Giá & ngày", "Điều kiện & gửi"];
 type SaveState = { kind: "idle" | "saving" | "saved" | "error"; at?: string; msg?: string };
 
 export default function PortalClient() {
-  const { id: actorId, actor, choose } = useDemoActor("a");
-  const [items, setItems] = useState<Submission[]>([]);
+  const { id: actorId, actor: demoActor, choose } = useDemoActor("me");
+  const me = useMe();
+  const actor: Actor | null = actorId === "me" ? me?.actor ?? null : demoActor;
+  const [items, setItems] = useState<Submission[] | null>(null);
+  const [signInOpen, setSignInOpen] = useState(false);
   const [opened, setOpened] = useState<{ actor: string; id: string; step: number | null } | null>(null);
   const [loadErr, setLoadErr] = useState("");
   const openId = opened && opened.actor === actorId ? opened.id : null;
   const openStep = opened?.step ?? null;
   const setOpenId = (id: string | null, step: number | null = null) => setOpened(id ? { actor: actorId, id, step } : null);
 
-  const reload = useCallback(() => listFor(actor).then(x => { setItems(x); setLoadErr(""); }, e => setLoadErr(e instanceof Error ? e.message : String(e))), [actor]);
+  const reload = useCallback(() => { if (actor) void listFor(actor).then(x => { setItems(x); setLoadErr(""); }, e => setLoadErr(e instanceof Error ? e.message : String(e))); }, [actor]);
   useEffect(() => {
     let alive = true;
+    if (!actor) return;
     listFor(actor).then(x => { if (alive) { setItems(x); setLoadErr(""); } }, e => { if (alive) setLoadErr(e instanceof Error ? e.message : String(e)); });
     return () => { alive = false; };
   }, [actor]);
 
+  if (!actor) return <div data-stay-portal="" className={s.wrap} />;
   if (actor.kind === "admin") {
     return <div data-stay-portal="" className={s.wrap}><DemoBar id={actorId} onChoose={choose} />
       <div className={s.head}><h1>Đang ở vai GoVietStay</h1><p><a href="/hotel-alliance/portal/admin">Mở trang duyệt hồ sơ →</a></p></div></div>;
   }
 
-  const open = items.find(x => x.id === openId) ?? null;
+  const list = items ?? [];
+  const open = list.find(x => x.id === openId) ?? null;
+  const isMe = actorId === "me" && !!me;
+  const create = async () => {
+    const sub = newSubmission(actor, newId());
+    try { await save(actor, sub); setItems(v => [sub, ...(v ?? [])]); setOpenId(sub.id); } catch (e) { setLoadErr(e instanceof Error ? e.message : String(e)); }
+  };
+  const showWelcome = isMe && items !== null && list.length === 0 && !open && !signInOpen;
   return (
     <div data-stay-portal="" className={s.wrap} lang="vi">
       <DemoBar id={actorId} onChoose={choose} />
-      <div className={s.head}>
+      {isMe && <AccountBar me={me} onSignIn={() => setSignInOpen(true)} />}
+      {!showWelcome && <div className={s.head}>
         <h1>Cổng đối tác GoVietStay Stay Alliance</h1>
         <p>Điền thông tin chỗ ở theo từng bước. Mọi thay đổi tự lưu; đóng trang rồi mở lại vẫn còn.</p>
-      </div>
+      </div>}
       <main className={s.main}>
         {loadErr && <div className={s.notice}>{loadErr} <button className={`${s.btn} ${s.ghost}`} onClick={() => void reload()}>Thử lại</button></div>}
+        {signInOpen && isMe && !me.signedIn && !open && <div className={s.card}>
+          <SignIn title="Nhận link đăng nhập" note="Nhập email đã dùng khi gửi hồ sơ. Hồ sơ nháp trên máy này sẽ tự chuyển vào tài khoản." />
+          <button className={`${s.btn} ${s.ghost}`} onClick={() => setSignInOpen(false)}>← Quay lại</button>
+        </div>}
+        {showWelcome && <Welcome onStart={() => void create()} onSignIn={() => setSignInOpen(true)} signedIn={me.signedIn} />}
         {open
-          ? <Editor key={open.id} actor={actor} initial={open} initialStep={openStep} onBack={() => { setOpenId(null); void reload(); }} onChanged={x => setItems(v => v.map(i => i.id === x.id ? x : i))} />
-          : <ListView items={items} onOpen={(id, st) => setOpenId(id, st ?? null)} onCreate={async () => {
-              const sub = newSubmission(actor, newId());
-              try { await save(actor, sub); setItems(v => [sub, ...v]); setOpenId(sub.id); } catch (e) { setLoadErr(e instanceof Error ? e.message : String(e)); }
-            }} />}
+          ? <Editor key={open.id} actor={actor} me={isMe ? me : null} initial={open} initialStep={openStep} onBack={() => { setOpenId(null); void reload(); }} onChanged={x => setItems(v => (v ?? []).map(i => i.id === x.id ? x : i))} />
+          : !showWelcome && !signInOpen && items !== null && <ListView items={list} onOpen={(id, st) => setOpenId(id, st ?? null)} onCreate={() => void create()} />}
       </main>
+    </div>
+  );
+}
+
+function AccountBar({ me, onSignIn }: { me: Me; onSignIn: () => void }) {
+  return (
+    <div className={s.account} data-testid="account">
+      {me.signedIn
+        ? <><span>Đã đăng nhập: <b>{me.email}</b></span><button className={s.linkBtn} onClick={signOut} data-testid="sign-out">Đăng xuất</button></>
+        : <><span>Chưa đăng nhập · nháp lưu trên máy này</span><button className={s.linkBtn} onClick={onSignIn}>Đăng nhập</button></>}
+    </div>
+  );
+}
+
+function GuestPreview({ sub }: { sub: Submission }) {
+  const l = sub.listing;
+  const cover = sub.photos.find(p => p.unitId === null) ?? sub.photos[0];
+  const prices = sub.rates.map(r => Number(String(r.weekdayVnd).replace(/\D/g, ""))).filter(n => n > 0);
+  const guests = sub.units.reduce((m, u) => Math.max(m, Number(u.maxAdults) || 0), 0);
+  return (
+    <div className={s.preview} data-testid="guest-preview">
+      <div className={s.pvImg}>{cover
+        // eslint-disable-next-line @next/next/no-img-element
+        ? <img src={cover.dataUrl} alt="" />
+        : <span>Ảnh đẹp nhất sẽ hiện ở đây</span>}</div>
+      <div className={s.pvText}>
+        <small>Khách sẽ thấy gần như thế này</small>
+        <b>{l.name || "Tên chỗ ở của anh/chị"}</b>
+        <span>{typeLabel(l.type)}{l.city ? " · " + l.city : ""}{guests ? ` · tối đa ${guests} người lớn` : ""}</span>
+        {prices.length > 0 && <span>Từ <b>{formatVnd(String(Math.min(...prices)))}</b>/đêm <small>(lễ, Tết giá có thể khác)</small></span>}
+      </div>
     </div>
   );
 }
@@ -77,7 +127,7 @@ function ListView({ items, onOpen, onCreate }: { items: Submission[]; onOpen: (i
   );
 }
 
-function Editor({ actor, initial, initialStep, onBack, onChanged }: { actor: Actor; initial: Submission; initialStep: number | null; onBack: () => void; onChanged: (x: Submission) => void }) {
+function Editor({ actor, me, initial, initialStep, onBack, onChanged }: { actor: Actor; me: Me | null; initial: Submission; initialStep: number | null; onBack: () => void; onChanged: (x: Submission) => void }) {
   const [sub, setSub] = useState(initial);
   const [step, setStep] = useState(() => initialStep ?? (initial.status === "returned" ? firstReturnedStep(initial) : 1));
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
@@ -144,7 +194,7 @@ function Editor({ actor, initial, initialStep, onBack, onChanged }: { actor: Act
         <StatusBadge status={sub.status} />
       </div>
       <div className={s.card}>
-        <h2 className={s.h}>{sub.listing.name || "Chỗ ở mới"}</h2>
+        <GuestPreview sub={sub} />
         <div className={s.bar} aria-label={`Đủ ${pct}%`}><i style={{ width: pct + "%" }} /></div>
         <small className={s.hint}>Hồ sơ đủ {pct}%. Chỉ bước 1 là bắt buộc để gửi; phần còn lại có thể bổ sung dần.</small>
         <StatusNotice sub={sub} onRevise={() => void doTransition(() => startRevision(actor, sub))} onReadback={() => setShowReadback(v => !v)} showReadback={showReadback} />
@@ -176,7 +226,10 @@ function Editor({ actor, initial, initialStep, onBack, onChanged }: { actor: Act
             <h3 className={s.h}>Kiểm tra trước khi gửi</h3>
             <ul className={s.checklist}>{checks.map(c => <li key={c.key} className={`${c.ok ? s.ok : ""} ${c.required ? s.req : ""}`}>{c.label}{c.required ? " (bắt buộc)" : ""}</li>)}</ul>
             {blockers.length > 0 && (sub.status === "draft" || sub.status === "returned") && <div className={s.notice}>Chưa gửi được:<ul>{blockers.map(b => <li key={b}>{b}</li>)}</ul></div>}
-            {(sub.status === "draft" || sub.status === "returned") && (
+            {me && !me.signedIn && (sub.status === "draft" || sub.status === "returned") && (
+              <SignIn title="Nhập email để gửi hồ sơ" note="GoVietStay gửi link đăng nhập tới email này. Bấm link xong, hồ sơ nháp tự chuyển vào tài khoản và anh/chị bấm Gửi là xong." />
+            )}
+            {(!me || me.signedIn) && (sub.status === "draft" || sub.status === "returned") && (
               <button className={s.btn} disabled={blockers.length > 0} onClick={() => void doTransition(() => submit(actor, sub, today))} data-testid="submit">
                 {sub.status === "returned" ? "Gửi lại cho GoVietStay" : "Gửi cả hồ sơ cho GoVietStay"}
               </button>
@@ -456,7 +509,7 @@ function StepTerms({ l, setField }: { l: Listing; setField: SetField }) {
       <label className={s.f}>Nội quy nhà <small>(giờ nhận/trả, thú cưng, tiệc, tiếng ồn, BBQ…)</small><textarea value={l.houseRules} onChange={x => setField("houseRules", x.target.value)} maxLength={2000} /></label>
       <label className={s.f}>Điều kiện hủy và đặt cọc của chủ<textarea value={l.cancellation} onChange={x => setField("cancellation", x.target.value)} maxLength={1000} placeholder="VD: hủy trước 7 ngày hoàn cọc; sau đó không hoàn" /></label>
       <label className={s.check}><input type="checkbox" checked={l.photoRightsConfirmed} onChange={x => setField("photoRightsConfirmed", x.target.checked)} /><span>Tôi xác nhận quyền dùng ảnh đã tải lên.</span></label>
-      <p className={s.hint}>Không thu phí tham gia, không độc quyền. GoVietStay chỉ tính hoa hồng khi có booking thật, theo thỏa thuận riêng với anh/chị.</p>
+      <p className={s.hint}>Điều khoản hợp tác GoVietStay trao đổi riêng với anh/chị sau khi xem hồ sơ.</p>
     </div>
   );
 }

@@ -5,6 +5,8 @@ import type { Actor, SubmissionData, SubmissionStatus } from "../../../lib/stay-
 import s from "./portal.module.css";
 
 export const ACTORS: Record<string, { label: string; actor: Actor }> = {
+  // "me" is resolved at runtime: the signed-in account, or this device's drafts before sign-in.
+  me: { label: "Tôi (chủ chỗ ở)", actor: { kind: "partner", tenantId: "pending", userId: "pending" } },
   a: { label: "Đối tác giả A", actor: { kind: "partner", tenantId: "demo-tenant-a", userId: "demo-user-a" } },
   b: { label: "Đối tác giả B", actor: { kind: "partner", tenantId: "demo-tenant-b", userId: "demo-user-b" } },
   admin: { label: "GoVietStay duyệt", actor: { kind: "admin", userId: "demo-admin" } },
@@ -17,7 +19,7 @@ function subscribe(fn: () => void) {
   return () => { listeners.delete(fn); window.removeEventListener("storage", fn); };
 }
 
-export function useDemoActor(fallback: "a" | "admin") {
+export function useDemoActor(fallback: "me" | "a" | "admin") {
   const saved = useSyncExternalStore(subscribe, () => window.localStorage.getItem(KEY), () => null);
   const id = saved && ACTORS[saved] ? saved : fallback;
   const choose = (next: string) => { window.localStorage.setItem(KEY, next); listeners.forEach(f => f()); };
@@ -29,7 +31,7 @@ export function DemoBar({ id, onChoose }: { id: string; onChoose: (id: string) =
     <div className={s.demo} role="region" aria-label="Chế độ thử">
       {/* Partner tool: hide the site-wide language footer on these pages only. */}
       <style>{"body:has([data-stay-portal]) .gvs-langfoot{display:none}"}</style>
-      <span><b>Bản thử</b> · dữ liệu giả, chỉ lưu trên máy này, không gửi đi đâu.</span>
+      <span><b>Bản thử</b> · dữ liệu giả, chỉ lưu trên máy này, email là hộp thư mô phỏng, không gửi đi đâu.</span>
       <span className={s.who}>
         {Object.entries(ACTORS).map(([k, v]) => (
           <button key={k} type="button" aria-pressed={id === k} onClick={() => onChoose(k)}>{v.label}</button>
