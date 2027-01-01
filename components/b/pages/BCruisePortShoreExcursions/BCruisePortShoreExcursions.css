@@ -21,3 +21,5 @@
 .gvsb .cz-plinks .btn{min-height:44px;display:inline-flex;align-items:center}
 .gvsb .cz-plinks .go{min-height:44px;display:inline-flex;align-items:center}
 .gvsb .two .card h4{font:700 19px/1.3 var(--f-display);margin-top:6px}
+.gvsb .cz-price{font-size:14px;line-height:1.5;background:var(--c-cream,#f7f1e6);border-radius:12px;padding:10px 12px;margin-top:6px}
+.gvsb .cz-price a{font-weight:700}
