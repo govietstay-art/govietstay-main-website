@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import JsonLd from "../../../components/JsonLd";
+import cz from "./cruise.module.css";
 import { RuBar, RuFooter, RuHeader, RuIco, ruExt, ruStyles as s, ruTg } from "../../../components/ru/RuShell";
 
 const BASE_URL = "https://www.govietstay.com";
@@ -182,7 +183,7 @@ type Port = { id: string; name: string; region: string; img: string; alt: string
 const PORTS: Port[] = [
   { id: "phuoc-an", name: "Фыокан (Phuoc An)", region: "Юг · для Хошимина", img: GVS.saigonPalace, alt: "Гость у Дворца Независимости в Хошимине",
     facts: ["Хошимин: около 1,5–2 ч по дороге", "Побережье Вунгтау: около 1,5–2 ч", "Дельта Меконга или Кути: только при долгой стоянке"],
-    note: "Отдельный терминал, не Фуми. Заходы лайнеров здесь идут по официальной пилотной программе на один год с 7 января 2026 года, поэтому сначала сверяем последнее уведомление вашей круизной компании.",
+    note: "Наш порт встречи на юге, для заходов «в Хошимин». Заходы лайнеров здесь идут по официальной пилотной программе на один год с 7 января 2026 года, поэтому сначала сверяем последнее уведомление вашей круизной компании.",
     guide: "https://phumy.govietstay.com/ru/phuoc-an-cruise-port", guideLabel: "Гид по порту Фыокан" },
   { id: "chan-may", name: "Чан Май", region: "Центр · для Хюэ, Лангко и Хайвана", img: GVS.hueVillage, alt: "Гостья среди сушащихся благовоний в деревне рядом с Хюэ",
     facts: ["Лангко: около 20–25 мин", "Хюэ: около 75–90 мин", "Дананг: около 75–90 мин"],
@@ -197,10 +198,6 @@ const PORTS: Port[] = [
     facts: ["Прогулочная лодка — с отдельного причала", "Пещеры: много ступенек, по желанию", "Ханой — только при долгой стоянке"],
     note: "Причал лайнера и причал прогулочной лодки — разные точки встречи. Подтверждаем обе и заранее готовим наземный вариант, если бухту закроют из-за погоды.",
     guide: "https://phumy.govietstay.com/ru/halong-international-cruise-port", guideLabel: "Гид по порту Халонг" },
-  { id: "phu-my", name: "Фуми (Phu My)", region: "Юг · район Кайметь", img: GVS.saigonHall, alt: "Гостья у здания мэрии в Хошимине",
-    facts: ["Хошимин: около 80 км, 1,5–2 ч", "Вунгтау: около 30–40 км, 45–60 мин", "На Хошимин нужно от 8 часов на берегу"],
-    note: "Это не то же место встречи, что Фыокан. Проверьте точное название порта в круизном планере и пришлите его нам. Заходы лайнеров к причалам Каймеп — Тхивай идут по временному официальному разрешению, последнее известное — до 30 июня 2026 года, поэтому сначала сверяем последнее уведомление круизной компании.",
-    guide: "https://phumy.govietstay.com/ru/shore-excursions", guideLabel: "Гид по Фуми и Фыокан" },
 ];
 
 type Plan = { time: string; title: string; plan: string; note: string };
@@ -208,11 +205,6 @@ const phuocAnPlans: Plan[] = [
   { time: "Около 5 часов на берегу", title: "Короткая стоянка: рядом с портом", plan: "Порт → одно место поблизости, согласованное под ваш причал: кофе или местный рынок → порт.", note: "Для Хошимина или Вунгтау этого мало, если учесть дорогу и резерв на возвращение." },
   { time: "Около 8 часов на берегу", title: "Хошимин или побережье Вунгтау", plan: "Порт → один район Хошимина (Дворец Независимости или Музей войны, Центральный почтамт, кофе и обед) → порт. Или один район побережья Вунгтау с обедом из морепродуктов.", note: "При обычной 8-часовой стоянке — только один район. Часы работы уточняем под вашу дату." },
   { time: "Около 10–11 часов на берегу", title: "Дельта Меконга или Кути", plan: "Порт → Митхо и Бенче: лодка и фруктовый сад, или тоннели Кути в Бендыок → порт.", note: "Такого времени хватает не на каждой стоянке. Если день сокращается, убираем остановку, а не резерв на возвращение." },
-];
-const phuMyPlans: Plan[] = [
-  { time: "Около 5–6 часов на берегу", title: "Вунгтау или побережье рядом", plan: "Порт → Вунгтау: один район побережья, например Фронт-Бич или мыс Нгинь Фонг, кофе или обед из морепродуктов → порт.", note: "Лучший выбор, когда стоянка слишком коротка для города." },
-  { time: "Около 8 часов на берегу", title: "Хошимин, один район", plan: "Порт → один главный музей, Центральный почтамт и короткая прогулка рядом, местный обед или кофе → порт.", note: "На дорогу туда и обратно уходит около 3–4 часов, и мы оставляем не меньше 1,5 часа резерва на возвращение." },
-  { time: "Долгая стоянка", title: "Спросите под ваш лайнер", plan: "Пришлите лайнер, дату и время all aboard. Подскажем, что лучше подходит: более длинный день в городе или спокойный день на побережье.", note: "Мы не считаем, что на каждой стоянке хватит времени на дельту Меконга или Кути." },
 ];
 const haLongPlans: Plan[] = [
   { time: "Около 5 часов на берегу", title: "Частная лодка по бухте, короткий маршрут", plan: "Точка встречи → переезд к причалу прогулочных лодок, если нужно → короткий маршрут среди островов → причал → лайнер.", note: "Считаем переезд, регистрацию и возвращение до того, как подтвердить время лодки." },
@@ -292,7 +284,7 @@ export default function Page() {
         <div className={s.heroInner}>
           <div>
             <nav aria-label="Хлебные крошки" className={s.crumbs}><Link href="/ru">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">Круизные экскурсии</span></nav>
-            <p className={s.pill}>Фыокан · Чан Май · Тьен Са · Халонг · Фуми</p>
+            <p className={s.pill}>Фыокан · Чан Май · Тьен Са · Халонг</p>
             <h1 id="cruise-title">С лайнера — <em>в настоящий Вьетнам</em></h1>
             <p className={s.lead}>Частные береговые экскурсии для семей, пар и небольших групп: Хюэ, Дананг и Хойан, Хошимин и Вунгтау, бухта Халонг. Встреча в вашем порту, свой автомобиль и маршрут, рассчитанный от времени all aboard.</p>
             <div className={s.actions}>
@@ -302,8 +294,8 @@ export default function Page() {
             <ul className={s.assure}><li>Свой автомобиль, без чужой группы</li><li>Встреча в вашем фактическом порту</li><li>Время all aboard — в приоритете</li><li>Русскоязычный гид по запросу</li></ul>
             <p className={s.fine} style={{ textAlign: "left" }}><Link href="/en/cruise-port-shore-excursions" lang="en">English</Link> · <Link href="/cn/cruise-port-shore-excursions" lang="zh-CN">简体中文</Link> · <Link href="/tw/cruise-port-shore-excursions" lang="zh-TW">繁體中文</Link></p>
           </div>
-          <div className={s.heroVisual}>
-            <Image className={s.heroImg} src="/social/van-ride-2.webp" alt="Гости GoVietStay в комфортном микроавтобусе во время экскурсии" width={1400} height={1050} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
+          <div className={`${s.heroVisual} ${cz.czVisual}`}>
+            <Image className={`${s.heroImg} ${cz.czPhoto}`} src="/social/van-ride-2.webp" alt="Гости GoVietStay в комфортном микроавтобусе во время экскурсии" width={1400} height={1050} priority sizes="(max-width: 1000px) 100vw, 540px" quality={75} />
           </div>
         </div>
       </section>
@@ -315,7 +307,7 @@ export default function Page() {
             {[
               { image: GVS.hue, title: "Хюэ", detail: "Гробница Кхайдинь" },
               { image: GVS.hoianBoat, title: "Хойан", detail: "Лодка с фонариками вечером" },
-              { image: GVS.saigonMuseum, title: "Хошимин", detail: "Из портов Фыокан и Фуми" },
+              { image: GVS.saigonMuseum, title: "Хошимин", detail: "Из порта Фыокан" },
               { image: GVS.halongView, title: "Халонг", detail: "Бухта с высоты" },
             ].map((place) => (
               <a href="#itineraries" key={place.title} className={s.card} style={{ overflow: "hidden", padding: 0 }}>
@@ -346,6 +338,7 @@ export default function Page() {
               </article>
             ))}
           </div>
+          <p className={s.cond} style={{ marginTop: 14 }}>В билете написано «Фуми» или «Хошимин (Фуми)»? Так до сих пор пишут в некоторых билетах и у агентов. На юге мы встречаем в порту Фыокан. Проверьте терминал в круизном билете и пришлите его нам. Например, Celebrity с ноября 2026 года перенесла заходы «в Хошимин» из Фуми в Фыокан.</p>
         </div>
       </section>
 
@@ -358,12 +351,10 @@ export default function Page() {
           <PlanGrid plans={tienSaPlans} photos={TIEN_SA_PHOTOS} />
           <h3 id="plan-phuoc-an" style={{ margin: "34px 0 14px" }}>Из порта Фыокан (для Хошимина)</h3>
           <PlanGrid plans={phuocAnPlans} />
-          <p className={s.cond} style={{ marginTop: 10 }}>Фыокан и Фуми — разные порты. Круизные компании и агенты называют их по-разному, поэтому сверяйте название в своём планере. Маршруты и время в пути подробно — в <a href="https://phumy.govietstay.com/ru/phuoc-an-cruise-port">гиде по порту Фыокан</a>.</p>
+          <p className={s.cond} style={{ marginTop: 10 }}>В билете написано «Фуми» или «Хошимин (Фуми)»? Так до сих пор пишут в некоторых билетах и у агентов. На юге мы встречаем в порту Фыокан. Проверьте терминал в круизном билете и пришлите его нам. Маршруты и время в пути подробно — в <a href="https://phumy.govietstay.com/ru/phuoc-an-cruise-port">гиде по порту Фыокан</a>.</p>
           <h3 id="plan-ha-long" style={{ margin: "34px 0 14px" }}>Из порта Халонг</h3>
           <PlanGrid plans={haLongPlans} />
           <p className={s.cond} style={{ marginTop: 10 }}>Выход лодок в бухту могут отменить из-за погоды; наземный вариант согласуем заранее.</p>
-          <h3 id="plan-phu-my" style={{ margin: "34px 0 14px" }}>Из порта Фуми (район Кайметь)</h3>
-          <PlanGrid plans={phuMyPlans} />
         </div>
       </section>
 
@@ -426,7 +417,7 @@ export default function Page() {
           <div className={s.grid2}>
             <article className={`${s.card} ${s.block}`}>
               <h2 id="cruise-send">Что прислать нам для точного маршрута</h2>
-              <ul className={s.check}>{["Название лайнера", "Дата захода", "Порт: Фыокан, Чан Май, Тьен Са, Халонг или Фуми — как указано в круизном планере", "Время прибытия", "Время all aboard", "Количество взрослых / детей", "Желаемый язык гида", "Ограничения по ходьбе"].map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul className={s.check}>{["Название лайнера", "Дата захода", "Порт: Фыокан, Чан Май, Тьен Са или Халонг — как указано в круизном билете", "Время прибытия", "Время all aboard", "Количество взрослых / детей", "Желаемый язык гида", "Ограничения по ходьбе"].map((x) => <li key={x}>{x}</li>)}</ul>
             </article>
             <article className={`${s.card} ${s.block}`}>
               <h2>Наше правило круизного дня</h2>

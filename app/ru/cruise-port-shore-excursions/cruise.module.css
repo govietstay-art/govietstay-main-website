@@ -1,0 +1,7 @@
+/* Cruise page only: show the whole guest photo (no arch, no squashed frame on phones) */
+div.czVisual::before{border-radius:34px}
+img.czPhoto{max-height:none;aspect-ratio:4/3;border-radius:28px;object-position:50% 35%}
+@media (max-width:1000px){
+  div.czVisual::before{border-radius:28px}
+  img.czPhoto{max-height:none;aspect-ratio:4/3;border-radius:22px}
+}
