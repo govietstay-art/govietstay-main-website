@@ -2,6 +2,7 @@
 // Every read and write goes through the same access checks the real
 // database policies must enforce later (canRead / tenant ownership).
 import { canRead, pickData } from "./logic";
+import { isDeviceTenant } from "./auth";
 import type { Actor, Submission } from "./types";
 
 const DB = "gvs-stay-alliance-p0";
@@ -62,3 +63,20 @@ export async function clearAll(): Promise<void> {
 
 export const newId = () =>
   (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+
+/**
+ * After sign-in, drafts typed on this device before signing in move to the account.
+ * Only drafts of this browser's own device tenant can be claimed, and only into the signed-in tenant.
+ */
+export async function claimDeviceDrafts(fromTenant: string, toTenant: string, userId: string): Promise<number> {
+  if (!isDeviceTenant(fromTenant) || isDeviceTenant(toTenant)) throw new Error("Không chuyển được nháp.");
+  const all = await tx<Submission[]>("readonly", s => s.getAll() as IDBRequest<Submission[]>);
+  const mine = all.filter(x => x.tenantId === fromTenant);
+  const at = new Date().toISOString();
+  for (const x of mine) {
+    const moved: Submission = { ...x, tenantId: toTenant, createdBy: userId, updatedAt: at,
+      history: [...x.history, { at, by: userId, action: "created", note: "nháp trên máy chuyển vào tài khoản sau khi đăng nhập" }] };
+    await tx("readwrite", s => s.put(moved));
+  }
+  return mine.length;
+}
