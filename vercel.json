@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "claude/design-b-actual": false,
-      "claude/rc-2812": true
+      "claude/rc-2812": true,
+      "claude/food-journey-osm-data": false
     }
   }
 }

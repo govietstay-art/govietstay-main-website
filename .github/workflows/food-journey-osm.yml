@@ -1,21 +1,22 @@
-# One-off, read-only. Lives only on branch claude/food-journey-osm-data (never on main).
+# One-off. Lives only on branch claude/food-journey-osm-data (never on main).
 # Downloads public OpenStreetMap data (ODbL) for the /local-food 3D journey preview.
 name: Food journey OSM data
 on:
   push:
     branches: [claude/food-journey-osm-data]
 permissions:
-  contents: read
+  contents: write # commits the downloaded files to this same draft branch, nothing else
 jobs:
   osm:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - run: node scripts/food-journey/fetch-osm.mjs out
-      - uses: actions/upload-artifact@v6
-        with:
-          name: food-journey-osm
-          path: out
+      - run: node scripts/food-journey/fetch-osm.mjs osm-data
+      - name: Save the data on this draft branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add osm-data
+          git commit -m "OSM data (ODbL, © OpenStreetMap contributors) for the food journey draft"
+          git push origin HEAD:claude/food-journey-osm-data
