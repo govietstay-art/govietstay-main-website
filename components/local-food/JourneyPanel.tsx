@@ -51,8 +51,8 @@ export default function JourneyPanel({
     <section aria-label={`${CITY_LABEL[place.city]} food trail`} className={`${s.panel} rounded-[22px] border border-[#e8dcc6] bg-[#fffdf8]/95 p-3.5 text-[#1e2a22] shadow-[0_18px_40px_-18px_rgba(30,42,34,.6)] backdrop-blur`}>
       <div className="flex items-start gap-3">
         <div key={`${state.phase === "walk"}-${place.id}`} className={`${s.swap} min-w-0 flex-1`} aria-live="polite">
-          <p className="truncate text-[11px] font-black uppercase tracking-[0.05em] text-[#d9412b]">
-            {state.phase === "intro" ? `${CITY_LABEL[place.city]} food trail · ${km(total)}` : walking ? `On the way to stop ${state.stop + 2} · ${km(leg.m)}` : `Stop ${state.stop + 1} of ${stops.length}${place.michelin ? ` · ★ ${MICHELIN_LABEL[place.michelin]}` : ""}`}
+          <p className="truncate text-[11px] font-black uppercase tracking-normal text-[#d9412b]">
+            {state.phase === "intro" ? `${CITY_LABEL[place.city]} food trail · ${km(total)}` : walking ? `To stop ${state.stop + 2} · ${km(leg.m)}` : `Stop ${state.stop + 1} of ${stops.length}${place.michelin ? ` · ★ ${MICHELIN_LABEL[place.michelin]}` : ""}`}
           </p>
           <h3 className={`${page.serif} truncate text-lg font-bold leading-snug`}>{place.name}</h3>
           <p className="truncate text-[13px] font-bold text-[#2e7d57]">{place.cuisine}</p>
