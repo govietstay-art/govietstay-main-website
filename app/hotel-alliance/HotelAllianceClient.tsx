@@ -13,7 +13,7 @@ const benefits = [
   { icon: "🌍", title: "Reach more international guests", desc: "Work with a local travel platform that introduces independent stays alongside Vietnam itineraries, transfers and experiences." },
   { icon: "🤝", title: "A genuine two-way partnership", desc: "GoVietStay can refer hotel enquiries; your team can introduce guests to GoVietStay tours and local services through the QR Partner programme." },
   { icon: "📣", title: "Grow your identity", desc: "Approved properties can be considered for a dedicated profile, travel content and visibility in relevant GoVietStay destination guides." },
-  { icon: "💚", title: "Start small. Grow together.", desc: "No entry fee for the founding pilot. Partnership commissions and operating terms are agreed transparently before activation." },
+  { icon: "💚", title: "Start small. Grow together.", desc: "Begin with a small founding pilot. Partnership commissions and operating terms are agreed transparently before activation." },
 ];
 
 const standards = [
@@ -104,7 +104,7 @@ export default function HotelAllianceClient() {
               </a>
               <a href="#how-it-works" className="rounded-full border border-[#98b6a7] bg-white px-6 py-4 text-sm font-black text-[#295f4f] transition hover:bg-[#e6f4e9]">Discover the partnership</a>
             </div>
-            <p className="mt-6 text-xs leading-6 text-[#779087]">No application fee · Independent review · No automatic membership</p>
+            <p className="mt-6 text-xs leading-6 text-[#779087]">Independent review · No automatic membership</p>
           </div>
           <div className="relative">
             <div className="absolute -right-3 -top-4 z-10 rounded-2xl bg-[#f3c45a] px-5 py-3 text-xs font-black uppercase tracking-[0.1em] text-[#174d3b] shadow-lg sm:-right-5 sm:-top-5">Together we thrive ✦</div>
@@ -127,7 +127,7 @@ export default function HotelAllianceClient() {
       <section className="relative z-10 mx-auto grid max-w-7xl gap-4 px-5 pb-4 pt-8 sm:grid-cols-3 sm:px-8 sm:pt-10">
         {[
           { eyebrow: "Founding cohort target", value: "10 hotels", detail: "Starting in Da Nang & Hoi An" },
-          { eyebrow: "Membership application", value: "Free", detail: "No upfront joining fee in the pilot" },
+          { eyebrow: "Before anything starts", value: "Written terms", detail: "Rates, referrals and payments agreed in writing" },
           { eyebrow: "Shared opportunity", value: "Two-way", detail: "Room enquiries + guest experiences" },
         ].map((item) => (
           <div key={item.value} className="rounded-3xl border border-[#d6e9e0] bg-white p-6 shadow-lg shadow-[#0b6156]/10">
@@ -154,7 +154,7 @@ export default function HotelAllianceClient() {
           <h3 className="text-2xl font-black">One guest. More opportunities. Shared success.</h3>
           <div className="mt-5 grid gap-4 text-sm leading-7 text-white/85 md:grid-cols-2">
             <p><strong className="text-[#e3f9e9]">GoVietStay → Hotel:</strong> We can introduce travellers interested in accommodation. Any hotel-booking commission is negotiated and documented with each property before launch.</p>
-            <p><strong className="text-[#e3f9e9]">Hotel → GoVietStay:</strong> Approved hotels can join QR Partner to introduce guests to eligible local tours and services. The current tour-referral offer is 12%, subject to QR Partner programme conditions.</p>
+            <p><strong className="text-[#e3f9e9]">Hotel → GoVietStay:</strong> Approved hotels can join QR Partner to introduce guests to eligible local tours and services, under the QR Partner programme conditions.</p>
           </div>
           <p className="mt-4 border-t border-white/20 pt-4 text-xs leading-6 text-white/75">This is a partner application programme, not a claim that partner hotels are already enrolled. Membership, rates, referral credit and payments begin only after a written agreement.</p>
         </div>
@@ -196,7 +196,7 @@ export default function HotelAllianceClient() {
           </div>
           <form onSubmit={apply} className="rounded-[1.8rem] bg-white p-6 text-[#123f3a] shadow-2xl sm:p-8">
             <h3 className="text-2xl font-black">Apply to join the alliance</h3>
-            <p className="mt-2 text-sm leading-6 text-[#60807a]">No fee to apply. Applications are reviewed individually.</p>
+            <p className="mt-2 text-sm leading-6 text-[#60807a]">Applications are reviewed individually.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-bold">Hotel / property name *
                 <input required maxLength={120} value={hotel} onChange={(e)=>setHotel(e.target.value)} placeholder="Your property name" className="mt-2 w-full rounded-xl border border-[#cbded6] px-4 py-3.5 text-base font-normal" />
