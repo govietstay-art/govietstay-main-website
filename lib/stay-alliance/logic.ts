@@ -63,7 +63,7 @@ export function basicErrors(l: Listing): Errors {
   const e: Errors = {};
   if (!l.type) e.type = "Chọn loại chỗ ở.";
   if (l.name.trim().length < 2) e.name = "Nhập tên chỗ ở.";
-  if (l.city === OTHER_CITY) e.city = "Đợt thử chỉ nhận 6 nơi trên. Anh/chị vẫn lưu nháp được; khi mở thêm nơi mới, GoVietStay sẽ liên hệ.";
+  if (l.city === OTHER_CITY) e.city = "Đợt thử chỉ nhận 6 nơi trên, nên hồ sơ ở nơi khác chưa gửi được. Anh/chị vẫn lưu nháp trên máy này được.";
   else if (!(PILOT_CITIES as readonly string[]).includes(l.city)) e.city = "Chọn nơi của chỗ ở.";
   if (l.contactName.trim().length < 2) e.contactName = "Nhập tên người liên hệ.";
   if (!phoneOk(l.contactPhone)) e.contactPhone = "Số điện thoại chưa đúng (9–15 chữ số).";

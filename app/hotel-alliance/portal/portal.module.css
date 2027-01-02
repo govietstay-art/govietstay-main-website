@@ -130,3 +130,4 @@ a.big{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .keepHint{flex-basis:100%;color:var(--warn)}
 .brand{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .brand img{border-radius:10px;object-fit:cover}
+h1.big1{font-size:26px;line-height:1.2;margin:6px 0 8px;color:var(--g)}

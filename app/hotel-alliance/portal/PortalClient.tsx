@@ -248,7 +248,7 @@ function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChange
       <section className={`${s.card} ${returnedSteps.has(step) && sub.status === "returned" ? s.mark : ""}`} aria-label={STEPS[step - 1]}>
         <h2 className={s.h}>{step}. {STEPS[step - 1]}</h2>
         <ReturnedNotes sub={sub} step={step} />
-        {step === 1 && <StepBasic l={sub.listing} setField={setField} can={k => canEditKey(actor, sub, k)} touched={sub.revision > 0 || sub.status !== "draft"} />}
+        {step === 1 && <StepBasic l={sub.listing} setField={setField} can={k => canEditKey(actor, sub, k)} touched={sub.status !== "draft"} />}
         {step === 2 && <fieldset disabled={!editable(2)}><StepUnits sub={sub} edit={edit} /></fieldset>}
         {step === 3 && <fieldset disabled={!editable(3)}><StepPhotos sub={sub} edit={edit} /></fieldset>}
         {step === 4 && <>
@@ -341,26 +341,30 @@ type SetField = <K extends keyof Listing>(f: K, v: Listing[K]) => void;
 
 function StepBasic({ l, setField, can, touched }: { l: Listing; setField: SetField; can: (key: string) => boolean; touched: boolean }) {
   const e = basicErrors(l);
+  // Show a field's error only after the owner has left that field (or once the file was sent back).
+  const [seen, setSeen] = useState<Set<string>>(() => new Set());
+  const mark = (k: string) => setSeen(v => (v.has(k) ? v : new Set(v).add(k)));
+  const on = (k: string) => touched || seen.has(k);
   return (
     <div className={s.grid}>
       <div><b>Loại chỗ ở *</b>
         <div className={s.types} role="radiogroup" aria-label="Loại chỗ ở">
-          {PROPERTY_TYPES.map(p => <label key={p.value}><input type="radio" name="ptype" disabled={!can("listing.type")} checked={l.type === p.value} onChange={() => setField("type", p.value)} />{p.label}</label>)}
-        </div><FieldErr show={touched} msg={e.type} /></div>
-      <label className={s.f}>Tên chỗ ở *<input type="text" disabled={!can("listing.name")} value={l.name} onChange={x => setField("name", x.target.value)} placeholder="VD: Villa Biển Xanh" autoComplete="off" /><FieldErr show={touched} msg={e.name} /></label>
+          {PROPERTY_TYPES.map(p => <label key={p.value}><input type="radio" name="ptype" disabled={!can("listing.type")} checked={l.type === p.value} onChange={() => { setField("type", p.value); mark("type"); }} />{p.label}</label>)}
+        </div><FieldErr show={on("type")} msg={e.type} /></div>
+      <label className={s.f}>Tên chỗ ở *<input type="text" disabled={!can("listing.name")} value={l.name} onChange={x => setField("name", x.target.value)} onBlur={() => mark("name")} placeholder="VD: Villa Biển Xanh" autoComplete="off" /><FieldErr show={on("name")} msg={e.name} /></label>
       <div className={`${s.grid} ${s.two}`}>
-        <label className={s.f}>Tỉnh / thành *<select disabled={!can("listing.location")} value={l.city} onChange={x => setField("city", x.target.value)}><option value="">Chọn</option>{PILOT_CITIES.map(c => <option key={c}>{c}</option>)}<option value={OTHER_CITY}>Nơi khác (ghi rõ ở ô địa chỉ)</option></select><FieldErr show={touched || l.city === OTHER_CITY} msg={e.city} /></label>
+        <label className={s.f}>Tỉnh / thành *<select disabled={!can("listing.location")} value={l.city} onChange={x => { setField("city", x.target.value); mark("city"); }}><option value="">Chọn</option>{PILOT_CITIES.map(c => <option key={c}>{c}</option>)}<option value={OTHER_CITY}>Nơi khác (ghi rõ ở ô địa chỉ)</option></select><FieldErr show={on("city") || l.city === OTHER_CITY} msg={e.city} /></label>
         <label className={s.f}>Địa chỉ <small>(có thể bổ sung sau)</small><input type="text" disabled={!can("listing.location")} value={l.address} onChange={x => setField("address", x.target.value)} /></label>
       </div>
-      <label className={s.f}>Link Google Maps <small>(không bắt buộc)</small><input type="url" inputMode="url" disabled={!can("listing.location")} value={l.mapsUrl} onChange={x => setField("mapsUrl", x.target.value.trim())} placeholder="https://maps.app.goo.gl/..." /><FieldErr show={touched} msg={e.mapsUrl} /></label>
+      <label className={s.f}>Link Google Maps <small>(không bắt buộc)</small><input type="url" inputMode="url" disabled={!can("listing.location")} value={l.mapsUrl} onChange={x => setField("mapsUrl", x.target.value.trim())} onBlur={() => mark("mapsUrl")} placeholder="https://maps.app.goo.gl/..." /><FieldErr show={on("mapsUrl")} msg={e.mapsUrl} /></label>
       <div className={`${s.grid} ${s.two}`}>
-        <label className={s.f}>Người liên hệ *<input type="text" disabled={!can("listing.contact")} value={l.contactName} onChange={x => setField("contactName", x.target.value)} autoComplete="name" /><FieldErr show={touched} msg={e.contactName} /></label>
-        <label className={s.f}>Số điện thoại / Zalo *<input type="tel" inputMode="tel" disabled={!can("listing.contact")} value={l.contactPhone} onChange={x => setField("contactPhone", x.target.value)} autoComplete="tel" /><FieldErr show={touched} msg={e.contactPhone} /></label>
+        <label className={s.f}>Người liên hệ *<input type="text" disabled={!can("listing.contact")} value={l.contactName} onChange={x => setField("contactName", x.target.value)} onBlur={() => mark("contactName")} autoComplete="name" /><FieldErr show={on("contactName")} msg={e.contactName} /></label>
+        <label className={s.f}>Số điện thoại / Zalo *<input type="tel" inputMode="tel" disabled={!can("listing.contact")} value={l.contactPhone} onChange={x => setField("contactPhone", x.target.value)} onBlur={() => mark("contactPhone")} autoComplete="tel" /><FieldErr show={on("contactPhone")} msg={e.contactPhone} /></label>
       </div>
-      <label className={s.f}>Anh/chị là *<select disabled={!can("listing.authority")} value={l.authority} onChange={x => setField("authority", x.target.value as Listing["authority"])}>
-        <option value="">Chọn</option><option value="owner">Chủ sở hữu</option><option value="manager">Quản lý được chủ ủy quyền</option><option value="agent">Đại lý / môi giới</option></select><FieldErr show={touched} msg={e.authority} /></label>
-      <label className={s.check}><input type="checkbox" disabled={!can("listing.authority")} checked={l.authorityConfirmed} onChange={x => setField("authorityConfirmed", x.target.checked)} />
-        <span>Tôi xác nhận có quyền cho thuê chỗ ở này (hoặc được chủ ủy quyền). GoVietStay có thể hỏi giấy tờ khi xác minh, không đăng công khai. *</span></label><FieldErr show={touched} msg={e.authorityConfirmed} />
+      <label className={s.f}>Anh/chị là *<select disabled={!can("listing.authority")} value={l.authority} onChange={x => { setField("authority", x.target.value as Listing["authority"]); mark("authority"); }}>
+        <option value="">Chọn</option><option value="owner">Chủ sở hữu</option><option value="manager">Quản lý được chủ ủy quyền</option><option value="agent">Đại lý / môi giới</option></select><FieldErr show={on("authority")} msg={e.authority} /></label>
+      <label className={s.check}><input type="checkbox" disabled={!can("listing.authority")} checked={l.authorityConfirmed} onChange={x => { setField("authorityConfirmed", x.target.checked); mark("authorityConfirmed"); }} />
+        <span>Tôi xác nhận có quyền cho thuê chỗ ở này (hoặc được chủ ủy quyền). GoVietStay có thể hỏi giấy tờ khi xác minh, không đăng công khai. *</span></label><FieldErr show={on("authorityConfirmed")} msg={e.authorityConfirmed} />
       <label className={s.f}>Mô tả ngắn <small>(có thể bổ sung sau)</small><textarea disabled={!can("listing.description")} value={l.description} onChange={x => setField("description", x.target.value)} maxLength={2000} /></label>
     </div>
   );
