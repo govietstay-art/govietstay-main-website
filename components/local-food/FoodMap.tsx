@@ -197,7 +197,12 @@ export default function FoodMap({
       setState("failed");
       onFailRef.current?.();
     };
-    const timer = setTimeout(fail, 15000);
+    // Fatal: no WebGL, no style file, or still no map after the wait. One missing tile, icon or font is not.
+    let styled = false;
+    let timer = setTimeout(() => {
+      if (styled) timer = setTimeout(fail, 15000);
+      else fail();
+    }, 15000);
     import("maplibre-gl")
       .then((lib) => {
         if (stopped) return;
@@ -225,8 +230,11 @@ export default function FoodMap({
           container.dataset.mapState = "ready";
           setState("ready");
         });
+        m.once("style.load", () => {
+          styled = true;
+        });
         m.on("error", () => {
-          if (!stopped && !m.loaded()) queueMicrotask(fail);
+          if (!stopped && !styled) queueMicrotask(fail);
         });
       })
       .catch(fail);
