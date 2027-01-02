@@ -32,6 +32,9 @@ export type Check = {
 
 export const OFFICIAL_PHONE = "84937762607";
 export const OFFICIAL_EMAIL = "govietstay@gmail.com";
+/** Business address the owner added on 2 Jan 2027. */
+export const BUSINESS_EMAIL = "info@govietstay.com";
+const EMAILS = [OFFICIAL_EMAIL, BUSINESS_EMAIL];
 export const OFFICIAL_WECHAT = chinaMarketConfig.wechatId; // GovietStation
 
 /** Our own websites. Only these hosts; a subdomain we do not use is not on the list. */
@@ -43,6 +46,12 @@ export const OFFICIAL_HOSTS: Record<string, string> = {
   "saigon.govietstay.com": "GoVietStay Saigon website",
   "phumy.govietstay.com": "GoVietStay cruise port website",
   "longthanh.govietstay.com": "GoVietStay Long Thanh airport website",
+  "passport.govietstay.com": "GoVietStay Travel Passport",
+};
+
+/** Extra words for official hosts that are not tour pages. */
+const HOST_NOTE: Record<string, string> = {
+  "passport.govietstay.com": "It is our travel passport app, not a government travel document and not where you pay for tours.",
 };
 
 type Account = {
@@ -402,12 +411,12 @@ function checkPhone(input: string, compact: string): Check {
 
 function checkEmail(input: string, addr: string): Check {
   const a = addr.trim().toLowerCase();
-  if (a === OFFICIAL_EMAIL) {
+  if (EMAILS.includes(a)) {
     return {
       input, kind: "email", verdict: "official", channel: "Email",
-      title: "This is our official email address",
+      title: "This is an official GoVietStay email address",
       detail: "Sender names can be faked. Look at the full address after the @ in the email, and if in doubt, write to this address yourself.",
-      shown: [{ t: OFFICIAL_EMAIL }],
+      shown: [{ t: a }],
     };
   }
   const [user = "", domain = ""] = a.split("@");
@@ -415,22 +424,23 @@ function checkEmail(input: string, addr: string): Check {
     return {
       input, kind: "email", verdict: "notlisted",
       title: "An address at our domain, but not confirmed in this list",
-      detail: `The email address we list is ${OFFICIAL_EMAIL}. Before you pay or send documents, ask us through a channel on this page.`,
+      detail: `The email addresses we list are ${OFFICIAL_EMAIL} and ${BUSINESS_EMAIL}. Before you pay or send documents, ask us through a channel on this page.`,
       shown: [{ t: user }, { t: "@" + domain }],
     };
   }
   const userNear = brandDistance(user) <= 2 || skeleton(user).includes(BRAND);
-  const domNear = domain !== "gmail.com" && (lev(domain, "gmail.com") <= 2 || brandDistance(registrable(domain).base) <= 2);
+  const domBase = registrable(domain).base;
+  const domNear = domain !== "gmail.com" && (lev(domain, "gmail.com") <= 2 || brandDistance(domBase) <= 2 || skeleton(domBase).replace(/[-_]/g, "").includes(BRAND));
   const shown = merge([
     ...(user === "govietstay" ? [{ t: user }] : userNear ? around(user, "govietstay") : [{ t: user }]),
     { t: "@" },
-    ...(domain === "gmail.com" ? [{ t: domain }] : domNear ? diffParts(domain, lev(domain, "gmail.com") <= 2 ? "gmail.com" : "govietstay.com") : [{ t: domain }]),
+    ...(domain === "gmail.com" ? [{ t: domain }] : domNear ? (lev(domain, "gmail.com") <= 2 ? diffParts(domain, "gmail.com") : around(domain, "govietstay.com")) : [{ t: domain }]),
   ]);
   const look = userNear || domNear;
   return {
     input, kind: "email", verdict: look ? "lookalike" : "notlisted",
     title: look ? "Looks like our email, but it is a different address" : "This email address isn't confirmed in our list",
-    detail: `The email address we list is ${OFFICIAL_EMAIL}.${look ? " The marked part is different." : ""} Before you pay or send documents, ask us through a channel on this page.`,
+    detail: `The email addresses we list are ${OFFICIAL_EMAIL} and ${BUSINESS_EMAIL}.${look ? " The marked part is different." : ""} Before you pay or send documents, ask us through a channel on this page.`,
     shown,
   };
 }
@@ -549,7 +559,7 @@ function checkLink(input: string): Check {
     return {
       input, kind: "link", verdict: "official", channel: OFFICIAL_HOSTS[host],
       title: `This is an official address: ${OFFICIAL_HOSTS[host]}`,
-      detail: "When you open it, check that the address bar shows this same address. Payment pages are only on govietstay.com/pay/.",
+      detail: `${HOST_NOTE[host] ? HOST_NOTE[host] + " " : ""}When you open it, check that the address bar shows this same address. Payment pages for tours are only on govietstay.com/pay/.`,
       shown: shownHost, notes,
     };
   }
@@ -666,7 +676,7 @@ function checkLink(input: string): Check {
   };
 }
 
-/** Distinct official addresses: 6 websites, payment pages, 17 accounts, number, email and WeChat ID. */
-export const OFFICIAL_COUNT = 6 + 1 + new Set(OFFICIAL_ACCOUNTS.map((a) => a.channel)).size + 3;
+/** Distinct official addresses: 7 websites, payment pages, the accounts, number, two emails and WeChat ID. */
+export const OFFICIAL_COUNT = 7 + 1 + new Set(OFFICIAL_ACCOUNTS.map((a) => a.channel)).size + 4;
 
 export const OFFICIAL_WHATSAPP = WA_LINK;

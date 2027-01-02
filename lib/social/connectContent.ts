@@ -324,7 +324,7 @@ const ru: ConnectCopy = {
     title: "Как убедиться, что это действительно мы",
     lead: "Мошенники иногда копируют туристические бренды. Три простые проверки защитят Вас.",
     steps: [
-      { title: "Проверьте канал", text: "Мы используем только каналы с этой страницы. Если аккаунта здесь нет, это не GoVietStay." },
+      { title: "Проверьте канал", text: "Мы используем только каналы с этой страницы. Если аккаунта здесь нет, мы не можем подтвердить, что это мы: перед оплатой напишите нам через канал с этой страницы." },
       { title: "Проверьте ссылку на оплату", text: "Ссылки на онлайн-оплату всегда открываются на govietstay.com/pay/ и показывают бронирование и сумму до оплаты." },
       { title: "Всё письменно", text: "Маршрут, наличие мест и итоговую цену мы подтверждаем письменно до оплаты. Без обязательных магазинов." },
     ],
@@ -462,7 +462,7 @@ const it: ConnectCopy = {
     title: "Come capire che siamo davvero noi",
     lead: "A volte i truffatori copiano i marchi di viaggio. Tre controlli veloci ti proteggono.",
     steps: [
-      { title: "Controlla il canale", text: "Usiamo solo i canali di questa pagina. Se un account non è qui, non è GoVietStay." },
+      { title: "Controlla il canale", text: "Usiamo solo i canali di questa pagina. Se un account non è qui, non possiamo confermare che siamo noi: prima di pagare scrivici tramite un canale di questa pagina." },
       { title: "Controlla il link di pagamento", text: "I link di pagamento online si aprono sempre su govietstay.com/pay/ e mostrano prenotazione e importo prima di pagare." },
       { title: "Tutto per iscritto", text: "Confermiamo per iscritto itinerario, disponibilità e prezzo totale prima del pagamento. Nessuna sosta obbligatoria nei negozi." },
     ],
@@ -600,7 +600,7 @@ const de: ConnectCopy = {
     title: "So erkennen Sie, dass wir es wirklich sind",
     lead: "Betrüger kopieren manchmal Reisemarken. Drei kurze Prüfungen schützen Sie.",
     steps: [
-      { title: "Kanal prüfen", text: "Wir nutzen nur die Kanäle auf dieser Seite. Steht ein Konto nicht hier, ist es nicht GoVietStay." },
+      { title: "Kanal prüfen", text: "Wir nutzen nur die Kanäle auf dieser Seite. Steht ein Konto nicht hier, können wir nicht bestätigen, dass wir es sind: Schreiben Sie uns vor dem Bezahlen über einen Kanal auf dieser Seite." },
       { title: "Zahlungslink prüfen", text: "Online-Zahlungslinks öffnen sich immer auf govietstay.com/pay/ und zeigen Buchung und Betrag, bevor Sie bezahlen." },
       { title: "Alles schriftlich", text: "Reiseverlauf, Verfügbarkeit und Gesamtpreis bestätigen wir schriftlich vor der Zahlung. Keine Pflicht-Einkaufsstopps." },
     ],
@@ -739,7 +739,7 @@ const zhTW: ConnectCopy = {
     title: "怎麼確認真的是我們",
     lead: "詐騙有時會冒用旅遊品牌。做好三個檢查，就能安心。",
     steps: [
-      { title: "確認聯絡管道", text: "我們只使用本頁列出的管道。不在這裡的帳號，就不是 GoVietStay。" },
+      { title: "確認聯絡管道", text: "我們只使用本頁列出的管道。不在這裡的帳號，我們無法確認是 GoVietStay；付款前請先透過本頁的管道聯絡我們。" },
       { title: "確認付款連結", text: "線上付款連結一定開在 govietstay.com/pay/，付款前會顯示你的預訂內容和金額。" },
       { title: "一切以文字確認", text: "付款前，行程、名額和總價都會以文字確認。不安排強迫購物。" },
     ],
