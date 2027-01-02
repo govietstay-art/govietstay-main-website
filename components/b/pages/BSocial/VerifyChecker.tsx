@@ -109,7 +109,7 @@ export default function VerifyChecker() {
             run(value);
           }}
         >
-          <label htmlFor="vx-in" className="vx-lbl">Link, phone number, email, @name or WeChat ID</label>
+          <label htmlFor="vx-in" className="vx-lbl">Link, phone number, email, @name or WeChat ID (one at a time works best)</label>
           <div className="vx-row">
             <input
               ref={input}
@@ -125,6 +125,16 @@ export default function VerifyChecker() {
               value={value}
               maxLength={600}
               onChange={(e) => setValue(e.target.value)}
+              onPaste={(e) => {
+                // A one-line field drops line breaks, which would join two pasted items; keep them apart.
+                const text = e.clipboardData.getData("text");
+                if (!/[\r\n]/.test(text)) return;
+                e.preventDefault();
+                const el = e.currentTarget;
+                const start = el.selectionStart ?? value.length;
+                const end = el.selectionEnd ?? value.length;
+                setValue((value.slice(0, start) + text.replace(/\s*[\r\n]+\s*/g, " ") + value.slice(end)).slice(0, 600));
+              }}
             />
             {value && (
               <button

@@ -265,6 +265,8 @@ function unicodeHost(host: string): string {
 
 /* ---------------- Classify input ---------------- */
 
+export const MAX_ITEMS = 5;
+
 export function splitInput(raw: string): string[] {
   const text = raw.replace(INVISIBLE, "").trim();
   if (!text) return [];
@@ -275,12 +277,14 @@ export function splitInput(raw: string): string[] {
   const idLike = (t: string) => /^@/.test(t) || t.toLowerCase() === OFFICIAL_WECHAT.toLowerCase() || (/^[a-z][a-z0-9_]{5,}$/i.test(t) && /[0-9_]/.test(t));
   const useful = tokens.filter((t) => /[./@:]/.test(t) || /^\+?\d[\d-]{6,}$/.test(t) || idLike(t));
   if (useful.length === 0) return [text];
-  return useful.slice(0, 5);
+  return useful.slice(0, MAX_ITEMS + 1);
 }
 
 export function verifyAll(raw: string): Check[] {
   const hadInvisible = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD]/.test(raw);
-  const items = splitInput(raw);
+  const all = splitInput(raw);
+  const over = all.length > MAX_ITEMS;
+  const items = all.slice(0, MAX_ITEMS);
   return items.map((it) => {
     const c = verifyOne(it);
     if (hadInvisible) {
@@ -291,7 +295,7 @@ export function verifyAll(raw: string): Check[] {
         c.detail = "Someone may have added invisible characters to make a link look right. Don't use it; ask us for the link again on WhatsApp.";
       }
     }
-    if (items.length > 1) c.notes = [...(c.notes ?? []), `You pasted ${items.length} items, so we checked each one on its own.`];
+    if (items.length > 1) c.notes = [...(c.notes ?? []), over ? `You pasted more than ${MAX_ITEMS} items. We checked the first ${MAX_ITEMS}; paste one at a time for the rest.` : `You pasted ${items.length} items, so we checked each one on its own.`];
     return c;
   });
 }
@@ -303,31 +307,25 @@ export function verifyOne(input: string): Check {
   // Phone number
   if (/^\+?\d{7,16}$/.test(compact)) return checkPhone(s, compact);
 
-  // viber:// and whatsapp:// app links
-  const app = s.match(/^(viber|whatsapp):\/\/\S*?(?:number|phone)=([^&#\s]+)/i);
-  if (app) {
-    let num = app[2];
-    try {
-      num = decodeURIComponent(num);
-    } catch {
-      /* keep as typed */
-    }
-    if (!/^\+?\d{7,16}$/.test(num)) {
-      return { input: s, kind: "phone", verdict: "caution", title: "This app link has an unusual number in it", detail: "The number part has letters or symbols in it. Message our number yourself instead: +84 93 776 26 07.", shown: [{ t: num, bad: true }] };
-    }
-    const c = checkPhone(s, num);
-    if (c.verdict === "official") c.channel = app[1].toLowerCase() === "viber" ? "Viber" : "WhatsApp";
-    return c;
-  }
+  // viber:// and whatsapp:// app links: only the exact published shapes, one recipient, nothing else
+  if (/^(viber|whatsapp):/i.test(s)) return checkAppLink(s);
 
   // mailto:
   if (/^mailto:/i.test(s)) {
-    const [addr, q = ""] = s.replace(/^mailto:/i, "").split("?");
-    const c = checkEmail(s, addr);
-    const keys = [...new URLSearchParams(q).keys()].map((k) => k.toLowerCase());
-    if (c.verdict === "official" && keys.some((k) => k !== "subject" && k !== "body")) {
-      return { ...c, verdict: "caution", title: "Our email address, with extra recipients added", detail: "This email link would also copy other addresses. Write to govietstay@gmail.com yourself instead." };
+    const body = s.replace(/^mailto:/i, "");
+    const [addr, q = ""] = body.split("?");
+    let to = addr;
+    try {
+      to = decodeURIComponent(addr);
+    } catch {
+      /* keep as typed */
     }
+    const c = checkEmail(s, to.split(/[,;]/)[0]);
+    if (c.verdict !== "official") return c;
+    const params = new URLSearchParams(q);
+    const keys = [...params.keys()].map((k) => k.toLowerCase());
+    const extra = /[,;]/.test(to) || keys.some((k) => k !== "subject" && k !== "body") || new Set(keys).size !== keys.length || s.includes("#");
+    if (extra) return { ...c, verdict: "caution", title: "Our email address, with extra recipients or settings added", detail: `This email link would do more than write to us. Write to ${OFFICIAL_EMAIL} yourself instead.` };
     return c;
   }
 
@@ -352,6 +350,31 @@ export function verifyOne(input: string): Check {
 }
 
 const PHONE_PRETTY = "+84 93 776 26 07";
+
+function checkAppLink(s: string): Check {
+  const m = s.match(/^(viber|whatsapp):\/\/([a-z]+)\?([^#]*)$/i);
+  const fail = (why: string): Check => ({
+    input: s, kind: "phone", verdict: "caution",
+    title: "An app link in an unusual form",
+    detail: `${why} Don't use it; start a chat with our number yourself: ${PHONE_PRETTY}.`,
+    shown: [{ t: s, bad: true }],
+  });
+  if (!m) return fail("It isn't in the usual form of a Viber or WhatsApp chat link.");
+  const app = m[1].toLowerCase();
+  const action = m[2].toLowerCase();
+  const params = [...new URLSearchParams(m[3]).entries()].map(([k, v]) => [k.toLowerCase(), v] as const);
+  const key = app === "viber" ? "number" : "phone";
+  if ((app === "viber" && action !== "chat") || (app === "whatsapp" && action !== "send")) return fail("It opens a different action in the app.");
+  const recips = params.filter(([k]) => k === key);
+  if (recips.length !== 1) return fail(recips.length > 1 ? "It has more than one number in it, a trick used to change who you message." : "It has no number in it.");
+  const allowed = app === "whatsapp" ? [key, "text"] : [key];
+  if (params.some(([k]) => !allowed.includes(k)) || new Set(params.map(([k]) => k)).size !== params.length) return fail("It has extra settings that our links don't use.");
+  const num = recips[0][1];
+  if (!/^\+?\d{7,16}$/.test(num)) return fail("The number part has letters or symbols in it.");
+  const c = checkPhone(s, num);
+  if (c.verdict === "official") c.channel = app === "viber" ? "Viber" : "WhatsApp";
+  return c;
+}
 
 function checkPhone(input: string, compact: string): Check {
   let d = compact.replace(/^\+/, "");
@@ -437,6 +460,7 @@ function checkHandle(input: string): Check {
 }
 
 const PAY_TOKEN = /^\/pay\/[a-f0-9]{64}\/?$/i;
+const PAY_METHODS = new Set(["vnd", "transfer", "paypal", "rub", "all"]);
 
 function queryProblems(u: URL, okKeys: (k: string) => boolean): string | null {
   const keys = [...u.searchParams.keys()];
@@ -505,9 +529,10 @@ function checkLink(input: string): Check {
     if (oddities.length) return caution(input, "Our domain, but in an unusual form", oddities.join(" "), shownHost, notes);
     const isMain = host === "www.govietstay.com" || host === "govietstay.com";
     if (isMain && /^\/pay(\/|$)/i.test(u.pathname)) {
-      const okPay = PAY_TOKEN.test(u.pathname) && !u.hash && !queryProblems(u, (k) => k === "method" && /^[a-z_-]{1,20}$/i.test(u.searchParams.get("method") || ""));
+      const rawOk = /^https:\/\//i.test(input) && !/[\\]|\/\.{1,2}(\/|$)|\/\/.*\/\/|[?#]$|\?#|\?&|&&|&$/.test(input.replace(/^https:\/\//i, ""));
+      const okPay = rawOk && PAY_TOKEN.test(u.pathname) && !u.hash && !queryProblems(u, (k) => k === "method" && PAY_METHODS.has((u.searchParams.get("method") || "").toLowerCase()));
       if (!okPay) {
-        return caution(input, "Starts like our payment pages, but the rest doesn't match", "Our payment links are govietstay.com/pay/ followed by one long code, with nothing else added.", [{ t: host }, { t: u.pathname + u.search + u.hash, bad: true }], notes);
+        return caution(input, "Starts like our payment pages, but the rest doesn't match", "Our payment links are the full address https://www.govietstay.com/pay/ followed by one long code, with nothing else added.", [{ t: host }, { t: u.pathname + u.search + u.hash, bad: true }], notes);
       }
       return {
         input, kind: "link", verdict: "official", channel: "Payment page format",
@@ -515,6 +540,9 @@ function checkLink(input: string): Check {
         detail: "It doesn't confirm a booking, an amount or a payment. Open it and pay only if it shows the booking and the amount we confirmed with you in writing.",
         shown: [{ t: host }, { t: "/pay/…" }], notes,
       };
+    }
+    if (!isMain && /^\/pay(\/|$)/i.test(u.pathname)) {
+      return caution(input, "Our website, but payment pages aren't here", "Our payment pages are only on https://www.govietstay.com/pay/.", [{ t: host }, { t: u.pathname, bad: true }], notes);
     }
     const qp = queryProblems(u, (k) => isBenignKey(k) || k === "lang" || k === "tab");
     if (qp) return caution(input, "Our website, but the link has extra parts", qp, [{ t: host }, { t: u.search, bad: true }], notes);

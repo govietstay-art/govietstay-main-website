@@ -88,7 +88,22 @@ const cases: [string, Verdict][] = [
   ["https://vietnamtours.com", "notlisted"],
   // payment format and fail-closed cases (DOT 8308204524)
   ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "official"],
-  ["govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?method=paypal", "official"],
+  ["https://govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?method=paypal", "official"],
+  ["govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9#", "caution"],
+  ["https://www.govietstay.com/pay/./a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com/x/../pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com\\pay\\a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?method=crypto", "caution"],
+  ["viber://chat?number=84937762607&number=84900000000", "caution"],
+  ["viber://chat?number=84937762607#x", "caution"],
+  ["viber://add?number=84937762607", "caution"],
+  ["whatsapp://send?phone=84937762607", "official"],
+  ["whatsapp://send?phone=84937762607&text=Hi", "official"],
+  ["whatsapp://send?phone=84937762607&phone=84900000000", "caution"],
+  ["mailto:govietstay@gmail.com,evil@example.com", "caution"],
+  ["mailto:govietstay@gmail.com?subject=a&subject=b", "caution"],
   ["http://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
   ["https://www.govietstay.com:8443/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
   ["https://www.govietstay.com/pay/", "caution"],
@@ -100,7 +115,7 @@ const cases: [string, Verdict][] = [
   ["http://www.govietstay.com/social", "caution"],
   ["https://www.govietstay.com/?next=//evil.example", "caution"],
   ["https://www.govietstay.com/social?utm_source=x", "official"],
-  ["https://hotram.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "official"],
+  ["https://hotram.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
   ["https://api.whatsapp.com/send?phone=84937762607&phone=84999999999", "caution"],
   ["https://wa.me/84937762607?redirect=x", "caution"],
   ["https://t.me/GoVietStay?start=pay", "caution"],
@@ -153,6 +168,12 @@ test("look-alike parts are marked", () => {
   assert.ok(d.shown?.some((p) => p.bad && p.t === "secure-pay.net"));
   const e = verifyOne("https://www.govietstay.com@evil.example/pay");
   assert.ok(e.shown?.some((p) => p.bad && p.t.includes("govietstay.com@")));
+});
+
+test("more than five items are named, not dropped silently", () => {
+  const r = verifyAll("a.com b.com c.com d.com e.com f.com g.com");
+  assert.equal(r.length, 5);
+  assert.ok(r[0].notes?.some((n) => /more than 5/.test(n)));
 });
 
 test("several items and hidden characters", () => {
