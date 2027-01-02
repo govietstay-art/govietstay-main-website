@@ -85,6 +85,23 @@ const AREAS = [
   { title: "Hoi An Old Town", text: "Cao lầu, chicken rice, bánh mì and vegetarian kitchens in lantern streets.", photo: img("hoi-an-food.jpg"), city: "hoi-an" as const },
 ];
 
+/** The map library and tiles load only when the map is close to the screen (never while phones show the list). */
+function MapWhenVisible({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (show || !ref.current) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setShow(true), { rootMargin: "500px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [show]);
+  return (
+    <div ref={ref} className="h-full w-full">
+      {show ? children : <div className="h-full w-full rounded-[28px] bg-[#efe6d4]" />}
+    </div>
+  );
+}
+
 function primaryTone(p: FoodPlace) {
   const n = p.halal ? "halal" : (p.needs.find((x) => x !== "michelin") ?? p.needs[0]);
   return { need: n, ...TONE[n] };
@@ -493,7 +510,9 @@ export default function LocalFoodExperience() {
           <div className={`${mobileView === "map" ? "block" : "hidden"} lg:block`}>
             <div className="h-[70vh] lg:sticky lg:top-24 lg:h-[calc(100vh-120px)] lg:max-h-[760px]">
               {showMap ? (
-                <FoodMap pins={pins} selectedId={selected} onSelect={select} me={me} onFail={() => setMapFailed(true)} />
+                <MapWhenVisible>
+                  <FoodMap pins={pins} selectedId={selected} onSelect={select} me={me} onFail={() => setMapFailed(true)} city={city} saved={saved} onSave={onSave} onFocusPlace={setSelected} />
+                </MapWhenVisible>
               ) : (
                 <div className="grid h-full place-items-center rounded-[28px] border border-[#e8dcc6] bg-[#f3ead8] p-8 text-center">
                   <div>

@@ -1,0 +1,135 @@
+/* Food Journey 3D: same paper, ink, chili and turmeric as LocalFood.module.css. */
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: 900 13px/1 system-ui, sans-serif;
+}
+.pinHead {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 2px solid #1e2a22;
+  background: #fffdf8;
+  color: #1e2a22;
+  box-shadow: 0 8px 18px -6px rgba(30, 42, 34, 0.6);
+  transform: translateY(14px) scale(0.92);
+  transition: transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.3s, color 0.3s;
+}
+.pinHead b {
+  min-width: 20px;
+  text-align: center;
+}
+.pinLabel {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: max-width 0.5s ease;
+}
+.pinStem {
+  width: 3px;
+  height: 14px;
+  margin-top: -1px;
+  background: #1e2a22;
+  border-radius: 2px;
+  transform-origin: bottom;
+  transition: height 0.55s cubic-bezier(0.2, 1.5, 0.4, 1);
+  position: relative;
+}
+.pinStem::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 16px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(30, 42, 34, 0.35);
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.pin[data-state="done"] .pinHead {
+  background: #2e7d57;
+  color: #fff;
+}
+.pin[data-state="active"] .pinHead {
+  background: #d9412b;
+  color: #fff;
+  transform: none;
+}
+.pin[data-state="active"] .pinLabel {
+  max-width: 190px;
+  padding: 2px 8px 2px 2px;
+}
+.pin[data-state="active"] .pinStem {
+  height: 44px;
+}
+.pin:focus-visible .pinHead {
+  outline: 3px solid #e9a23b;
+  outline-offset: 2px;
+}
+
+.puck {
+  z-index: 3;
+  pointer-events: none;
+}
+.puck > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #e9a23b;
+  box-shadow: 0 0 0 7px rgba(233, 162, 59, 0.28), 0 8px 18px -4px rgba(30, 42, 34, 0.55);
+}
+.puck img {
+  border-radius: 50%;
+}
+
+.panel {
+  animation: panelIn 0.4s ease-out both;
+}
+.swap {
+  animation: panelIn 0.35s ease-out both;
+}
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Everyday pins shrink to dots when the map is far out, so 65 places do not pile up. */
+.map[data-far="true"] [data-food-pin]:not([data-active]) {
+  width: 15px !important;
+  height: 15px !important;
+  font-size: 0 !important;
+}
+.map[data-journey="true"] [data-food-pin] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .swap {
+    animation: none;
+  }
+  .pinHead,
+  .pinLabel,
+  .pinStem {
+    transition: none;
+  }
+}

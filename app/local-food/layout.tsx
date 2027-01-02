@@ -2,6 +2,7 @@ import RootDocument, { rootMetadata } from "../../components/RootDocument";
 import { hreflangFor } from "../../lib/seo/hreflangClusters";
 import type { Metadata } from "next";
 import { FOOD_PLACES } from "../../lib/localFood/finder";
+import { STRUCTURED_DATA_GEO } from "../../lib/localFood/structuredDataGeo";
 
 export const metadata: Metadata = {
   ...rootMetadata,
@@ -46,7 +47,7 @@ const placesJsonLd = {
         addressLocality: p.city === "hoi-an" ? "Hoi An" : "Da Nang",
         addressCountry: "VN",
       },
-      ...(p.geo ? { geo: { "@type": "GeoCoordinates", latitude: p.geo.lat, longitude: p.geo.lng } } : {}),
+      ...(STRUCTURED_DATA_GEO[p.id] ? { geo: { "@type": "GeoCoordinates", latitude: STRUCTURED_DATA_GEO[p.id].lat, longitude: STRUCTURED_DATA_GEO[p.id].lng } } : {}),
     },
   })),
 };
