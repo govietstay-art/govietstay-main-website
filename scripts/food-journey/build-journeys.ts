@@ -15,7 +15,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { FOOD_PLACES, distanceKm, normalize } from "../../lib/localFood/finder";
-import { STRUCTURED_DATA_GEO as OLD } from "../../lib/localFood/structuredDataGeo";
+import { LIVE_PINS as OLD } from "./live-pins-2026-12-22";
 
 type El = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags: Record<string, string>; geometry?: { lat: number; lon: number }[] };
 type LL = { lat: number; lng: number };
