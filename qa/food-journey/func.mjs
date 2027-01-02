@@ -18,10 +18,12 @@ const width = (w, h) => go(`phone-${w}`, { ...PHONE, viewport: { width: w, heigh
   const box = await p.getByRole("region", { name: /food trail/ }).boundingBox(); const map = await p.locator("[data-journey]").boundingBox();
   ok(`${w}px panel inside map, at most 62% high`, box.x >= map.x && box.x + box.width <= map.x + map.width + 1 && box.height < map.height * 0.62, `${Math.round(box.height)}/${Math.round(map.height)}`);
   const small = await p.getByRole("region", { name: /food trail/ }).locator("button").evaluateAll((els) => els.filter((e) => e.offsetParent && (e.getBoundingClientRect().height < 44 || e.getBoundingClientRect().width < 36)).length);
+  const credit = p.getByRole("region", { name: /food trail/ }).getByRole("link", { name: "OpenStreetMap contributors" }); await p.evaluate(() => window.scrollBy(0, 170)); await p.waitForTimeout(400);
+  ok(`${w}x${h} credit and whole-trail links can be tapped after a short scroll`, await p.getByRole("region", { name: /food trail/ }).locator("p a").evaluateAll((els) => els.every((e) => { const b = e.getClientRects()[0]; const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return e === t || e.contains(t); }))); await p.shot("credit"); void credit;
   ok(`${w}px touch targets`, small === 0);
 });
 await Promise.all([
-  width(320, 640), width(390, 844),
+  width(320, 640), width(390, 844), width(375, 667),
   go("desk", DESK, false, async (p, c) => {
     const ext = new Set(); p.on("request", (r) => ext.add(new globalThis.URL(r.url()).host));
     await openMap(p, false); ok("desktop overflow", (await overflow(p)) <= 0);
@@ -49,6 +51,7 @@ await Promise.all([
   }),
   go("reduced", { ...PHONE, reducedMotion: "reduce" }, true, async (p) => { await openMap(p, true); await btn(p, /Da Nang food trail/).click(); await p.getByText(/Stop 1 of 5/).waitFor(); await p.waitForTimeout(800); ok("reduced motion: stays flat", await btn(p, "2D").getAttribute("aria-pressed") === "true"); await p.getByText(/Stop 2 of 5/).waitFor({ timeout: 9000 }); ok("reduced motion: steps without flights", true); await p.shot("stop2"); }),
   go("notiles", DESK, false, async (p) => { await p.route(/openfreemap/, (r) => r.abort()); await p.goto(URL); await p.evaluate(() => document.getElementById("food-finder").scrollIntoView()); await p.getByText("The map could not load here").waitFor({ timeout: 20000 }); ok("no tiles: list and message", true); }),
+  go("losttiles", DESK, false, async (p) => { let n = 0; await p.route(/openfreemap.*\.pbf|openfreemap.*sprite/, (r) => (++n % 4 === 1 ? r.fulfill({ status: 500, body: "" }) : r.continue())); await openMap(p, false); ok("a few lost tiles and icons: map still opens", await btn(p, "3D").isVisible(), `${n} requests, every 4th failed`); }),
   go("offscreen", PHONE, true, async (p) => { let n = 0; p.on("request", (r) => /openfreemap/.test(r.url()) && n++); await p.goto(URL, { waitUntil: "load" }); await p.waitForTimeout(3000); ok("phone list view loads no map", n === 0, `${n} map requests`); }),
 ]);
 await b.close();
