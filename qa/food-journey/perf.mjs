@@ -19,3 +19,12 @@ await b.close();
 const get = async (u) => { const h = await (await fetch(u)).text(); const pick = (re) => (h.match(re) ?? []).sort().join("\n"); return { title: pick(/<title>.*?<\/title>/g), meta: pick(/<meta [^>]*>/g), links: pick(/<link [^>]*rel="(?:canonical|alternate)"[^>]*>/g), jsonld: pick(/<script type="application\/ld\+json">.*?<\/script>/gs), h: pick(/<h[1-3][^>]*>.*?<\/h[1-3]>/gs) }; };
 const a = await get("http://localhost:3001/local-food"), d = await get("http://localhost:3000/local-food");
 for (const k of Object.keys(a)) console.log(`SEO ${k}: ${a[k] === d[k] ? "identical" : "DIFFERENT"} (${a[k].length} chars)`);
+// JSON-LD: everything except the coordinates must match main; every coordinate must be a verified pin.
+const { readFileSync } = await import("node:fs");
+const pins = Object.fromEntries([...readFileSync("lib/localFood/verifiedGeo.ts", "utf8").matchAll(/"([\w-]+)": \{ lat: ([\d.]+), lng: ([\d.]+) \}/g)].map((m) => [m[2] + "," + m[3], m[1]]));
+const items = (s) => s.split("\n").map((x) => JSON.parse(x.replace(/^<script[^>]*>|<\/script>$/g, ""))).find((x) => x["@type"] === "ItemList").itemListElement;
+const bare = (s) => JSON.stringify(s.split("\n").map((x) => JSON.parse(x.replace(/^<script[^>]*>|<\/script>$/g, "")))).replace(/,"geo":\{[^}]*\}/g, "");
+console.log("SEO jsonld without coordinates:", bare(a.jsonld) === bare(d.jsonld) ? "identical" : "DIFFERENT");
+const ga = items(a.jsonld).filter((x) => x.item.geo), gd = items(d.jsonld).filter((x) => x.item.geo); const names = new Set(gd.map((x) => x.item.name));
+console.log(`SEO coordinates: main ${ga.length}, draft ${gd.length}, all verified: ${gd.every((x) => pins[x.item.geo.latitude + "," + x.item.geo.longitude])}`);
+console.log("SEO coordinates removed:", ga.filter((x) => !names.has(x.item.name)).map((x) => x.item.name).join("; "));
