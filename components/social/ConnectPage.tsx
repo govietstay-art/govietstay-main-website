@@ -605,7 +605,7 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
                 {c.verify.fullList && (
                   <p className="mt-4 text-sm leading-relaxed text-[#06251b]/80">
                     {c.verify.fullList}{" "}
-                    <a href="/social#verify" className="font-semibold text-[#0b6b4f] underline underline-offset-4">govietstay.com/social →</a>
+                    <a href="/social#check" hrefLang="en" className="font-semibold text-[#0b6b4f] underline underline-offset-4">govietstay.com/social →</a>
                   </p>
                 )}
               </div>

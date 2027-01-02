@@ -131,3 +131,10 @@
 html.vx-on .gvsb .vpill{opacity:0;pointer-events:none;transform:translateY(12px)}
 .gvsb .vpill{transition:opacity .2s,transform .2s}
 @media (prefers-reduced-motion:reduce){.gvsb .vpill{transition:none}}
+
+.gvsb .vx{margin-top:var(--s5)}
+.gvsb .vbtn.gold svg{color:#111}
+.gvsb .vx-clear{flex:none;border:0;background:transparent;color:var(--c-muted);font:400 26px/1 var(--f-text);min-width:44px;min-height:44px;cursor:pointer;border-radius:10px}
+.gvsb .vx-clear:hover{color:var(--c-ink);background:#f4f1e8}
+.gvsb .vx-limit{margin-top:10px;font-size:14px;line-height:1.5;color:#e7f1ec}
+@media(max-width:480px){.gvsb .vx-row{flex-wrap:wrap;flex-direction:row}.gvsb .vx-row input{flex:1 1 0}.gvsb .vx-go{flex:1 1 100%}}

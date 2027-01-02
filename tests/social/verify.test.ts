@@ -6,8 +6,8 @@ const cases: [string, Verdict][] = [
   // official
   ["https://www.govietstay.com/social", "official"],
   ["govietstay.com", "official"],
-  ["WWW.GOVIETSTAY.COM/pay/abc123", "official"],
-  ["https://www.govietstay.com/pay/9f8e7d", "official"],
+  ["WWW.GOVIETSTAY.COM/pay/abc123", "caution"],
+  ["https://www.govietstay.com/pay/9f8e7d", "caution"],
   ["hotram.govietstay.com", "official"],
   ["https://muine.govietstay.com/en", "official"],
   ["saigon.govietstay.com/en", "official"],
@@ -61,7 +61,7 @@ const cases: [string, Verdict][] = [
   ["https://govietstay.com.secure-pay.net/pay/1", "lookalike"],
   ["https://www.govietstay.com@evil.example/pay", "lookalike"],
   ["https://gоvietstay.com", "lookalike"], // Cyrillic о
-  ["https://xn--gvietstay-5jb.com", "notlisted"],
+  ["https://xn--gvietstay-02h.com", "lookalike"],
   ["https://govietstay.co", "lookalike"],
   ["https://t.me/GoVietStay_support", "lookalike"],
   ["t.me/govietstay_pay", "lookalike"],
@@ -82,8 +82,40 @@ const cases: [string, Verdict][] = [
   ["@travelvietnam", "notlisted"],
   ["https://t.me/someone_else", "notlisted"],
   ["https://pay.govietstay.com/checkout", "notlisted"],
+  ["https://passport.govietstay.com", "notlisted"],
+  ["https://testnet.govietstay.com/pay/1", "notlisted"],
   ["https://www.facebook.com/profile.php?id=123", "notlisted"],
   ["https://vietnamtours.com", "notlisted"],
+  // payment format and fail-closed cases (DOT 8308204524)
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "official"],
+  ["govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?method=paypal", "official"],
+  ["http://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com:8443/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "caution"],
+  ["https://www.govietstay.com/pay/", "caution"],
+  ["https://www.govietstay.com/pay/TEST123", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9/extra", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?redirect=https://evil.example", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9?method=paypal&method=card", "caution"],
+  ["https://www.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9#x", "caution"],
+  ["http://www.govietstay.com/social", "caution"],
+  ["https://www.govietstay.com/?next=//evil.example", "caution"],
+  ["https://www.govietstay.com/social?utm_source=x", "official"],
+  ["https://hotram.govietstay.com/pay/a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9a3f9", "official"],
+  ["https://api.whatsapp.com/send?phone=84937762607&phone=84999999999", "caution"],
+  ["https://wa.me/84937762607?redirect=x", "caution"],
+  ["https://t.me/GoVietStay?start=pay", "caution"],
+  ["https://www.instagram.com/govietstay/?igsh=abc123", "official"],
+  ["viber://chat?number=%2B84937762607abc", "caution"],
+  ["mailto:govietstay@gmail.com?subject=Hello", "official"],
+  ["mailto:govietstay@gmail.com?cc=someone@evil.example", "caution"],
+  // other GoVietStay addresses, Zalo, Threads alias
+  ["https://partners.govietstay.com", "other"],
+  ["https://www.threads.com/@govietstay", "official"],
+  ["https://zalo.me/84937762607", "official"],
+  ["zalo.me/0937762607", "official"],
+  ["https://zalo.me/84914875159", "notlisted"],
+  ["info@govietstay.com", "notlisted"],
+  ["https://xn--govietsty-7yh.com/pay", "lookalike"],
   // unclear
   ["https://bit.ly/3abcXYZ", "unclear"],
   ["javascript:alert(1)", "unclear"],
@@ -110,7 +142,7 @@ test("no result says scam, safe, guaranteed or 100%", () => {
   for (const [input] of cases) {
     const c = verifyOne(input);
     const text = `${c.title} ${c.detail} ${(c.notes ?? []).join(" ")}`;
-    assert.doesNotMatch(text, /\bscam|100%|guarantee|\bsafe\b|AI[- ]check/i, input);
+    assert.doesNotMatch(text, /\bscam|100%|guarantee|\bsafe\b|AI[- ]check|\bonly (email|number|phone)|is not GoVietStay\b(?! \.)/i, input);
   }
 });
 
@@ -126,8 +158,10 @@ test("look-alike parts are marked", () => {
 test("several items and hidden characters", () => {
   const r = verifyAll("Pay here: g0vietstay.com/pay/1 or WhatsApp +84937762607");
   assert.equal(r.length, 2);
+  const w = verifyAll("Pay at g0vietstay.com then add GovietStation");
+  assert.deepEqual(w.map((c) => c.verdict), ["lookalike", "official"]);
   assert.equal(r[0].verdict, "lookalike");
   const z = verifyAll("www.govietstay\u200B.com");
-  assert.equal(z[0].verdict, "official");
+  assert.equal(z[0].verdict, "caution");
   assert.ok(z[0].notes?.some((n) => /hidden characters/.test(n)));
 });

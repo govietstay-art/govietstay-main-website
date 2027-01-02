@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { OFFICIAL_COUNT, OFFICIAL_WHATSAPP, verifyAll, type Check } from "../../../../lib/social/verify";
 
-const EXAMPLES = ["govietstay.com/pay/…", "+84 93 776 26 07", "g0vietstay.com", "t.me/GoVietStay_support"];
-const EXAMPLE_VALUES = ["https://www.govietstay.com/pay/ABC123", "+84 93 776 26 07", "g0vietstay.com", "t.me/GoVietStay_support"];
+/* Illustrations only: made-up look-alikes and our public number. */
+const EXAMPLES = ["+84 93 776 26 07", "g0vietstay.com", "govietstay.com.secure-pay.net", "t.me/GoVietStay_support"];
+const EXAMPLE_VALUES = EXAMPLES;
 
 const STEPS = ["Reading the address", `Comparing with ${OFFICIAL_COUNT} official addresses`, "Looking for look-alike letters"];
 
@@ -21,6 +22,8 @@ export function Shield({ kind = "check", size = 18 }: { kind?: "check" | "alert"
 
 const TONE: Record<Check["verdict"], { cls: string; icon: "check" | "alert" | "x"; label: string }> = {
   official: { cls: "ok", icon: "check", label: "On our official list" },
+  other: { cls: "mid", icon: "alert", label: "Ours, but not for guests" },
+  caution: { cls: "mid", icon: "alert", label: "Unusual form, don't pay" },
   name: { cls: "mid", icon: "alert", label: "Name matches, check the link" },
   notlisted: { cls: "mid", icon: "alert", label: "Not on our official list" },
   unclear: { cls: "mid", icon: "alert", label: "Can't check this here" },
@@ -118,13 +121,29 @@ export default function VerifyChecker() {
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
-              placeholder="e.g. govietstay.com/pay/… or +84 93 776 26 07"
+              placeholder="Paste a link, number or @name"
               value={value}
               maxLength={600}
               onChange={(e) => setValue(e.target.value)}
             />
+            {value && (
+              <button
+                type="button"
+                className="vx-clear"
+                aria-label="Clear"
+                onClick={() => {
+                  setValue("");
+                  setResults(null);
+                  setStep(-1);
+                  input.current?.focus();
+                }}
+              >
+                ×
+              </button>
+            )}
             <button type="submit" className="vx-go">Check</button>
           </div>
+          <p className="vx-limit">This matches addresses only. It can&apos;t check who sent it, a booking, an amount or whether a payment went through.</p>
           <p className="vx-try">
             <span>Try:</span>
             {EXAMPLES.map((ex, i) => (
@@ -163,12 +182,10 @@ export default function VerifyChecker() {
                 )}
                 <p>{c.detail}</p>
                 {c.notes?.map((n) => <p key={n} className="vx-note">{n}</p>)}
-                {c.verdict !== "official" && (
-                  <p className="vx-act">
-                    <a className="vx-wa" href={OFFICIAL_WHATSAPP} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
-                    <a href="#verify">See the official list</a>
-                  </p>
-                )}
+                <p className="vx-act">
+                  <a className="vx-wa" href={OFFICIAL_WHATSAPP} target="_blank" rel="noopener noreferrer">{c.verdict === "official" ? "Questions? Ask us on WhatsApp" : "Ask us on WhatsApp"}</a>
+                  <a href="#verify">See the official list</a>
+                </p>
               </article>
             );
           })}
@@ -184,7 +201,7 @@ export default function VerifyChecker() {
           <li><b>0</b> links opened</li>
         </ul>
         <p className="vx-how">
-          How it works: the check runs on your device against the official list on this page. A match means the address is ours; it can&apos;t tell you who sent it, and caller names or numbers can be faked. Before you pay on any page, look for <b>govietstay.com</b> in the address bar, because a copied page could copy this check too.
+          How it works: the check runs on your device against the official list on this page. A match means the address is ours; it can&apos;t tell you who sent it, and caller names or numbers can be faked. Before you pay on any page, look for <b>govietstay.com</b> in the address bar, because a copied page could copy this check too. We never ask for a one-time code (OTP), a password or a card PIN.
         </p>
       </div>
     </section>
