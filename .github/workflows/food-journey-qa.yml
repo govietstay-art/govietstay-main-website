@@ -11,7 +11,11 @@ concurrency:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [func, clip-phone, clip-desktop, perf]
+    timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -23,12 +27,14 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Run
         run: |
-          rm -rf qa-out; mkdir qa-out
-          bash qa/food-journey/run.sh 2>&1 | tee qa-out/log.txt
+          mkdir -p qa-out
+          bash qa/food-journey/run.sh ${{ matrix.part }} 2>&1 | tee qa-out/log-${{ matrix.part }}.txt
       - name: Save results on this draft branch
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash -q -- next-env.d.ts 2>/dev/null || true
           git add -f qa-out
-          git commit -qm "QA output" && git push origin HEAD:claude/food-journey-qa
+          git commit -qm "QA output ${{ matrix.part }}"
+          for i in 1 2 3 4 5 6; do git push -q origin HEAD:claude/food-journey-qa && break; sleep $((RANDOM % 6 + 2)); git pull -q --rebase --autostash origin claude/food-journey-qa; done
