@@ -14,7 +14,7 @@ await p.clock.pauseAt(new Date(Date.now() + 5000)); await cdp.send("Animation.se
 mkdirSync("/tmp/f", { recursive: true }); const started = Date.now(); let n = 0;
 for (; n < MAX * FPS && Date.now() - started < 600000; n++) {
   if (n === FPS) await p.getByRole("button", { name: city }).dispatchEvent("click");
-  await p.clock.runFor(1000 / FPS); await p.screenshot({ path: `/tmp/f/${String(n).padStart(4, "0")}.jpg`, type: "jpeg", quality: 88 });
+  await p.clock.fastForward(1000 / FPS); await p.screenshot({ path: `/tmp/f/${String(n).padStart(4, "0")}.jpg`, type: "jpeg", quality: 88 });
 }
 console.log("frames", n, "seconds to record", Math.round((Date.now() - started) / 1000)); await b.close();
 execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(FPS), "-i", "/tmp/f/%04d.jpg", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `${OUT}/food-journey-${phone ? "phone" : "desktop"}.mp4`]);

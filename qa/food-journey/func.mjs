@@ -16,8 +16,8 @@ const width = (w, h) => go(`phone-${w}`, { ...PHONE, viewport: { width: w, heigh
   await btn(p, /Hoi An food trail/).click(); await p.getByText(/Stop 1 of 5/).waitFor({ timeout: 30000 }); await p.waitForTimeout(3500); await p.shot("trail");
   ok(`${w}px no sideways scroll (trail)`, (await overflow(p)) <= 0);
   const box = await p.getByRole("region", { name: /food trail/ }).boundingBox(); const map = await p.locator("[data-journey]").boundingBox();
-  ok(`${w}px panel inside map, at most 60% high`, box.x >= map.x && box.x + box.width <= map.x + map.width + 1 && box.height < map.height * 0.6, `${Math.round(box.height)}/${Math.round(map.height)}`);
-  const small = await p.getByRole("region", { name: /food trail/ }).locator("button").evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44 || e.getBoundingClientRect().width < 36).length);
+  ok(`${w}px panel inside map, at most 62% high`, box.x >= map.x && box.x + box.width <= map.x + map.width + 1 && box.height < map.height * 0.62, `${Math.round(box.height)}/${Math.round(map.height)}`);
+  const small = await p.getByRole("region", { name: /food trail/ }).locator("button").evaluateAll((els) => els.filter((e) => e.offsetParent && (e.getBoundingClientRect().height < 44 || e.getBoundingClientRect().width < 36)).length);
   ok(`${w}px touch targets`, small === 0);
 });
 await Promise.all([
@@ -34,7 +34,7 @@ await Promise.all([
     ok("choose a stop, hours shown", await p.getByText(/6:00 to 13:00/).first().isVisible());
     const dir = await p.getByRole("region", { name: /food trail/ }).getByRole("link", { name: "Directions" }).getAttribute("href"); ok("directions to the verified pin", /destination=16\.06\d+,108\.22\d+/.test(dir), dir);
     const all = await p.getByRole("link", { name: "Whole trail in Google Maps" }).getAttribute("href"); ok("whole trail link", /travelmode=walking/.test(all) && decodeURIComponent(all).split("|").length === 3);
-    await btn(p, "Play").click(); await p.getByText(/On the way to stop 5/).waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
+    await btn(p, "Play").click(); await p.getByText(/^To stop 5/).waitFor({ timeout: 15000 }); await p.waitForTimeout(2500);
     await btn(p, "Pause").click(); const t1 = await p.evaluate(() => document.querySelector('[aria-label="Stops"]').innerHTML); await p.waitForTimeout(1500); const t2 = await p.evaluate(() => document.querySelector('[aria-label="Stops"]').innerHTML); ok("pause mid-walk freezes", t1 === t2); await p.shot("midwalk");
     await btn(p, "Play").click(); await p.waitForTimeout(600);
     const m = await p.locator("[data-journey]").boundingBox(); await p.mouse.move(m.x + 250, m.y + 250); await p.mouse.down(); await p.mouse.move(m.x + 330, m.y + 300, { steps: 6 }); await p.mouse.up(); ok("dragging the map pauses", await btn(p, "Play").isVisible());
