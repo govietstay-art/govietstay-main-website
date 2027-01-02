@@ -93,6 +93,8 @@ export type ConnectCopy = {
     policiesTitle: string;
     policies: { booking: string; payment: string; cancellation: string; privacy: string };
     policiesNote?: string;
+    /** Pointer to the full official list on /social (Kakao and WeChat live there). */
+    fullList?: string;
   };
   ecosystem: {
     eyebrow: string;
@@ -332,6 +334,7 @@ const ru: ConnectCopy = {
     warning: "Вас просят оплатить в другом месте или пишут с аккаунта, которого нет в списке? Напишите нам в WhatsApp до оплаты.",
     policiesTitle: "Наши правила",
     policies: { booking: "Правила бронирования", payment: "Правила оплаты", cancellation: "Правила отмены", privacy: "Политика конфиденциальности" },
+    fullList: "Для гостей из Кореи и Китая у нас также есть KakaoTalk и WeChat. Полный список официальных контактов:",
   },
   ecosystem: {
     eyebrow: "Экосистема GoVietStay",
@@ -469,6 +472,7 @@ const it: ConnectCopy = {
     warning: "Qualcuno ti chiede di pagare altrove o ti scrive da un account che non è qui? Scrivici su WhatsApp prima di pagare.",
     policiesTitle: "Le nostre condizioni",
     policies: { booking: "Condizioni di prenotazione", payment: "Condizioni di pagamento", cancellation: "Condizioni di cancellazione", privacy: "Informativa sulla privacy" },
+    fullList: "Per i viaggiatori da Corea e Cina abbiamo anche KakaoTalk e WeChat. Elenco completo dei contatti ufficiali:",
   },
   ecosystem: {
     eyebrow: "Ecosistema GoVietStay",
@@ -606,6 +610,7 @@ const de: ConnectCopy = {
     warning: "Jemand bittet Sie, woanders zu zahlen, oder schreibt von einem Konto, das hier nicht steht? Schreiben Sie uns vor der Zahlung auf WhatsApp.",
     policiesTitle: "Unsere Richtlinien",
     policies: { booking: "Buchungsrichtlinie", payment: "Zahlungsrichtlinie", cancellation: "Stornierungsrichtlinie", privacy: "Datenschutzerklärung" },
+    fullList: "Für Reisende aus Korea und China gibt es außerdem KakaoTalk und WeChat. Vollständige Liste der offiziellen Kontakte:",
     policiesNote: "Die Richtlinien sind auf Englisch verfügbar.",
   },
   ecosystem: {
@@ -744,6 +749,7 @@ const zhTW: ConnectCopy = {
     warning: "有人要你付款到其他地方，或用不在本頁的帳號聯絡你？付款前請先用 LINE 或 WhatsApp 跟我們確認。",
     policiesTitle: "服務條款",
     policies: { booking: "預訂政策", payment: "付款政策", cancellation: "取消政策", privacy: "隱私權政策" },
+    fullList: "我們也為韓國與中國大陸旅客提供 KakaoTalk 和微信。完整的官方聯絡清單：",
   },
   ecosystem: {
     eyebrow: "GoVietStay 服務總覽",

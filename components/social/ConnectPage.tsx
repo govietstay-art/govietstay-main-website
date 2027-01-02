@@ -602,6 +602,12 @@ export default function ConnectPage({ locale }: { locale: ConnectLocale }) {
                     <div key={e.id} className="flex justify-between gap-4 border-b border-[#06251b]/10 pb-2 last:border-0"><dt className="text-[#06251b]/60">{title}</dt><dd className="text-right font-semibold">{handle}</dd></div>
                   ))}
                 </dl>
+                {c.verify.fullList && (
+                  <p className="mt-4 text-sm leading-relaxed text-[#06251b]/80">
+                    {c.verify.fullList}{" "}
+                    <a href="/social#verify" className="font-semibold text-[#0b6b4f] underline underline-offset-4">govietstay.com/social →</a>
+                  </p>
+                )}
               </div>
               <div className="flex flex-col gap-4">
                 <p className="rounded-2xl border-l-4 border-[#f0b35a] bg-white/[0.08] p-5 leading-relaxed">{c.verify.warning}</p>
