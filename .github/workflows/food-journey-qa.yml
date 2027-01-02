@@ -1,0 +1,34 @@
+# Browser test of the /local-food draft. Lives only on branch claude/food-journey-qa (never on main).
+name: Food journey QA
+on:
+  push:
+    branches: [claude/food-journey-qa]
+permissions:
+  contents: write # commits screenshots and clips to this same draft branch, nothing else
+concurrency:
+  group: food-journey-qa
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci --no-audit --no-fund
+      - name: Run
+        run: |
+          rm -rf qa-out; mkdir qa-out
+          bash qa/food-journey/run.sh 2>&1 | tee qa-out/log.txt
+      - name: Save results on this draft branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f qa-out
+          git commit -qm "QA output" && git push origin HEAD:claude/food-journey-qa
