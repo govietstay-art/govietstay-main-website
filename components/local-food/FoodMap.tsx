@@ -151,7 +151,11 @@ export default function FoodMap({
     tilt(!reduced);
     const player = new mod.FoodJourney(m, lib, t, stops, {
       reduced,
-      padding: () => ({ top: 70, left: 10, right: 10, bottom: Math.min((panelRef.current?.offsetHeight ?? 230) + 10, m.getContainer().clientHeight * 0.5) }),
+      padding: () => {
+        const h = m.getContainer().clientHeight;
+        const bottom = Math.min((panelRef.current?.offsetHeight ?? 230) + 20, h * 0.66);
+        return { top: Math.min(70, (h - bottom) * 0.35), left: 10, right: 10, bottom };
+      },
       onState: (st) => {
         setJourney(st);
         if (st.phase === "stop" || st.phase === "done") {
