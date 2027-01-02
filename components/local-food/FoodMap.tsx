@@ -22,6 +22,9 @@ const lightDevice = () => {
   return (n.deviceMemory ?? 8) <= 2 || n.connection?.saveData === true;
 };
 
+const PAINT = ["fill-extrusion-color", "fill-extrusion-opacity"] as const;
+const plainPaint = new WeakMap<object, [unknown, unknown]>();
+
 /** Warm paper-coloured buildings. Heights are the ones OpenStreetMap has; nothing is made up. */
 function setBuildings(m: import("maplibre-gl").Map, on: boolean) {
   const layers = m.getStyle().layers;
@@ -35,10 +38,12 @@ function setBuildings(m: import("maplibre-gl").Map, on: boolean) {
   }
   if (!id) return;
   m.setLayoutProperty(id, "visibility", on && lightDevice() ? "none" : "visible");
-  if (!on) return;
-  m.setPaintProperty(id, "fill-extrusion-color", ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 0], 0, "#f6ead2", 15, "#efd6ab", 40, "#e5b877", 120, "#d9985a"]);
-  m.setPaintProperty(id, "fill-extrusion-opacity", 0.86);
-  m.setPaintProperty(id, "fill-extrusion-vertical-gradient", true);
+  if (!plainPaint.has(m)) plainPaint.set(m, [m.getPaintProperty(id, PAINT[0]), m.getPaintProperty(id, PAINT[1])]);
+  const plain = plainPaint.get(m)!;
+  const warm = ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 0], 0, "#fdf5e6", 15, "#f8e6c5", 40, "#f3d5a3", 120, "#ecc186"];
+  m.setPaintProperty(id, PAINT[0], on ? warm : plain[0]);
+  m.setPaintProperty(id, PAINT[1], on ? 0.8 : plain[1]);
+  m.setLight(on ? { anchor: "viewport", color: "#fff6e3", intensity: 0.22, position: [1.3, 200, 35] } : { anchor: "viewport", color: "#ffffff", intensity: 0.5, position: [1.15, 210, 30] });
 }
 
 export default function FoodMap({
@@ -140,6 +145,8 @@ export default function FoodMap({
     onFocusRef.current(null); // an older pick in the list must not count as "the guest chose another place"
     setJourney({ phase: "intro", stop: 0, playing: true });
     setTrail({ trail: t, stops });
+    // The panel carries the credits while it is open, so the long credit line folds into its (i) button.
+    m.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
     const reduced = reducedMotion();
     tilt(!reduced);
     const player = new mod.FoodJourney(m, lib, t, stops, {
@@ -292,14 +299,14 @@ export default function FoodMap({
       />
       {state === "ready" && (
         <>
-          <div className="absolute left-3 top-3 flex rounded-full border border-[#d8cab0] bg-white/95 p-0.5 shadow-md" role="group" aria-label="Map view">
+          <div className="absolute left-3 top-3 z-10 flex rounded-full border border-[#d8cab0] bg-white/95 p-0.5 shadow-md" role="group" aria-label="Map view">
             {([false, true] as const).map((on) => (
               <button key={String(on)} type="button" aria-pressed={is3d === on} onClick={() => toggle3d(on)} className={`${pill} ${is3d === on ? "bg-[#1e2a22] text-white" : "text-[#5c6b61]"}`}>
                 {on ? "3D" : "2D"}
               </button>
             ))}
           </div>
-          <div ref={panelRef} className="absolute inset-x-3 bottom-9">
+          <div ref={panelRef} className={`absolute inset-x-3 z-10 ${trail ? "bottom-9" : "bottom-14 sm:bottom-10"}`}>
             {trail ? (
               <JourneyPanel
                 trail={trail.trail}
