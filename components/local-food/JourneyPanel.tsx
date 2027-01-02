@@ -92,7 +92,7 @@ export default function JourneyPanel({
       </div>
 
       <div className="mt-1.5 flex items-center gap-1.5">
-        <button type="button" onClick={onPrev} disabled={!walking && state.stop === 0} aria-label="Previous stop" className={`${round} border border-[#d8cab0] bg-white`}>
+        <button type="button" onClick={onPrev} disabled={!walking && state.stop === 0} aria-label="Previous stop" className={`${round} border max-[359px]:hidden border-[#d8cab0] bg-white`}>
           <SkipBack size={17} fill="currentColor" aria-hidden="true" />
         </button>
         <button type="button" onClick={state.playing ? onPause : onPlay} aria-label={state.playing ? "Pause" : state.phase === "done" ? "Play again" : "Play"} className={`${round} bg-[#d9412b] text-white`}>
@@ -106,7 +106,7 @@ export default function JourneyPanel({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("food_open", { place: place.id, action: "directions" })}
-          className="ml-auto grid h-11 place-items-center rounded-xl bg-[#1e2a22] px-4 text-sm font-black text-white"
+          className="ml-auto grid h-11 min-w-0 place-items-center rounded-xl bg-[#1e2a22] px-4 text-sm max-[359px]:px-2 max-[359px]:text-[13px] font-black text-white"
         >
           Directions
         </a>
@@ -121,11 +121,11 @@ export default function JourneyPanel({
         </button>
       </div>
       <p className="mt-2 text-[11px] leading-4 text-[#5c6b61]">
-        Route and map ©{" "}
+        ©{" "}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
           OpenStreetMap contributors
         </a>
-        . Check opening hours first.{" "}
+        {" · "}Check opening hours first {" · "}
         <a href={wholeTrailUrl(stops)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2">
           Whole trail in Google Maps
         </a>

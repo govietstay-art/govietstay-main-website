@@ -68,7 +68,7 @@
   transform: none;
 }
 .pin[data-state="active"] .pinLabel {
-  max-width: 190px;
+  max-width: 224px;
   padding: 2px 8px 2px 2px;
 }
 .pin[data-state="active"] .pinStem {
