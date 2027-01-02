@@ -11,6 +11,8 @@
   font: 900 13px/1 system-ui, sans-serif;
 }
 .pinHead {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   height: 32px;

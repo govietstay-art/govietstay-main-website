@@ -16,7 +16,7 @@ export type JourneyState = { phase: "intro" | "stop" | "walk" | "done"; stop: nu
 
 const SRC = "food-journey";
 const DWELL = 5200;
-const PITCH = 58;
+const PITCH = 60;
 
 export class FoodJourney {
   private cum: number[];
@@ -225,7 +225,7 @@ export class FoodJourney {
     const data = { type: "Feature" as const, properties: {}, geometry: { type: "LineString" as const, coordinates: this.trail.coords } };
     const old = this.map.getSource(SRC) as GeoJSONSource | undefined;
     if (old) old.setData(data);
-    else this.map.addSource(SRC, { type: "geojson", data, lineMetrics: true, attribution: "Route © OpenStreetMap contributors" });
+    else this.map.addSource(SRC, { type: "geojson", data, lineMetrics: true });
     const before = this.map.getStyle().layers.find((l) => l.type === "symbol")?.id;
     const layout = { "line-cap": "round" as const, "line-join": "round" as const };
     const add = (id: string, paint: Record<string, unknown>) => {

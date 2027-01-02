@@ -1,4 +1,5 @@
 "use client";
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
 import { CITY_LABEL, MICHELIN_LABEL, directionsUrl, type FoodPlace } from "../../lib/localFood/finder";
 import type { JourneyState, Trail } from "./foodJourney";
 import { track } from "./track";
@@ -50,7 +51,7 @@ export default function JourneyPanel({
     <section aria-label={`${CITY_LABEL[place.city]} food trail`} className={`${s.panel} rounded-[22px] border border-[#e8dcc6] bg-[#fffdf8]/95 p-3.5 text-[#1e2a22] shadow-[0_18px_40px_-18px_rgba(30,42,34,.6)] backdrop-blur`}>
       <div className="flex items-start gap-3">
         <div key={`${state.phase === "walk"}-${place.id}`} className={`${s.swap} min-w-0 flex-1`} aria-live="polite">
-          <p className="text-[11px] font-black uppercase tracking-[0.14em] text-[#d9412b]">
+          <p className="truncate text-[11px] font-black uppercase tracking-[0.05em] text-[#d9412b]">
             {state.phase === "intro" ? `${CITY_LABEL[place.city]} food trail · ${km(total)}` : walking ? `On the way to stop ${state.stop + 2} · ${km(leg.m)}` : `Stop ${state.stop + 1} of ${stops.length}${place.michelin ? ` · ★ ${MICHELIN_LABEL[place.michelin]}` : ""}`}
           </p>
           <h3 className={`${page.serif} truncate text-lg font-bold leading-snug`}>{place.name}</h3>
@@ -61,7 +62,7 @@ export default function JourneyPanel({
           </p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close the food trail" className="-mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg text-[#5c6b61]">
-          ✕
+          <X size={18} aria-hidden="true" />
         </button>
       </div>
 
@@ -92,13 +93,13 @@ export default function JourneyPanel({
 
       <div className="mt-1.5 flex items-center gap-1.5">
         <button type="button" onClick={onPrev} disabled={!walking && state.stop === 0} aria-label="Previous stop" className={`${round} border border-[#d8cab0] bg-white`}>
-          <span aria-hidden="true">⏮&#xFE0E;</span>
+          <SkipBack size={17} fill="currentColor" aria-hidden="true" />
         </button>
         <button type="button" onClick={state.playing ? onPause : onPlay} aria-label={state.playing ? "Pause" : state.phase === "done" ? "Play again" : "Play"} className={`${round} bg-[#d9412b] text-white`}>
-          <span aria-hidden="true">{state.playing ? "❚❚" : state.phase === "done" ? "↻" : "▶\uFE0E"}</span>
+          {state.playing ? <Pause size={18} fill="currentColor" aria-hidden="true" /> : state.phase === "done" ? <RotateCcw size={18} aria-hidden="true" /> : <Play size={18} fill="currentColor" aria-hidden="true" />}
         </button>
         <button type="button" onClick={onNext} disabled={state.phase === "done"} aria-label="Next stop" className={`${round} border border-[#d8cab0] bg-white`}>
-          <span aria-hidden="true">⏭&#xFE0E;</span>
+          <SkipForward size={17} fill="currentColor" aria-hidden="true" />
         </button>
         <a
           href={directionsUrl(place)}
@@ -120,7 +121,11 @@ export default function JourneyPanel({
         </button>
       </div>
       <p className="mt-2 text-[11px] leading-4 text-[#5c6b61]">
-        Follows OpenStreetMap streets. Check opening hours first.{" "}
+        Route and map ©{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          OpenStreetMap contributors
+        </a>
+        . Check opening hours first.{" "}
         <a href={wholeTrailUrl(stops)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2">
           Whole trail in Google Maps
         </a>
