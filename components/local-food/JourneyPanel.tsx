@@ -52,7 +52,7 @@ export default function JourneyPanel({
       <div className="flex items-start gap-3">
         <div key={`${state.phase === "walk"}-${place.id}`} className={`${s.swap} min-w-0 flex-1`} aria-live="polite">
           <p className="truncate text-[11px] font-black uppercase tracking-normal text-[#d9412b]">
-            {state.phase === "intro" ? `${CITY_LABEL[place.city]} food trail · ${km(total)}` : walking ? `To stop ${state.stop + 2} · ${km(leg.m)}` : `Stop ${state.stop + 1} of ${stops.length}${place.michelin ? ` · ★ ${MICHELIN_LABEL[place.michelin]}` : ""}`}
+            {state.phase === "intro" ? `${CITY_LABEL[place.city]} food trail · about ${km(total)}` : walking ? `To stop ${state.stop + 2} · about ${km(leg.m)}` : `Stop ${state.stop + 1} of ${stops.length}${place.michelin ? ` · ★ ${MICHELIN_LABEL[place.michelin]}` : ""}`}
           </p>
           <h3 className={`${page.serif} truncate text-lg font-bold leading-snug`}>{place.name}</h3>
           <p className="truncate text-[13px] font-bold text-[#2e7d57]">{place.cuisine}</p>

@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   description:
     "What to eat in Da Nang and Hoi An: Mi Quang, Cao Lau, Banh Xeo, chicken rice and seafood, with local restaurant addresses and map directions.",
   robots: {
-    index: true,
-    follow: true,
+    // Draft copies on Vercel stay out of search; the live page is always indexed.
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
   },
   alternates: {
     canonical: "https://www.govietstay.com/local-food",
