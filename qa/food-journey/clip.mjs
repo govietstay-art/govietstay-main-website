@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process"; import { mkdirSync } from "no
 import { launch, openMap, PHONE, DESK, OUT } from "./lib.mjs";
 const phone = process.argv[2] === "phone"; const FPS = 24; const MAX = phone ? 30 : 24;
 const city = phone ? /Da Nang food trail/ : /Hoi An food trail/;
-const b = await launch(); const c = await b.newContext(phone ? PHONE : { viewport: { width: 1280, height: 800 } });
+const b = await launch(); const c = await b.newContext(phone ? { ...PHONE, deviceScaleFactor: 1.5 } : { viewport: { width: 1280, height: 800 } });
 // 1. warm the tile cache by letting the trail run once
 const w = await c.newPage(); await openMap(w, phone); await w.getByRole("button", { name: city }).click(); await w.getByText(phone ? /Stop 3 of 5/ : /Stop 4 of 5/).waitFor({ timeout: 90000 }); await w.close();
 // 2. record
@@ -12,7 +12,7 @@ const p = await c.newPage(); await p.clock.install(); await openMap(p, phone); a
 const cdp = await c.newCDPSession(p); await cdp.send("Animation.enable");
 await p.clock.pauseAt(new Date(Date.now() + 5000)); await cdp.send("Animation.setPlaybackRate", { playbackRate: 0.12 });
 mkdirSync("/tmp/f", { recursive: true }); const started = Date.now(); let n = 0;
-for (; n < MAX * FPS && Date.now() - started < 480000; n++) {
+for (; n < MAX * FPS && Date.now() - started < 600000; n++) {
   if (n === FPS) await p.getByRole("button", { name: city }).dispatchEvent("click");
   await p.clock.runFor(1000 / FPS); await p.screenshot({ path: `/tmp/f/${String(n).padStart(4, "0")}.jpg`, type: "jpeg", quality: 88 });
 }
