@@ -53,7 +53,8 @@ export default function SignIn({ title, note, staging = false }: { title: string
       {err && <p className={s.err} role="alert">{err}</p>}
       {sentTo && (
         <div className={`${s.notice} ${s.ok}`} role="status">
-          Đã gửi link tới <b>{sentTo}</b>. Mở email và bấm link, trên máy này hay điện thoại khác đều được. Link dùng được 1 lần, trong 60 phút.
+          Đã gửi link tới <b>{sentTo}</b>. Mở email <b>trên chính điện thoại và trình duyệt này</b> rồi bấm link, để hồ sơ nháp đang điền được chuyển vào tài khoản. Link dùng được 1 lần, trong 60 phút.
+          <br /><small>iPhone: nếu link mở trong ứng dụng email, nhấn giữ link rồi chọn <b>Mở trong Safari</b> (hoặc trình duyệt anh/chị đang dùng để điền).</small>
         </div>
       )}
       {mails.length > 0 && (

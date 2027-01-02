@@ -59,10 +59,14 @@ export default function LoginClient() {
         <div className={s.card} style={{ marginTop: 24 }}>
           {view.kind === "checking" && <p>Đang kiểm tra link…</p>}
           {view.kind === "ok" && <div data-testid="login-ok">
+            <div className={s.brand}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/govietstay-logo.jpg" alt="GoVietStay" width={44} height={44} /><span><b>GoVietStay</b><br /><small>Cổng đối tác Stay Alliance</small></span>
+            </div>
             <h1 className={s.h}>Đã đăng nhập</h1>
             <p>Tài khoản <b>{view.email}</b>.{view.moved > 0 ? ` ${view.moved} hồ sơ nháp trên máy này đã được chuyển vào tài khoản.` : ""}</p>
-            {view.crossDevice && <p className={s.hint}>Anh/chị mở link trên máy khác với máy đã yêu cầu. Từ giờ máy này cũng vào được cổng.</p>}
-            <a className={`${s.btn} ${s.big}`} href="/hotel-alliance/portal" data-testid="enter-portal">Vào cổng đối tác</a>
+            {view.moved === 0 && <p className={s.hint}>Không thấy hồ sơ nháp trên trình duyệt này. Nếu anh/chị đã điền ở máy hoặc trình duyệt khác, hãy mở cổng trên đúng nơi đó và gửi link mới từ đó, hồ sơ sẽ được chuyển vào tài khoản.</p>}
+            <a className={`${s.btn} ${s.big}`} href={view.moved > 0 ? "/hotel-alliance/portal?buoc=gui" : "/hotel-alliance/portal"} data-testid="enter-portal">{view.moved > 0 ? "Tới bước gửi hồ sơ" : "Vào cổng đối tác"}</a>
           </div>}
           {view.kind === "error" && <div data-testid="login-error">
             <h1 className={s.h}>Chưa đăng nhập được</h1>

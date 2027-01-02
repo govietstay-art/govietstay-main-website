@@ -9,6 +9,7 @@ export const PROPERTY_TYPES: { value: Listing["type"]; label: string; whole: boo
   { value: "resort", label: "Resort", whole: false },
 ];
 export const MAX_PHOTOS = 12;
+export const OTHER_CITY = "Nơi khác";
 export const RECOMMENDED_PHOTOS = 6;
 
 /** Keys GoVietStay can send back to the partner, with the step that edits them. */
@@ -62,7 +63,8 @@ export function basicErrors(l: Listing): Errors {
   const e: Errors = {};
   if (!l.type) e.type = "Chọn loại chỗ ở.";
   if (l.name.trim().length < 2) e.name = "Nhập tên chỗ ở.";
-  if (!(PILOT_CITIES as readonly string[]).includes(l.city)) e.city = "Chọn một trong 6 điểm thử.";
+  if (l.city === OTHER_CITY) e.city = "Đợt thử chỉ nhận 6 nơi trên. Anh/chị vẫn lưu nháp được; khi mở thêm nơi mới, GoVietStay sẽ liên hệ.";
+  else if (!(PILOT_CITIES as readonly string[]).includes(l.city)) e.city = "Chọn nơi của chỗ ở.";
   if (l.contactName.trim().length < 2) e.contactName = "Nhập tên người liên hệ.";
   if (!phoneOk(l.contactPhone)) e.contactPhone = "Số điện thoại chưa đúng (9–15 chữ số).";
   if (!l.authority) e.authority = "Cho biết anh/chị là chủ, quản lý hay đại lý.";
@@ -132,8 +134,10 @@ export function checklist(d: SubmissionData, today: string = todayIct()): CheckI
 }
 
 export function completeness(d: SubmissionData, today?: string): number {
-  const items = checklist(d, today);
-  return Math.round((items.filter(i => i.ok).length / items.length) * 100);
+  // Photo rights count inside the photos item, so adding a photo never lowers the score.
+  const items = checklist(d, today).filter(i => i.key !== "photoRights");
+  const ok = (i: CheckItem) => i.key === "photos" ? i.ok && d.listing.photoRightsConfirmed : i.ok;
+  return Math.round((items.filter(ok).length / items.length) * 100);
 }
 
 /** Errors that block sending: required checklist items plus any invalid row. */

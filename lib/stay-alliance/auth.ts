@@ -29,7 +29,7 @@ export const AUTH_MESSAGES: Record<AuthError, string> = {
   rate_limited: "Đã gửi 3 link trong 15 phút. Mở link mới nhất trong hộp thư, hoặc đợi ít phút rồi gửi lại.",
   unknown: "Link không hợp lệ. Hãy mở đúng link trong email mới nhất, hoặc gửi link mới.",
   expired: "Link đã hết hạn (quá 60 phút). Gửi link mới để đăng nhập.",
-  used: "Link này đã được dùng. Nếu anh/chị vừa đăng nhập trên máy này, bấm Vào cổng; nếu không, gửi link mới.",
+  used: "Link này đã được dùng. Nếu anh/chị vừa đăng nhập trên máy này, bấm Về cổng đối tác; nếu không, gửi link mới.",
 };
 
 export type Hasher = (s: string) => Promise<string>;

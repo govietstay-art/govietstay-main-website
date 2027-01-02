@@ -119,7 +119,14 @@ h3.h{font-size:15px;margin:10px 0 6px}
 .pvImg{flex:0 0 112px;height:84px;border-radius:10px;overflow:hidden;background:#ece8df;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:0}
 .pvImg img{width:100%;height:100%;object-fit:cover}
 .pvImg span{padding:6px}
-.pvText{display:grid;gap:2px;min-width:0;font-size:14px}
+.pvText{display:grid;gap:2px;min-width:0;flex:1 1 0;font-size:14px}
+.pvText>*{overflow-wrap:anywhere;white-space:normal}
 .pvText>b{font-size:17px;color:var(--g);overflow-wrap:anywhere}
 .pvText small{color:var(--muted)}
 a.big{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px}
+.pickPhotos{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
+.pickPhotos.off{opacity:.5;cursor:not-allowed}
+.fileHidden{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.keepHint{flex-basis:100%;color:var(--warn)}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.brand img{border-radius:10px;object-fit:cover}

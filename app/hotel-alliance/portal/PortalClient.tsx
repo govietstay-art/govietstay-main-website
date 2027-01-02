@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   applyEdit, basicErrors, canEditKey, checklist, completeness, dayKind, formatVnd, isWholeType, monthDays, nextKind, setDayKind, keyForListingField, MAX_PHOTOS, newSubmission,
-  PILOT_CITIES, PROPERTY_TYPES, rangeErrors, rateErrors, rateStatus, RECOMMENDED_PHOTOS, REVIEW_KEYS, startRevision, stepEditable,
+  OTHER_CITY, PILOT_CITIES, PROPERTY_TYPES, rangeErrors, rateErrors, rateStatus, RECOMMENDED_PHOTOS, REVIEW_KEYS, startRevision, stepEditable,
   submit, submitBlockers, todayIct, TransitionError, unitErrors,
 } from "../../../lib/stay-alliance/logic";
 import { newId } from "../../../lib/stay-alliance/repo";
@@ -52,6 +52,13 @@ export default function PortalClient() {
     st.listFor(actor).then(x => { if (alive) { setItems(x); setLoadErr(""); } }, e => { if (alive) setLoadErr(e instanceof Error ? e.message : String(e)); });
     return () => { alive = false; };
   }, [actor, st]);
+  // Arriving from the sign-in link with a draft: go straight to the send step.
+  const [goSend, setGoSend] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("buoc") === "gui");
+  useEffect(() => {
+    if (!goSend || !items || !me?.signedIn) return;
+    const d = items.find(x => x.status === "draft" || x.status === "returned");
+    setTimeout(() => { setGoSend(false); if (d) setOpened({ actor: actorId, id: d.id, step: 5 }); window.history.replaceState(null, "", "/hotel-alliance/portal"); }, 0);
+  }, [goSend, items, me, actorId]);
 
   if (onStaging && actorId !== "me") return <div data-stay-portal="" className={s.wrap} lang="vi"><DemoBar id={actorId} onChoose={choose} backend={backend} />
     <main className={s.main}><div className={s.notice}>Trên kho thử chỉ dùng tài khoản thật (đăng nhập bằng email). Đối tác giả A/B và vai duyệt chỉ có ở chế độ Trên máy.</div></main></div>;
@@ -73,7 +80,7 @@ export default function PortalClient() {
   return (
     <div data-stay-portal="" className={s.wrap} lang="vi">
       <DemoBar id={actorId} onChoose={choose} backend={backend} />
-      {isMe && <AccountBar me={me} onSignIn={() => setSignInOpen(true)} onSignOut={() => { if (onStaging) void stagingClient().auth.signOut(); else signOut(); }} />}
+      {isMe && <AccountBar me={me} hasDrafts={list.length > 0} onSignIn={() => setSignInOpen(true)} onSignOut={() => { if (onStaging) void stagingClient().auth.signOut(); else signOut(); }} />}
       {!showWelcome && <div className={s.head}>
         <h1>Cổng đối tác GoVietStay Stay Alliance</h1>
         <p>Điền thông tin chỗ ở theo từng bước. Mọi thay đổi tự lưu; đóng trang rồi mở lại vẫn còn.</p>
@@ -93,12 +100,13 @@ export default function PortalClient() {
   );
 }
 
-function AccountBar({ me, onSignIn, onSignOut }: { me: Me; onSignIn: () => void; onSignOut: () => void }) {
+function AccountBar({ me, hasDrafts, onSignIn, onSignOut }: { me: Me; hasDrafts: boolean; onSignIn: () => void; onSignOut: () => void }) {
   return (
     <div className={s.account} data-testid="account">
       {me.signedIn
         ? <><span>Đã đăng nhập: <b>{me.email}</b></span><button className={s.linkBtn} onClick={onSignOut} data-testid="sign-out">Đăng xuất</button></>
-        : <><span>Chưa đăng nhập · nháp lưu trên máy này</span><button className={s.linkBtn} onClick={onSignIn}>Đăng nhập</button></>}
+        : <><span>Chưa đăng nhập · nháp lưu trên trình duyệt này</span><button className={s.linkBtn} onClick={onSignIn}>{hasDrafts ? "Lưu vào tài khoản" : "Đăng nhập"}</button>
+          {hasDrafts && <small className={s.keepHint} data-testid="keep-hint">Để làm tiếp trên máy khác và giữ hồ sơ lâu dài, hãy đăng nhập bằng email. Safari trên iPhone có thể xóa nháp nếu 7 ngày không mở trang.</small>}</>}
     </div>
   );
 }
@@ -147,7 +155,12 @@ function ListView({ items, onOpen, onCreate }: { items: Submission[]; onOpen: (i
 
 function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChanged }: { st: Store; staging: boolean; actor: Actor; me: Me | null; initial: Submission; initialStep: number | null; onBack: () => void; onChanged: (x: Submission) => void }) {
   const [sub, setSub] = useState(initial);
-  const [step, setStep] = useState(() => initialStep ?? (initial.status === "returned" ? firstReturnedStep(initial) : 1));
+  const [step, setStep] = useState(() => initialStep ?? (initial.status === "returned" ? firstReturnedStep(initial) : firstOpenStep(initial)));
+  const navRef = useRef<HTMLElement | null>(null);
+  const submitRef = useRef<HTMLDivElement | null>(null);
+  const [justSent, setJustSent] = useState(false);
+  useEffect(() => { navRef.current?.querySelector<HTMLElement>("[aria-current=step]")?.scrollIntoView({ block: "nearest", inline: "center" }); }, [step]);
+  useEffect(() => { if (initialStep === 5) setTimeout(() => submitRef.current?.scrollIntoView({ block: "center" }), 300); }, [initialStep]);
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
   const [actionErr, setActionErr] = useState("");
   const [showReadback, setShowReadback] = useState(false);
@@ -195,6 +208,7 @@ function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChange
       await st.save(actor, next);
       latest.current = next; setSub(next); onChanged(next); setSaveState({ kind: "saved", at: new Date().toLocaleTimeString("vi-VN") });
       if (next.status === "draft") setStep(1);
+      if (next.status === "submitted") { setJustSent(true); window.scrollTo({ top: 0, behavior: "smooth" }); }
     } catch (e) { setActionErr(e instanceof TransitionError || e instanceof Error ? e.message : String(e)); }
   };
 
@@ -215,9 +229,12 @@ function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChange
         <GuestPreview sub={sub} />
         <div className={s.bar} aria-label={`Đủ ${pct}%`}><i style={{ width: pct + "%" }} /></div>
         <small className={s.hint}>Hồ sơ đủ {pct}%. Chỉ bước 1 là bắt buộc để gửi; phần còn lại có thể bổ sung dần.</small>
+        {justSent && sub.status === "submitted" && <div className={`${s.notice} ${s.ok}`} role="status" data-testid="thanks">
+          <b>Cảm ơn anh/chị, hồ sơ đã gửi tới GoVietStay.</b><br />
+          Bước tiếp theo: GoVietStay xem từng mục rồi báo lại tại đây và qua số điện thoại anh/chị để lại. Nếu cần bổ sung, chỉ mục đó được mở để sửa. Trong lúc chờ, anh/chị vẫn cập nhật lịch trống được.</div>}
         <StatusNotice sub={sub} onRevise={() => void doTransition(() => startRevision(actor, sub))} onReadback={() => setShowReadback(v => !v)} showReadback={showReadback} />
         {showReadback && sub.approved && <div className={s.sub}><b>Bản đã duyệt v{sub.approved.version}</b><Summary data={sub.approved.data} today={today} /></div>}
-        <nav className={s.steps} aria-label="Các bước">
+        <nav className={s.steps} aria-label="Các bước" ref={navRef}>
           {STEPS.map((label, i) => {
             const n = i + 1; const done = stepDone(n, sub, today);
             return <button key={n} type="button" aria-current={step === n ? "step" : undefined}
@@ -240,9 +257,9 @@ function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChange
         </>}
         {step === 5 && <fieldset disabled={!canEditKey(actor, sub, "terms")}><StepTerms l={sub.listing} setField={setField} /></fieldset>}
         {step === 5 && (
-          <div style={{ marginTop: 14 }}>
+          <div style={{ marginTop: 14 }} ref={submitRef}>
             <h3 className={s.h}>Kiểm tra trước khi gửi</h3>
-            <ul className={s.checklist}>{checks.map(c => <li key={c.key} className={`${c.ok ? s.ok : ""} ${c.required ? s.req : ""}`}>{c.label}{c.required ? " (bắt buộc)" : ""}</li>)}</ul>
+            <ul className={s.checklist}>{checks.map(c => <li key={c.key} className={`${c.ok ? s.ok : ""} ${c.required ? s.req : ""}`}>{c.label}{c.key === "photoRights" ? " (bắt buộc khi có ảnh)" : c.required ? " (bắt buộc)" : ""}</li>)}</ul>
             {blockers.length > 0 && (sub.status === "draft" || sub.status === "returned") && <div className={s.notice}>Chưa gửi được:<ul>{blockers.map(b => <li key={b}>{b}</li>)}</ul></div>}
             {me && !me.signedIn && (sub.status === "draft" || sub.status === "returned") && (
               <SignIn staging={staging} title="Nhập email để gửi hồ sơ" note="GoVietStay gửi link đăng nhập tới email này. Bấm link xong, hồ sơ nháp tự chuyển vào tài khoản và anh/chị bấm Gửi là xong." />
@@ -271,6 +288,13 @@ function Editor({ st, staging, actor, me, initial, initialStep, onBack, onChange
       </div>
     </>
   );
+}
+
+/** Reopening a draft lands on the first step that still needs something. */
+function firstOpenStep(sub: Submission): number {
+  if (sub.status !== "draft") return 1;
+  for (const n of [1, 2, 3, 4, 5]) if (!stepDone(n, sub, todayIct())) return n;
+  return 5;
 }
 
 function firstReturnedStep(sub: Submission): number {
@@ -325,7 +349,7 @@ function StepBasic({ l, setField, can, touched }: { l: Listing; setField: SetFie
         </div><FieldErr show={touched} msg={e.type} /></div>
       <label className={s.f}>Tên chỗ ở *<input type="text" disabled={!can("listing.name")} value={l.name} onChange={x => setField("name", x.target.value)} placeholder="VD: Villa Biển Xanh" autoComplete="off" /><FieldErr show={touched} msg={e.name} /></label>
       <div className={`${s.grid} ${s.two}`}>
-        <label className={s.f}>Tỉnh / thành *<select disabled={!can("listing.location")} value={l.city} onChange={x => setField("city", x.target.value)}><option value="">Chọn</option>{PILOT_CITIES.map(c => <option key={c}>{c}</option>)}</select><FieldErr show={touched} msg={e.city} /></label>
+        <label className={s.f}>Tỉnh / thành *<select disabled={!can("listing.location")} value={l.city} onChange={x => setField("city", x.target.value)}><option value="">Chọn</option>{PILOT_CITIES.map(c => <option key={c}>{c}</option>)}<option value={OTHER_CITY}>Nơi khác (ghi rõ ở ô địa chỉ)</option></select><FieldErr show={touched || l.city === OTHER_CITY} msg={e.city} /></label>
         <label className={s.f}>Địa chỉ <small>(có thể bổ sung sau)</small><input type="text" disabled={!can("listing.location")} value={l.address} onChange={x => setField("address", x.target.value)} /></label>
       </div>
       <label className={s.f}>Link Google Maps <small>(không bắt buộc)</small><input type="url" inputMode="url" disabled={!can("listing.location")} value={l.mapsUrl} onChange={x => setField("mapsUrl", x.target.value.trim())} placeholder="https://maps.app.goo.gl/..." /><FieldErr show={touched} msg={e.mapsUrl} /></label>
@@ -400,9 +424,11 @@ function StepPhotos({ sub, edit }: { sub: Submission; edit: EditFn }) {
   return (
     <div className={s.grid}>
       <p className={s.hint}>Nên có ít nhất {RECOMMENDED_PHOTOS} ảnh thật của chỗ ở. Ảnh được thu nhỏ ngay trên máy trước khi lưu. Ảnh đầu tiên là ảnh bìa.</p>
-      <label className={s.f}>Chọn ảnh ({sub.photos.length}/{MAX_PHOTOS})
-        <input type="file" accept="image/*" multiple disabled={room <= 0} onChange={x => { const fs = Array.from(x.target.files ?? []); x.target.value = ""; void run(fs); }} data-testid="photo-input" />
+      <label className={`${s.btn} ${s.big} ${s.pickPhotos} ${room <= 0 ? s.off : ""}`}>
+        📷 {sub.photos.length ? "Thêm ảnh" : "Chọn ảnh từ điện thoại"} ({sub.photos.length}/{MAX_PHOTOS})
+        <input className={s.fileHidden} type="file" accept="image/*" multiple disabled={room <= 0} onChange={x => { const fs = Array.from(x.target.files ?? []); x.target.value = ""; void run(fs); }} data-testid="photo-input" />
       </label>
+      <p className={s.hint}>Chọn nhiều ảnh một lần được. Ảnh HEIC trên iPhone: chọn từ Thư viện ảnh, máy tự chuyển sang JPG.</p>
       {uploads.length > 0 && <div className={s.up} aria-live="polite">{uploads.map(u => (
         <div key={u.name}>{u.state === "working" ? "⏳" : u.state === "done" ? "✓" : "⚠"} {u.name} {u.msg && <span className={u.state === "error" ? s.err : s.hint}>· {u.msg}</span>}
           {u.state === "error" && u.file && <button type="button" className={`${s.btn} ${s.ghost}`} style={{ minHeight: 32, padding: "2px 10px", marginLeft: 6 }} onClick={() => void run([u.file!])}>Thử lại</button>}</div>))}</div>}
@@ -444,13 +470,14 @@ function StepRates({ sub, edit, unitIds, today }: { sub: Submission; edit: EditF
         <div key={r.id} className={s.sub}>
           <div className={`${s.grid} ${s.two}`}>
             <label className={s.f}>Phòng/căn<UnitSelect units={sub.units} v={r.unitId} on={v => updRate(r.id, { unitId: v })} /></label>
-            <label className={s.f}>Số đêm tối thiểu<input type="number" inputMode="numeric" min={1} value={r.minNights} onChange={x => updRate(r.id, { minNights: x.target.value })} />{e.minNights && <span className={s.err}>{e.minNights}</span>}</label>
-            <label className={s.f}>Giá từ ngày<input type="date" value={r.from} onChange={x => updRate(r.id, { from: x.target.value })} />{e.from && <span className={s.err}>{e.from}</span>}</label>
-            <label className={s.f}>Giá đến ngày<input type="date" value={r.to} min={r.from || undefined} onChange={x => updRate(r.id, { to: x.target.value })} />{e.to && <span className={s.err}>{e.to}</span>}</label>
-            <label className={s.f}>Giá ngày thường (CN–T5)<input type="text" inputMode="numeric" value={r.weekdayVnd} onChange={x => updRate(r.id, { weekdayVnd: x.target.value })} onBlur={x => updRate(r.id, { weekdayVnd: formatVnd(x.target.value).replace(" ₫", "") })} placeholder="VD: 5.000.000" />{e.weekdayVnd && <span className={s.err}>{e.weekdayVnd}</span>}</label>
-            <label className={s.f}>Giá cuối tuần (T6–T7)<input type="text" inputMode="numeric" value={r.weekendVnd} onChange={x => updRate(r.id, { weekendVnd: x.target.value })} onBlur={x => updRate(r.id, { weekendVnd: formatVnd(x.target.value).replace(" ₫", "") })} placeholder="Để trống nếu như ngày thường" />{e.weekendVnd && <span className={s.err}>{e.weekendVnd}</span>}</label>
+            <label className={s.f}>Số đêm tối thiểu<input type="number" inputMode="numeric" min={1} value={r.minNights} onChange={x => updRate(r.id, { minNights: x.target.value })} />{e.minNights && r.minNights && <span className={s.err}>{e.minNights}</span>}</label>
+            <label className={s.f}>Giá từ ngày<input type="date" value={r.from} onChange={x => updRate(r.id, { from: x.target.value })} />{e.from && r.from && <span className={s.err}>{e.from}</span>}</label>
+            <label className={s.f}>Giá đến ngày<input type="date" value={r.to} min={r.from || undefined} onChange={x => updRate(r.id, { to: x.target.value })} />{e.to && r.to && <span className={s.err}>{e.to}</span>}</label>
+            <label className={s.f}>Giá ngày thường (CN–T5)<input type="text" inputMode="numeric" value={r.weekdayVnd} onChange={x => updRate(r.id, { weekdayVnd: x.target.value })} onBlur={x => updRate(r.id, { weekdayVnd: formatVnd(x.target.value).replace(" ₫", "") })} placeholder="VD: 5.000.000" />{e.weekdayVnd && r.weekdayVnd && <span className={s.err}>{e.weekdayVnd}</span>}</label>
+            <label className={s.f}>Giá cuối tuần (T6–T7)<input type="text" inputMode="numeric" value={r.weekendVnd} onChange={x => updRate(r.id, { weekendVnd: x.target.value })} onBlur={x => updRate(r.id, { weekendVnd: formatVnd(x.target.value).replace(" ₫", "") })} placeholder="Để trống nếu như ngày thường" />{e.weekendVnd && r.weekendVnd && <span className={s.err}>{e.weekendVnd}</span>}</label>
           </div>
           <label className={s.f}>Ghi chú<input type="text" value={r.note} onChange={x => updRate(r.id, { note: x.target.value })} placeholder="VD: đã gồm ăn sáng, phụ thu Tết" /></label>
+          {(!r.from || !r.to || !r.weekdayVnd) && <p className={s.hint}>Điền ngày bắt đầu, ngày kết thúc và giá ngày thường để dòng giá này có hiệu lực.</p>}
           <div className={s.row}>{st && <span className={s.hint}>{st === "expired" ? "Giai đoạn đã hết hạn" : st === "upcoming" ? "Sắp áp dụng" : "Đang áp dụng"}</span>}
             <button type="button" className={`${s.btn} ${s.danger}`} onClick={() => edit("rates", { rates: sub.rates.filter(x => x.id !== r.id) })}>Xóa dòng giá</button></div>
         </div>); })}
@@ -464,6 +491,7 @@ const WEEK = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 /** The quickest action: tap a day to mark it open for sale, blocked, or clear. */
 export function Availability({ sub, edit, unitIds, today, disabled }: { sub: Submission; edit: EditFn; unitIds: string[]; today: string; disabled: boolean }) {
   const [picked, setUnitId] = useState(sub.units[0]?.id ?? "");
+  const [openMsg, setOpenMsg] = useState("");
   const [offset, setOffset] = useState(0);
   const [showRows, setShowRows] = useState(false);
   const unitId = unitIds.includes(picked) ? picked : sub.units[0]?.id ?? "";
@@ -474,6 +502,15 @@ export function Availability({ sub, edit, unitIds, today, disabled }: { sub: Sub
   const setRange = (kind: "open" | "blocked" | "none", days: string[]) => edit("ranges", cur => ({ ranges: days.reduce((acc, d) => setDayKind(acc, unitId, d, kind, newId), cur.ranges) }));
   const mine = sub.ranges.filter(r => r.unitId === unitId);
   const upcoming = (n: number) => Array.from({ length: n }, (_, i) => new Date(Date.parse(today + "T00:00:00Z") + i * 86400000).toISOString().slice(0, 10));
+  // Quick buttons open only days that already have a price for this unit.
+  const priced = (d: string) => sub.rates.some(r => r.unitId === unitId && r.from && r.to && r.weekdayVnd && r.from <= d && d <= r.to);
+  const openDays = (days: string[]) => {
+    const free = days.filter(d => dayKind(sub.ranges, unitId, d) !== "blocked");
+    const ok = free.filter(priced);
+    if (!ok.length) { setOpenMsg("Chưa có giá cho những ngày này. Nhập giá ở trên trước, rồi bấm lại."); return; }
+    setRange("open", ok);
+    setOpenMsg(ok.length < free.length ? `Đã mở ${ok.length} ngày có giá; ${free.length - ok.length} ngày chưa có giá nên chưa mở.` : `Đã mở ${ok.length} ngày.`);
+  };
   return (
     <div className={s.grid} style={{ marginTop: 16 }} data-testid="availability">
       <h3 className={s.h}>Lịch trống</h3>
@@ -481,9 +518,10 @@ export function Availability({ sub, edit, unitIds, today, disabled }: { sub: Sub
       <fieldset disabled={disabled} className={s.grid}>
         {sub.units.length > 1 && <label className={s.f}>Phòng/căn<UnitSelect units={sub.units} v={unitId} on={setUnitId} /></label>}
         <div className={s.row}>
-          <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setRange("open", upcoming(30).filter(d => dayKind(sub.ranges, unitId, d) !== "blocked"))}>Mở bán 30 ngày tới</button>
-          <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setRange("open", upcoming(60).filter(d => { const w = new Date(d + "T00:00:00Z").getUTCDay(); return w >= 0 && w <= 4 && dayKind(sub.ranges, unitId, d) !== "blocked"; }))}>Mở ngày thường 60 ngày</button>
+          <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => openDays(upcoming(30))} data-testid="open30">Mở bán 30 ngày tới</button>
+          <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => openDays(upcoming(60).filter(d => { const w = new Date(d + "T00:00:00Z").getUTCDay(); return w >= 0 && w <= 4; }))}>Mở ngày thường 60 ngày</button>
         </div>
+        {openMsg && <p className={s.hint} role="status" data-testid="open-msg">{openMsg}</p>}
         <div className={s.row}>
           <button type="button" className={`${s.btn} ${s.ghost}`} disabled={offset <= 0} onClick={() => setOffset(offset - 1)} aria-label="Tháng trước">←</button>
           <span className={s.hint}><i className={s.lgOpen} /> mở bán · <i className={s.lgBlock} /> khóa · <i className={s.lgNone} /> chưa chọn</span>
