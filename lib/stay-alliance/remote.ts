@@ -160,8 +160,10 @@ async function saveData(prev: Row, next: Submission) {
     if (!same(payload, { listing: prev.payload.listing, units: prev.payload.units, rates: prev.payload.rates, photos: prev.payload.photos })) {
       const r = await sb.rpc("stay_save_draft", { p_id: next.id, p_payload: payload, p_revision: prev.revision }); fail(r.error);
       rows.set(next.id, { ...prev, payload: payload as Partial<SubmissionData>, revision: r.data as number });
-      const gone = ((prev.payload.photos ?? []) as StoredPhoto[]).map(p => p.path).filter((p): p is string => !!p && !(payload.photos as StoredPhoto[]).some(q => q.path === p));
-      if (gone.length) await sb.storage.from(BUCKET).remove(gone);
+      // Never delete a file that the approved version still shows; only drafts' own leftovers go.
+      const keep = new Set([...(payload.photos as StoredPhoto[]), ...(((prev.approved?.data?.photos) ?? []) as StoredPhoto[])].map(p => p.path));
+      const gone = ((prev.payload.photos ?? []) as StoredPhoto[]).map(p => p.path).filter((p): p is string => !!p && !keep.has(p));
+      if (gone.length) { const rm = await sb.storage.from(BUCKET).remove(gone); if (rm.error) console.warn("Stay: photo cleanup skipped", rm.error.message); }
     }
   }
   // Calendar: only units whose runs changed.
@@ -178,9 +180,26 @@ async function saveData(prev: Row, next: Submission) {
   }
 }
 
-/** After the first sign-in: copy drafts typed on this device into the account. */
-export async function claimFromDevice(actor: Actor, drafts: Submission[]): Promise<number> {
+/**
+ * After the first sign-in: copy drafts typed on this device into the account.
+ * Each draft is copied once (its device id maps to the new record), and the
+ * caller removes a local draft only after its own copy was read back.
+ */
+const K_CLAIMED = "gvs-stay-claimed";
+export async function claimFromDevice(actor: Actor, drafts: Submission[], onCopied?: (deviceDraftId: string) => Promise<void>): Promise<number> {
+  const ls = typeof localStorage !== "undefined" ? localStorage : null;
+  const done: Record<string, string> = (() => { try { return JSON.parse(ls?.getItem(K_CLAIMED) || "{}"); } catch { return {}; } })();
   let n = 0;
-  for (const d of drafts) { await create(actor, d); n++; }
+  for (const d of drafts) {
+    let id = done[d.id];
+    if (!id) {
+      const made = await create(actor, d);
+      const [back] = await load([made.id]);
+      if (!back || back.listing.name !== d.listing.name || back.photos.length !== d.photos.length) throw new Error("Chưa chép đủ hồ sơ nháp, thử đăng nhập lại.");
+      id = made.id; done[d.id] = id; ls?.setItem(K_CLAIMED, JSON.stringify(done));
+    }
+    if (onCopied) await onCopied(d.id);
+    n++;
+  }
   return n;
 }

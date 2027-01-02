@@ -100,3 +100,29 @@ test("device drafts move into the account with their photos", async () => {
   assert.equal((f.subs[0].payload.listing as { name: string }).name, "Nháp trên máy");
   assert.ok(f.files.has("org1/s1/ph.webp"));
 });
+
+test("a photo the approved version shows is never deleted", async () => {
+  const f = fake(); __setStagingClientForTest(f.client);
+  const made = await remote.create(actor, newSubmission(actor, "k"));
+  const ph = { id: "a1", unitId: null, dataUrl: png, mime: "image/webp", bytes: 4, width: 1, height: 1, caption: "" };
+  await remote.save(actor, { ...made, photos: [ph] });
+  // Pretend GoVietStay approved v1 with that photo, then the owner starts a revision and removes it.
+  f.subs[0].approved = { version: 1, at: "t", by: "adm", data: JSON.parse(JSON.stringify(f.subs[0].payload)) };
+  const again = await remote.save(actor, { ...(await remote.listFor(actor))[0], photos: [] });
+  assert.equal(again.photos.length, 0);
+  assert.ok(f.files.has("org1/s1/a1.webp"), "approved photo file kept");
+  assert.equal(again.approved?.data.photos[0].dataUrl, "https://signed/org1/s1/a1.webp");
+});
+
+test("moving device drafts twice does not make duplicates", async () => {
+  const f = fake(); __setStagingClientForTest(f.client);
+  const store = new Map<string, string>();
+  (globalThis as unknown as { localStorage: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } };
+  const d = newSubmission({ kind: "partner", tenantId: "device:dev1", userId: "device-dev1" }, "d9");
+  d.listing.name = "Nháp";
+  const removed: string[] = [];
+  await remote.claimFromDevice(actor, [d], async id => { removed.push(id); });
+  await remote.claimFromDevice(actor, [d], async id => { removed.push(id); });
+  assert.equal(f.subs.length, 1);
+  assert.deepEqual(removed, ["d9", "d9"]);
+});

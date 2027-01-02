@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AUTH_MESSAGES, AuthFailure, deviceTenant } from "../../../../lib/stay-alliance/auth";
 import { deviceId, openLink } from "../../../../lib/stay-alliance/authClient";
-import { claimDeviceDrafts, listFor as localList, removeTenant } from "../../../../lib/stay-alliance/repo";
+import { claimDeviceDrafts, listFor as localList, removeOne } from "../../../../lib/stay-alliance/repo";
 import { claimFromDevice, remoteActor } from "../../../../lib/stay-alliance/remote";
 import { setBackend, stagingClient } from "../../../../lib/stay-alliance/staging";
 import SignIn from "../SignIn";
@@ -36,8 +36,7 @@ export default function LoginClient() {
         if (!actor) throw new Error(AUTH_MESSAGES.unknown);
         const devTenant = deviceTenant(deviceId());
         const drafts = await localList({ kind: "partner", tenantId: devTenant, userId: "device" }).catch(() => []);
-        const moved = actor.kind === "partner" && drafts.length ? await claimFromDevice(actor, drafts) : 0;
-        if (moved) await removeTenant(devTenant);
+        const moved = actor.kind === "partner" && drafts.length ? await claimFromDevice(actor, drafts, removeOne) : 0;
         return { email: data.session.user.email ?? "", moved };
       })().then(r => { if (alive) setView({ kind: "ok", email: r.email, moved: r.moved, crossDevice: false }); },
         e => { if (alive) setView({ kind: "error", msg: e instanceof Error ? e.message : String(e) }); });

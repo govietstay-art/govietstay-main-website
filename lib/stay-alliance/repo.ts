@@ -81,6 +81,9 @@ export async function claimDeviceDrafts(fromTenant: string, toTenant: string, us
   return mine.length;
 }
 
+/** Remove one device draft after its copy on the test database was read back. */
+export async function removeOne(id: string): Promise<void> { await tx("readwrite", s => s.delete(id)); }
+
 /** Remove this device's drafts once they have been copied to the test database. */
 export async function removeTenant(tenantId: string): Promise<void> {
   const all = await tx<Submission[]>("readonly", s => s.getAll() as IDBRequest<Submission[]>);
